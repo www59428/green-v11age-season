@@ -2124,7 +2124,7 @@ function tick() {
   // 덮었다 다시 열어도 그 사이는 1틱(3초)만 친다. ⚠ 이 3초 상한과 document.hidden 검사를 지우지 말 것(엘리 조건)
   const adt = document.hidden ? 0 : Math.min(dt, 3);
   if (S.mode !== 'sandbox') S.coins += t.net * dt / 60;
-  else S.coins = 999999;                       // 샌드박스 — 코인이 마르지 않는다
+  else if (S.coins < 999999) S.coins = 999999;   // 샌드박스 — 코인이 마르지 않는다
   S.last = now;
   if (needsTick(t, adt)) changed = true;
   if (!S.seasonAt) S.seasonAt = now;
@@ -2275,11 +2275,12 @@ function act(name, el) {
     case 'sbDisNow': {
       if (S.dis) { openModal({ view: 'dis' }); break; }
       if (M) { toast('열린 창을 닫고 다시 눌러 주세요'); break; }
+      if (!disPool().length) { SND.bad(); toast('지금은 일어날 수 있는 재난이 없어요 — 건물을 조금 더 지어 보세요'); break; }
       startDis(Date.now()); break;
     }
     case 'sbChore': {
       const before = S.events.length; S.nextEv = Date.now(); spawnEvents(Date.now());
-      if (S.events.length === before) toast('지을 수 있는 구조물이 없어 할 일이 생기지 않았어요');
+      if (S.events.length === before) toast('지금은 할 일이 생길 자리가 없어요 — 건물을 조금 더 지어 보세요');
       else { SND.get(); toast('🧰 새 할 일이 생겼어요'); renderAll(); }
       break;
     }
