@@ -1286,7 +1286,7 @@ function renderTop() {
   const t = town();
   const city = S.mapId === 'city';
   $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
-  $('vname').style.maxWidth = city ? '190px' : '300px';
+  $('vname').style.maxWidth = city ? '240px' : '300px';
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
@@ -1331,7 +1331,7 @@ function polDown(n) {
   if (S.mapId !== 'city' || !n) return;
   const before = Math.round(S.pollution);
   S.pollution = Math.max(0, Math.round(S.pollution - n));
-  updateSmog();
+  updateSmog(); renderTop();
   if (S.pollution === before) return;
   if (S.pollution === 0 && !S.cleanSeen) { S.cleanSeen = true; S.cleanDue = true; save(); }
   else toast(`🌫️ 오염도 ${before} → ${S.pollution}`, 2200);
@@ -1461,7 +1461,8 @@ function slotCard(n, where) {
   const inf = slotInfo(n), cur = S.slot === n;
   const head = `<div class="sn">슬롯 ${n}${cur && where === 'game' ? ' · 지금' : ''}</div>`;
   if (!inf) {
-    const b = where === 'start' ? `<button class="pri" data-act="newHere" data-n="${n}">여기서 시작</button>` : '';
+    const b = where === 'start' ? `<button class="pri" data-act="newHere" data-n="${n}">여기서 시작</button>`
+      : where === 'game' ? `<button data-act="doSave" data-n="${n}">💾 여기에 저장</button>` : '';
     return `<div class="slot empty">${head}<div class="sname">빈 슬롯</div><div class="smeta">새 마을을 시작하면<br>여기에 저장돼요.</div><div class="sbtns">${b}</div></div>`;
   }
   const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${inf.mode === 'sandbox' ? '🧪 샌드박스' : '일반'}`;
