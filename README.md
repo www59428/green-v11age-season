@@ -4,7 +4,7 @@
 
 ## 플레이 주소
 
-https://www59428.github.io/green-village-season/
+https://www59428.github.io/green-v11age-season/
 
 ## 안드로이드 크롬에서 홈 화면에 추가
 
