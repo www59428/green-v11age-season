@@ -112,6 +112,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .card .ct{flex:1; min-width:0}
 .card .ct b{display:block; font-size:18px}
 .card .ct small{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.card .pd{display:inline-block; margin-top:4px; font-size:13px; font-weight:900; font-style:normal; color:#2e6b2a; background:#e6f4dc; border-radius:999px; padding:2px 9px; line-height:1.35}
 .card .cc{font-size:17px; font-weight:900; color:var(--gold); white-space:nowrap; text-align:right}
 .card .cc small{display:block; font-size:13px; color:var(--muted); font-weight:500}
 .card.off{opacity:.45}
@@ -358,7 +359,8 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #stage.city .tile.river::before{content:'🛢️'}
 #stage.city .tile .flower{filter:grayscale(.85) opacity(.6)}
 #stage.city .tile.hill{background:#b1a486}
-#smog{position:absolute; inset:0; z-index:190; pointer-events:none; opacity:0; transition:opacity 1.1s; background:
+/* 스모그는 지도 위에만 덮는다 — 위 칸·오른쪽 패널·안내 창은 깨끗하게 */
+#smog{position:absolute; left:20px; top:90px; width:800px; height:600px; border-radius:18px; z-index:4; pointer-events:none; opacity:0; transition:opacity 1.1s; overflow:hidden; background:
   radial-gradient(circle at 24% 20%, rgba(160,152,138,.9), rgba(160,152,138,0) 58%),
   radial-gradient(circle at 76% 70%, rgba(136,129,118,.85), rgba(136,129,118,0) 62%),
   linear-gradient(160deg, rgba(128,122,112,.6), rgba(152,147,136,.45))}
@@ -367,6 +369,17 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #sPoll small{display:none}
 #stage.city #vname{font-size:27px}
 #nowDis{max-width:260px}
+/* ---------- 기준 칸: 오염된 도시 등급 ---------- */
+.cgnow{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:16px; margin-top:3px}
+.cgnow b{font-size:22px; color:#8a5a2a}
+.cglist{margin:8px 0 4px; display:flex; flex-direction:column; gap:4px}
+.cgline{display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:10px; background:#faf9f4}
+.cgline small{font-size:13px; color:var(--muted); font-weight:500}
+.cgline.on{background:#fff3d6; box-shadow:inset 0 0 0 2px #f0a53a}
+.cgline em{margin-left:auto; font-style:normal; font-size:13px; font-weight:900; color:#b45309; white-space:nowrap}
+.cgnote{display:block; font-size:14px; color:var(--muted); line-height:1.55; margin-top:2px}
+.cgnote b{font-size:15px}
+.pdline{font-size:16px; font-weight:900; color:#2e6b2a}
 /* ---------- 오염 6단계 등급 칩 ---------- */
 .pg{font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:999px; white-space:nowrap; line-height:1.35}
 .pg.g0{background:#8b1e1e; color:#fff}
@@ -1419,6 +1432,22 @@ function cityReachClean() {
     S.cityTrophyDue = true; S.cleanSeen = true; save();
   }
 }
+/* 완공할 때 오염도가 얼마나 내려가는지 — complete()가 쓰는 계산식 그대로 */
+function polDropOf(d) {
+  return 8 + (d ? [d.build, ...(d.use || []), d.end].filter(k => k && OPTM[k] && OPTM[k].eco).length : 0);
+}
+/* 건설 목록 배지에 쓸 범위 — 허가를 받아 지을 수 있는 설계만 센다.
+   재료(🔨 지을 때)는 반드시 친환경이어야 허가가 나므로 가장 적게 줄여도 8+1. */
+function polDropRange(k) {
+  const s = ST[k], base = 8 + 1;
+  if (s.kind !== 'bld') return [base, base];                 // 토목·발전은 지을 때만 봐요
+  return [base + 2, base + 1 + OPT.use.length];              // 이용 1~3개 + 허물 때(조립식)
+}
+function polBadge(k) {
+  const [lo, hi] = polDropRange(k);
+  const rng = lo === hi ? `-${lo}` : `-${lo}~-${hi}`;
+  return `<em class="pd" title="완공하면 오염도가 ${lo === hi ? lo : `${lo}~${hi}`} 내려가요">🌿 오염 ${rng}</em>`;
+}
 /* 오염도 내리기 — 친환경 건물 완공 · 친환경 행동 · 청소 활동 */
 function polDown(n) {
   if (S.mapId !== 'city' || !n) return;
@@ -1507,9 +1536,9 @@ function renderPanel() {
   if (tab === 'build') {
     const lackK = town().lack.map(n => n.k);
     for (const k of ORDER) {
-      const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '';
-      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small></div><div class="cc">🔒 ${lock}</div></div>`;
-      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small></div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
+      const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = S.mapId === 'city' ? polBadge(k) : '';
+      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}</div><div class="cc">🔒 ${lock}</div></div>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
     }
   } else if (tab === 'todo') {
     if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
@@ -1527,8 +1556,25 @@ function renderPanel() {
     }
   } else {
     const t = town();
-    const nxG = GRADES[S.grade + 1];
-    if (nxG) h += `<div class="rule"><b>다음 등급 ${nxG.e} ${nxG.n} — 지금 상태</b><br>${nxG.checks(t).map(c => `${c[1] ? '✅' : '❌'} ${c[0]}`).join('<br>')}<br><button class="gbtn ghost" data-act="guide" style="min-height:44px;font-size:16px;margin-top:6px">📖 균형이 뭐예요?</button></div>`;
+    if (S.mapId === 'city') {
+      /* 오염된 도시 — 초록 마을 등급 대신 오염도 6단계 등급을 보여 준다 */
+      const p = Math.round(S.pollution), cg = cityGrade(p), ci = CITY_GRADES.indexOf(cg), nx = CITY_GRADES[ci + 1];
+      const hiOf = j => j === 0 ? 100 : CITY_GRADES[j - 1].min - 1;
+      h += `<div class="rule" style="border-bottom:2px solid var(--line)"><b>🏭 오염된 도시 마을 등급</b>
+        <div class="cgnow">지금 오염도 <b>${p}</b> <span class="pg ${cg.cls}">${cg.n}</span>${S.cityTrophy ? '<span title="맑은 도시 트로피">🏆</span>' : ''}</div>
+        <div class="cglist">${CITY_GRADES.map((g, j) => {
+          const hi = hiOf(j), lo = g.min;
+          return `<div class="cgline${g === cg ? ' on' : ''}"><span class="pg ${g.cls}">${g.n}</span><small>오염도 ${hi === lo ? lo : `${hi}~${lo}`}</small>${g === cg ? '<em>← 지금 여기</em>' : ''}</div>`;
+        }).join('')}</div>
+        ${nx ? `<small class="cgnote">오염도를 <b>${hiOf(ci + 1)}</b>까지 내리면 「${nx.n}」 등급이 돼요.</small>`
+             : '<small class="cgnote">가장 맑은 등급이에요.</small>'}
+        ${!S.cityTrophy && !(nx && nx.n === '맑음') ? '<small class="cgnote">오염도 <b>0</b>까지 내리면 「맑음」 — 🏆 맑은 도시 트로피를 받아요.</small>' : ''}
+        ${S.cityTrophy ? '<small class="cgnote">🏆 맑은 도시 트로피를 받았어요 — 맑은 등급을 지켜 봐요.</small>' : ''}
+        <small class="cgnote">건물을 완공하면 <b>오염도 -11~-13</b>(토목·발전 -9), 청소·분리배출 같은 친환경 행동은 <b>-2~-3</b> 내려가요.</small></div>`;
+    } else {
+      const nxG = GRADES[S.grade + 1];
+      if (nxG) h += `<div class="rule"><b>다음 등급 ${nxG.e} ${nxG.n} — 지금 상태</b><br>${nxG.checks(t).map(c => `${c[1] ? '✅' : '❌'} ${c[0]}`).join('<br>')}<br><button class="gbtn ghost" data-act="guide" style="min-height:44px;font-size:16px;margin-top:6px">📖 균형이 뭐예요?</button></div>`;
+    }
     h += `<div class="rule"><b>🏘️ 마을에 꼭 있어야 하는 것</b><br>${NEEDS.map(n => {
       const x = t.needs.find(y => y.k === n.k);
       const st = !x ? `<span style="color:var(--muted)">아직 괜찮아요 (주민 ${n.free}명까지)</span>`
@@ -1659,10 +1705,16 @@ const VIEWS = {
     };
     const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
     const energy = bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : '');
+    /* 오염된 도시 — 지금 고른 설계로 완공하면 오염도가 얼마나 내려가는지 실시간으로 */
+    let polLine = '';
+    if (S.mapId === 'city') {
+      const drop = polDropOf(d), now = Math.round(S.pollution), after = Math.max(0, now - drop);
+      polLine = `<br><span class="pdline">🌿 완공하면 오염도 ${now} → ${after} (${cityGrade(after).n}) · -${drop}</span>`;
+    }
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
       <div class="sub">세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.</div>
       <div class="cols">${col('build', '🔨 지을 때', '재료')}${col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
-      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span></div>
+      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
         <button class="gbtn ghost" data-act="close">취소</button>
         <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
   },
@@ -1693,6 +1745,7 @@ const VIEWS = {
     const refund = b.done ? (b.d && b.d.end === 'prefab' ? Math.round(b.paid / 2) : 0) : b.paid;
     return `<h2>${icon(b.k, true)} ${s.n}</h2><div class="sub">${status}</div>
       ${rows ? `<div class="rej">${rows}</div>` : ''}
+      ${S.mapId === 'city' ? `<div class="msg good">🌿 ${b.done ? `이 건물을 완공할 때 오염도가 <b>-${polDropOf(b.d)}</b> 내려갔어요.` : `완공하면 오염도가 <b>-${polDropOf(b.d)}</b> 내려가요.`}</div>` : ''}
       ${m.msg ? `<div class="msg ${m.msgc || 'info'}">${m.msg}</div>` : ''}
       ${b.done && !b.hurt && s.emptySay && town().empty.includes(m.i) ? `<div class="msg bad">${s.emptySay}</div>` : ''}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
@@ -1944,7 +1997,7 @@ function complete(b, i) {
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
   toast(m, 3500);
   // 오염된 도시 — 맑게 짓는 만큼 공기가 나아진다
-  if (S.mapId === 'city') polDown(8 + (b.d ? [b.d.build, ...(b.d.use || []), b.d.end].filter(k => k && OPTM[k].eco).length : 0));
+  if (S.mapId === 'city') polDown(polDropOf(b.d));
 }
 
 /* =====================================================================
