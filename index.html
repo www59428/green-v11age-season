@@ -362,10 +362,48 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
   radial-gradient(circle at 24% 20%, rgba(160,152,138,.9), rgba(160,152,138,0) 58%),
   radial-gradient(circle at 76% 70%, rgba(136,129,118,.85), rgba(136,129,118,0) 62%),
   linear-gradient(160deg, rgba(128,122,112,.6), rgba(152,147,136,.45))}
-#sPoll{background:#efe8e0; border-color:#d9cdc0; padding:5px 10px; font-size:17px}
-#sPoll b{color:#8a5a2a; font-size:21px}
-#sPoll small{font-size:12px}
+#sPoll{background:#efe8e0; border-color:#d9cdc0; padding:5px 9px; font-size:16px; gap:5px}
+#sPoll b{color:#8a5a2a; font-size:20px}
+#sPoll small{font-size:11px}
 #nowDis{max-width:260px}
+/* ---------- 오염 6단계 등급 칩 ---------- */
+.pg{font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:999px; white-space:nowrap; line-height:1.35}
+.pg.g0{background:#8b1e1e; color:#fff}
+.pg.g1{background:#c0562a; color:#fff}
+.pg.g2{background:#dc8a1c; color:#fff}
+.pg.g3{background:#e3b944; color:#5a4214}
+.pg.g4{background:#bfe0a0; color:#2e5c1f}
+.pg.g5{background:#cdeefb; color:#1b6a8a}
+#vTrophy{font-size:19px; line-height:1; margin-left:1px}
+
+/* ---------- 바닷가 터널 ---------- */
+.bvTunnel{position:absolute; width:100px; height:100px; z-index:8; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; cursor:pointer}
+.bvTunnel .btArch{width:72px; height:60px; border-radius:38px 38px 10px 10px; background:linear-gradient(#3b4a52,#1d2a31 70%); border:4px solid #f2c14e; box-shadow:0 4px 10px rgba(0,0,0,.35), inset 0 0 0 3px #0f181d; display:flex; align-items:flex-end; justify-content:center; position:relative; overflow:hidden}
+.bvTunnel .btArch::after{content:''; position:absolute; left:50%; bottom:0; width:14px; height:24px; margin-left:-7px; border-radius:7px 7px 0 0; background:rgba(255,255,255,.16)}
+.bvTunnel .btTrain{font-size:30px; line-height:1; transform:translateY(-4px); filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); animation:tunnelBob 1.8s ease-in-out infinite}
+@keyframes tunnelBob{50%{transform:translateY(-7px)}}
+.bvTunnel .btLb{position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); white-space:nowrap; font-size:12.5px; font-weight:900; color:#fff; background:#2e7a3b; border:2px solid #fff; border-radius:999px; padding:2px 8px; box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#stage.city .bvTunnel .btLb{background:#7a5a3a}
+.bvTunnel.locked .btArch{filter:grayscale(.55) brightness(.85); border-color:#b8b3a3}
+.bvTunnel.locked .btTrain{animation:none}
+.bvTunnel.locked .btLb{background:#8d8a80}
+.bvTunnel:active .btArch{transform:translateY(2px)}
+
+/* ---------- 맑은 도시 트로피 ---------- */
+.trophyBox{text-align:center; padding:4px 0 2px}
+.trophyBox .trArt{width:250px; height:230px; margin:0 auto; display:block; filter:drop-shadow(0 8px 14px rgba(180,130,20,.25))}
+.trophyBox h2{font-family:'Jua','Noto Sans KR',sans-serif; font-size:44px; font-weight:400; color:#8a5a08; margin-top:0}
+.trophyBox .trSub{font-size:20px; color:#5b5a4a; line-height:1.65; margin-top:6px; word-break:keep-all}
+.trophyBox .trRib{display:inline-block; margin-top:12px; background:#f3d568; color:#5a3d05; font-weight:900; font-size:17px; border-radius:999px; padding:6px 18px; border:2px solid #c99a1c}
+.trophyBox .gbtn{margin-top:16px; min-width:260px}
+.trSpark{transform-origin:center; animation:twk 1.4s ease-in-out infinite}
+.trSpark.s2{animation-delay:.4s}
+.trSpark.s3{animation-delay:.8s}
+@keyframes twk{50%{opacity:.25; transform:scale(.7)}}
+
+/* ---------- 시작 화면 안내 ---------- */
+.picknote{font-size:15px; color:var(--muted); text-align:center; line-height:1.4; word-break:keep-all; max-width:780px}
+.lockNote{font-size:15px; color:var(--muted); line-height:1.45; word-break:keep-all}
 
 /* ---------- 샌드박스 툴바 ---------- */
 #sbBar{display:flex; flex-direction:column; gap:5px; align-items:stretch; background:#fffaea; border:2px solid #e8d9a8; border-radius:14px; padding:7px 9px}
@@ -384,7 +422,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
     <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
     <div class="stat">🌱 <b id="vActs">0</b></div>
-    <div class="stat" id="sPoll" hidden>🏭 <b id="vPoll">100</b><small>오염도</small></div>
+    <div class="stat" id="sPoll" hidden>🏭 <b id="vPoll">100</b><small>오염도</small><span id="vPollGrade" class="pg g0">매우 오염</span><span id="vTrophy" hidden title="맑은 도시 트로피">🏆</span></div>
     <div class="spacer"></div>
     <div id="nowDis" hidden></div>
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
@@ -426,6 +464,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
         <input id="nameIn" maxlength="10" placeholder="우리 마을 이름">
         <button class="gbtn" id="bStart">새 마을 시작</button>
       </div>
+      <div id="pickNote" class="picknote"></div>
     </div>
     <button class="gbtn ghost" id="bGuide">📖 게임 안내 — 마을 등급은 어떻게 올려요?</button>
     <div id="qrBox"><div id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M4 4.5h7M12 4.5h1M16 4.5h3M21 4.5h1M28 4.5h1M30 4.5h7M4 5.5h1M10 5.5h1M12 5.5h1M14 5.5h2M17 5.5h2M22 5.5h5M30 5.5h1M36 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M12 6.5h7M20 6.5h1M23 6.5h1M25 6.5h1M28 6.5h1M30 6.5h1M32 6.5h3M36 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M15 7.5h1M18 7.5h1M20 7.5h1M22 7.5h4M27 7.5h2M30 7.5h1M32 7.5h3M36 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h1M19 8.5h3M25 8.5h1M30 8.5h1M32 8.5h3M36 8.5h1M4 9.5h1M10 9.5h1M14 9.5h1M16 9.5h1M18 9.5h4M23 9.5h1M27 9.5h1M30 9.5h1M36 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h7M13 11.5h1M15 11.5h1M17 11.5h1M19 11.5h2M27 11.5h2M4 12.5h1M7 12.5h7M15 12.5h1M18 12.5h1M21 12.5h1M26 12.5h1M29 12.5h1M32 12.5h1M34 12.5h3M4 13.5h1M6 13.5h1M9 13.5h1M12 13.5h2M16 13.5h4M21 13.5h3M25 13.5h1M27 13.5h2M32 13.5h4M4 14.5h1M6 14.5h3M10 14.5h1M12 14.5h1M14 14.5h2M17 14.5h1M19 14.5h2M24 14.5h1M26 14.5h2M29 14.5h2M32 14.5h5M6 15.5h4M14 15.5h1M17 15.5h1M19 15.5h1M22 15.5h1M24 15.5h1M26 15.5h2M29 15.5h1M31 15.5h1M34 15.5h2M7 16.5h1M10 16.5h1M13 16.5h1M15 16.5h3M19 16.5h1M21 16.5h1M23 16.5h1M26 16.5h2M29 16.5h3M4 17.5h1M6 17.5h1M8 17.5h1M16 17.5h1M18 17.5h1M22 17.5h3M27 17.5h1M29 17.5h1M31 17.5h1M33 17.5h2M7 18.5h1M9 18.5h5M15 18.5h1M17 18.5h1M19 18.5h1M21 18.5h4M26 18.5h1M30 18.5h1M5 19.5h3M9 19.5h1M12 19.5h1M14 19.5h2M18 19.5h1M20 19.5h1M22 19.5h1M24 19.5h1M26 19.5h1M28 19.5h2M31 19.5h2M34 19.5h1M36 19.5h1M6 20.5h2M9 20.5h2M12 20.5h2M15 20.5h2M19 20.5h1M22 20.5h1M27 20.5h1M29 20.5h4M7 21.5h3M11 21.5h2M15 21.5h1M18 21.5h2M21 21.5h5M28 21.5h3M32 21.5h1M34 21.5h1M36 21.5h1M4 22.5h3M10 22.5h1M12 22.5h3M18 22.5h2M21 22.5h3M27 22.5h1M31 22.5h1M33 22.5h4M4 23.5h1M6 23.5h1M8 23.5h2M11 23.5h2M15 23.5h1M19 23.5h2M23 23.5h2M26 23.5h2M30 23.5h1M32 23.5h4M5 24.5h2M8 24.5h1M10 24.5h3M18 24.5h1M20 24.5h1M22 24.5h1M25 24.5h2M28 24.5h1M31 24.5h1M33 24.5h1M36 24.5h1M4 25.5h1M7 25.5h1M9 25.5h1M12 25.5h3M16 25.5h2M21 25.5h1M25 25.5h3M29 25.5h1M31 25.5h2M34 25.5h1M4 26.5h1M8 26.5h3M12 26.5h3M16 26.5h1M18 26.5h1M23 26.5h3M27 26.5h1M29 26.5h2M34 26.5h3M4 27.5h1M6 27.5h4M11 27.5h1M13 27.5h2M16 27.5h1M19 27.5h1M21 27.5h4M26 27.5h2M29 27.5h2M32 27.5h5M4 28.5h2M7 28.5h1M10 28.5h2M13 28.5h2M18 28.5h1M20 28.5h1M24 28.5h1M26 28.5h7M12 29.5h2M19 29.5h1M21 29.5h2M25 29.5h1M27 29.5h2M32 29.5h1M34 29.5h2M4 30.5h7M12 30.5h1M14 30.5h2M18 30.5h2M21 30.5h1M23 30.5h2M27 30.5h2M30 30.5h1M32 30.5h1M34 30.5h1M4 31.5h1M10 31.5h1M12 31.5h2M15 31.5h1M17 31.5h3M21 31.5h3M25 31.5h4M32 31.5h5M4 32.5h1M6 32.5h3M10 32.5h1M12 32.5h2M15 32.5h3M20 32.5h2M25 32.5h8M35 32.5h2M4 33.5h1M6 33.5h3M10 33.5h1M12 33.5h1M18 33.5h1M20 33.5h1M22 33.5h1M25 33.5h2M29 33.5h1M31 33.5h1M33 33.5h2M36 33.5h1M4 34.5h1M6 34.5h3M10 34.5h1M13 34.5h1M16 34.5h1M19 34.5h1M21 34.5h3M28 34.5h1M31 34.5h2M34 34.5h3M4 35.5h1M10 35.5h1M13 35.5h1M15 35.5h2M18 35.5h1M23 35.5h2M29 35.5h8M4 36.5h7M12 36.5h1M14 36.5h2M17 36.5h5M23 36.5h1M27 36.5h2M30 36.5h3"/></svg></div><div>📱 태블릿 카메라로 찍어서 열기<br>(누르면 크게)</div></div>
@@ -1018,7 +1057,8 @@ function freshWorld(mapId) {
            fixes: 0, survived: 0, seenDis: {}, zones: [true, false, false], grade: 0, gradeSeen: 0,
            left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0,
            seasonIdx: 0, seasonAt: 0, seenLv: 1, pollution: mapId === 'city' ? 100 : 0,
-           awarded: false, cleanSeen: false, cleanDue: false, sbDis: true, sbFast: false, curZone: 0 };
+           awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
+           sbDis: true, sbFast: false, curZone: 0 };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {} };
@@ -1036,6 +1076,7 @@ function normalize(s) {
   if (!Array.isArray(o.events)) o.events = [];
   if (!o.park || typeof o.park !== 'object') o.park = {};
   if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? 100 : 0;
+  if (!o.cityTrophy && (o.cleanDue || (o.mapId === 'city' && Math.round(o.pollution) <= 0))) o.cityTrophyDue = true;
   return o;
 }
 function readSlot(n) {
@@ -1050,7 +1091,8 @@ function dropSlot(n) { try { localStorage.removeItem(SLOT_KEYS[n - 1]); } catch 
 function slotInfo(n) {
   const s = readSlot(n); if (!s) return null;
   return { n, name: s.name || MAPTAG[s.mapId], mapId: s.mapId, mode: s.mode, coins: s.coins,
-           grade: GRADES[s.grade] || GRADES[0], g: s.grade || 0, pollution: s.pollution, at: s.last || 0, slot: s.slot };
+           grade: GRADES[s.grade] || GRADES[0], g: s.grade || 0, pollution: s.pollution, at: s.last || 0, slot: s.slot,
+           trophy: !!(s.cityTrophy || (s.park && s.park.city && s.park.city.cityTrophy)) };
 }
 /* 처음 한 번 — 예전 한 칸 저장(gv.state)을 슬롯 1로 옮긴다 */
 (function migrate() {
@@ -1108,6 +1150,29 @@ const isCoast = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 2;
 const terr = i => isRiver(i) ? 'river' : isMount(i) ? 'mount' : isSea(i) ? 'sea' : 'land';
 const gateDone = z => z === 1 ? countDone('tunnel') > 0 : z === 2 ? countDone('seawall') > 0 : true;
 const fogged = i => S.mode === 'sandbox' ? false : ((isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i))));
+/* 바닷가 터널 — 3구역 모래사장(바닷가) 오른쪽 끝. 초록 마을 ↔ 오염된 도시를 잇는다.
+   일반 모드에서는 친환경 으뜸(상장 awarded)을 이루기 전까지 잠겨 있고, 샌드박스에서는 처음부터 열려 있다. */
+const TUNNEL_ZONE = 2, TUNNEL_J = (ROWS - 2) * COLS + (COLS - 1);
+function tunnelSpot() {
+  // 지난 저장에 이 자리에 건물이 있으면 그 옆 모래사장 칸으로 비껴간다
+  for (let j = TUNNEL_J; j >= (ROWS - 2) * COLS; j--) { const i = TUNNEL_ZONE * ZT + j; if (!S.map[i]) return i; }
+  return TUNNEL_ZONE * ZT + TUNNEL_J;
+}
+const tunnelOpen = () => S.mode === 'sandbox' || !!S.awarded || !!(S.park && S.park.green && S.park.green.awarded);
+/* 오염된 도시 6단계 등급 — 오염도 100 → 0. '맑음'은 오염도 0(스모그가 완전히 걷히는 순간)과 맞물린다 */
+const CITY_GRADES = [
+  { n: '매우 오염', min: 85, cls: 'g0' },
+  { n: '오염', min: 65, cls: 'g1' },
+  { n: '매우 나쁨', min: 45, cls: 'g2' },
+  { n: '나쁨', min: 25, cls: 'g3' },
+  { n: '보통', min: 1, cls: 'g4' },
+  { n: '맑음', min: 0, cls: 'g5' },
+];
+function cityGrade(p) {
+  p = Math.max(0, Math.min(100, Math.round(Number(p) || 0)));
+  for (const g of CITY_GRADES) if (p >= g.min) return g;
+  return CITY_GRADES[CITY_GRADES.length - 1];
+}
 function josa(w, a, b) { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 ? a : b; }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 /* 보기 섞기 — 정답이 늘 첫 줄에 오지 않게. 데이터는 안 건드리고 사본을 섞는다 */
@@ -1187,6 +1252,7 @@ function lockReason(k) {
 }
 function canBuildAt(k, i) {
   if (S.map[i]) return false;
+  if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
   if (S.mode === 'sandbox') {                   // 샌드박스 — 땅·안개 상관없이 놓을 수 있다
     if (ST[k].on) return terr(i) === ST[k].on;
     return terr(i) === 'land';
@@ -1213,7 +1279,7 @@ let placing = null, tab = 'build', zone = 0;   // zone = 지금 보고 있는 �
 function renderMap() {
   const t = town();
   let h = '';
-  const z = zone, own = S.zones[z];
+  const z = zone, own = S.zones[z], tSpot = tunnelSpot();
   for (let j = 0; j < ZT; j++) {
     const i = z * ZT + j, r = Math.floor(j / COLS), c = j % COLS, b = S.map[i], tr = terr(i);
     let cls = 'tile';
@@ -1225,7 +1291,7 @@ function renderMap() {
     if (HILLS.has(i) && !b) inner += '<span class="hillmk">⛰️</span>';
     if (tr === 'mount' && !b) inner += '<span class="mountmk">🏔️</span>';
     const fl = FLOWERS[(j + z * 5) % ZT];
-    if (!b && fl && tr === 'land') inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼'}</span>`;
+    if (!b && fl && tr === 'land' && i !== tSpot) inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼'}</span>`;
     if (b) {
       if (!b.done) {
         inner += `<div class="bld cons">${b.re ? '🧱' : '🏗️'}<div class="left" data-left="${i}"></div><div class="bar"><i data-bar="${i}"></i></div></div>`;
@@ -1240,6 +1306,7 @@ function renderMap() {
     if (ev) inner += `<div class="evb${ev.type === 'repair' ? ' fix' : ''}">${ev.type === 'repair' ? '🛠️' : EV[ev.type].e}</div>`;
     h += `<div class="${cls}" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px">${inner}</div>`;
   }
+  if (z === 2 && !S.map[tSpot]) h += tunnelMarkup(tSpot);
   if (!own) h += buyCard(z, t);
   else if (z === 0 && !bridgeDone()) h += `<div id="fogMsg">🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요</div>`;
   else if (z > 0 && !gateDone(z)) h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
@@ -1249,11 +1316,20 @@ function renderMap() {
   $('map').classList.toggle('dark', S.powerOff > Date.now());
   updateBars();
 }
+/* 바닷가 터널 — 지도(3구역) 위에 눈에 띄게 그린다 */
+function tunnelMarkup(i) {
+  const j = i - TUNNEL_ZONE * ZT, r = Math.floor(j / COLS), c = j % COLS;
+  const city = S.mapId === 'city', open = tunnelOpen();
+  const lb = city ? '초록 마을 터널' : '오염된 마을 터널';
+  return `<button class="bvTunnel${open ? '' : ' locked'}" data-act="beachTunnel" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px" aria-label="${lb}${open ? '' : ' (잠김)'}">
+    <span class="btArch"><span class="btTrain">🚇</span></span>
+    <span class="btLb">${open ? '' : '🔒 '}${lb}</span></button>`;
+}
 /* 구역 단추 — 오른쪽 칸 맨 위. 구역마다 고칠 곳·할 일 수를 단다 */
 function renderZones(t) {
   $('zones').innerHTML = ZONES.map((Z, z) => {
     const n = S.events.filter(e => zoneOf(e.at) === z).length;
-    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}">${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}">${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
   }).join('');
 }
 /* 구역 이름 — 오염된 도시에서는 시내·외곽·항구로 부른다 */
@@ -1297,7 +1373,13 @@ function renderTop() {
   $('sEnergy').classList.toggle('bad', t.deficit > 0);
   $('vActs').textContent = S.acts;
   $('sPoll').hidden = !city;
-  if (city) $('vPoll').textContent = Math.round(S.pollution);
+  if (city) {
+    $('vPoll').textContent = Math.round(S.pollution);
+    const cg = cityGrade(S.pollution), pg = $('vPollGrade');
+    pg.textContent = cg.n; pg.className = 'pg ' + cg.cls;
+    $('vTrophy').hidden = !S.cityTrophy;
+    $('sPoll').title = `오염도 ${Math.round(S.pollution)} · ${cg.n}${S.cityTrophy ? ' · 🏆 맑은 도시 트로피' : ''}`;
+  }
   $('lvl').textContent = ['', '허가 기준 1단계', '허가 기준 2단계', '허가 기준 3단계'][S.level];
   updateSmog(); renderSB();
   const cs = curSeason();
@@ -1326,6 +1408,13 @@ function updateSmog() {
   const p = Math.min(100, Math.max(0, S.pollution || 0));
   $('smog').style.opacity = city ? (p / 100 * .55).toFixed(3) : 0;
 }
+/* 오염도가 0(맑음)에 닿았는지 살피고, 한 번도 트로피를 주지 않았으면 수여 대기로 표시 */
+function cityReachClean() {
+  if (S.mapId !== 'city') return;
+  if (Math.round(S.pollution) <= 0 && !S.cityTrophy && !S.cityTrophyDue) {
+    S.cityTrophyDue = true; S.cleanSeen = true; save();
+  }
+}
 /* 오염도 내리기 — 친환경 건물 완공 · 친환경 행동 · 청소 활동 */
 function polDown(n) {
   if (S.mapId !== 'city' || !n) return;
@@ -1333,8 +1422,10 @@ function polDown(n) {
   S.pollution = Math.max(0, Math.round(S.pollution - n));
   updateSmog(); renderTop();
   if (S.pollution === before) return;
-  if (S.pollution === 0 && !S.cleanSeen) { S.cleanSeen = true; S.cleanDue = true; save(); }
-  else toast(`🌫️ 오염도 ${before} → ${S.pollution}`, 2200);
+  if (S.pollution === 0) {
+    cityReachClean();
+    toast('🌤️ 오염도 0 — 맑음 등급에 도달했어요!', 2600);
+  } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
 const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last'];
@@ -1356,7 +1447,11 @@ function switchMap(id) {
   if (typeof S.curZone === 'number') zone = S.curZone;
   placing = null; $('placing').hidden = true;
   save(); renderAll();
-  toast(id === 'city' ? '🏭 아주 오염된 도시에 왔어요 — 오염도 100! 친환경 시설로 도시를 맑게 해 주세요' : '🌿 초록 마을로 돌아왔어요', 5000);
+  toast(id === 'city'
+    ? (Math.round(S.pollution) >= 100
+      ? '🏭 아주 오염된 도시에 왔어요 — 오염도 100! 친환경 시설로 도시를 맑게 해 주세요'
+      : `🏭 오염된 도시에 왔어요 — 오염도 ${Math.round(S.pollution)} · ${cityGrade(S.pollution).n}`)
+    : '🌿 초록 마을로 돌아왔어요', 5000);
 }
 /* 샌드박스 툴바 */
 let sbSig = '';
@@ -1465,8 +1560,8 @@ function slotCard(n, where) {
       : where === 'game' ? `<button data-act="doSave" data-n="${n}">💾 여기에 저장</button>` : '';
     return `<div class="slot empty">${head}<div class="sname">빈 슬롯</div><div class="smeta">새 마을을 시작하면<br>여기에 저장돼요.</div><div class="sbtns">${b}</div></div>`;
   }
-  const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${inf.mode === 'sandbox' ? '🧪 샌드박스' : '일반'}`;
-  const stat = inf.mapId === 'city' ? `오염도 ${Math.round(inf.pollution)}` : `${inf.grade.e} ${inf.grade.n}`;
+  const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${inf.mode === 'sandbox' ? '🧪 샌드박스' : '일반'}${inf.trophy ? ' · 🏆' : ''}`;
+  const stat = inf.mapId === 'city' ? `오염도 ${Math.round(inf.pollution)} · ${cityGrade(inf.pollution).n}` : `${inf.grade.e} ${inf.grade.n}`;
   const d = inf.at ? new Date(inf.at) : null;
   const when = d ? `${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
   let btns;
@@ -1479,6 +1574,41 @@ function slotCard(n, where) {
     <div class="smeta">${tag}<br>🪙${fmt(inf.coins)} · ${stat}${when ? `<br><span class="when">${when} 저장</span>` : ''}</div>
     <div class="sbtns">${btns}</div></div>`;
 }
+
+/* ---- 맑은 도시 트로피 일러스트 ---- */
+const TROPHY_SVG = `<svg class="trArt" viewBox="0 0 260 240" role="img" aria-label="맑은 도시 트로피">
+  <defs>
+    <linearGradient id="trGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a8"/><stop offset=".45" stop-color="#f8cf4d"/><stop offset="1" stop-color="#cf8f14"/></linearGradient>
+    <linearGradient id="trSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdeefb"/><stop offset="1" stop-color="#e7f7dd"/></linearGradient>
+    <linearGradient id="trHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd47a"/><stop offset="1" stop-color="#5aab4d"/></linearGradient>
+  </defs>
+  <circle cx="130" cy="112" r="98" fill="url(#trSky)"/>
+  <circle cx="130" cy="112" r="98" fill="none" stroke="#fff" stroke-width="6" opacity=".8"/>
+  <circle cx="72" cy="66" r="17" fill="#ffe066"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="180" cy="66" rx="22" ry="10"/><ellipse cx="196" cy="60" rx="13" ry="8"/><ellipse cx="166" cy="60" rx="11" ry="7"/></g>
+  <path d="M34 168 Q72 128 112 158 Q150 120 190 158 Q214 140 236 168 L236 210 L34 210 Z" fill="url(#trHill)"/>
+  <rect x="52" y="176" width="16" height="28" rx="2" fill="#f5f3e6" stroke="#c8c2a8"/>
+  <rect x="60" y="166" width="12" height="18" rx="2" fill="#e8f3ff" stroke="#c8c2a8"/>
+  <polygon points="60,166 66,156 72,166" fill="#e0785a"/>
+  <rect x="196" y="178" width="14" height="26" rx="2" fill="#f5f3e6" stroke="#c8c2a8"/>
+  <polygon points="196,178 203,164 210,178" fill="#6fb85a"/>
+  <circle cx="182" cy="188" r="12" fill="#4fae56"/><rect x="180" y="196" width="4" height="12" fill="#8a5a2a"/>
+  <path d="M78 76 C44 76 44 124 82 128" fill="none" stroke="url(#trGold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M182 76 C216 76 216 124 178 128" fill="none" stroke="url(#trGold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M76 62 H184 V100 C184 136 160 158 130 158 C100 158 76 136 76 100 Z" fill="url(#trGold)" stroke="#b57a10" stroke-width="4"/>
+  <rect x="70" y="50" width="120" height="18" rx="9" fill="#ffe98a" stroke="#b57a10" stroke-width="4"/>
+  <path d="M92 74 Q90 112 108 132" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M130 82 l8.5 17.2 19 2.8 -13.7 13.4 3.2 19 -17 -8.9 -17 8.9 3.2 -19 -13.7 -13.4 19 -2.8z" fill="#fffbe0" stroke="#b57a10" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="121" y="156" width="18" height="20" fill="#d69a1c" stroke="#b57a10" stroke-width="3"/>
+  <rect x="96" y="174" width="68" height="18" rx="7" fill="url(#trGold)" stroke="#b57a10" stroke-width="4"/>
+  <rect x="86" y="191" width="88" height="17" rx="6" fill="#7a4f20" stroke="#5a3914" stroke-width="3"/>
+  <text x="130" y="204" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe89a" font-family="Jua, Noto Sans KR, sans-serif">맑은 도시</text>
+  <g fill="#ffd447" stroke="#e0a800" stroke-width="1">
+    <path class="trSpark" d="M40 44 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z"/>
+    <path class="trSpark s2" d="M224 94 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
+    <path class="trSpark s3" d="M208 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+  </g>
+</svg>`;
 
 const VIEWS = {
   /* ---- 게임 안내 — 시작 화면과 기준 탭에서 연다 ---- */
@@ -1732,13 +1862,25 @@ const VIEWS = {
       <div class="awto">제 ${esc(S.name || '초록 마을')} 호</div>
       <p>당신의 노력으로 나무를 가꾸고 맑은 에너지를 세우며 계절의 시련까지 이겨 내,<br>우리 마을이 가장 푸른 <b>'친환경 으뜸'</b> 단계에 도달했습니다.<br>마을을 가꾸는 마음은 건물보다 오래 남을 것입니다.</p>
       <p class="awq">하지만 아주 오염된 도시까지 도와주실 수 있나요?</p>
+      <div class="awdate" style="color:#2e7a3b;font-weight:700">🚇 바닷가에 터널이 열렸어요 — 이제 초록 마을과 오염된 도시를 오갈 수 있어요!</div>
       <div class="awdate">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 · 초록 마을 건설단</div>
       <div class="awseal">🏆<small>으뜸</small></div>
       <button class="awbtn" data-act="goCity">오염된 도시 도우러 가기</button>
       <button class="awlink" data-act="stayGreen">지금 마을 계속 가꾸기</button>
     </div>`;
   },
-  /* ---- 오염도 0 — 도시가 맑아졌다 ---- */
+  /* ---- 오염도 0 — 맑은 도시 트로피 획득 ---- */
+  trophy() {
+    const d = new Date();
+    return `<div class="trophyBox">
+      ${TROPHY_SVG}
+      <h2>🏆 맑은 도시 트로피</h2>
+      <div class="trSub">오염도 <b>100</b>에서 <b>0</b>까지 — 도시가 마침내 <b>'맑음'</b> 등급에 도달했습니다!<br>버려진 땅에 나무를 심고 맑은 에너지를 세운 덕분에<br>공기가 다시 맑아지고 도시가 숨을 쉬기 시작했어요.</div>
+      <div class="trRib">🏅 맑음 등급 달성 · ${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일</div>
+      <div><button class="gbtn" data-act="close">🏆 트로피 받기</button></div>
+    </div>`;
+  },
+  /* ---- 오염도 0 — 도시가 맑아졌다 (예전 판) ---- */
   clean() {
     return `<div class="cert"><div class="ce">🌤️</div><h2>도시가 맑아졌어요</h2>
       <p>오염도 <b>0</b> — 공기가 다시 맑아졌습니다.<br>버려진 땅에 나무를 심고 맑은 에너지를 세운 덕분이에요.<br>이 도시는 이제 숨을 쉼니다.</p></div>
@@ -1755,13 +1897,18 @@ const VIEWS = {
     const rows = [1, 2, 3].map(n => (M.armDel === n
       ? `<div class="slot"><div class="sn">슬롯 ${n}</div><div class="sname">정말 지울까요?</div><div class="smeta">이 슬롯의 마을이 사라져요.<br>되돌릴 수 없어요.</div><div class="sbtns"><button class="arm" data-act="delSlot" data-n="${n}">정말 지우기</button><button data-act="cancelDel">그만</button></div></div>`
       : slotCard(n, 'game'))).join('');
+    const city = S.mapId === 'city', open = tunnelOpen();
+    const sw = city
+      ? `<button class="gbtn ghost" data-act="switchMap" data-m="green">🌿 초록 마을로 돌아가기</button>
+         <span style="font-size:14px;color:var(--muted);line-height:1.4">바닷가 터널로 초록 마을에 돌아가요. 초록 마을은 그대로 남아 있어요.</span>`
+      : open
+        ? `<button class="gbtn ghost" data-act="switchMap" data-m="city">🚇 바닷가 터널로 오염된 도시 가기</button>
+           <span style="font-size:14px;color:var(--muted);line-height:1.4">${S.mode === 'sandbox' ? '🧪 샌드박스 — 언제든 바로 갈 수 있어요.' : '아주 오염된 도시에서 새로 시작해요. 오염도 100.'}</span>`
+        : `<span class="lockNote">🔒 🚇 바닷가 터널은 🏆 친환경 으뜸 단계를 달성하면 열려요! <small>(${S.mode === 'sandbox' ? '' : '일반 모드'})</small></span>`;
     return `<h2>⚙️ 설정 · 세이브 슬롯</h2>
       <div class="sub">슬롯은 세 칸이에요. 지금 마을은 <b>슬롯 ${S.slot || '-'}</b>에 자동으로 저장되고 있어요.</div>
       <div class="slotrow">${rows}</div>
-      <div class="foot" style="justify-content:flex-start;margin-top:14px">
-        <button class="gbtn ghost" data-act="switchMap" data-m="${S.mapId === 'city' ? 'green' : 'city'}">${S.mapId === 'city' ? '🌿 초록 마을로 돌아가기' : '🏭 오염된 도시 도우러 가기'}</button>
-        <span style="font-size:14px;color:var(--muted);line-height:1.4">${S.mapId === 'city' ? '초록 마을은 그대로 남아 있어요.' : '아주 오염된 도시에서 새로 시작해요. 오염도 100.'}</span>
-      </div>
+      <div class="foot" style="justify-content:flex-start;margin-top:14px">${sw}</div>
       <div class="foot" style="justify-content:flex-start;margin-top:12px">
         <button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
         <div class="grow"></div>
@@ -2161,7 +2308,8 @@ function tick() {
   renderTop();
   if (!M) {
     if (S.seenLv < S.level) { S.seenLv = S.level; save(); SND.stamp(); openModal({ view: 'level', lv: S.level }); }
-    else if (S.cleanDue) { S.cleanDue = false; save(); SND.ok(); openModal({ view: 'clean' }); }
+    else if (S.cityTrophyDue && !S.cityTrophy && Math.round(S.pollution) <= 0) { S.cityTrophy = true; S.cityTrophyDue = false; S.cleanDue = false; save(); SND.get(); renderTop(); openModal({ view: 'trophy' }); }
+    else if (S.cleanDue) { S.cleanDue = false; save(); }
     else if (S.mapId === 'green' && S.grade >= 4 && !S.awarded) { S.awarded = true; S.gradeSeen = Math.max(S.gradeSeen, S.grade); save(); SND.ok(); openModal({ view: 'award' }); }
     else if (S.gradeSeen < S.grade) { S.gradeSeen = S.grade; save(); SND.ok(); openModal({ view: 'grade', g: S.grade }); }
     else if (S.lackWarn) { S.lackWarn = false; save(); SND.alarm(); openModal({ view: 'needs' }); }
@@ -2260,16 +2408,26 @@ function act(name, el) {
     case 'newHere': startNew(+el.dataset.n, startName()); break;
     case 'pickOver': { const n = +el.dataset.n, nm = M && M.nm; closeModal(); startNew(n, nm); break; }
     /* ---- 지도 바꾸기 (초록 마을 ↔ 오염된 도시) ---- */
-    case 'goCity': SND.ok(); closeModal(); save(); switchMap('city'); break;
+    case 'goCity':
+      if (!tunnelOpen()) { SND.bad(); closeModal(); toast('🏆 친환경 으뜸 단계를 달성하면 터널이 열려요!', 3200); break; }
+      SND.ok(); closeModal(); save(); switchMap('city'); break;
     case 'stayGreen': SND.click(); closeModal(); renderAll(); break;
-    case 'switchMap': { const id = el.dataset.m; SND.click(); closeModal(); switchMap(id); break; }
+    case 'switchMap': {
+      const id = el.dataset.m;
+      if (id === 'city' && !tunnelOpen()) { SND.bad(); toast('🏆 친환경 으뜸 단계를 달성하면 터널이 열려요!', 3200); break; }
+      SND.click(); closeModal(); switchMap(id); break;
+    }
+    case 'beachTunnel': {
+      if (!tunnelOpen()) { SND.bad(); toast('🏆 친환경 으뜸 단계를 달성하면 터널이 열려요!', 3200); break; }
+      SND.ok(); switchMap(S.mapId === 'city' ? 'green' : 'city'); break;
+    }
     /* ---- 샌드박스 툴바 ---- */
     case 'sbSeason': {
       S.seasonIdx = +el.dataset.s; S.seasonAt = Date.now(); SND.click();
       toast(`${SEASONS[S.seasonIdx].e} ${SEASONS[S.seasonIdx].n}로 바꿨어요`, 1800);
       renderAll(); break;
     }
-    case 'sbPol': { S.pollution = Math.max(0, Math.min(100, Math.round(S.pollution) + +el.dataset.d)); updateSmog(); save(); renderTop(); break; }
+    case 'sbPol': { S.pollution = Math.max(0, Math.min(100, Math.round(S.pollution) + +el.dataset.d)); updateSmog(); cityReachClean(); save(); renderTop(); break; }
     case 'sbDis': S.sbDis = !S.sbDis; save(); SND.click(); renderTop(); break;
     case 'sbFast': S.sbFast = !S.sbFast; save(); SND.click(); renderTop(); break;
     case 'sbDisNow': {
@@ -2496,21 +2654,27 @@ function renderSlots() {
 function updatePickUI() {
   document.querySelectorAll('#start [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === pickMode));
   const sb = pickMode === 'sandbox';
+  if (!sb) pickMap = 'green';              // 일반 모드 — 오염된 도시를 처음부터 바로 고를 수 없다
   $('mapLb').hidden = !sb;
   document.querySelectorAll('#start [data-pickmap]').forEach(b => { b.hidden = !sb; b.classList.toggle('on', b.dataset.pickmap === pickMap); });
   $('bStart').textContent = sb ? '🧪 샌드박스 시작' : '새 마을 시작';
+  const note = $('pickNote');
+  if (note) note.textContent = sb
+    ? '🧪 샌드박스 — 🌿 초록 마을 · 🏭 오염된 도시 중 골라 바로 시작할 수 있어요.'
+    : '🏭 오염된 도시는 일반 모드에서 바로 고를 수 없어요 — 🏆 친환경 으뜸 달성 뒤 🌿 초록 마을의 🚇 바닷가 터널로 가요.';
 }
 function startName() { return (($('nameIn').value || '').trim()).replace(/[<>&]/g, ''); }
 function startNew(slot, nm) {
-  S = fresh({ mode: pickMode, mapId: pickMap, slot });
-  S.name = nm || (pickMap === 'city' ? '오염된 도시' : '초록 마을');
+  const mapId = pickMode === 'sandbox' && pickMap === 'city' ? 'city' : 'green';
+  S = fresh({ mode: pickMode, mapId, slot });
+  S.name = nm || (mapId === 'city' ? '오염된 도시' : '초록 마을');
   S.last = Date.now(); S.seasonAt = Date.now(); S.curZone = 0;
   if (pickMode === 'sandbox') { S.coins = 999999; S.zones = [true, true, true]; }
   zone = 0; placing = null; wiping = false;
   $('placing').hidden = true;
   SND.ok(); save(); $('start').hidden = true;
   renderAll(); tick();
-  toast(pickMap === 'city'
+  toast(mapId === 'city'
     ? '🏭 아주 오염된 도시 — 오염도 100. 친환경 건물을 지어 도시를 맑게 해 주세요!'
     : '새 마을을 시작했어요!', 4200);
 }
@@ -2538,7 +2702,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-17a';
+const BUILD = '2026-12-17b';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -2550,7 +2714,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, get M() { return M; } };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
