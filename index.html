@@ -289,9 +289,9 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 
 /* 시작 화면 */
 #start{position:absolute; inset:0; z-index:300; background:linear-gradient(#e8f4f6,#dff0cf); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px}
-#start h1{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; font-size:76px; color:var(--green-d)}
-#start .sub{font-size:22px; color:var(--muted); text-align:center; line-height:1.6}
-#start input{font-family:inherit; font-size:30px; text-align:center; width:420px; padding:12px; border-radius:16px; border:3px solid var(--line); margin-top:10px}
+#start h1{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; font-size:58px; color:var(--green-d); line-height:1.1}
+#start .sub{font-size:21px; color:var(--muted); text-align:center; line-height:1.55}
+#start input{font-family:inherit; font-size:26px; text-align:center; width:330px; padding:10px; border-radius:14px; border:3px solid var(--line)}
 #start .gbtn{min-height:70px; font-size:28px; padding:0 50px; border-radius:18px; margin-top:8px}
 #qrBox{position:absolute; right:24px; bottom:22px; width:230px; word-break:keep-all; text-align:center; font-size:15px; color:var(--muted); line-height:1.4}
 #qr{width:190px; margin:0 auto 6px; background:#fff; border-radius:14px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
@@ -310,6 +310,70 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .cert .ce{font-size:90px}
 .cert h2{font-size:48px !important; color:var(--green-d)}
 .cert p{font-size:21px; line-height:1.7; margin-top:10px}
+
+/* =====================================================================
+   2026-12 업데이트 — 세이브 슬롯 · 샌드박스 · 오염된 도시 · 상장
+   ===================================================================== */
+/* ---------- 시작 화면: 슬롯 · 모드 고르기 ---------- */
+#start{gap:10px}
+#start .scene{font-size:44px; letter-spacing:6px}
+.slotrow{display:flex; gap:12px; justify-content:center; align-items:stretch; width:100%; margin-top:4px}
+.slot{width:262px; min-height:146px; background:#fff; border:2.5px solid var(--line); border-radius:16px; padding:9px 12px 10px; text-align:left; display:flex; flex-direction:column; gap:2px; box-shadow:0 3px 10px rgba(40,60,30,.07)}
+.slot.empty{border-style:dashed; background:rgba(255,255,255,.55); box-shadow:none}
+.slot .sn{font-size:13px; font-weight:900; color:var(--green-d); letter-spacing:.5px}
+.slot .sname{font-size:20px; font-weight:900; font-family:'Jua','Noto Sans KR',sans-serif; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.slot.empty .sname{color:var(--muted); font-weight:400}
+.slot .smeta{font-size:13px; color:var(--muted); line-height:1.45; word-break:keep-all}
+.slot .smeta .when{font-size:12px; color:#9aa391}
+.slot .sbtns{display:flex; gap:5px; margin-top:auto; padding-top:6px}
+.slot .sbtns button{flex:1; min-height:34px; border-radius:9px; font-size:14px; font-weight:700; background:var(--paper); border:1.5px solid var(--line); white-space:nowrap}
+.slot .sbtns button.pri{background:var(--green); color:#fff; border-color:var(--green)}
+.slot .sbtns button.del{flex:0 0 36px; color:var(--red); font-size:15px}
+.slot .sbtns button.arm{background:#fdeeee; color:#9b2c29; border-color:#f1b5b3}
+#newgame{display:flex; flex-direction:column; gap:7px; align-items:center; margin-top:2px}
+.ngline{display:flex; gap:7px; align-items:center; flex-wrap:wrap; justify-content:center}
+.ngbtn{min-height:44px; padding:0 15px; border-radius:12px; background:#fff; border:2.5px solid var(--line); font-size:17px; font-weight:700; color:var(--muted)}
+.ngbtn.on{background:var(--green); border-color:var(--green); color:#fff}
+.nglb{font-size:15px; font-weight:700; color:var(--muted)}
+#start .gbtn{min-height:52px; font-size:22px; padding:0 34px; border-radius:14px}
+#start #bStart{min-height:56px; font-size:24px; padding:0 32px}
+
+/* ---------- 상장 ---------- */
+.award{position:relative; width:790px; margin:0 auto; background:#fffdf4; border:9px double #c9a227; border-radius:4px; padding:26px 46px 24px; text-align:center; box-shadow:inset 0 0 0 3px #fffdf4, inset 0 0 0 5px #ecdba4, 0 10px 30px rgba(0,0,0,.18)}
+.award .awt{font-family:'Jua','Noto Sans KR',sans-serif; font-size:52px; letter-spacing:16px; color:#8a6a12; line-height:1.1; padding-left:16px}
+.award .awline{width:210px; height:3px; background:#c9a227; margin:8px auto 16px; opacity:.8}
+.award .awto{font-size:17px; color:#6b5a2a; text-align:left; margin-bottom:6px}
+.award p{font-size:20px; line-height:1.85; word-break:keep-all; color:#3a3423}
+.award .awq{font-size:23px; font-weight:900; color:#8a3b12; margin-top:14px}
+.award .awdate{font-size:16px; color:#6b5a2a; margin-top:14px}
+.award .awseal{position:absolute; right:44px; bottom:104px; width:92px; height:92px; border-radius:50%; border:4px solid #c0392b; color:#c0392b; display:flex; align-items:center; justify-content:center; font-size:42px; transform:rotate(-13deg); opacity:.88}
+.award .awseal small{position:absolute; bottom:-19px; font-size:12px; letter-spacing:2px; font-weight:900}
+.awbtn{display:block; width:100%; max-width:540px; margin:22px auto 0; min-height:64px; border-radius:0; background:#2f6b3a; color:#fff; font-size:23px; font-weight:900; letter-spacing:1px; box-shadow:0 6px 0 #1f4a28; word-break:keep-all}
+.awbtn:active{transform:translateY(3px); box-shadow:0 3px 0 #1f4a28}
+.awlink{display:block; margin:14px auto 0; font-size:16px; color:#6e7a68; text-decoration:underline}
+
+/* ---------- 오염된 도시 ---------- */
+#stage.city{--grass:#b6b0a0; --grass2:#aca696; --river:#7c8a8f; --hill:#b1a486; --paper:#f4f3ee; --leaf:#e7e4d6}
+#stage.city #top{background:#f3f1ea}
+#stage.city .tile.river::before{content:'🛢️'}
+#stage.city .tile .flower{filter:grayscale(.85) opacity(.6)}
+#stage.city .tile.hill{background:#b1a486}
+#smog{position:absolute; inset:0; z-index:190; pointer-events:none; opacity:0; transition:opacity 1.1s; background:
+  radial-gradient(circle at 24% 20%, rgba(160,152,138,.9), rgba(160,152,138,0) 58%),
+  radial-gradient(circle at 76% 70%, rgba(136,129,118,.85), rgba(136,129,118,0) 62%),
+  linear-gradient(160deg, rgba(128,122,112,.6), rgba(152,147,136,.45))}
+#sPoll{background:#efe8e0; border-color:#d9cdc0; padding:5px 10px; font-size:17px}
+#sPoll b{color:#8a5a2a; font-size:21px}
+#sPoll small{font-size:12px}
+#nowDis{max-width:260px}
+
+/* ---------- 샌드박스 툴바 ---------- */
+#sbBar{display:flex; flex-wrap:wrap; gap:5px; align-items:center; background:#fffaea; border:2px solid #e8d9a8; border-radius:14px; padding:7px 9px}
+#sbBar .sbt{font-size:14px; font-weight:900; color:#8a6a12; white-space:nowrap}
+#sbBar .sbs{width:1px; height:22px; background:#e8d9a8; margin:0 2px}
+#sbBar button{min-height:32px; padding:0 9px; border-radius:9px; background:#fff; border:1.5px solid #e8d9a8; font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap}
+#sbBar button.on{background:var(--green); color:#fff; border-color:var(--green)}
+#sbBar b{font-size:15px; color:#8a5a2a; min-width:28px; text-align:center}
 </style>
 </head>
 <body>
@@ -320,6 +384,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
     <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
     <div class="stat">🌱 <b id="vActs">0</b></div>
+    <div class="stat" id="sPoll" hidden>🏭 <b id="vPoll">100</b><small>오염도</small></div>
     <div class="spacer"></div>
     <div id="nowDis" hidden></div>
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
@@ -330,6 +395,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
   <div id="crisis" hidden><div data-act="needs"></div></div>
   <div id="placing" hidden><div><span id="placeTxt"></span><button data-act="cancelPlace">그만</button></div></div>
   <div id="panel">
+    <div id="sbBar" hidden></div>
     <div id="zones"></div>
     <div id="goal"></div>
     <div class="tabs">
@@ -340,15 +406,29 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div id="pbody"></div>
   </div>
   <div id="modal" hidden><div id="mbox"></div></div>
+  <div id="smog"></div>
   <div id="toast"></div>
   <div id="start">
     <div class="scene">🏠🌳☀️🏫🌉</div>
     <h1>초록 마을 건설단</h1>
     <div class="sub" id="startSub">친환경 건물을 설계해 허가를 받고, 짓고, 주민과 함께 마을을 키워요.</div>
-    <input id="nameIn" maxlength="10" placeholder="우리 마을 이름">
-    <button class="gbtn" id="bStart">시작하기</button>
-    <button class="gbtn ghost" id="bGuide" style="min-height:56px;font-size:22px;padding:0 34px">📖 게임 안내 — 마을 등급은 어떻게 올려요?</button>
-    <div id="qrBox"><div id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h39v39H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m5 0h3m1 0h7M1 2.5h1m5 0h1m2 0h1m6 0h2m1 0h1m2 0h4m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h4m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h7m1 0h1m1 0h1m5 0h3m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m6 0h1m1 0h2m4 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h9m3 0h2m1 0h1m3 0h2M1 9.5h1m3 0h1m1 0h3m2 0h1m4 0h1m2 0h2m2 0h2m2 0h1m1 0h5m2 0h1M6 10.5h1m1 0h4m1 0h2m3 0h3m1 0h2m1 0h5m3 0h4M1 11.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m2 0h2m1 0h1M1 12.5h1m2 0h2m5 0h2m1 0h12m2 0h3m3 0h3M1 13.5h1m3 0h3m3 0h1m1 0h1m3 0h2m3 0h4m2 0h5m2 0h3M1 14.5h2m1 0h2m2 0h10m1 0h1m2 0h3m1 0h4m3 0h2M2 15.5h3m2 0h7m1 0h2m1 0h1m2 0h1m2 0h2m1 0h2m3 0h4M1 16.5h1m3 0h1m2 0h1m1 0h2m3 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1M2 17.5h7m1 0h4m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h4M2 18.5h1m2 0h2m2 0h2m1 0h4m1 0h2m1 0h2m2 0h1m3 0h2m3 0h4M4 19.5h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h2m2 0h1m6 0h1M1 20.5h1m2 0h1m1 0h1m1 0h3m1 0h3m3 0h1m3 0h1m1 0h2m1 0h2m3 0h2m1 0h2M1 21.5h1m2 0h5m4 0h2m1 0h1m1 0h1m1 0h6m4 0h3m1 0h2M1 22.5h1m2 0h3m2 0h1m2 0h2m2 0h4m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2M6 23.5h7m1 0h3m2 0h1m1 0h4m1 0h1m1 0h2m2 0h4M1 24.5h2m1 0h2m5 0h2m1 0h1m5 0h3m2 0h1m2 0h1m3 0h2m1 0h1M1 25.5h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m1 0h4M1 26.5h3m1 0h2m1 0h2m3 0h1m5 0h2m2 0h2m2 0h3m3 0h2M4 27.5h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h1m2 0h2m3 0h4m2 0h1M3 28.5h4m1 0h3m2 0h1m2 0h3m1 0h6m3 0h1m2 0h2m1 0h3M1 29.5h3m1 0h4m2 0h3m4 0h1m2 0h2m2 0h1m3 0h5m1 0h1m1 0h1M9 30.5h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1M1 31.5h7m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1M1 32.5h1m5 0h1m3 0h2m3 0h4m3 0h3m3 0h1m3 0h5M1 33.5h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h1m3 0h2m4 0h7m1 0h1M1 34.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1M1 35.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1M1 36.5h1m5 0h1m3 0h3m1 0h1m2 0h2m2 0h3m2 0h2m2 0h1m1 0h1m1 0h2M1 37.5h7m1 0h2m2 0h6m1 0h6m2 0h1m1 0h3m2 0h3"/></svg></div><div>📱 태블릿 카메라로 찍어서 열기<br>(누르면 크게)</div></div>
+    <div id="slots" class="slotrow"></div>
+    <div id="newgame">
+      <div class="ngline">
+        <span class="nglb">놀이 방식</span>
+        <button class="ngbtn on" data-mode="normal">🙂 일반 모드</button>
+        <button class="ngbtn" data-mode="sandbox">🧪 샌드박스</button>
+        <span class="nglb" id="mapLb" hidden>지도</span>
+        <button class="ngbtn" data-pickmap="green" hidden>🌿 초록 마을</button>
+        <button class="ngbtn" data-pickmap="city" hidden>🏭 오염된 도시</button>
+      </div>
+      <div class="ngline">
+        <input id="nameIn" maxlength="10" placeholder="우리 마을 이름">
+        <button class="gbtn" id="bStart">새 마을 시작</button>
+      </div>
+    </div>
+    <button class="gbtn ghost" id="bGuide">📖 게임 안내 — 마을 등급은 어떻게 올려요?</button>
+    <div id="qrBox"><div id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M4 4.5h7M12 4.5h1M16 4.5h3M21 4.5h1M28 4.5h1M30 4.5h7M4 5.5h1M10 5.5h1M12 5.5h1M14 5.5h2M17 5.5h2M22 5.5h5M30 5.5h1M36 5.5h1M4 6.5h1M6 6.5h3M10 6.5h1M12 6.5h7M20 6.5h1M23 6.5h1M25 6.5h1M28 6.5h1M30 6.5h1M32 6.5h3M36 6.5h1M4 7.5h1M6 7.5h3M10 7.5h1M15 7.5h1M18 7.5h1M20 7.5h1M22 7.5h4M27 7.5h2M30 7.5h1M32 7.5h3M36 7.5h1M4 8.5h1M6 8.5h3M10 8.5h1M12 8.5h1M19 8.5h3M25 8.5h1M30 8.5h1M32 8.5h3M36 8.5h1M4 9.5h1M10 9.5h1M14 9.5h1M16 9.5h1M18 9.5h4M23 9.5h1M27 9.5h1M30 9.5h1M36 9.5h1M4 10.5h7M12 10.5h1M14 10.5h1M16 10.5h1M18 10.5h1M20 10.5h1M22 10.5h1M24 10.5h1M26 10.5h1M28 10.5h1M30 10.5h7M13 11.5h1M15 11.5h1M17 11.5h1M19 11.5h2M27 11.5h2M4 12.5h1M7 12.5h7M15 12.5h1M18 12.5h1M21 12.5h1M26 12.5h1M29 12.5h1M32 12.5h1M34 12.5h3M4 13.5h1M6 13.5h1M9 13.5h1M12 13.5h2M16 13.5h4M21 13.5h3M25 13.5h1M27 13.5h2M32 13.5h4M4 14.5h1M6 14.5h3M10 14.5h1M12 14.5h1M14 14.5h2M17 14.5h1M19 14.5h2M24 14.5h1M26 14.5h2M29 14.5h2M32 14.5h5M6 15.5h4M14 15.5h1M17 15.5h1M19 15.5h1M22 15.5h1M24 15.5h1M26 15.5h2M29 15.5h1M31 15.5h1M34 15.5h2M7 16.5h1M10 16.5h1M13 16.5h1M15 16.5h3M19 16.5h1M21 16.5h1M23 16.5h1M26 16.5h2M29 16.5h3M4 17.5h1M6 17.5h1M8 17.5h1M16 17.5h1M18 17.5h1M22 17.5h3M27 17.5h1M29 17.5h1M31 17.5h1M33 17.5h2M7 18.5h1M9 18.5h5M15 18.5h1M17 18.5h1M19 18.5h1M21 18.5h4M26 18.5h1M30 18.5h1M5 19.5h3M9 19.5h1M12 19.5h1M14 19.5h2M18 19.5h1M20 19.5h1M22 19.5h1M24 19.5h1M26 19.5h1M28 19.5h2M31 19.5h2M34 19.5h1M36 19.5h1M6 20.5h2M9 20.5h2M12 20.5h2M15 20.5h2M19 20.5h1M22 20.5h1M27 20.5h1M29 20.5h4M7 21.5h3M11 21.5h2M15 21.5h1M18 21.5h2M21 21.5h5M28 21.5h3M32 21.5h1M34 21.5h1M36 21.5h1M4 22.5h3M10 22.5h1M12 22.5h3M18 22.5h2M21 22.5h3M27 22.5h1M31 22.5h1M33 22.5h4M4 23.5h1M6 23.5h1M8 23.5h2M11 23.5h2M15 23.5h1M19 23.5h2M23 23.5h2M26 23.5h2M30 23.5h1M32 23.5h4M5 24.5h2M8 24.5h1M10 24.5h3M18 24.5h1M20 24.5h1M22 24.5h1M25 24.5h2M28 24.5h1M31 24.5h1M33 24.5h1M36 24.5h1M4 25.5h1M7 25.5h1M9 25.5h1M12 25.5h3M16 25.5h2M21 25.5h1M25 25.5h3M29 25.5h1M31 25.5h2M34 25.5h1M4 26.5h1M8 26.5h3M12 26.5h3M16 26.5h1M18 26.5h1M23 26.5h3M27 26.5h1M29 26.5h2M34 26.5h3M4 27.5h1M6 27.5h4M11 27.5h1M13 27.5h2M16 27.5h1M19 27.5h1M21 27.5h4M26 27.5h2M29 27.5h2M32 27.5h5M4 28.5h2M7 28.5h1M10 28.5h2M13 28.5h2M18 28.5h1M20 28.5h1M24 28.5h1M26 28.5h7M12 29.5h2M19 29.5h1M21 29.5h2M25 29.5h1M27 29.5h2M32 29.5h1M34 29.5h2M4 30.5h7M12 30.5h1M14 30.5h2M18 30.5h2M21 30.5h1M23 30.5h2M27 30.5h2M30 30.5h1M32 30.5h1M34 30.5h1M4 31.5h1M10 31.5h1M12 31.5h2M15 31.5h1M17 31.5h3M21 31.5h3M25 31.5h4M32 31.5h5M4 32.5h1M6 32.5h3M10 32.5h1M12 32.5h2M15 32.5h3M20 32.5h2M25 32.5h8M35 32.5h2M4 33.5h1M6 33.5h3M10 33.5h1M12 33.5h1M18 33.5h1M20 33.5h1M22 33.5h1M25 33.5h2M29 33.5h1M31 33.5h1M33 33.5h2M36 33.5h1M4 34.5h1M6 34.5h3M10 34.5h1M13 34.5h1M16 34.5h1M19 34.5h1M21 34.5h3M28 34.5h1M31 34.5h2M34 34.5h3M4 35.5h1M10 35.5h1M13 35.5h1M15 35.5h2M18 35.5h1M23 35.5h2M29 35.5h8M4 36.5h7M12 36.5h1M14 36.5h2M17 36.5h5M23 36.5h1M27 36.5h2M30 36.5h3"/></svg></div><div>📱 태블릿 카메라로 찍어서 열기<br>(누르면 크게)</div></div>
   </div>
 </div></div>
 
@@ -427,7 +507,7 @@ const GRADES = [
   { e: '🌱', n: '새싹 마을', checks: () => [['제로에너지 마을 인증', S.cert]] },
   { e: '🌿', n: '균형 마을', opens: 1, checks: t => [['🌱 새싹 마을', S.grade >= 1], ...balChecks(t)] },
   { e: '🌳', n: '숲 마을', opens: 2, checks: t => [['⛰️ 2구역 땅', S.zones[1]], ['주민 60명', t.res >= 60], ...balChecks(t)] },
-  { e: '🏆', n: '으뜸 마을', checks: t => [['🏖️ 3구역 땅', S.zones[2]], ['주민 90명', t.res >= 90], ...balChecks(t)] },
+  { e: '🏆', n: '친환경 으뜸', checks: t => [['🏖️ 3구역 땅', S.zones[2]], ['주민 90명', t.res >= 90], ...balChecks(t)] },
 ];
 
 /* 마을에 꼭 있어야 하는 것 — 주민이 늘면 필요한 수도 는다.
@@ -925,25 +1005,64 @@ const FIX = {
 
 
 /* =====================================================================
-   저장
+   저장 — 세이브 슬롯 3칸
+   gv.slot1~3 에 판 전체(JSON)를 넣는다. gv.state 는 예전 한 칸 판 — 처음 한 번만 슬롯 1로 옮긴다.
    ===================================================================== */
 const KEY = 'gv.state';
-function fresh() {
-  return { v: 1, name: '', coins: 400, map: Array(TILES).fill(null), permits: 0, acts: 0, level: 1,
-           goal: 0, catKnown: {}, events: [], nextEv: 0, last: Date.now(), snd: true, seenLv: 1, cert: false,
-           nextDis: 0, dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0, fixes: 0, survived: 0, seenDis: {},
-           zones: [true, false, false], grade: 0, gradeSeen: 0, left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0 };
+const SLOT_KEYS = ['gv.slot1', 'gv.slot2', 'gv.slot3'];
+const MAPTAG = { green: '🌿 초록 마을', city: '🏭 오염된 도시' };
+
+function freshWorld(mapId) {
+  return { name: '', map: Array(TILES).fill(null), permits: 0, acts: 0, level: 1, goal: 0, catKnown: {}, events: [], nextEv: 0,
+           cert: false, certDue: false, nextDis: 0, dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0,
+           fixes: 0, survived: 0, seenDis: {}, zones: [true, false, false], grade: 0, gradeSeen: 0,
+           left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0,
+           seasonIdx: 0, seasonAt: 0, seenLv: 1, pollution: mapId === 'city' ? 100 : 0,
+           awarded: false, cleanSeen: false, cleanDue: false, sbDis: true, sbFast: false, curZone: 0 };
 }
-function loadS() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && Array.isArray(s.map) && (s.map.length === ZT || s.map.length === TILES)) {
-    // 2026-10-01 이전 판은 지도가 48칸 — 뒤에 빈 구역 둘을 붙인다
-    while (s.map.length < TILES) s.map.push(null);
-    return Object.assign(fresh(), s);
-  } } catch (e) { }
-  return fresh();
+function fresh(opts) {
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {} };
+  Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
+  if (opts) Object.assign(o, opts);
+  if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
+  return o;
 }
-let S = loadS(), wiping = false;
-function save() { if (wiping) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+/* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
+function normalize(s) {
+  if (!s || typeof s !== 'object' || !Array.isArray(s.map)) return null;
+  while (s.map.length < TILES) s.map.push(null);
+  const o = Object.assign(fresh({ mode: s.mode === 'sandbox' ? 'sandbox' : 'normal', mapId: s.mapId === 'city' ? 'city' : 'green' }), s);
+  if (!Array.isArray(o.zones) || o.zones.length !== 3) o.zones = [true, false, false];
+  if (!Array.isArray(o.events)) o.events = [];
+  if (!o.park || typeof o.park !== 'object') o.park = {};
+  if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? 100 : 0;
+  return o;
+}
+function readSlot(n) {
+  try { const raw = localStorage.getItem(SLOT_KEYS[n - 1]); return raw ? normalize(JSON.parse(raw)) : null; } catch (e) { return null; }
+}
+function saveSlot(n) {
+  S.slot = n;
+  try { localStorage.setItem(SLOT_KEYS[n - 1], JSON.stringify(S)); } catch (e) { }
+}
+function dropSlot(n) { try { localStorage.removeItem(SLOT_KEYS[n - 1]); } catch (e) { } }
+/* 슬롯 카드에 보일 요약 */
+function slotInfo(n) {
+  const s = readSlot(n); if (!s) return null;
+  return { n, name: s.name || MAPTAG[s.mapId], mapId: s.mapId, mode: s.mode, coins: s.coins,
+           grade: GRADES[s.grade] || GRADES[0], g: s.grade || 0, pollution: s.pollution, at: s.last || 0, slot: s.slot };
+}
+/* 처음 한 번 — 예전 한 칸 저장(gv.state)을 슬롯 1로 옮긴다 */
+(function migrate() {
+  try {
+    if (SLOT_KEYS.some(k => localStorage.getItem(k))) return;
+    const raw = localStorage.getItem(KEY); if (!raw) return;
+    const s = normalize(JSON.parse(raw)); if (!s || !s.name) return;
+    s.slot = 1; localStorage.setItem(SLOT_KEYS[0], JSON.stringify(s)); localStorage.removeItem(KEY);
+  } catch (e) { }
+})();
+let S = fresh(), wiping = false;
+function save() { if (wiping || !S.slot) return; try { localStorage.setItem(SLOT_KEYS[S.slot - 1], JSON.stringify(S)); } catch (e) { } }
 
 /* =====================================================================
    소리 (NOTES-escape-room.md 의 SND)
@@ -988,7 +1107,7 @@ const isSea = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 1;  // 3구역 아랫�
 const isCoast = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 2;
 const terr = i => isRiver(i) ? 'river' : isMount(i) ? 'mount' : isSea(i) ? 'sea' : 'land';
 const gateDone = z => z === 1 ? countDone('tunnel') > 0 : z === 2 ? countDone('seawall') > 0 : true;
-const fogged = i => (isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i)));
+const fogged = i => S.mode === 'sandbox' ? false : ((isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i))));
 function josa(w, a, b) { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 ? a : b; }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 /* 보기 섞기 — 정답이 늘 첫 줄에 오지 않게. 데이터는 안 건드리고 사본을 섞는다 */
@@ -1060,6 +1179,7 @@ function priceOf(k, d) {
   return Math.round(p);
 }
 function lockReason(k) {
+  if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다
   const z = ST[k].zone; if (z && !S.zones[z]) return `${ZONES[z].e} ${ZONES[z].n.split(' · ')[0]} 땅을 사야 해요`;
   const need = ST[k].need;
   if (need) for (const n in need) if (countDone(n) < need[n]) return `${ST[n].n} ${need[n]}개가 완공돼야 해요`;
@@ -1067,6 +1187,10 @@ function lockReason(k) {
 }
 function canBuildAt(k, i) {
   if (S.map[i]) return false;
+  if (S.mode === 'sandbox') {                   // 샌드박스 — 땅·안개 상관없이 놓을 수 있다
+    if (ST[k].on) return terr(i) === ST[k].on;
+    return terr(i) === 'land';
+  }
   if (!S.zones[zoneOf(i)]) return false;
   if (ST[k].on) return terr(i) === ST[k].on;
   if (terr(i) !== 'land') return false;
@@ -1157,7 +1281,9 @@ function updateBars() {
 }
 function renderTop() {
   const t = town();
-  $('vname').textContent = (S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || '초록 마을');
+  const city = S.mapId === 'city';
+  $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
+  $('vname').style.maxWidth = city ? '190px' : '300px';
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
@@ -1167,7 +1293,10 @@ function renderTop() {
   $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
   $('sEnergy').classList.toggle('bad', t.deficit > 0);
   $('vActs').textContent = S.acts;
+  $('sPoll').hidden = !city;
+  if (city) $('vPoll').textContent = Math.round(S.pollution);
   $('lvl').textContent = ['', '허가 기준 1단계', '허가 기준 2단계', '허가 기준 3단계'][S.level];
+  updateSmog(); renderSB();
   const cs = curSeason();
   const sLeft = Math.max(0, (S.seasonAt + SEASON_MS - Date.now()) / 1000);
   const sb = $('seasonBadge');
@@ -1184,6 +1313,62 @@ function renderTop() {
   const n = S.events.length, c = $('todoCnt');
   c.hidden = !n; c.textContent = n;
   document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
+}
+/* =====================================================================
+   오염된 도시 — 오염도 · 스모그 · 지도 바꾸기
+   ===================================================================== */
+function updateSmog() {
+  const city = S.mapId === 'city';
+  $('stage').classList.toggle('city', city);
+  const p = Math.min(100, Math.max(0, S.pollution || 0));
+  $('smog').style.opacity = city ? (p / 100 * .62).toFixed(3) : 0;
+}
+/* 오염도 내리기 — 친환경 건물 완공 · 친환경 행동 · 청소 활동 */
+function polDown(n) {
+  if (S.mapId !== 'city' || !n) return;
+  const before = Math.round(S.pollution);
+  S.pollution = Math.max(0, Math.round(S.pollution - n));
+  updateSmog();
+  if (S.pollution === before) return;
+  if (S.pollution === 0 && !S.cleanSeen) { S.cleanSeen = true; S.cleanDue = true; save(); }
+  else toast(`🌫️ 오염도 ${before} → ${S.pollution}`, 2200);
+}
+/* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last'];
+function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
+function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
+function switchMap(id) {
+  if (S.mapId === id) return;
+  S.park = S.park || {};
+  S.park[S.mapId] = snapWorld();
+  let w = S.park[id];
+  delete S.park[id];
+  if (!w) {
+    w = freshWorld(id);
+    w.name = id === 'city' ? '오염된 도시' : '초록 마을';
+    if (S.mode === 'sandbox') w.zones = [true, true, true];
+  }
+  S.mapId = id;
+  applyWorld(w);
+  if (typeof S.curZone === 'number') zone = S.curZone;
+  placing = null; $('placing').hidden = true;
+  save(); renderAll();
+  toast(id === 'city' ? '🏭 아주 오염된 도시에 왔어요 — 오염도 100! 친환경 시설로 도시를 맑게 해 주세요' : '🌿 초록 마을로 돌아왔어요', 5000);
+}
+/* 샌드박스 툴바 */
+function renderSB() {
+  const bar = $('sbBar'), on = S.mode === 'sandbox';
+  bar.hidden = !on;
+  if (!on) return;
+  const city = S.mapId === 'city';
+  bar.innerHTML = `<span class="sbt">🧪 샌드박스</span>`
+    + SEASONS.map((s, i) => `<button data-act="sbSeason" data-s="${i}" class="${(S.seasonIdx || 0) % 4 === i ? 'on' : ''}" title="${s.n}로">${s.e}</button>`).join('')
+    + `<span class="sbs"></span>`
+    + (city ? `<button data-act="sbPol" data-d="-10">오염 −</button><b>${Math.round(S.pollution)}</b><button data-act="sbPol" data-d="10">오염 +</button>` : '')
+    + `<button data-act="sbDis" class="${S.sbDis ? 'on' : ''}">재난 ${S.sbDis ? '켜짐' : '꺼짐'}</button>`
+    + `<button data-act="sbDisNow">🌀 재난 체험</button>`
+    + `<button data-act="sbChore">🧰 할 일 +1</button>`
+    + `<button data-act="sbFast" class="${S.sbFast ? 'on' : ''}">⚡ 즉시 완공</button>`;
 }
 /* 지도 아래 띠 — 필수 시설이 모자랄 때 지금 어느 단계인지 */
 function renderCrisis(t) {
@@ -1203,7 +1388,7 @@ function renderGoal() {
   const t = town(), g = GOALS[S.goal];
   if (!g) {
     const nx = GRADES[S.grade + 1];
-    if (!nx) { $('goal').innerHTML = `<div class="gh">마을 등급</div><div class="gt">🏆 으뜸 마을이에요!</div><div class="gp">균형을 지키며 마음껏 가꿔요.</div>`; return; }
+    if (!nx) { $('goal').innerHTML = `<div class="gh">마을 등급</div><div class="gt">🏆 친환경 으뜸이에요!</div><div class="gp">균형을 지키며 마음껏 가꿔요.</div>`; return; }
     const miss = nx.checks(t).filter(c => !c[1]).map(c => c[0] + (FIXHINT[c[0]] ? ` (${FIXHINT[c[0]]})` : ''));
     $('goal').innerHTML = `<div class="gh">마을 등급 ${GRADES[S.grade].e} ${GRADES[S.grade].n} → 다음</div><div class="gt">${nx.e} ${nx.n}${nx.opens ? ` <small style="font-size:15px;color:var(--gold)">· ${ZONES[nx.opens].e} 땅을 살 수 있어요</small>` : ''}</div>
       <div class="gp" style="color:var(--red)">남은 것: ${miss.join(' · ')}</div>`;
@@ -1264,11 +1449,35 @@ function openModal(state) { M = state; $('modal').hidden = false; drawModal(); }
 function closeModal() { M = null; $('modal').hidden = true; $('mbox').innerHTML = ''; }
 function drawModal() { if (M) $('mbox').innerHTML = VIEWS[M.view](M); }
 
+const esc = t => String(t || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+/* 슬롯 카드 — 시작 화면(start) · 게임 안 저장(game) · 덮어쓰기 고르기(overwrite) */
+function slotCard(n, where) {
+  const inf = slotInfo(n), cur = S.slot === n;
+  const head = `<div class="sn">슬롯 ${n}${cur && where === 'game' ? ' · 지금' : ''}</div>`;
+  if (!inf) {
+    const b = where === 'start' ? `<button class="pri" data-act="newHere" data-n="${n}">여기서 시작</button>` : '';
+    return `<div class="slot empty">${head}<div class="sname">빈 슬롯</div><div class="smeta">새 마을을 시작하면<br>여기에 저장돼요.</div><div class="sbtns">${b}</div></div>`;
+  }
+  const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${inf.mode === 'sandbox' ? '🧪 샌드박스' : '일반'}`;
+  const stat = inf.mapId === 'city' ? `오염도 ${Math.round(inf.pollution)}` : `${inf.grade.e} ${inf.grade.n}`;
+  const d = inf.at ? new Date(inf.at) : null;
+  const when = d ? `${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+  let btns;
+  if (where === 'start') btns = delArm === n
+    ? `<button class="arm" data-act="delSlot" data-n="${n}">정말 지우기</button><button data-act="cancelDel" data-n="${n}">그만</button>`
+    : `<button class="pri" data-act="loadSlot" data-n="${n}">▶ 이어하기</button><button class="del" data-act="delArm" data-n="${n}">🗑</button>`;
+  else if (where === 'overwrite') btns = `<button class="pri" data-act="pickOver" data-n="${n}">이 슬롯에 덮어쓰기</button>`;
+  else btns = `<button class="pri" data-act="doSave" data-n="${n}">💾 저장</button><button data-act="loadSlot" data-n="${n}">불러오기</button><button class="del" data-act="armDel" data-n="${n}">🗑</button>`;
+  return `<div class="slot">${head}<div class="sname">${esc(inf.name)}</div>
+    <div class="smeta">${tag}<br>🪙${fmt(inf.coins)} · ${stat}${when ? `<br><span class="when">${when} 저장</span>` : ''}</div>
+    <div class="sbtns">${btns}</div></div>`;
+}
+
 const VIEWS = {
   /* ---- 게임 안내 — 시작 화면과 기준 탭에서 연다 ---- */
   guide() {
     return `<h2>📖 마을 등급, 어떻게 올려요?</h2>
-      <div class="sub">마을 등급은 <b>🏡 마을 → 🌱 새싹 → 🌿 균형 → 🌳 숲 → 🏆 으뜸</b> 순서로 올라요. 한 번 오르면 내려가지 않아요.</div>
+      <div class="sub">마을 등급은 <b>🏡 마을 → 🌱 새싹 → 🌿 균형 → 🌳 숲 → 🏆 친환경 으뜸</b> 순서로 올라요. 한 번 오르면 내려가지 않아요.</div>
       <div class="rule"><b>🌱 새싹 마을</b> = 제로에너지 마을 인증<br>화면 위 목표를 차례로 하면 돼요. (마지막 목표가 인증이에요)</div>
       <div class="rule"><b>🌿 균형 마을부터는 「균형」이 조건이에요.</b><br>
         <b>구조물의 균형이 아니라, 마을 살림의 균형</b>이에요. 한 가지만 많이 지어서는 안 되고, 아래 다섯 가지가 <b>지금 이 순간 모두</b> 맞아야 해요.<br>
@@ -1277,7 +1486,7 @@ const VIEWS = {
         3️⃣ <b>빈 학교·도서관이 없어요</b> — 학교는 주민 16명, 도서관은 24명까지만 맡아요. 너무 많이 지으면 남는 건물이 에너지만 써요. 🏠 주택·🏢 아파트로 주민을 늘려요.<br>
         4️⃣ <b>부서지거나 무너진 곳이 없어요</b> — 할 일 칸의 🚧 수리를 끝내요.<br>
         5️⃣ <b>떠난 주민이 없어요</b> — 필수 시설이 모자라 떠난 주민은, 시설을 갖추면 조금씩 돌아와요.</div>
-      <div class="rule"><b>🌳 숲 마을</b> = 균형 + <b>⛰️ 2구역 땅</b>을 산 마을 + 주민 60명<br><b>🏆 으뜸 마을</b> = 균형 + <b>🏖️ 3구역 땅</b>을 산 마을 + 주민 90명<br>
+      <div class="rule"><b>🌳 숲 마을</b> = 균형 + <b>⛰️ 2구역 땅</b>을 산 마을 + 주민 60명<br><b>🏆 친환경 으뜸</b> = 균형 + <b>🏖️ 3구역 땅</b>을 산 마을 + 주민 90명<br>
         <small style="color:var(--muted)">땅은 🚇 터널(산 너머)·🪨 방파제(바닷가)를 지어야 보이고, <b>살 때도 균형이 맞아야</b> 해요. 새 땅에 건물을 늘리면 균형이 깨지기 쉬우니, 시설과 에너지를 먼저 챙겨요.</small></div>
       <div class="rule" style="border:none">👀 <b>지금 뭐가 모자란지</b>는 화면 위 <b>마을 등급 칸의 빨간 「남은 것」</b>에 나와요. 그대로 채우면 돼요.</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
@@ -1412,7 +1621,7 @@ const VIEWS = {
     const G = GRADES[m.g], o = G.opens;
     return `<div class="cert"><div class="ce">${G.e}</div><h2>${G.n}</h2>
       <p>${m.g === 1 ? '제로에너지 마을 인증을 받아 <b>새싹 마을</b>이 되었어요.<br>이제 필수 시설·에너지·빈 건물까지 <b>고루 균형</b>을 맞추면 다음 등급이에요.'
-        : m.g === 4 ? '두 구역까지 넓히고도 균형을 지킨 <b>으뜸 마을</b>이에요!<br>크게 키우는 것보다 고루 갖추는 것이 더 어려운 일이에요.'
+        : m.g === 4 ? '두 구역까지 넓히고도 균형을 지킨 <b>친환경 으뜸</b>이에요!<br>크게 키우는 것보다 고루 갖추는 것이 더 어려운 일이에요.'
         : '필수 시설 · 에너지 자립 · 빈 건물 없음 — <b>균형 잡힌 친환경 마을</b>이에요.'}
       ${o ? `<br><br>${ZONES[o].e} <b>${ZONES[o].n}</b> 땅을 살 수 있게 되었어요! (🪙${fmt(ZONES[o].price)})<br><small style="color:var(--muted)">오른쪽 위 구역 단추를 눌러 보세요. 살 때도 균형이 맞아야 해요.</small>` : ''}</p></div>
       <div class="foot"><button class="gbtn" data-act="close">계속 가꾸기</button></div>`;
@@ -1508,11 +1717,48 @@ const VIEWS = {
       <div class="worknote">💡 ${w.note}</div>
       <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
   },
+  /* ---- 상장 — 친환경 으뜸을 이루었을 때 ---- */
+  award() {
+    const d = new Date();
+    return `<div class="award">
+      <div class="awt">상 장</div><div class="awline"></div>
+      <div class="awto">제 ${esc(S.name || '초록 마을')} 호</div>
+      <p>당신의 노력으로 나무를 가꾸고 맑은 에너지를 세우며, 계절마다 찾아온 시련까지 이겨 낸 덕분에<br>우리 마을이 가장 푸른 <b>'친환경 으뜸'</b> 단계에 도달했습니다.<br>마을을 가꾸는 마음은 건물보다 오래 남을 것입니다.</p>
+      <p class="awq">하지만 아주 오염된 도시까지 도와주실 수 있나요?</p>
+      <div class="awdate">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 · 초록 마을 건설단</div>
+      <div class="awseal">🏆<small>으뜸</small></div>
+      <button class="awbtn" data-act="goCity">오염된 도시 도우러 가기</button>
+      <button class="awlink" data-act="stayGreen">지금 마을 계속 가꾸기</button>
+    </div>`;
+  },
+  /* ---- 오염도 0 — 도시가 맑아졌다 ---- */
+  clean() {
+    return `<div class="cert"><div class="ce">🌤️</div><h2>도시가 맑아졌어요</h2>
+      <p>오염도 <b>0</b> — 공기가 다시 맑아졌습니다.<br>버려진 땅에 나무를 심고 맑은 에너지를 세운 덕분이에요.<br>이 도시는 이제 숨을 쉼니다.</p></div>
+      <div class="foot"><button class="gbtn" data-act="close">계속 가꾸기</button></div>`;
+  },
+  /* ---- 슬롯이 꼭 차 있을 때 — 어느 것을 덮어쓸까 ---- */
+  pickSlot(m) {
+    return `<h2>🎒 어느 슬롯에 저장할까요?</h2>
+      <div class="sub">세 칸이 모두 차 있어요. 하나를 골라야 새 마을을 시작할 수 있어요.<br><b>골라진 마을은 되돌릴 수 없어요.</b></div>
+      <div class="slotrow">${[1, 2, 3].map(n => slotCard(n, 'overwrite')).join('')}</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">취소</button></div>`;
+  },
   settings() {
-    return `<h2>⚙️ 설정</h2>
-      <div class="foot" style="justify-content:flex-start"><button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
-      <button class="gbtn ghost" data-act="${M.armed ? 'wipe' : 'armWipe'}" style="${M.armed ? 'background:#fdeeee;color:#9b2c29' : ''}">${M.armed ? '정말 지워요? 한 번 더 누르면 마을이 사라져요' : '처음부터 다시'}</button></div>
-      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const rows = [1, 2, 3].map(n => (M.armDel === n
+      ? `<div class="slot"><div class="sn">슬롯 ${n}</div><div class="sname">정말 지울까요?</div><div class="smeta">이 슬롯의 마을이 사라져요.<br>되돌릴 수 없어요.</div><div class="sbtns"><button class="arm" data-act="delSlot" data-n="${n}">정말 지우기</button><button data-act="cancelDel">그만</button></div></div>`
+      : slotCard(n, 'game'))).join('');
+    return `<h2>⚙️ 설정 · 세이브 슬롯</h2>
+      <div class="sub">슬롯은 세 칸이에요. 지금 마을은 <b>슬롯 ${S.slot || '-'}</b>에 자동으로 저장되고 있어요.</div>
+      <div class="slotrow">${rows}</div>
+      <div class="foot" style="justify-content:flex-start;margin-top:14px">
+        <button class="gbtn ghost" data-act="switchMap" data-m="${S.mapId === 'city' ? 'green' : 'city'}">${S.mapId === 'city' ? '🌿 초록 마을로 돌아가기' : '🏭 오염된 도시 도우러 가기'}</button>
+        <span style="font-size:14px;color:var(--muted);line-height:1.4">${S.mapId === 'city' ? '초록 마을은 그대로 남아 있어요.' : '아주 오염된 도시에서 새로 시작해요. 오염도 100.'}</span>
+      </div>
+      <div class="foot" style="justify-content:flex-start;margin-top:12px">
+        <button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
+        <div class="grow"></div>
+        <button class="gbtn" data-act="close">닫기</button></div>`;
   },
 };
 
@@ -1521,6 +1767,7 @@ const VIEWS = {
    ===================================================================== */
 function review(k, d) {
   const s = ST[k], r = [];
+  if (S.mode === 'sandbox') return r;           // 샌드박스는 허가 심사 없이 바로 통과
   if (s.kind === 'bld' && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
   if (S.level >= 2 && !OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
   if (S.level >= 3 && s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
@@ -1529,7 +1776,7 @@ function review(k, d) {
 function startPermit(k, i) {
   const s = ST[k];
   const d = { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null };
-  openModal({ view: s.cat && !S.catKnown[k] ? 'cat' : 'design', k, i, d, rej: [] });
+  openModal({ view: s.cat && !S.catKnown[k] && S.mode !== 'sandbox' ? 'cat' : 'design', k, i, d, rej: [] });
 }
 function complete(b, i) {
   const s = ST[b.k];
@@ -1544,6 +1791,8 @@ function complete(b, i) {
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
   toast(m, 3500);
+  // 오염된 도시 — 맑게 짓는 만큼 공기가 나아진다
+  if (S.mapId === 'city') polDown(8 + (b.d ? [b.d.build, ...(b.d.use || []), b.d.end].filter(k => k && OPTM[k].eco).length : 0));
 }
 
 /* =====================================================================
@@ -1701,6 +1950,7 @@ function finishEvent(m) {
   const r = Math.max(5, reward(ev.type) - m.wrong * 5);
   S.events = S.events.filter(e => e.id !== m.ev);
   S.coins += r; S.acts++;
+  if (S.mapId === 'city') polDown(2 + (EV[ev.type] && EV[ev.type].work ? 1 : 0));   // 청소·분리배출은 도시를 맑게 한다
   SND.get(); save();
   setTimeout(() => { closeModal(); toast(`🌱 친환경 행동 완료! 🪙${r}`); renderAll(); }, 1300);
 }
@@ -1866,7 +2116,8 @@ function tick() {
   // 필수 시설 시계는 화면을 보고 있는 동안만 간다 — 쉬는 시간에 덮어 둔 동안·다른 앱에 가 있는 동안은 멈춘다.
   // 덮었다 다시 열어도 그 사이는 1틱(3초)만 친다. ⚠ 이 3초 상한과 document.hidden 검사를 지우지 말 것(엘리 조건)
   const adt = document.hidden ? 0 : Math.min(dt, 3);
-  S.coins += t.net * dt / 60;
+  if (S.mode !== 'sandbox') S.coins += t.net * dt / 60;
+  else S.coins = 999999;                       // 샌드박스 — 코인이 마르지 않는다
   S.last = now;
   if (needsTick(t, adt)) changed = true;
   if (!S.seasonAt) S.seasonAt = now;
@@ -1903,12 +2154,14 @@ function tick() {
   renderTop();
   if (!M) {
     if (S.seenLv < S.level) { S.seenLv = S.level; save(); SND.stamp(); openModal({ view: 'level', lv: S.level }); }
+    else if (S.cleanDue) { S.cleanDue = false; save(); SND.ok(); openModal({ view: 'clean' }); }
+    else if (S.mapId === 'green' && S.grade >= 4 && !S.awarded) { S.awarded = true; S.gradeSeen = Math.max(S.gradeSeen, S.grade); save(); SND.ok(); openModal({ view: 'award' }); }
     else if (S.gradeSeen < S.grade) { S.gradeSeen = S.grade; save(); SND.ok(); openModal({ view: 'grade', g: S.grade }); }
     else if (S.lackWarn) { S.lackWarn = false; save(); SND.alarm(); openModal({ view: 'needs' }); }
     else if (S.ruinNow) { S.ruinNow = false; save(); SND.bad(); openModal({ view: 'needs', ruin: true }); }
     else if (S.certDue && !S.cert) { S.cert = true; S.certDue = false; save(); SND.ok(); openModal({ view: 'cert' }); }
     else if (S.dis) { openModal({ view: 'dis' }); }
-    else if (t.built >= 3) {
+    else if (t.built >= 3 && (S.mode !== 'sandbox' || S.sbDis)) {
       if (!S.nextDis) { S.nextDis = now + DIS_FIRST; save(); }
       else if (now >= S.nextDis) startDis(now);
     }
@@ -1958,11 +2211,75 @@ function act(name, el) {
   switch (name) {
     case 'guide': SND.click(); openModal({ view: 'guide' }); break;
     case 'close': SND.click(); closeModal(); renderAll(); break;
-    case 'zone': SND.click(); zone = +el.dataset.z; renderMap(); break;
+    case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
+    /* ---- 세이브 슬롯 ---- */
+    case 'loadSlot': {
+      const n = +el.dataset.n, st = readSlot(n);
+      if (!st) { SND.bad(); toast('빈 슬롯이에요'); renderSlots(); return; }
+      S = st; S.slot = n; S.last = Date.now(); wiping = false;
+      zone = S.curZone || 0; placing = null; $('placing').hidden = true;
+      closeModal(); $('start').hidden = true;
+      SND.ok(); renderAll(); save();
+      toast(`🎒 슬롯 ${n} — ${S.name || '마을'} 불러왔어요`, 3200);
+      break;
+    }
+    case 'doSave': {
+      const n = +el.dataset.n;
+      saveSlot(n); SND.ok(); renderSlots();
+      if (M && M.view === 'settings') drawModal();
+      toast(`💾 슬롯 ${n}에 저장했어요`, 2600);
+      break;
+    }
+    case 'armDel': if (M && M.view === 'settings') { SND.click(); M.armDel = +el.dataset.n; drawModal(); } break;
+    case 'delArm': {
+      const n = +el.dataset.n; SND.click();
+      if (M && M.view === 'settings') { M.armDel = n; drawModal(); } else { delArm = n; renderSlots(); }
+      break;
+    }
+    case 'cancelDel': {
+      SND.click(); delArm = 0;
+      if (M && M.view === 'settings') { M.armDel = 0; drawModal(); } else renderSlots();
+      break;
+    }
+    case 'delSlot': {
+      const n = +el.dataset.n, was = S.slot === n;
+      dropSlot(n); if (was) S.slot = 0;
+      delArm = 0;
+      if (M) { M.armDel = 0; if (M.view === 'settings') drawModal(); else closeModal(); }
+      renderSlots(); SND.bad();
+      toast(was ? `🗑 슬롯 ${n}을 지웠어요 — 지금 마을은 저장되지 않아요. 다른 슬롯에 저장해 주세요` : `🗑 슬롯 ${n}을 지웠어요`, 3600);
+      break;
+    }
+    case 'newHere': startNew(+el.dataset.n, startName()); break;
+    case 'pickOver': { const n = +el.dataset.n, nm = M && M.nm; closeModal(); startNew(n, nm); break; }
+    /* ---- 지도 바꾸기 (초록 마을 ↔ 오염된 도시) ---- */
+    case 'goCity': SND.ok(); closeModal(); save(); switchMap('city'); break;
+    case 'stayGreen': SND.click(); closeModal(); renderAll(); break;
+    case 'switchMap': { const id = el.dataset.m; SND.click(); closeModal(); switchMap(id); break; }
+    /* ---- 샌드박스 툴바 ---- */
+    case 'sbSeason': {
+      S.seasonIdx = +el.dataset.s; S.seasonAt = Date.now(); SND.click();
+      toast(`${SEASONS[S.seasonIdx].e} ${SEASONS[S.seasonIdx].n}로 바꿨어요`, 1800);
+      renderAll(); break;
+    }
+    case 'sbPol': { S.pollution = Math.max(0, Math.min(100, Math.round(S.pollution) + +el.dataset.d)); updateSmog(); save(); renderTop(); break; }
+    case 'sbDis': S.sbDis = !S.sbDis; save(); SND.click(); renderTop(); break;
+    case 'sbFast': S.sbFast = !S.sbFast; save(); SND.click(); renderTop(); break;
+    case 'sbDisNow': {
+      if (S.dis) { openModal({ view: 'dis' }); break; }
+      if (M) { toast('열린 창을 닫고 다시 눌러 주세요'); break; }
+      startDis(Date.now()); break;
+    }
+    case 'sbChore': {
+      const before = S.events.length; S.nextEv = Date.now(); spawnEvents(Date.now());
+      if (S.events.length === before) toast('지을 수 있는 구조물이 없어 할 일이 생기지 않았어요');
+      else { SND.get(); toast('🧰 새 할 일이 생겼어요'); renderAll(); }
+      break;
+    }
     case 'buyZone': {
       const z = +el.dataset.z, Z = ZONES[z], t = town();
       if (S.zones[z] || !canBuy(z, t).ok || S.coins < Z.price) { SND.bad(); renderMap(); return; }
-      S.coins -= Z.price; S.zones[z] = true; zone = z;
+      if (S.mode !== 'sandbox') S.coins -= Z.price; S.zones[z] = true; zone = z; S.curZone = z;
       SND.ok(); save(); renderAll();
       toast(`${Z.e} ${Z.n} 땅을 샀어요! 먼저 ${ST[Z.gate].e} ${ST[Z.gate].n}${josa(ST[Z.gate].n, '을', '를')} 지어야 들어갈 수 있어요`, 5000);
       break;
@@ -2001,8 +2318,10 @@ function act(name, el) {
     case 'startBuild': {
       const p = priceOf(m.k, m.d);
       if (S.coins < p || S.map[m.i]) { closeModal(); renderAll(); return; }
-      S.coins -= p; S.permits++;
-      S.map[m.i] = { k: m.k, d: m.d, paid: p, endAt: Date.now() + ST[m.k].time * 1000, done: false };
+      if (S.mode !== 'sandbox') S.coins -= p;
+      S.permits++;
+      const ms = S.mode === 'sandbox' && S.sbFast ? 800 : ST[m.k].time * 1000;
+      S.map[m.i] = { k: m.k, d: m.d, paid: p, endAt: Date.now() + ms, done: false };
       SND.get(); save(); closeModal(); renderAll();
       toast(`🏗️ ${ST[m.k].n} 공사를 시작했어요`);
       break;
@@ -2091,7 +2410,7 @@ function act(name, el) {
     case 'payFix': {
       const b = S.map[m.i]; if (!b || !b.hurt || S.coins < b.hurt.cost) return;
       const f = FIX[b.hurt.fix] || FIX.break;
-      S.coins -= b.hurt.cost;
+      if (S.mode !== 'sandbox') S.coins -= b.hurt.cost;
       // 맡겨도 굳는 시간은 있다 — 다만 빠른 재료를 써서 3분의 1이다
       doneFix(m.i, m.ev, '🚚 업체가 와서 고쳤어요', Math.round((f.cure || 0) / 3));
       break;
@@ -2159,20 +2478,50 @@ for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) addEventListene
 function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); $('stage').style.transform = `scale(${s})`; }
 addEventListener('resize', fit); fit();
 
-if (S.name) {
-  $('nameIn').hidden = true;
-  $('startSub').innerHTML = `<b style="font-size:30px;color:var(--ink)">${S.name.replace(/[<>&]/g, '')}</b><br>마을이 기다리고 있어요.`;
-  $('bStart').textContent = '이어하기';
+/* =====================================================================
+   시작 화면 — 슬롯 3칸 · 모드(일반/샌드박스) · 지도(초록 마을/오염된 도시)
+   ===================================================================== */
+let pickMode = 'normal', pickMap = 'green', delArm = 0;
+function renderSlots() {
+  const box = $('slots'); if (box) box.innerHTML = [1, 2, 3].map(n => slotCard(n, 'start')).join('');
 }
+function updatePickUI() {
+  document.querySelectorAll('#start [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === pickMode));
+  const sb = pickMode === 'sandbox';
+  $('mapLb').hidden = !sb;
+  document.querySelectorAll('#start [data-pickmap]').forEach(b => { b.hidden = !sb; b.classList.toggle('on', b.dataset.pickmap === pickMap); });
+  $('bStart').textContent = sb ? '🧪 샌드박스 시작' : '새 마을 시작';
+}
+function startName() { return (($('nameIn').value || '').trim()).replace(/[<>&]/g, ''); }
+function startNew(slot, nm) {
+  S = fresh({ mode: pickMode, mapId: pickMap, slot });
+  S.name = nm || (pickMap === 'city' ? '오염된 도시' : '초록 마을');
+  S.last = Date.now(); S.seasonAt = Date.now(); S.curZone = 0;
+  if (pickMode === 'sandbox') { S.coins = 999999; S.zones = [true, true, true]; }
+  zone = 0; placing = null; wiping = false;
+  $('placing').hidden = true;
+  SND.ok(); save(); $('start').hidden = true;
+  renderAll(); tick();
+  toast(pickMap === 'city'
+    ? '🏭 아주 오염된 도시 — 오염도 100. 친환경 건물을 지어 도시를 맑게 해 주세요!'
+    : '새 마을을 시작했어요!', 4200);
+}
+$('start').addEventListener('click', e => {
+  const mb = e.target.closest('[data-mode]');
+  if (mb) { pickMode = mb.dataset.mode; SND.init(); SND.click(); updatePickUI(); return; }
+  const pb = e.target.closest('[data-pickmap]');
+  if (pb) { pickMap = pb.dataset.pickmap; SND.click(); updatePickUI(); return; }
+});
 $('bGuide').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'guide' }); });
 $('bStart').addEventListener('click', e => {
   e.stopPropagation();
   SND.init(); SND.ok();
-  if (!S.name) { S.name = ($('nameIn').value || '').trim().replace(/[<>&]/g, '') || '초록 마을'; S.last = Date.now(); }
-  $('start').hidden = true;
-  tick(); renderAll(); save();
+  const nm = startName();
+  const empty = [1, 2, 3].find(n => !readSlot(n));
+  if (empty) startNew(empty, nm);
+  else openModal({ view: 'pickSlot', nm });
 });
-renderAll();
+renderSlots(); updatePickUI(); renderAll();
 setInterval(() => { if ($('start').hidden) tick(); }, 1000);
 setInterval(save, 10000);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { if ($('start').hidden) tick(); checkBuild(); } });
@@ -2181,7 +2530,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-10-02a';
+const BUILD = '2026-12-17a';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -2193,7 +2542,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, get M() { return M; } };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
@@ -2207,7 +2556,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 </script>
 <div id="qrBig">
   <div id="qrBigIn"></div>
-  <div class="u">https://leixlix-pixel.github.io/toolbox/green-village-builder.html</div>
+  <div class="u">https://www59428.github.io/green-v11age-season/</div>
   <div class="x">아무 데나 누르면 닫혀요</div>
 </div>
 <script>
