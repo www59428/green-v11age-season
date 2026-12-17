@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6f3dc"/>
+      <stop offset="1" stop-color="#3f9b4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#3f9b4f"/>
+  <rect width="512" height="512" rx="112" fill="url(#sky)" opacity="0.35"/>
+  <circle cx="96" cy="96" r="38" fill="#fad678"/>
+  <ellipse cx="112" cy="470" rx="230" ry="150" fill="#a0cd80"/>
+  <ellipse cx="400" cy="486" rx="250" ry="160" fill="#bfe0a0"/>
+  <rect x="0" y="360" width="512" height="152" fill="#bfe0a0"/>
+  <path d="M0 410 L130 400 L246 424 L318 416 L318 460 L0 460 Z" fill="#8fcbe8"/>
+  <rect x="154" y="266" width="214" height="174" fill="#fbfaf3" stroke="#215c32" stroke-width="9"/>
+  <polygon points="113,276 261,123 410,276" fill="#c98a12" stroke="#215c32" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="233" y="338" width="56" height="102" rx="10" fill="#215c32"/>
+  <rect x="177" y="292" width="46" height="46" rx="8" fill="#e6f3dc"/>
+  <rect x="300" y="292" width="46" height="46" rx="8" fill="#e6f3dc"/>
+  <rect x="404" y="300" width="22" height="60" fill="#78542e"/>
+  <ellipse cx="415" cy="264" rx="56" ry="62" fill="#215c32"/>
+  <ellipse cx="404" cy="252" rx="32" ry="34" fill="#5aaf64"/>
+</svg>

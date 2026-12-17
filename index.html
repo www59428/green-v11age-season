@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>초록 마을 건설단</title>
+
+<!-- 홈 화면에 추가(설치)용 웹앱 메타 -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#3f9b4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="초록 마을">
+<meta name="application-name" content="초록 마을 건설단">
+<meta name="description" content="마을을 짓고 가꾸는 초록 마을 건설단">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#2f3a2c; --muted:#6e7a68; --paper:#fbfaf3; --card:#ffffff; --line:#dfe3d2;
+  --green:#3f9b4f; --green-d:#2e7a3b; --leaf:#e6f3dc; --red:#d9534f; --gold:#c98a12;
+  --sky:#e8f4f6; --grass:#bfe0a0; --grass2:#b5d995; --river:#8fcbe8; --hill:#cfc29a;
+}
+html,body{height:100%; overflow:hidden; background:#dfe9d8}
+body{font-family:'Noto Sans KR',sans-serif; color:var(--ink); touch-action:manipulation; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none}
+button{font-family:inherit; color:inherit; border:none; background:none; cursor:pointer}
+#seasonBadge{padding:6px 12px; border-radius:10px; font-weight:800; font-size:15px; display:flex; align-items:center; gap:5px; white-space:nowrap}
+#seasonBadge.spring{background:#fce7f3; color:#be185d}
+#seasonBadge.summer{background:#fef3c7; color:#b45309}
+#seasonBadge.autumn{background:#ffedd5; color:#c2410c}
+#seasonBadge.winter{background:#e0f2fe; color:#0369a1}
+[hidden]{display:none !important}
+#wrap{position:fixed; inset:0; display:flex; align-items:center; justify-content:center}
+#stage{position:relative; width:1280px; height:720px; background:var(--paper); transform-origin:center; overflow:hidden; flex:0 0 auto}
+.jua{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400}
+
+/* ---------- 위 칸 ---------- */
+#top{position:absolute; left:0; top:0; width:1280px; height:72px; display:flex; align-items:center; gap:10px; padding:0 20px; background:#fff; border-bottom:2px solid var(--line)}
+#vname{font-size:30px; flex:0 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px}
+.stat{display:flex; align-items:center; gap:6px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; font-size:19px; white-space:nowrap}
+.stat b{font-weight:900}
+.stat small{font-size:14px; color:var(--muted)}
+#sCoin b{color:var(--gold)}
+#sEnergy.bad{border-color:#f1b5b3; background:#fdeeee}
+#sEnergy.bad b{color:var(--red)}
+.spacer{flex:1}
+.ibtn{width:52px; height:52px; border-radius:14px; background:var(--paper); border:1.5px solid var(--line); font-size:24px}
+#lvl{font-size:16px; padding:6px 12px; border-radius:999px; background:var(--leaf); color:var(--green-d); font-weight:700; white-space:nowrap}
+
+/* ---------- 지도 ---------- */
+#map{position:absolute; left:20px; top:90px; width:800px; height:600px; border-radius:18px; overflow:hidden; box-shadow:0 0 0 4px #fff, 0 6px 18px rgba(40,60,30,.15); transition:filter .8s}
+#map.smog{filter:saturate(.55) brightness(.94)}
+.tile{position:absolute; width:100px; height:100px; background:var(--grass)}
+.tile.g2{background:var(--grass2)}
+.tile.river{background:var(--river)}
+.tile.river::before{content:'〰️'; position:absolute; left:24px; top:30px; font-size:26px; opacity:.45}
+.tile.hill{background:var(--hill)}
+.tile .hillmk{position:absolute; left:6px; bottom:4px; font-size:20px; opacity:.8}
+.tile .flower{position:absolute; font-size:16px; opacity:.7}
+.tile.fog::after{content:''; position:absolute; inset:0; background:rgba(245,248,240,.62)}
+.tile.can{cursor:pointer}
+.tile.can::after{content:''; position:absolute; inset:8px; border:3px dashed var(--green); border-radius:16px; background:rgba(63,155,79,.12); animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.45}}
+.bld{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:56px}
+.bld .badges{position:absolute; left:4px; top:3px; font-size:15px; letter-spacing:-2px}
+.bld.cons{font-size:44px}
+.bar{position:absolute; left:10px; right:10px; bottom:10px; height:12px; border-radius:6px; background:rgba(0,0,0,.18); overflow:hidden}
+.bar i{display:block; height:100%; background:#f0a53a; width:0}
+.left{position:absolute; left:0; right:0; bottom:22px; text-align:center; font-size:15px; font-weight:900; color:#5a4214; text-shadow:0 0 3px #fff, 0 0 3px #fff}
+.evb{position:absolute; right:2px; top:0; width:44px; height:44px; border-radius:50%; background:#fff; border:3px solid #f0a53a; display:flex; align-items:center; justify-content:center; font-size:24px; animation:bob 1.2s ease-in-out infinite; box-shadow:0 3px 8px rgba(0,0,0,.2)}
+@keyframes bob{50%{transform:translateY(-6px)}}
+#fogMsg{position:absolute; left:500px; top:250px; width:300px; text-align:center; font-size:19px; font-weight:700; color:#3d5a6b; background:rgba(255,255,255,.9); border-radius:14px; padding:10px; pointer-events:none}
+.turb{width:62px; height:78px}
+.turb .blades{transform-origin:31px 26px; animation:spin 2.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 오른쪽 칸 ---------- */
+#panel{position:absolute; left:840px; top:90px; width:420px; height:610px; display:flex; flex-direction:column; gap:10px}
+#zones{display:flex; gap:6px}
+#zones button{flex:1; min-height:44px; border-radius:12px; background:#fff; border:2px solid var(--line); font-size:16px; font-weight:700; color:var(--muted); position:relative; white-space:nowrap}
+#zones button.on{background:var(--ink); border-color:var(--ink); color:#fff}
+#zones button.locked:not(.on){background:#f1f1ec}
+#zones .cnt{position:absolute; top:-8px; right:-4px; min-width:24px; height:24px; border-radius:12px; background:#f0a53a; color:#fff; font-size:14px; line-height:24px; padding:0 5px}
+.tile.mount{background:#a9a28f}
+.tile .mountmk{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:50px; opacity:.85}
+.tile.sea{background:#5aa7d6}
+.tile.sea::before{content:'🌊'; position:absolute; left:30px; top:30px; font-size:30px; opacity:.5}
+.tile.sand{background:#ecdcae}
+#buyCard{position:absolute; left:150px; top:90px; width:500px; z-index:5; background:#fff; border-radius:20px; padding:22px 26px; box-shadow:0 10px 30px rgba(0,0,0,.25); text-align:center}
+#buyCard .bh{font-family:'Jua','Noto Sans KR',sans-serif; font-size:34px; color:var(--green-d)}
+#buyCard .bs{font-size:17px; color:var(--muted); margin-top:4px; line-height:1.5; word-break:keep-all}
+#buyCard .bc{margin:14px auto; text-align:left; font-size:18px; line-height:1.8; display:inline-block}
+#buyCard .bc .ok{color:var(--green-d)} #buyCard .bc .no{color:var(--red)}
+#buyCard .gbtn{width:100%}
+#goal{background:#fff; border:2px solid var(--line); border-radius:16px; padding:12px 16px}
+#goal .gh{font-size:15px; color:var(--muted); font-weight:700}
+#goal .gt{font-size:20px; font-weight:900; margin-top:2px; line-height:1.35}
+#goal .gp{font-size:15px; color:var(--green-d); margin-top:3px}
+.tabs{display:flex; gap:6px}
+.tabs button{flex:1; min-height:50px; border-radius:12px; background:#fff; border:2px solid var(--line); font-size:18px; font-weight:700; color:var(--muted); position:relative}
+.tabs button.on{background:var(--green); border-color:var(--green); color:#fff}
+.tabs .cnt{position:absolute; top:-8px; right:-4px; min-width:26px; height:26px; border-radius:13px; background:#f0a53a; color:#fff; font-size:15px; line-height:26px; padding:0 6px}
+#pbody{flex:1; min-height:0; overflow-y:auto; background:#fff; border:2px solid var(--line); border-radius:16px; padding:8px 10px}
+.card{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:9px 6px; border-bottom:1px solid var(--line)}
+.card:last-child{border-bottom:none}
+.card .ce{width:54px; height:54px; flex:0 0 54px; border-radius:14px; background:var(--leaf); display:flex; align-items:center; justify-content:center; font-size:32px}
+.card .ct{flex:1; min-width:0}
+.card .ct b{display:block; font-size:18px}
+.card .ct small{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.card .cc{font-size:17px; font-weight:900; color:var(--gold); white-space:nowrap; text-align:right}
+.card .cc small{display:block; font-size:13px; color:var(--muted); font-weight:500}
+.card.off{opacity:.45}
+.card.lock .cc{color:var(--muted); font-size:14px; font-weight:500; white-space:normal; width:92px}
+.todo{display:flex; align-items:center; gap:12px; padding:12px 6px; border-bottom:1px solid var(--line)}
+.todo .te{font-size:34px}
+.todo .tt{flex:1; font-size:17px; line-height:1.4}
+.todo .tt small{display:block; font-size:14px; color:var(--muted)}
+.gbtn{min-height:50px; padding:0 18px; border-radius:12px; background:var(--green); color:#fff; font-size:18px; font-weight:700}
+.gbtn:disabled{background:#cfd6c7; color:#fff}
+.gbtn.ghost{background:#fff; color:var(--ink); border:2px solid var(--line)}
+.gbtn.red{background:var(--red)}
+.empty{padding:26px 10px; text-align:center; color:var(--muted); font-size:17px; line-height:1.6}
+.rule{padding:10px 6px; font-size:16px; line-height:1.6; border-bottom:1px solid var(--line)}
+.rule b{font-size:18px}
+.rule .ok{color:var(--green-d)} .rule .no{color:#9aa391}
+#placing{position:absolute; left:20px; top:90px; width:800px; display:flex; justify-content:center; pointer-events:none; z-index:40}
+#placing div{margin-top:10px; pointer-events:auto; background:var(--ink); color:#fff; border-radius:999px; padding:8px 8px 8px 20px; display:flex; align-items:center; gap:12px; font-size:18px; box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#placing button{background:rgba(255,255,255,.2); color:#fff; border-radius:999px; min-height:40px; padding:0 16px; font-size:16px; font-weight:700}
+
+/* ---------- 창 ---------- */
+#modal{position:absolute; inset:0; background:rgba(30,40,25,.45); z-index:400; display:flex; align-items:center; justify-content:center}
+#mbox{width:1000px; max-height:680px; overflow-y:auto; background:#fff; border-radius:24px; padding:26px 30px; box-shadow:0 12px 40px rgba(0,0,0,.3); position:relative; animation:pop .2s ease-out}
+@keyframes pop{from{transform:scale(.94); opacity:.4}}
+#mbox h2{font-size:32px; font-weight:400; font-family:'Jua','Noto Sans KR',sans-serif}
+#mbox .sub{font-size:18px; color:var(--muted); margin-top:4px; line-height:1.55}
+.row{display:flex; gap:12px; align-items:center}
+.foot{display:flex; gap:12px; align-items:center; justify-content:flex-end; margin-top:20px}
+.foot .grow{flex:1; font-size:18px; line-height:1.5}
+.big2{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px}
+.pick{border:3px solid var(--line); border-radius:18px; padding:20px; text-align:left; background:#fff; min-height:130px}
+.pick b{display:block; font-size:26px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400}
+.pick span{display:block; font-size:17px; color:var(--muted); margin-top:6px; line-height:1.5}
+.cols{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px}
+.col{background:var(--paper); border:2px solid var(--line); border-radius:18px; padding:12px}
+.col h3{font-size:22px; font-weight:400; font-family:'Jua','Noto Sans KR',sans-serif}
+.col h3 small{font-family:'Noto Sans KR'; font-size:14px; color:var(--muted); margin-left:4px}
+.col.na{opacity:.35}
+.opt{display:block; width:100%; text-align:left; margin-top:8px; border:2.5px solid var(--line); background:#fff; border-radius:14px; padding:9px 12px; min-height:64px}
+.opt b{font-size:18px}
+.opt span{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.opt.on{border-color:var(--green); background:var(--leaf)}
+.opt .pr{float:right; font-size:14px; color:var(--gold); font-weight:700}
+.msg{margin-top:14px; border-radius:14px; padding:12px 16px; font-size:18px; line-height:1.55}
+.msg.bad{background:#fdeeee; color:#9b2c29}
+.msg.good{background:var(--leaf); color:var(--green-d)}
+.msg.info{background:var(--sky); color:#2f5563}
+.stamp{position:absolute; right:60px; top:40px; font-family:'Jua','Noto Sans KR',sans-serif; font-size:56px; padding:4px 22px; border:6px solid; border-radius:16px; transform:rotate(-12deg); animation:stamp .35s ease-out}
+.stamp.ok{color:var(--green); border-color:var(--green)}
+.stamp.no{color:var(--red); border-color:var(--red)}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.2); opacity:0}}
+.rej{margin-top:16px}
+.rej div{display:flex; gap:12px; font-size:19px; line-height:1.55; padding:10px 0; border-bottom:1px solid var(--line)}
+.rej b{flex:0 0 100px; color:var(--red)}
+
+/* 미니 게임 */
+.item{display:flex; align-items:center; gap:18px; margin-top:16px; background:var(--paper); border-radius:18px; padding:14px 20px}
+.item .ie{font-size:72px}
+.item .in{font-size:28px; font-weight:900}
+.item .in small{display:block; font-size:16px; color:var(--muted); font-weight:500}
+.bins{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px}
+.bin{min-height:86px; border-radius:16px; border:3px solid var(--line); background:#fff; font-size:18px; font-weight:700}
+.bin span{display:block; font-size:30px}
+.rooms{display:grid; grid-template-columns:repeat(3,150px); gap:12px; justify-content:center; margin-top:16px; background:#8a8f99; padding:16px; border-radius:18px}
+.room{height:110px; border-radius:10px; font-size:44px; display:flex; align-items:center; justify-content:center; background:#3b4150}
+.room.lit{background:#ffe9a3; box-shadow:inset 0 0 20px rgba(255,190,60,.8)}
+.devs{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px}
+.dev{border:3px solid var(--line); border-radius:18px; padding:12px; text-align:center; background:#fff}
+.dev .de{font-size:52px}
+.dev .dn{font-size:17px; font-weight:700; min-height:48px; line-height:1.4; word-break:keep-all}
+.sw{margin-top:8px; width:100%; min-height:54px; border-radius:999px; font-size:19px; font-weight:900; background:#39a14e; color:#fff}
+.sw.off{background:#9aa391}
+.thermo{display:flex; align-items:center; justify-content:center; gap:30px; margin-top:18px}
+.thermo .tv{font-size:90px; font-family:'Jua','Noto Sans KR',sans-serif; min-width:220px; text-align:center}
+.thermo button{width:96px; height:96px; border-radius:50%; font-size:44px; background:var(--paper); border:3px solid var(--line)}
+
+/* 재난 · 수리 · 고르기 */
+#nowDis{font-size:16px; font-weight:700; color:#9b2c29; background:#fdeeee; border:1.5px solid #f1b5b3; border-radius:999px; padding:6px 14px; white-space:nowrap}
+#map.dark{filter:brightness(.62) saturate(.7)}
+.tile.hurt{background:#e8d9c9}
+.tile.idle .bld{filter:grayscale(.9) opacity(.6)}
+#crisis{position:absolute; left:20px; top:636px; width:800px; display:flex; justify-content:center; z-index:30; pointer-events:none}
+#crisis div{pointer-events:auto; cursor:pointer; max-width:780px; border-radius:16px; padding:9px 18px; font-size:17px; font-weight:700; line-height:1.4; text-align:center; color:#fff; box-shadow:0 4px 14px rgba(0,0,0,.25); word-break:keep-all}
+#crisis.warn div{background:#c98a12}
+#crisis.bad div{background:var(--red); animation:blink 1.1s ease-in-out infinite}
+#crisis.wait div{background:#5a6f80}
+#crisis.back div{background:var(--green)}
+.card.must{background:#fdeeee; box-shadow:inset 4px 0 0 var(--red)}
+.tile.hurt .bld{filter:grayscale(.85) brightness(.9); transform:rotate(-4deg)}
+.tile .hurtmk{position:absolute; left:3px; bottom:2px; font-size:22px; z-index:2; filter:drop-shadow(0 1px 2px #fff)}
+.tile.hurt::after{content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,rgba(217,83,79,.13) 0 10px,transparent 10px 20px)}
+.evb.fix{border-color:var(--red); animation:shake .5s ease-in-out infinite}
+@keyframes shake{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.todo.fix{background:#fdf2f1; border-radius:12px}
+.dishd{display:flex; align-items:center; gap:20px; margin-bottom:6px}
+.dishd .dise{font-size:74px; flex:0 0 auto; animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-7deg) scale(1.06)}75%{transform:rotate(7deg) scale(1.06)}}
+.disask{margin-top:16px; font-size:23px; font-weight:700; line-height:1.5; background:var(--sky); color:#2f5563; border-radius:14px; padding:14px 18px; word-break:keep-all}
+.disopts{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+.disopt{text-align:left; border:3px solid var(--line); border-radius:16px; background:#fff; padding:15px 18px; font-size:20px; line-height:1.45; word-break:keep-all; min-height:64px}
+.disopt.no{border-color:#f1b5b3; background:#fdeeee; color:#9b2c29; opacity:.65}
+.qopts{display:flex; flex-direction:column; gap:10px; margin-top:14px}
+.qopt{display:flex; align-items:center; gap:16px; text-align:left; border:3px solid var(--line); border-radius:16px; background:#fff; padding:12px 16px; min-height:74px}
+.qopt .qe{font-size:40px; flex:0 0 auto}
+.qopt b{font-size:20px; font-weight:700; line-height:1.45; word-break:keep-all}
+.qopt.no{border-color:#f1b5b3; background:#fdeeee; opacity:.6}
+.pick.fix{min-height:120px}
+.pick.fix.on{border-color:var(--green); background:var(--leaf)}
+.pick:disabled{opacity:.45}
+.panelg{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:16px; background:#2f3d4a; padding:12px; border-radius:16px}
+.pcell{height:84px; border-radius:8px; background:#4a7fa5; border:2px solid #395f7c; box-shadow:inset 0 0 12px rgba(255,255,255,.25)}
+.pcell.dirty{background:#8d7f63; border-color:#6f6350; box-shadow:inset 0 0 14px rgba(60,48,30,.5)}
+
+/* ---- 노동: 문지르기 ---- */
+.scrubg{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; padding:12px; border-radius:16px; touch-action:none; user-select:none; -webkit-user-select:none}
+.scell{height:78px; border-radius:8px; border:2px solid transparent; transition:background .12s, box-shadow .12s; position:relative; touch-action:none}
+/* 깨끗해진 칸 = 안쪽에 하얀 빛 · 남은 겹은 두께만큼 테두리가 굵어진다(흰 눈도 겹이 보이게) */
+.scell.d1{box-shadow:inset 0 0 0 3px rgba(0,0,0,.10), inset 0 2px 7px rgba(0,0,0,.10)}
+.scell.d2{box-shadow:inset 0 0 0 7px rgba(0,0,0,.13), inset 0 3px 10px rgba(0,0,0,.16)}
+.scell.d3{box-shadow:inset 0 0 0 12px rgba(0,0,0,.16), inset 0 4px 13px rgba(0,0,0,.22)}
+.scrubg.solar{background:#2f3d4a}
+.scrubg.solar .scell{background:#4fa3d8; border-color:#2f7ba8}
+.scrubg.solar .scell.d1{background:#b3a487; border-color:#8b7f66}
+.scrubg.solar .scell.d2{background:#8d7f63; border-color:#6f6350}
+.scrubg.solar .scell.d3{background:#6d6249; border-color:#544c39}
+.scrubg.snow{background:#4a5b6b}
+.scrubg.snow .scell{background:#6f6255; border-color:#544a40}
+.scrubg.snow .scell.d1{background:#c6d9e6; border-color:#9db7c8}
+.scrubg.snow .scell.d2{background:#e4eef5; border-color:#b4cbda}
+.scrubg.snow .scell.d3{background:#fff; border-color:#c6dae7}
+.scrubg.leaf{background:#5a5348}
+.scrubg.leaf .scell{background:#8aa0b8; border-color:#63788e}
+.scrubg.leaf .scell.d1{background:#d8bb80; border-color:#a98c52}
+.scrubg.leaf .scell.d2{background:#b3853f; border-color:#8e682d}
+.scrubg.leaf .scell.d3{background:#8e6027; border-color:#6d481a}
+.scrubg.weed{background:#4f6b46}
+.scrubg.weed .scell{background:#cfe6bf; border-color:#a6c793}
+.scrubg.weed .scell.d1{background:#94c072; border-color:#6f9c4f}
+.scrubg.weed .scell.d2{background:#5f8a3e; border-color:#456a29}
+.scrubg.weed .scell.d3{background:#3e6127; border-color:#2a4718}
+.scrubg.soot{background:#3b3430}
+.scrubg.soot .scell{background:#f0e3cd; border-color:#c9b697}
+.scrubg.soot .scell.d1{background:#9c8d84; border-color:#6f635b}
+.scrubg.soot .scell.d2{background:#5d534d; border-color:#443c37}
+.scrubg.soot .scell.d3{background:#2b2623; border-color:#171412}
+.scrubg.wall{background:#5c6670}
+.scrubg.wall .scell{background:#f3efe6; border-color:#d3cdc0}
+.scrubg.wall .scell.d1{background:#c4bdaf; border-color:#a9a294}
+.scrubg.wall .scell.d2{background:#a29a8b; border-color:#847d70}
+.scrubg.wall .scell.d3{background:#7e766a; border-color:#625c52}
+.scell.crack::after{content:''; position:absolute; left:14%; top:10%; width:3px; height:80%; background:#3d3a35; transform:rotate(22deg); border-radius:2px; box-shadow:6px 12px 0 -1px #3d3a35, 12px 26px 0 -1px #3d3a35}
+
+/* ---- 노동: 꾹 눌러 채우기 ---- */
+.holdw{margin-top:14px; touch-action:none; user-select:none; -webkit-user-select:none}
+.holdg{display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:12px}
+.hpt{position:relative; height:118px; border-radius:16px; border:3px solid var(--line); background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; overflow:hidden; touch-action:none}
+.hpt .hfill{position:absolute; left:0; bottom:0; width:100%; height:0%; background:linear-gradient(#8fce7a,#5fae4c); transition:height .06s linear}
+.hpt .hin{position:relative; z-index:1; font-size:38px; line-height:1}
+.hpt .hlb{position:relative; z-index:1; font-size:15px; font-weight:700; color:var(--muted)}
+.hpt.on{border-color:var(--green); box-shadow:0 0 0 4px rgba(63,155,79,.18)}
+.hpt.on .hlb{color:var(--green-d)}
+.hpt.full{border-color:var(--green); background:var(--leaf)}
+.hpt.full .hfill{background:#bfe3a4}
+
+/* ---- 노동: 연타 ---- */
+.pumpw{margin-top:14px; text-align:center; user-select:none; -webkit-user-select:none}
+.pumpbar{height:34px; border-radius:999px; background:#e6eef3; border:3px solid var(--line); overflow:hidden; margin-bottom:14px}
+.pumpbar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#7fc2e0,#4a9fd0); transition:width .1s linear}
+.pumpbtn{width:100%; min-height:150px; border-radius:22px; border:4px solid var(--green); background:var(--leaf); font-family:inherit; font-size:34px; font-weight:700; color:var(--green-d); touch-action:manipulation}
+.pumpbtn:active{transform:translateY(4px); background:#cfe9bb}
+.worknote{margin-top:12px; font-size:18px; color:var(--muted); line-height:1.5; word-break:keep-all}
+
+#toast{position:absolute; left:50%; top:84px; transform:translate(-50%,-10px); z-index:200; background:var(--ink); color:#fff; font-size:20px; padding:12px 24px; border-radius:999px; opacity:0; transition:all .25s; pointer-events:none; white-space:nowrap}
+#toast.on{opacity:1; transform:translate(-50%,0)}
+
+/* 시작 화면 */
+#start{position:absolute; inset:0; z-index:300; background:linear-gradient(#e8f4f6,#dff0cf); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px}
+#start h1{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; font-size:76px; color:var(--green-d)}
+#start .sub{font-size:22px; color:var(--muted); text-align:center; line-height:1.6}
+#start input{font-family:inherit; font-size:30px; text-align:center; width:420px; padding:12px; border-radius:16px; border:3px solid var(--line); margin-top:10px}
+#start .gbtn{min-height:70px; font-size:28px; padding:0 50px; border-radius:18px; margin-top:8px}
+#qrBox{position:absolute; right:24px; bottom:22px; width:230px; word-break:keep-all; text-align:center; font-size:15px; color:var(--muted); line-height:1.4}
+#qr{width:190px; margin:0 auto 6px; background:#fff; border-radius:14px; padding:8px; box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#qr svg{display:block; width:100%; height:auto}
+#qr{cursor:zoom-in}
+/* QR 크게 보기 — 작은 QR 을 누르면 화면 가득. 교실 TV·멀리서 찍을 때. 아무 데나 누르면 닫힌다.
+   ⚠ #qrBig 을 #wrap 안으로 옮기지 말 것 — #stage 의 transform:scale 때문에 fixed 가 무대에 갇힌다.
+   ⚠ 큰 QR 둘레의 흰 여백(padding)을 없애지 말 것 — 여백이 없으면 인식이 떨어진다. */
+#qrBig{display:none; position:fixed; inset:0; z-index:9999; background:rgba(16,24,32,.95); flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:22px; cursor:zoom-out}
+#qrBig.on{display:flex}
+#qrBig svg{width:min(80vw,80vh); height:auto; background:#fff; padding:18px; border-radius:18px; box-sizing:border-box}
+#qrBig .u{font-size:14px; color:#a9c7d8; word-break:break-all; text-align:center}
+#qrBig .x{font-size:15px; color:#7e94a5}
+#start .scene{font-size:64px; letter-spacing:8px}
+.cert{text-align:center; padding:10px 0}
+.cert .ce{font-size:90px}
+.cert h2{font-size:48px !important; color:var(--green-d)}
+.cert p{font-size:21px; line-height:1.7; margin-top:10px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="top">
+    <div id="vname" class="jua">초록 마을</div>
+    <div class="stat" id="sCoin">🪙 <b id="vCoin">0</b><small id="vRate"></small></div>
+    <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
+    <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
+    <div class="stat">🌱 <b id="vActs">0</b></div>
+    <div class="spacer"></div>
+    <div id="nowDis" hidden></div>
+    <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
+    <div id="lvl"></div>
+    <button class="ibtn" id="bSet">⚙️</button>
+  </div>
+  <div id="map"></div>
+  <div id="crisis" hidden><div data-act="needs"></div></div>
+  <div id="placing" hidden><div><span id="placeTxt"></span><button data-act="cancelPlace">그만</button></div></div>
+  <div id="panel">
+    <div id="zones"></div>
+    <div id="goal"></div>
+    <div class="tabs">
+      <button data-tab="build" class="on">🏗️ 짓기</button>
+      <button data-tab="todo">🌱 할 일<span class="cnt" id="todoCnt" hidden>0</span></button>
+      <button data-tab="rule">📋 기준</button>
+    </div>
+    <div id="pbody"></div>
+  </div>
+  <div id="modal" hidden><div id="mbox"></div></div>
+  <div id="toast"></div>
+  <div id="start">
+    <div class="scene">🏠🌳☀️🏫🌉</div>
+    <h1>초록 마을 건설단</h1>
+    <div class="sub" id="startSub">친환경 건물을 설계해 허가를 받고, 짓고, 주민과 함께 마을을 키워요.</div>
+    <input id="nameIn" maxlength="10" placeholder="우리 마을 이름">
+    <button class="gbtn" id="bStart">시작하기</button>
+    <button class="gbtn ghost" id="bGuide" style="min-height:56px;font-size:22px;padding:0 34px">📖 게임 안내 — 마을 등급은 어떻게 올려요?</button>
+    <div id="qrBox"><div id="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 39 39" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h39v39H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2m5 0h3m1 0h7M1 2.5h1m5 0h1m2 0h1m6 0h2m1 0h1m2 0h4m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h1m2 0h4m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h7m1 0h1m1 0h1m5 0h3m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h2m4 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m6 0h1m1 0h2m4 0h1m4 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h9m3 0h2m1 0h1m3 0h2M1 9.5h1m3 0h1m1 0h3m2 0h1m4 0h1m2 0h2m2 0h2m2 0h1m1 0h5m2 0h1M6 10.5h1m1 0h4m1 0h2m3 0h3m1 0h2m1 0h5m3 0h4M1 11.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m2 0h2m1 0h1M1 12.5h1m2 0h2m5 0h2m1 0h12m2 0h3m3 0h3M1 13.5h1m3 0h3m3 0h1m1 0h1m3 0h2m3 0h4m2 0h5m2 0h3M1 14.5h2m1 0h2m2 0h10m1 0h1m2 0h3m1 0h4m3 0h2M2 15.5h3m2 0h7m1 0h2m1 0h1m2 0h1m2 0h2m1 0h2m3 0h4M1 16.5h1m3 0h1m2 0h1m1 0h2m3 0h1m2 0h4m1 0h1m1 0h1m1 0h3m1 0h3m1 0h1M2 17.5h7m1 0h4m1 0h1m3 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h4M2 18.5h1m2 0h2m2 0h2m1 0h4m1 0h2m1 0h2m2 0h1m3 0h2m3 0h4M4 19.5h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h2m2 0h1m6 0h1M1 20.5h1m2 0h1m1 0h1m1 0h3m1 0h3m3 0h1m3 0h1m1 0h2m1 0h2m3 0h2m1 0h2M1 21.5h1m2 0h5m4 0h2m1 0h1m1 0h1m1 0h6m4 0h3m1 0h2M1 22.5h1m2 0h3m2 0h1m2 0h2m2 0h4m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2M6 23.5h7m1 0h3m2 0h1m1 0h4m1 0h1m1 0h2m2 0h4M1 24.5h2m1 0h2m5 0h2m1 0h1m5 0h3m2 0h1m2 0h1m3 0h2m1 0h1M1 25.5h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h2m3 0h1m2 0h2m1 0h3m1 0h2m1 0h4M1 26.5h3m1 0h2m1 0h2m3 0h1m5 0h2m2 0h2m2 0h3m3 0h2M4 27.5h1m2 0h1m2 0h1m2 0h1m2 0h1m3 0h1m2 0h2m3 0h4m2 0h1M3 28.5h4m1 0h3m2 0h1m2 0h3m1 0h6m3 0h1m2 0h2m1 0h3M1 29.5h3m1 0h4m2 0h3m4 0h1m2 0h2m2 0h1m3 0h5m1 0h1m1 0h1M9 30.5h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1M1 31.5h7m1 0h2m1 0h3m1 0h3m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1M1 32.5h1m5 0h1m3 0h2m3 0h4m3 0h3m3 0h1m3 0h5M1 33.5h1m1 0h3m1 0h1m1 0h1m6 0h1m2 0h1m3 0h2m4 0h7m1 0h1M1 34.5h1m1 0h3m1 0h1m3 0h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h2m2 0h3m2 0h1m1 0h1M1 35.5h1m1 0h3m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1M1 36.5h1m5 0h1m3 0h3m1 0h1m2 0h2m2 0h3m2 0h2m2 0h1m1 0h1m1 0h2M1 37.5h7m1 0h2m2 0h6m1 0h6m2 0h1m1 0h3m2 0h3"/></svg></div><div>📱 태블릿 카메라로 찍어서 열기<br>(누르면 크게)</div></div>
+  </div>
+</div></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   데이터 — 교과서 74~77쪽
+   ===================================================================== */
+const COLS = 8, ROWS = 6, RIVER = 4, ZT = COLS * ROWS, TILES = ZT * 3;   // 구역 셋 — 칸 번호 i 는 구역 * 48 + 구역 안 번호
+// 바람이 센 언덕 — 풍력 발전기가 두 배. 2구역(산 너머)은 언덕이 많다
+const HILLS = new Set([6, 7, 15, 40, 48 + 2, 48 + 3, 48 + 11, 48 + 20, 48 + 29, 48 + 37, 48 + 46, 48 + 47]);
+const FLOWERS = { 1: 20, 10: 60, 19: 40, 26: 70, 33: 20, 44: 55, 13: 30, 30: 65, 37: 15 };
+
+// kind: bld = 건축(세 단계 설계) / civ = 토목·발전(지을 때만)
+const ST = {
+  house:   { e: '🏠', n: '주택', cat: '건축', kind: 'bld', cost: 120, time: 45, res: 4, use: 3,
+             desc: '주민 4명이 살아요 · 에너지 3', catWhy: '주택은 사람이 그 안에서 먹고 자며 사는 곳이에요. 사람이 거주하는 공간은 어느 쪽이었죠?' },
+  shop:    { e: '🏪', n: '마을 가게', cat: '건축', kind: 'bld', cost: 150, time: 60, jobs: 5, use: 3,
+             desc: '필수 · 장 볼 곳 · 일자리 5개 · 에너지 3', catWhy: '가게는 사람들이 안에 들어가 일하고 물건을 사는 공간이에요.' },
+  bridge:  { e: '🌉', n: '다리', cat: '토목', kind: 'civ', cost: 250, time: 90, on: 'river',
+             desc: '강 위에만 · 강 건너 땅이 열려요', catWhy: '다리 안에서 사는 사람은 없어요. 강이라는 자연환경을 넘어 모두가 지나다니게 만든 것이에요.' },
+  water:   { e: '🚰', n: '정수장', cat: '토목', kind: 'civ', cost: 300, time: 90, jobs: 2, use: 2, need: { house: 1 },
+             desc: '필수 · 깨끗한 물 · 일자리 2 · 에너지 2', catWhy: '정수장은 사람이 사는 곳이 아니에요. 강물(자연환경)을 끌어와 깨끗하게 걸러 관을 따라 모두에게 보내는 시설이에요.' },
+  clinic:  { e: '🏥', n: '보건소', cat: '건축', kind: 'bld', cost: 350, time: 120, jobs: 3, use: 3, need: { house: 2 },
+             desc: '필수 · 아픈 주민 진료 · 일자리 3 · 에너지 3', catWhy: '보건소는 의사·간호사가 그 안에서 일하고 주민이 들어와 진료를 받는 공간이에요.' },
+  fire:    { e: '🚒', n: '소방서', cat: '건축', kind: 'bld', cost: 300, time: 90, jobs: 2, use: 2, need: { house: 2 },
+             desc: '필수 · 화재 피해 줄임 · 일자리 2 · 에너지 2', catWhy: '소방서는 소방관이 그 안에서 지내며 일하는 공간이에요.' },
+  school:  { e: '🏫', n: '학교', cat: '건축', kind: 'bld', cost: 550, time: 180, jobs: 3, use: 4, bonus: .3, need: { house: 2 }, serve: 16,
+             emptySay: '💤 다닐 학생이 없는 빈 학교예요. 학교 하나가 <b>주민 16명</b>까지 맡아요 — 남는 학교는 수입도 일자리도 없이 <b>에너지만 써요.</b>',
+             desc: '마을 수입 +30% · 일자리 3 · 에너지 4 · 주민 16명마다 하나', catWhy: '학교는 학생과 선생님이 그 안에서 배우고 생활하는 공간이에요.' },
+  bike:    { e: '🚲', n: '자전거 도로', cat: '토목', kind: 'civ', cost: 150, time: 40, save: 2, need: { house: 1 },
+             desc: '차 대신 자전거 · 마을 에너지 -2', catWhy: '도로는 그 안에서 지내는 곳이 아니라, 땅을 고르게 다져 모두가 오가게 만든 길이에요.' },
+  recycle: { e: '♻️', n: '재활용 센터', cat: '건축', kind: 'bld', cost: 450, time: 120, jobs: 4, use: 3, need: { shop: 1 },
+             desc: '필수 · 쓰레기 처리 · 분리배출 보상 두 배 · 일자리 4 · 에너지 3', catWhy: '재활용 센터는 사람들이 건물 안에서 일하는 공간이에요.' },
+  wind:    { e: '', n: '풍력 발전기', cat: null, kind: 'civ', cost: 350, time: 60, prod: 5, need: { house: 1 },
+             desc: '에너지 +5 · 언덕에 세우면 +10' },
+  dam:     { e: '💧', n: '작은 수력 발전 둑', cat: '토목', kind: 'civ', cost: 450, time: 120, prod: 6, on: 'river', need: { school: 1 },
+             desc: '강 위에만 · 흐르는 물로 에너지 +6', catWhy: '둑은 사람이 사는 곳이 아니라 흐르는 강물(자연환경)을 고쳐 모두를 위해 쓰는 구조물이에요.' },
+  library: { e: '🏛️', n: '도서관', cat: '건축', kind: 'bld', cost: 600, time: 180, jobs: 2, use: 3, bonus: .2, need: { school: 1 }, serve: 24,
+             emptySay: '💤 찾아오는 사람이 없는 빈 도서관이에요. 도서관 하나가 <b>주민 24명</b>까지 맡아요 — 남는 도서관은 <b>에너지만 써요.</b>',
+             desc: '마을 수입 +20% · 일자리 2 · 에너지 3 · 주민 24명마다 하나', catWhy: '도서관은 사람들이 그 안에 머물며 책을 읽는 공간이에요.' },
+  apt:     { e: '🏢', n: '아파트', cat: '건축', kind: 'bld', cost: 750, time: 240, res: 12, use: 8, need: { school: 1 },
+             desc: '주민 12명이 살아요 · 에너지 8', catWhy: '아파트는 여러 가족이 그 안에서 사는 곳이에요.' },
+};
+ST.tunnel = { e: '🚇', n: '터널', cat: '토목', kind: 'civ', cost: 600, time: 150, on: 'mount', zone: 1,
+  desc: '2구역 산에만 · 산 너머 땅이 열려요', catWhy: '터널 안에서 사는 사람은 없어요. 산(자연환경)을 뚫어 모두가 지나다니게 만든 길이에요.' };
+ST.seawall = { e: '🪨', n: '방파제', cat: '토목', kind: 'civ', cost: 500, time: 120, on: 'sea', zone: 2,
+  desc: '3구역 바다에만 · 바닷가 땅이 열려요', catWhy: '방파제 안에서 사는 사람은 없어요. 바다의 거친 파도(자연환경)를 막아 마을 모두를 지키려고 쌓은 구조물이에요.' };
+ST.tidal = { e: '🌊', n: '조력 발전소', cat: null, kind: 'civ', cost: 700, time: 150, prod: 8, on: 'sea', zone: 2, need: { seawall: 1 },
+  desc: '3구역 바다에만 · 밀물과 썰물로 에너지 +8' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'apt', 'tunnel', 'seawall', 'tidal'];
+
+/* 구역 — 땅을 사려면 마을이 균형 잡혀 있어야 한다(GRADES) */
+const ZONES = [
+  { e: '🏞️', n: '1구역 · 강 마을' },
+  { e: '⛰️', n: '2구역 · 산 너머', price: 1500, grade: 2, gate: 'tunnel', fog: '🚇 왼쪽 산에 터널을 뚫으면<br>산 너머 땅을 쓸 수 있어요', fogX: 250 },
+  { e: '🏖️', n: '3구역 · 바닷가', price: 2500, grade: 3, gate: 'seawall', fog: '🪨 아래 바다에 방파제를 쌓으면<br>바닷가 땅을 쓸 수 있어요', fogX: 250 },
+];
+/* 마을 등급 — 「유지」가 조건이다. 하나만 많이 지으면 못 오른다 */
+const balChecks = t => [
+  ['필수 시설 다 갖춤', !t.lack.length],
+  ['에너지 자립 (만듦 ≥ 씀)', t.prod >= t.use],
+  ['빈 학교·도서관 없음', !t.empty.length],
+  ['부서지거나 무너진 곳 없음', !S.map.some(b => b && b.hurt && !b.hurt.soft)],
+  ['떠난 주민 없음', !t.left],
+];
+const FIXHINT = {
+  '필수 시설 다 갖춤': '📋 기준 칸에서 모자란 시설을 짓기',
+  '에너지 자립 (만듦 ≥ 씀)': '발전기를 짓거나 정원·단열로 아끼기',
+  '빈 학교·도서관 없음': '주택·아파트로 주민 늘리기',
+  '부서지거나 무너진 곳 없음': '🌱 할 일 칸에서 수리하기',
+  '떠난 주민 없음': '필수 시설을 갖추면 돌아와요',
+};
+const GRADES = [
+  { e: '🏡', n: '마을' },
+  { e: '🌱', n: '새싹 마을', checks: () => [['제로에너지 마을 인증', S.cert]] },
+  { e: '🌿', n: '균형 마을', opens: 1, checks: t => [['🌱 새싹 마을', S.grade >= 1], ...balChecks(t)] },
+  { e: '🌳', n: '숲 마을', opens: 2, checks: t => [['⛰️ 2구역 땅', S.zones[1]], ['주민 60명', t.res >= 60], ...balChecks(t)] },
+  { e: '🏆', n: '으뜸 마을', checks: t => [['🏖️ 3구역 땅', S.zones[2]], ['주민 90명', t.res >= 90], ...balChecks(t)] },
+];
+
+/* 마을에 꼭 있어야 하는 것 — 주민이 늘면 필요한 수도 는다.
+   free = 이만큼은 없어도 버틴다(이웃 마을·우물) / per = 시설 하나가 맡는 주민
+   모자라면 경고 → 주민이 떠난다 → 절반 넘게 떠나면 건물이 무너진다 (needsTick) */
+const NEEDS = [
+  { k: 'shop',    e: '🛒', n: '장 볼 곳',     free: 8,  per: 24, why: '먹을 것과 생활용품을 살 데가 없어요' },
+  { k: 'water',   e: '💧', n: '깨끗한 물',    free: 8,  per: 32, why: '마시고 씻을 물이 모자라요' },
+  { k: 'clinic',  e: '🩺', n: '병원',         free: 16, per: 32, why: '아파도 진료받을 곳이 없어요' },
+  { k: 'fire',    e: '🧯', n: '불 끌 사람',   free: 16, per: 40, why: '불이 나도 끌 사람이 없어요' },
+  { k: 'recycle', e: '🗑️', n: '쓰레기 처리', free: 20, per: 40, why: '쓰레기가 쌓여 냄새가 나요' },
+];
+const NEEDM = Object.fromEntries(NEEDS.map(n => [n.k, n]));
+const GRACE = 120, LEAVE_EVERY = 30, LEAVE_N = 2, RUIN_EVERY = 60, BACK_EVERY = 10;   // 초 — 켜 두고 노는 동안만 센다
+
+const OPT = {
+  build: [
+    { k: 'concrete', e: '🧱', n: '새 콘크리트', eco: false, rate: 0, say: '튼튼하지만 시멘트를 만들 때 이산화 탄소가 많이 나와요' },
+    { k: 'rebrick', e: '♻️', n: '재활용 벽돌·골재', eco: true, rate: .15, say: '헌 건물에서 나온 재료를 다시 써요' },
+    { k: 'wood', e: '🪵', n: '친환경 목재', eco: true, rate: .25, use: -1, say: '열을 잘 막아 에너지 -1 · 다 쓰면 다시 쓸 수 있어요', bldOnly: true },
+  ],
+  use: [
+    { k: 'solar', e: '☀️', n: '태양광 지붕', eco: true, add: 60, prod: 3, say: '햇빛을 전기로 바꿔요 · 에너지 +3' },
+    { k: 'garden', e: '🌿', n: '옥상 정원', eco: true, add: 40, use: -1, say: '여름 열을 막고 공기를 깨끗하게 · 에너지 -1' },
+    { k: 'insul', e: '🪟', n: '단열창·단열재', eco: true, add: 50, use: -2, say: '여름엔 더위를, 겨울엔 나가는 열을 막아요 · 에너지 -2' },
+  ],
+  end: [
+    { k: 'smash', e: '💥', n: '통째로 부수기', eco: false, rate: 0, say: '허물 때 쓰레기가 한꺼번에 나와요' },
+    { k: 'prefab', e: '🔩', n: '조립식으로 짓기', eco: true, rate: .1, say: '허물 때 풀어서 재료를 다시 써요' },
+  ],
+};
+const OPTM = {}; for (const c in OPT) for (const o of OPT[c]) OPTM[o.k] = o;
+
+const GOALS = [
+  { t: '첫 건축 허가 받기', hint: '짓기에서 🏠 주택을 골라 설계해 봐요', done: () => S.permits >= 1, pay: 60 },
+  { t: '주택을 완공해 주민 맞이하기', hint: '공사가 끝나면 주민이 이사 와요', done: t => t.res >= 4, pay: 60 },
+  { t: '마을 가게로 일자리 만들기', hint: '주민이 일해야 돈이 들어와요', done: t => t.jobs >= 1, pay: 80 },
+  { t: '친환경 행동 3번 하기', hint: '🌱 할 일에 쌓인 일을 해결해요', done: () => S.acts >= 3, pay: 80 },
+  { t: '다리를 놓아 강 건너 땅 열기', hint: '🌉 다리는 강 위에만 지을 수 있어요', done: () => bridgeDone(), pay: 120 },
+  { t: '학교 짓기', hint: '주택이 2채 있어야 지을 수 있어요', done: () => countDone('school') >= 1, pay: 150 },
+  { t: '에너지 자립: 만드는 에너지 ≥ 쓰는 에너지', hint: '태양광·풍력·단열로 맞춰 봐요 (건물 4개 이상)', done: t => t.built >= 4 && t.prod >= t.use, pay: 150 },
+  { t: '주민 24명', hint: '🏢 아파트는 12명이 살아요', done: t => t.res >= 24, pay: 200 },
+  { t: '친환경 행동 15번', hint: '할 일은 조금씩 계속 생겨요', done: () => S.acts >= 15, pay: 200 },
+  { t: '🏆 제로에너지 마을 인증', hint: '주민 48명 · 에너지 자립 · 구조물 15개 · 필수 시설 다 갖추기', done: t => t.res >= 48 && t.prod >= t.use && t.built >= 15 && !t.lack.length, pay: 0 },
+];
+
+/* 친환경 행동 */
+const BINS = [
+  { k: 'paper', e: '📄', n: '종이' }, { k: 'pack', e: '🧃', n: '종이팩' }, { k: 'plastic', e: '🧴', n: '플라스틱' }, { k: 'can', e: '🥫', n: '캔·고철' },
+  { k: 'glass', e: '🍾', n: '유리병' }, { k: 'vinyl', e: '🛍️', n: '비닐' }, { k: 'food', e: '🍎', n: '음식물' }, { k: 'trash', e: '🗑️', n: '일반 쓰레기' },
+];
+const BINM = Object.fromEntries(BINS.map(b => [b.k, b]));
+const ITEMS = [
+  { e: '📰', n: '다 읽은 신문지', bin: 'paper', tip: '물에 젖지 않게 모아서 묶어 내요.', hint: '무엇으로 만들었는지 떠올려 봐요.',
+    why: { pack: '종이팩은 우유팩처럼 안쪽에 막이 입혀진 것만 모아요.' } },
+  { e: '🥛', n: '다 마신 우유팩', bin: 'pack', tip: '헹궈서 펼치고 말려서 내요.', hint: '종이처럼 보이지만 안쪽이 반들반들해요.',
+    why: { paper: '우유팩은 안쪽에 물이 새지 않게 막이 입혀져 있어서 신문지 같은 종이와 따로 모아요.' } },
+  { e: '🥫', n: '음료수 캔', bin: 'can', tip: '안을 비우고 헹궈서 내요.', hint: '두드리면 땡땡 소리가 나는 재료예요.' },
+  { e: '🫙', n: '다 먹은 잼 유리병', bin: 'glass', tip: '뚜껑은 떼고 안을 헹궈서 내요.', hint: '투명하고 떨어뜨리면 깨지는 재료예요.' },
+  { e: '🧴', n: '다 쓴 샴푸 통', bin: 'plastic', tip: '안을 헹구고 펌프는 떼어 내요.', hint: '가볍고 말랑하게 눌리는 통이에요.' },
+  { e: '🍿', n: '과자 봉지', bin: 'vinyl', tip: '안의 부스러기를 털고 내요.', hint: '바스락거리는 얇은 포장재예요.',
+    why: { trash: '과자 봉지도 비닐로 모아 다시 쓸 수 있어요.', paper: '종이가 아니라 반짝이는 얇은 막이에요.' } },
+  { e: '🍊', n: '귤껍질', bin: 'food', tip: '물기를 빼고 내요.', hint: '먹고 남은 음식에서 나온 거예요.' },
+  { e: '🍗', n: '치킨 뼈', bin: 'trash', tip: '딱딱한 뼈는 일반 쓰레기예요.', hint: '음식에서 나왔지만 동물 먹이가 될 수 있을까요?',
+    why: { food: '음식물 쓰레기는 동물 먹이나 거름으로 쓰는데, 딱딱한 뼈는 쓸 수 없어요.' } },
+  { e: '🥚', n: '달걀 껍데기', bin: 'trash', tip: '딱딱한 껍데기는 일반 쓰레기예요.', hint: '음식에서 나왔지만 아주 딱딱해요.',
+    why: { food: '달걀 껍데기는 딱딱해서 먹이나 거름으로 쓰기 어려워 일반 쓰레기로 내요.' } },
+  { e: '🧻', n: '코 푼 휴지', bin: 'trash', tip: '쓴 휴지는 일반 쓰레기예요.', hint: '다시 종이로 만들 수 있을 만큼 깨끗할까요?',
+    why: { paper: '휴지는 물에 쉽게 풀리게 만든 데다 더러워져서 종이로 다시 만들 수 없어요.' } },
+  { e: '📦', n: '택배 상자', bin: 'paper', tip: '테이프와 운송장을 떼고 접어서 내요.', hint: '두꺼운 종이로 만든 상자예요.',
+    why: { pack: '종이팩은 우유팩처럼 안쪽에 막이 입혀진 것만 모아요.' } },
+];
+const DEVICES = [
+  { e: '📺', n: '꺼 둔 TV', keep: false, why: '화면을 꺼도 플러그가 꽂혀 있으면 전기가 조금씩 새요(대기 전력).' },
+  { e: '🔌', n: '충전이 끝난 충전기', keep: false, why: '충전이 끝나도 꽂혀 있으면 전기를 계속 먹어요.' },
+  { e: '🖨️', n: '오늘 안 쓰는 프린터', keep: false, why: '쓰지 않는 동안에도 대기 전력이 나가요.' },
+  { e: '🎮', n: '대기 중인 게임기', keep: false, why: '대기 상태도 전기를 써요. 다 했으면 꺼요.' },
+  { e: '🖥️', n: '다 쓴 컴퓨터', keep: false, why: '다 쓴 컴퓨터는 멀티탭 스위치까지 꺼요.' },
+  { e: '🧊', n: '냉장고', keep: true, why: '냉장고를 끄면 음식이 상해요. 꼭 켜 둬야 하는 것도 있어요.' },
+  { e: '🐠', n: '어항 산소 공급기', keep: true, why: '끄면 물고기가 숨을 못 쉬어요. 필요한 건 켜 둬요.' },
+];
+/* ---------------------------------------------------------------------
+   할 일 — 친환경 행동 · 점검과 정비
+   view: sort/light/plug/temp 는 전용 화면, quiz 는 고르기, tap 은 문질러 닦기
+   okAt 이 있으면 그것으로 자리를 고른다(없으면 on 의 구조물 종류로)
+   --------------------------------------------------------------------- */
+const EV = {
+  /* --- 생활 속 친환경 행동 --- */
+  sort:  { e: '🗑️', n: '쓰레기가 모였어요', sub: '분리배출해 주세요', view: 'sort', on: ['house', 'apt', 'school', 'shop'] },
+  light: { e: '💡', n: '빈 방에 불이 켜져 있어요', sub: '필요 없는 불을 꺼요', view: 'light', on: ['school', 'library', 'shop', 'apt', 'recycle'] },
+  plug:  { e: '🔌', n: '멀티탭이 켜져 있어요', sub: '대기 전력을 막아요', view: 'plug', on: ['house', 'apt', 'school', 'library'] },
+  temp:  { e: '🌡️', n: '냉난방 온도를 맞춰요', sub: '알맞은 실내 온도로', view: 'temp', on: ['school', 'library', 'shop', 'apt', 'house'] },
+
+  water: { e: '💧', n: '물이 그냥 흘러가요', sub: '물 쓰는 습관을 살펴봐요', view: 'quiz', on: ['house', 'apt', 'school'], qs: [
+    { q: '이를 닦을 때 물은 어떻게 할까요?', opts: [
+      { e: '🥤', n: '컵에 받아서 쓴다', ok: true, why: '컵 한 컵이면 넉넉해요. 그냥 틀어 두면 3분에 20L 가까이 흘러가요.' },
+      { e: '🚿', n: '틀어 놓은 채로 닦는다', ok: false, why: '3분만 틀어 놔도 큰 물통 열 개가 그냥 하수구로 흘러가요.' },
+      { e: '🫗', n: '세게 틀었다 잠갔다 한다', ok: false, why: '잠그는 건 좋지만 세게 트는 동안 많이 나가요. 컵을 쓰면 확실해요.' } ] },
+    { q: '설거지할 때는요?', opts: [
+      { e: '🪣', n: '통에 물을 받아서 헹군다', ok: true, why: '받아서 헹구면 흐르는 물의 3분의 1만 써요.' },
+      { e: '🚰', n: '수도를 계속 틀어 놓는다', ok: false, why: '틀어 놓은 채로 설거지하면 물이 세 배 넘게 들어요.' } ] },
+    { q: '변기 물통에 넣어 두면 좋은 것은?', opts: [
+      { e: '🧊', n: '물을 채운 페트병', ok: true, why: '그만큼 물이 덜 차서 내릴 때마다 아껴져요.' },
+      { e: '🧼', n: '비누', ok: false, why: '물에 녹아 나가면 강물이 더러워져요.' },
+      { e: '🪨', n: '흙이 묻은 돌', ok: false, why: '흙이 풀려서 관이 막힐 수 있어요.' } ] } ] },
+
+  market: { e: '🛍️', n: '장 보러 가요', sub: '무엇을 고를까요', view: 'quiz', on: ['shop'], qs: [
+    { q: '가게에 갈 때 무엇을 챙길까요?', opts: [
+      { e: '👜', n: '집에 있던 장바구니', ok: true, why: '한 번 만든 것을 여러 번 쓰는 게 가장 좋아요.' },
+      { e: '🛍️', n: '새 비닐봉지를 산다', ok: false, why: '몇 분 쓰고 버리는 봉지 하나가 썩는 데는 수백 년이 걸려요.' },
+      { e: '📦', n: '새 종이가방을 산다', ok: false, why: '종이도 나무를 베어 만들어요. 새로 사는 건 마찬가지예요.' } ] },
+    { q: '같은 사과인데 포장이 달라요. 무엇을 고를까요?', opts: [
+      { e: '🍎', n: '그냥 쌓아 놓고 파는 사과', ok: true, why: '포장이 적을수록 버릴 것도 적어요. 이걸 저포장이라고 해요.' },
+      { e: '🎁', n: '한 알씩 스티로폼에 싼 선물 상자', ok: false, why: '먹는 건 똑같은데 버릴 것만 잔뜩 나와요.' } ] },
+    { q: '오늘 저녁에 마실 우유를 사요. 어느 것을 집을까요?', opts: [
+      { e: '📅', n: '앞쪽에 있는, 기한이 가까운 것', ok: true, why: '바로 먹을 거면 기한이 가까운 것부터 사야 안 팔리고 버려지는 우유가 줄어요.' },
+      { e: '🆕', n: '맨 뒤에 있는 가장 새것', ok: false, why: '다들 새것만 집어 가면 앞의 것은 그대로 버려져요.' } ] } ] },
+
+  meal: { e: '🍚', n: '급식을 남기지 않아요', sub: '음식물 쓰레기를 줄여요', view: 'quiz', on: ['school'], qs: [
+    { q: '오늘은 별로 배가 안 고파요. 배식받을 때는?', opts: [
+      { e: '🙋', n: '먹을 만큼만 덜어 달라고 말한다', ok: true, why: '남기기 전에 덜 받는 게 가장 쉬운 방법이에요.' },
+      { e: '🍛', n: '일단 다 받고 남긴다', ok: false, why: '남긴 음식은 버리는 데에도 돈과 에너지가 들어요.' },
+      { e: '🚫', n: '아예 안 받는다', ok: false, why: '안 먹으면 오후에 힘이 없어요. 적게 받는 게 맞아요.' } ] },
+    { q: '우리나라에서 하루에 나오는 음식물 쓰레기는 얼마나 될까요?', opts: [
+      { e: '🚚', n: '1만 톤이 넘는다', ok: true, why: '8톤 트럭 1,500대 분량이에요. 처리하는 데만 해마다 1조 원 넘게 들어요.' },
+      { e: '🥡', n: '100톤쯤', ok: false, why: '그보다 훨씬 많아요. 하루에 1만 톤이 넘어요.' } ] } ] },
+
+  paper: { e: '📄', n: '종이를 아껴요', sub: '한 장이라도 덜 쓰는 법', view: 'quiz', on: ['school', 'library', 'shop'], qs: [
+    { q: '한쪽만 쓴 종이가 잔뜩 나왔어요.', opts: [
+      { e: '📝', n: '뒷면을 연습장으로 쓴다', ok: true, why: '다시 쓰는 게 재활용보다 앞서요. 녹여서 새로 만드는 데에도 물과 전기가 들거든요.' },
+      { e: '♻️', n: '바로 재활용함에 넣는다', ok: false, why: '나쁘진 않지만, 뒷면을 쓰고 넣으면 두 배로 쓴 셈이에요.' },
+      { e: '🗑️', n: '쓰레기통에 버린다', ok: false, why: '종이는 다시 종이가 될 수 있어요.' } ] },
+    { q: '종이 1톤을 재활용하면 나무를 몇 그루나 지킬까요?', opts: [
+      { e: '🌳', n: '스무 그루쯤', ok: true, why: '30년 자란 나무 스무 그루예요. 우리 반이 한 학기에 쓰는 종이를 떠올려 봐요.' },
+      { e: '🌱', n: '한 그루', ok: false, why: '훨씬 많아요. 스무 그루쯤 돼요.' } ] } ] },
+
+  move: { e: '🚶', n: '어떻게 갈까요', sub: '가까운 거리 이동 방법', view: 'quiz', on: ['house', 'apt'], qs: [
+    { q: '학교까지 걸어서 10분이에요. 어떻게 갈까요?', opts: [
+      { e: '🚶', n: '걸어간다', ok: true, why: '가까운 거리는 걷는 게 가장 좋아요. 이산화 탄소가 0이에요.' },
+      { e: '🚗', n: '자동차로 데려다 달라고 한다', ok: false, why: '짧은 거리일수록 자동차는 연료를 더 많이 써요. 엔진이 데워지기도 전에 도착하거든요.' } ] },
+    { q: '3층 교실에 올라가요.', opts: [
+      { e: '🪜', n: '계단으로 올라간다', ok: true, why: '엘리베이터 한 번이 전구 하나를 몇 시간 켜는 전기와 맞먹어요.' },
+      { e: '🛗', n: '엘리베이터를 탄다', ok: false, why: '다리가 불편한 사람에게 양보하고, 낮은 층은 계단으로 가요.' } ] } ] },
+
+  /* --- 점검과 정비 — 다 지으면 끝이 아니다 --- */
+  bridgeChk: { e: '🌉', n: '다리 정기 점검 날이에요', sub: '어디를 살펴볼까요', view: 'quiz', on: ['bridge'], qs: [
+    { q: '다리를 점검할 때 가장 먼저 볼 곳은?', opts: [
+      { e: '🔩', n: '바닥판과 기둥이 만나는 이음매', ok: true, why: '힘이 몰리는 곳부터 갈라져요. 다리가 무너질 때는 거의 이음매에서 시작돼요.' },
+      { e: '🎨', n: '난간에 칠한 페인트 색', ok: false, why: '보기엔 중요하지만 다리가 버티는 것과는 상관이 적어요.' },
+      { e: '🪧', n: '다리 이름 표지판', ok: false, why: '표지판이 낡아도 다리는 안 무너져요.' } ] },
+    { q: '점검하다가 기둥에서 가느다란 금을 찾았어요.', opts: [
+      { e: '📏', n: '금의 길이를 재어 적어 두고 다음에 또 잰다', ok: true, why: '금이 자라는지 보는 게 중요해요. 이런 기록을 몇 년씩 모아 무너지기 전에 고쳐요.' },
+      { e: '🎨', n: '시멘트로 덮어 안 보이게 한다', ok: false, why: '덮으면 금이 자라는 걸 못 봐요. 가장 위험한 방법이에요.' },
+      { e: '🤷', n: '작으니까 그냥 둔다', ok: false, why: '작은 금이 자라서 무너진 다리가 실제로 있었어요.' } ] },
+    { q: '다리는 얼마마다 점검할까요?', opts: [
+      { e: '📆', n: '적어도 1년에 한 번, 큰 다리는 더 자주', ok: true, why: '법으로 정해져 있어요. 건설 기술은 다 지은 뒤가 오히려 더 길어요.' },
+      { e: '🏗️', n: '다 지었으면 안 해도 된다', ok: false, why: '다 지으면 끝이 아니에요. 오래 쓰려면 계속 돌봐야 해요.' } ] } ] },
+
+  roadChk: { e: '🚧', n: '자전거 도로가 갈라졌어요', sub: '어떻게 고칠까요', view: 'quiz', on: ['bike'], qs: [
+    { q: '길에 금이 갔어요. 왜 갈라질까요?', opts: [
+      { e: '🧊', n: '틈에 스민 물이 겨울에 얼면서 벌어졌다', ok: true, why: '물이 얼면 부피가 늘어요. 그 힘이 단단한 아스팔트를 쪼개요.' },
+      { e: '☀️', n: '햇빛을 많이 받아서', ok: false, why: '햇빛도 영향을 주지만, 갈라지는 가장 큰 까닭은 얼었다 녹는 물이에요.' } ] },
+    { q: '포장을 다시 할 때 어떤 재료를 쓸까요?', opts: [
+      { e: '♻️', n: '뜯어낸 아스팔트를 녹여 다시 쓴 재생 아스팔트', ok: true, why: '성능이 거의 같은데 새 자갈을 캐지 않아도 돼요. 실제 도로에서 널리 써요.' },
+      { e: '🆕', n: '전부 새 아스팔트', ok: false, why: '멀쩡한 재료를 버리고 산을 깎아 자갈을 새로 캐야 해요.' } ] } ] },
+
+  damChk: { e: '🪵', n: '둑에 나뭇가지가 걸렸어요', sub: '물길을 열어 줘요', view: 'quiz', on: ['dam'], qs: [
+    { q: '물이 지나는 곳에 나뭇가지와 쓰레기가 쌓였어요.', opts: [
+      { e: '🧹', n: '걷어 내서 물이 잘 흐르게 한다', ok: true, why: '막히면 물이 넘치고 발전기 날개도 상해요.' },
+      { e: '💦', n: '물을 더 세게 흘려보내 밀어낸다', ok: false, why: '아래쪽에서 한꺼번에 쏟아져 더 위험해요.' } ] },
+    { q: '수력 발전은 무엇의 힘으로 전기를 만들까요?', opts: [
+      { e: '🌊', n: '높은 곳에서 떨어지는 물이 날개를 돌리는 힘', ok: true, why: '물을 태우는 게 아니라 흐르는 힘만 빌려 써요. 그래서 재생 에너지예요.' },
+      { e: '🔥', n: '물을 끓여서 나오는 김', ok: false, why: '그건 화력이나 원자력이에요. 수력은 물이 떨어지는 힘 그 자체를 써요.' } ] } ] },
+
+  bladeChk: { e: '🔧', n: '풍력 날개를 점검해요', sub: '바람을 잘 받고 있나요', view: 'quiz', on: ['wind'], qs: [
+    { q: '날개 끝에 금이 가 있어요. 왜 바로 고쳐야 할까요?', opts: [
+      { e: '⚠️', n: '금이 자라면 날개가 부러져 멀리 날아갈 수 있어서', ok: true, why: '날개 끝은 시속 300km 로 돌아요. 부러지면 아주 위험해요.' },
+      { e: '🔇', n: '소리가 시끄러워져서', ok: false, why: '소리도 문제지만, 진짜 까닭은 안전이에요.' } ] },
+    { q: '바람이 너무 세게 불면 풍력 발전기는 어떻게 할까요?', opts: [
+      { e: '🛑', n: '일부러 멈춘다', ok: true, why: '태풍처럼 너무 세면 부서지니까 날개 각도를 틀어 멈춰요. 멈추는 것도 기술이에요.' },
+      { e: '⚡', n: '더 빨리 돌려 전기를 많이 만든다', ok: false, why: '너무 빨리 돌면 날개가 부서져요.' } ] } ] },
+
+  sorterChk: { e: '⚙️', n: '선별기가 멈췄어요', sub: '무엇이 들어갔을까요', view: 'quiz', on: ['recycle'], qs: [
+    { q: '선별기에 무엇이 끼었을까요?', opts: [
+      { e: '🛍️', n: '안 뜯은 비닐봉지에 뭉쳐 담긴 쓰레기', ok: true, why: '봉지째 넣으면 기계가 안을 못 봐요. 봉지를 풀어서 내야 해요.' },
+      { e: '🥫', n: '헹군 캔', ok: false, why: '헹군 캔은 기계가 자석으로 잘 골라내요.' } ] },
+    { q: '이런 일이 다시 안 생기게 하려면?', opts: [
+      { e: '📢', n: '마을 사람들에게 봉지를 풀어서 내 달라고 알린다', ok: true, why: '고치는 것보다 안 생기게 하는 게 나아요.' },
+      { e: '💪', n: '더 힘센 기계로 바꾼다', ok: false, why: '돈도 에너지도 더 들고, 여전히 안에 뭐가 있는지는 몰라요.' } ] } ] },
+
+  /* --- 살림과 되살려 쓰기 --- */
+  battery: { e: '🔋', n: '다 쓴 건전지가 모였어요', sub: '어디에 낼까요', view: 'quiz', on: ['school', 'shop', 'apt', 'library'], qs: [
+    { q: '다 쓴 건전지를 어떻게 버릴까요?', opts: [
+      { e: '🔋', n: '전용 수거함에 따로 낸다', ok: true, why: '건전지 안에는 몸에 해로운 금속이 들어 있어요. 따로 모아야 그 금속을 다시 꺼내 쓸 수 있어요.' },
+      { e: '🗑️', n: '작으니까 일반 쓰레기로', ok: false, why: '땅에 묻히면 해로운 금속이 흙과 물로 새어 나와요.' },
+      { e: '♻️', n: '캔이랑 같이 금속함에', ok: false, why: '섞이면 선별장에서 터지거나 불이 나요. 건전지는 꼭 따로예요.' } ] },
+    { q: '수명이 다한 형광등은요?', opts: [
+      { e: '💡', n: '깨뜨리지 말고 형광등 수거함에', ok: true, why: '안에 수은이 들어 있어요. 깨지면 그대로 공기 중으로 날아가요.' },
+      { e: '🔨', n: '부피를 줄이려고 깨서 버린다', ok: false, why: '깨는 순간이 가장 위험해요. 통째로 내야 해요.' } ] } ] },
+
+  fixIt: { e: '🪛', n: '물건이 고장 났어요', sub: '버릴까요, 고칠까요', view: 'quiz', on: ['shop', 'house', 'school'], qs: [
+    { q: '선풍기가 잘 안 돌아가요. 먼저 무엇을 해 볼까요?', opts: [
+      { e: '🪛', n: '수리 센터에 가져가 고칠 수 있는지 물어본다', ok: true, why: '고쳐 쓰는 것이 새로 사는 것보다 훨씬 적은 자원을 써요. 「수리할 권리」라는 말이 생긴 까닭이에요.' },
+      { e: '🛒', n: '새것을 산다', ok: false, why: '새 선풍기 하나를 만드는 데 드는 자원이, 고치는 데 드는 것보다 수십 배 많아요.' },
+      { e: '🗑️', n: '고장 났으니 바로 버린다', ok: false, why: '버리기 전에 고칠 수 있는지 보는 것이 순서예요.' } ] },
+    { q: '고칠 수 없는 가전제품은 어떻게 할까요?', opts: [
+      { e: '📞', n: '폐가전 무상 수거를 신청한다', ok: true, why: '집 앞까지 와서 공짜로 가져가요. 안에 든 금속을 거의 다 되살려 써요.' },
+      { e: '🌃', n: '밤에 길가에 내놓는다', ok: false, why: '가져갈 사람이 없어 그대로 쓰레기가 돼요.' } ] } ] },
+
+  clothes: { e: '👕', n: '옷장을 정리해요', sub: '작아진 옷을 어떻게 할까요', view: 'quiz', on: ['house', 'apt', 'shop'], qs: [
+    { q: '작아졌지만 멀쩡한 옷이 잔뜩 나왔어요.', opts: [
+      { e: '🤝', n: '필요한 사람에게 물려주거나 헌 옷 수거함에 넣는다', ok: true, why: '옷 한 벌을 1년 더 입으면 그 옷이 만든 탄소의 4분의 1이 줄어요.' },
+      { e: '🗑️', n: '유행이 지났으니 버린다', ok: false, why: '버린 옷은 거의 태워요. 옷은 썩는 데도 아주 오래 걸려요.' },
+      { e: '📦', n: '옷장 깊이 그냥 쌓아 둔다', ok: false, why: '쌓아 두면 결국 못 쓰게 돼요. 입을 수 있을 때 넘겨야 해요.' } ] },
+    { q: '티셔츠 한 장을 만드는 데 드는 물은 얼마나 될까요?', opts: [
+      { e: '🛁', n: '2,700L — 한 사람이 3년 마실 물', ok: true, why: '목화를 키우고 물들이는 데 이만큼 들어요. 옷을 오래 입는 것이 물을 아끼는 일이에요.' },
+      { e: '🥛', n: '2L 쯤', ok: false, why: '훨씬 많아요. 2,700L 예요.' } ] } ] },
+
+  book: { e: '📚', n: '읽고 싶은 책이 생겼어요', sub: '어떻게 볼까요', view: 'quiz', on: ['library', 'school'], qs: [
+    { q: '한 번 읽을 책이에요. 어떻게 할까요?', opts: [
+      { e: '📖', n: '도서관에서 빌려 읽는다', ok: true, why: '책 한 권을 여러 사람이 돌려 읽는 것이 도서관이에요. 나눠 쓰기의 가장 오래된 방법이죠.' },
+      { e: '🛒', n: '새 책을 산다', ok: false, why: '사도 괜찮지만, 한 번 읽을 거라면 빌리는 쪽이 나무를 아껴요.' } ] },
+    { q: '다 읽어서 안 볼 책은요?', opts: [
+      { e: '🎁', n: '도서관이나 동생에게 준다', ok: true, why: '책은 물려줄수록 값이 커져요.' },
+      { e: '♻️', n: '바로 종이 재활용', ok: false, why: '읽을 수 있는 책을 녹이는 건 아까워요. 재활용은 마지막 차례예요.' } ] } ] },
+
+  tree: { e: '🌳', n: '빈 땅에 무엇을 심을까요', sub: '그늘과 공기를 만들어요', view: 'quiz', on: ['school', 'house', 'apt'], qs: [
+    { q: '건물 남쪽에 나무를 심으면 좋은 까닭은?', opts: [
+      { e: '🌳', n: '여름엔 그늘을 만들고 겨울엔 잎이 져서 햇빛이 든다', ok: true, why: '잎이 지는 나무를 남쪽에 심는 건 오래된 지혜예요. 여름 냉방과 겨울 난방을 한꺼번에 줄여요.' },
+      { e: '🌲', n: '사철 푸른 나무를 심어 늘 가려 준다', ok: false, why: '겨울에도 해를 가려서 난방이 더 들어요. 겨울 햇빛은 들어와야 해요.' } ] },
+    { q: '나무 한 그루가 여름에 하는 일은?', opts: [
+      { e: '💧', n: '잎에서 물을 내보내며 둘레를 시원하게 한다', ok: true, why: '나무 한 그루가 에어컨 한 대 몫을 해요. 그늘과 증발이 함께 식혀 줘요.' },
+      { e: '🌬️', n: '바람을 막아 더 덥게 한다', ok: false, why: '나무 아래는 그늘 밖보다 훨씬 시원해요.' } ] } ] },
+
+  cool: { e: '🧊', n: '냉장고를 살펴봐요', sub: '전기를 가장 많이 쓰는 가전', view: 'quiz', on: ['house', 'apt', 'shop'], qs: [
+    { q: '냉장고를 어떻게 쓰면 전기를 아낄까요?', opts: [
+      { e: '📦', n: '60~70%만 채우고, 문을 오래 열지 않는다', ok: true, why: '너무 꽉 차면 찬 공기가 못 돌아요. 냉장실은 여유 있게, 냉동실은 꽉 채우는 게 좋아요.' },
+      { e: '🧺', n: '빈틈없이 꽉 채운다', ok: false, why: '냉장실이 꽉 차면 찬 공기가 안 돌아 전기를 더 써요.' },
+      { e: '🚪', n: '무엇이 있나 자주 열어 본다', ok: false, why: '한 번 열 때마다 찬 공기가 빠져나가요. 열기 전에 생각하고 여는 습관을 들여요.' } ] },
+    { q: '냉장고 뒤쪽은 어떻게 둘까요?', opts: [
+      { e: '📏', n: '벽에서 10cm 띄운다', ok: true, why: '뒤에서 열을 내보내야 해요. 붙여 두면 전기를 훨씬 많이 써요.' },
+      { e: '🧱', n: '자리를 아끼려고 벽에 딱 붙인다', ok: false, why: '열이 갇혀서 냉장고가 계속 더 돌아요.' } ] } ] },
+
+  /* --- 손으로 하는 일 — 실제로 몸을 쓴다 --- */
+  panelChk: { e: '☀️', n: '태양광 판이 먼지투성이예요', sub: '문질러서 닦아요', work: 'panel', seasons: ['spring', 'summer', 'autumn'],
+    okAt: b => !!(b.d && (b.d.use || []).includes('solar')) },
+  gutter: { e: '🍂', n: '하수구가 낙엽으로 막혔어요', sub: '긁어내서 물길을 열어요', work: 'leaf', seasons: ['summer', 'autumn'],
+    on: ['dam', 'school', 'apt', 'bike', 'bridge', 'library'] },
+  bolt: { e: '🔩', n: '풍력 날개 볼트가 헐거워졌어요', sub: '꾹 눌러 조여요', work: 'bolt', on: ['wind'] },
+  weed: { e: '🌿', n: '옥상 정원에 잡초가 자랐어요', sub: '뽑아 줘요', work: 'weed', seasons: ['spring', 'summer'],
+    okAt: b => !!(b.d && (b.d.use || []).includes('garden')) },
+  leak: { e: '🚰', n: '어디선가 물이 새요', sub: '새는 자리를 찾아 막아요', work: 'seal', seasons: ['autumn', 'winter'],
+    on: ['house', 'apt', 'school', 'dam', 'shop'] },
+  snowClr: { e: '🧹', n: '눈이 두껍게 쌓였어요', sub: '길을 치워요', work: 'snow', seasons: ['winter'],
+    on: ['house', 'apt', 'school', 'shop', 'library', 'bridge', 'bike'] },
+};
+const EV_EVERY = 30000, EV_MAX = 5;
+const SEASONS = [
+  { id: 'spring', e: '🌸', n: '봄', msg: '🌸 봄이 왔어요! 정원 가꾸기와 새싹 할 일이 나와요.' },
+  { id: 'summer', e: '☀️', n: '여름', msg: '☀️ 여름이 왔어요! 태양광 관리와 물 절약 할 일이 나와요.' },
+  { id: 'autumn', e: '🍂', n: '가을', msg: '🍂 가을이 왔어요! 낙엽 치우기와 재활용 할 일이 나와요.' },
+  { id: 'winter', e: '❄️', n: '겨울', msg: '❄️ 겨울이 왔어요! 눈 치우기와 동파·누수 점검 할 일이 나와요.' }
+];
+const SEASON_MS = 90000;
+function curSeason(now = Date.now()) {
+  if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
+  if (!S.seasonAt) S.seasonAt = now;
+  return SEASONS[S.seasonIdx % SEASONS.length];
+}
+
+/* ---------------------------------------------------------------------
+   재난 — 갑자기 오지만, 아이가 고르기 전에는 아무 일도 안 일어난다
+   (태블릿을 덮어 두면 재난은 시작되지 않는다)
+   kind  break=구조물이 다침 · check=점검만 · power=잠깐 정전 · heat=냉방 급증 · smog=태양광 절반
+         chore=할 일이 한꺼번에 생긴다(눈 치우기 · 분리배출 · 누수 찾기)
+   can   이 구조물이 다칠 수 있나      safe  이 설계면 지켜진다
+   fix   다친 뒤 직접 고치는 방법(FIX 의 열쇠) — 재난마다 손에 쥐는 연장이 다르다
+   --------------------------------------------------------------------- */
+const DIS = {
+  typhoon: { e: '🌀', n: '태풍', warn: '아주 센 바람과 비가 몰려오고 있어요.',
+    ask: '태풍이 닥치기 전에 무엇을 먼저 할까요?', kind: 'break', hits: 2, need: 3, fix: 'break',
+    opts: [
+      { n: '창문을 꼭 닫아 잠그고, 밖에 둔 화분과 간판을 안으로 들인다', ok: true, why: '태풍 때 다치는 일은 날아다니는 물건에 맞아서 생겨요. 창문은 꼭 닫아 잠가요.' },
+      { n: '창문을 조금 열어 바람이 지나가게 한다', ok: false, why: '바람이 안으로 들어오면 지붕을 아래에서 위로 들어 올려요. 지붕이 통째로 날아가는 까닭이에요.' },
+      { n: '밖에 나가서 바람이 얼마나 센지 본다', ok: false, why: '태풍 때는 밖에 나가지 않아요. 간판이나 유리 조각이 날아와요.' } ],
+    can: b => ST[b.k].kind === 'bld' || b.k === 'bridge',
+    safe: b => !!(b.d && (b.d.use || []).includes('insul')),
+    safeSay: '🪟 단열창은 두 겹이라 날아온 물건에도 잘 안 깨졌어요.' },
+
+  flood: { e: '🌊', n: '집중 호우', warn: '한 시간에 70mm 가 넘는 비가 쏟아지고 있어요.',
+    ask: '물이 차오르기 전에 무엇을 할까요?', kind: 'break', hits: 2, need: 4, fix: 'flood',
+    opts: [
+      { n: '하수구 덮개에 쌓인 낙엽을 걷어 물길을 열어 둔다', ok: true, why: '물난리의 절반은 하수구가 막혀서 나요. 물이 빠질 길부터 열어야 해요.' },
+      { n: '강에 가서 물이 얼마나 찼는지 보고 온다', ok: false, why: '불어난 강물은 어른도 순식간에 휩쓸려요. 절대 가까이 가지 않아요.' },
+      { n: '비가 그칠 때까지 기다린다', ok: false, why: '기다리는 동안 하수구가 막히면 길이 잠겨요. 미리 하는 것이 대비예요.' } ],
+    can: (b, i) => b.k === 'bridge' || b.k === 'dam' || nearRiver(i) || isCoast(i),
+    safe: b => !!(b.d && b.d.build === 'concrete'),
+    safeSay: '🧱 물에 잠겼지만 콘크리트라 크게 상하지 않았어요.' },
+
+  quake: { e: '🌏', n: '지진', warn: '규모 4.5 의 지진이 마을을 흔들었어요.',
+    ask: '땅이 흔들리는 순간, 교실에서는 어떻게 할까요?', kind: 'check', need: 4,
+    opts: [
+      { n: '책상 밑으로 들어가 다리를 꼭 잡고 기다린다', ok: true, why: '떨어지는 물건에 맞는 것이 가장 위험해요. 흔들림이 멈춘 뒤에 나가요.' },
+      { n: '흔들리는 동안 바로 밖으로 뛰어나간다', ok: false, why: '흔들리는 중에 나가면 떨어지는 유리와 간판에 다쳐요. 멈춘 다음에 나가요.' },
+      { n: '엘리베이터를 타고 빨리 내려간다', ok: false, why: '지진 때 엘리베이터는 멈춰서 갇혀요. 계단으로 내려가요.' } ],
+    checkSay: '무너진 곳은 없어요. 하지만 흔들린 뒤에는 <b>구조물마다 금이 갔는지 꼭 살펴봐야</b> 해요.' },
+
+  blackout: { e: '⚡', n: '정전', warn: '마을 전체에 전기가 끊겼어요.',
+    ask: '가장 먼저 무엇을 할까요?', kind: 'power', need: 3, mins: 2,
+    opts: [
+      { n: '냉장고 문을 열지 않고, 촛불 대신 손전등을 켠다', ok: true, why: '문을 안 열면 냉장고는 몇 시간 차가워요. 촛불은 넘어지면 불이 나니까 손전등을 써요.' },
+      { n: '어두우니까 촛불을 여기저기 켜 둔다', ok: false, why: '정전 때 불이 나는 건 거의 촛불 때문이에요. 손전등이나 휴대전화 불빛을 써요.' },
+      { n: '전기가 언제 들어오나 보려고 스위치를 다 켜 둔다', ok: false, why: '한꺼번에 전기가 들어오면 몰려서 또 끊겨요. 껐다가 하나씩 켜요.' } ] },
+
+  heat: { e: '🥵', n: '폭염', warn: '며칠째 낮 기온이 36℃ 를 넘어요.',
+    ask: '마을은 무엇을 할까요?', kind: 'heat', need: 4, mins: 3,
+    opts: [
+      { n: '그늘막을 치고 무더위 쉼터를 열어 어르신들이 쉬게 한다', ok: true, why: '폭염으로 가장 위험한 건 혼자 계신 어르신이에요. 시원한 곳을 함께 쓰는 게 먼저예요.' },
+      { n: '에어컨을 18℃ 로 세게 튼다', ok: false, why: '마을이 다 같이 세게 틀면 전기가 몰려 정전이 나요. 26~28℃ 가 알맞아요.' },
+      { n: '창문을 활짝 열어 바람을 들인다', ok: false, why: '낮에는 밖이 더 뜨거워요. 낮엔 닫고 해가 진 뒤에 열어요.' } ],
+    safe: b => !!(b.d && ((b.d.use || []).includes('insul') || (b.d.use || []).includes('garden') || b.d.build === 'wood')),
+    safeSay: '단열·옥상 정원·목재로 지은 곳은 안이 시원해서 냉방을 덜 썼어요.' },
+
+  smog: { e: '😷', n: '고농도 미세먼지', warn: '미세먼지 농도가 「매우 나쁨」이에요.',
+    ask: '오늘 학교에서는 어떻게 할까요?', kind: 'smog', need: 3, mins: 3,
+    opts: [
+      { n: '보건용 마스크를 쓰고 운동장 수업을 교실로 옮긴다', ok: true, why: '먼지가 나쁜 날엔 바깥 활동을 줄여요. 일반 마스크 말고 보건용(KF)을 써요.' },
+      { n: '창문을 활짝 열어 환기한다', ok: false, why: '밖 공기가 더 나빠요. 이런 날은 아주 짧게만 환기해요.' },
+      { n: '운동장에 물을 뿌려 먼지를 가라앉힌다', ok: false, why: '운동장 흙먼지가 아니라 멀리서 날아온 아주 작은 먼지예요. 물로는 못 잡아요.' } ] },
+
+  cold: { e: '🥶', n: '한파', warn: '아침 기온이 영하 15℃ 까지 떨어졌어요.',
+    ask: '수도관이 얼지 않게 하려면 어떻게 할까요?', kind: 'break', hits: 1, need: 5, fix: 'ice',
+    opts: [
+      { n: '수도를 아주 조금 틀어 물이 계속 흐르게 하고 관을 헌 옷으로 감싼다', ok: true, why: '흐르는 물은 잘 안 얼어요. 감싸 두면 찬 공기가 관에 바로 닿지 않아요.' },
+      { n: '수도를 꽉 잠가 둔다', ok: false, why: '멈춘 물이 얼면서 부피가 늘어 관이 터져요. 얼음은 물보다 부피가 커요.' },
+      { n: '펄펄 끓는 물을 부어 녹인다', ok: false, why: '갑자기 뜨거우면 관이 깨져요. 미지근한 물로 천천히 녹여요.' } ],
+    can: b => b.k === 'house' || b.k === 'apt',
+    safe: b => !!(b.d && (b.d.use || []).includes('insul')),
+    safeSay: '🪟 단열이 잘 돼 있어서 관이 얼지 않았어요.' },
+
+  fire: { e: '🔥', n: '화재', warn: '마을 건물 한 곳에서 불이 났어요.',
+    ask: '연기가 가득한 복도에서 어떻게 나갈까요?', kind: 'break', hits: 1, need: 6, fix: 'burn',
+    opts: [
+      { n: '젖은 수건으로 입을 막고 몸을 낮춰 벽을 짚으며 나간다', ok: true, why: '불보다 연기가 더 무서워요. 연기는 위로 뜨니까 낮은 곳에 숨 쉴 공기가 있어요.' },
+      { n: '가방과 물건을 챙겨서 나간다', ok: false, why: '물건은 다시 살 수 있어요. 사람이 먼저 나가야 해요.' },
+      { n: '엘리베이터로 빨리 내려간다', ok: false, why: '불이 나면 엘리베이터가 멈춰서 갇혀요. 반드시 계단으로 내려가요.' } ],
+    can: b => ST[b.k].kind === 'bld',
+    safe: b => !!(b.d && b.d.build === 'rebrick'),
+    safeSay: '🧱 재활용 벽돌로 쌓은 벽이 불길을 막아 줬어요.' },
+
+  snow: { e: '❄️', n: '폭설', warn: '밤새 눈이 30cm 넘게 쌓였어요.',
+    ask: '아침에 눈 쌓인 길, 무엇을 먼저 할까요?', kind: 'chore', chore: 'snowClr', hits: 3, need: 4,
+    opts: [
+      { n: '얼어붙기 전에 집 앞과 골목을 이웃과 함께 치운다', ok: true, why: '내 집 앞 눈은 내가 치우는 것이 원칙이에요. 밟히기 전에 치워야 훨씬 쉽고, 넘어지는 사람도 없어요.' },
+      { n: '해가 나면 녹을 테니 그냥 둔다', ok: false, why: '밟힌 눈은 얼음이 돼요. 겨울에 다치는 사람이 가장 많은 날이 눈 온 다음 날이에요.' },
+      { n: '뜨거운 물을 부어 빨리 녹인다', ok: false, why: '식으면서 곧바로 다시 얼어 빙판이 돼요. 가장 미끄럽게 만드는 방법이에요.' } ],
+    note: '🧹 길마다 <b>눈 치우기</b> 할 일이 생겼어요. 삽질은 힘들지만 마을이 안 다쳐요.' },
+
+  drought: { e: '🏜️', n: '가뭄', warn: '한 달 넘게 비가 오지 않아 저수지가 바닥을 보여요.',
+    ask: '물이 모자란 마을에서 가장 먼저 할 일은?', kind: 'chore', chore: 'leak', hits: 2, need: 5,
+    mins: 3, flag: 'dryOff',
+    opts: [
+      { n: '새는 수도관부터 찾아 막는다', ok: true, why: '우리나라는 보낸 수돗물의 10분의 1쯤이 새는 관에서 사라져요. 아끼기 전에 새는 것부터 막아야 해요.' },
+      { n: '물을 미리 잔뜩 받아 쌓아 둔다', ok: false, why: '먼저 받아 둔 사람만 쓰게 돼요. 새는 것을 막아야 모두에게 돌아가요.' },
+      { n: '땅을 더 깊이 파서 지하수를 끌어 쓴다', ok: false, why: '지하수도 언젠가 마르고, 너무 빼내면 땅이 꺼져요. 급할 때만 쓰는 마지막 방법이에요.' } ],
+    note: '💧 저수지가 낮아져 <b>수력 발전이 줄었어요.</b> 비가 올 때까지 조금만 참아요.' },
+
+  sink: { e: '🕳️', n: '땅꺼짐', warn: '큰길 한복판이 갑자기 푹 꺼졌어요.',
+    ask: '왜 멀쩡하던 땅이 꺼졌을까요?', kind: 'break', hits: 1, need: 6, fix: 'crack',
+    opts: [
+      { n: '땅속 낡은 물관이 새면서 흙이 조금씩 쓸려 나갔다', ok: true, why: '땅꺼짐은 거의 다 이렇게 생겨요. 새는 물이 흙을 씻어 가 빈 굴이 되고, 그 위 땅이 어느 날 내려앉아요.' },
+      { n: '차가 너무 많이 지나다녀서 눌렸다', ok: false, why: '무게도 보태지만, 아래에 빈 굴이 먼저 있어야 꺼져요. 그 굴을 만드는 건 새는 물이에요.' },
+      { n: '땅속에 있던 큰 돌이 저절로 빠져나가서', ok: false, why: '돌은 스스로 빠져나가지 않아요. 흙을 쓸어 가는 것은 물이에요.' } ],
+    can: b => ST[b.k].kind !== 'bld',
+    checkSay: '🔎 땅속은 눈에 안 보여요. <b>보이지 않는 곳을 미리 살피는 것</b>이 건설 기술에서 가장 어려운 일이에요.' },
+
+  trash: { e: '🗑️', n: '쓰레기 대란', warn: '처리장이 꽉 차서 쓰레기를 가져가지 못해요.',
+    ask: '마을이 할 수 있는 일은?', kind: 'chore', chore: 'sort', hits: 3, need: 5,
+    opts: [
+      { n: '나오는 쓰레기를 줄이고, 낼 것은 제대로 갈라서 낸다', ok: true, why: '섞여 있으면 전부 묻거나 태워야 해요. 제대로 가르면 절반 넘게 다시 쓸 수 있어요.' },
+      { n: '처리장을 더 크게 짓는다', ok: false, why: '지어도 또 찹니다. 나오는 양을 줄이지 않으면 끝이 없어요.' },
+      { n: '다른 동네로 보낸다', ok: false, why: '내 쓰레기를 남에게 미루는 거예요. 실제로 이 문제로 동네끼리 자주 다퉈요.' } ],
+    note: '🗑️ 집집마다 <b>분리배출</b> 할 일이 생겼어요. 제대로 가른 만큼 처리장이 숨을 돌려요.' },
+};
+const DIS_FIRST = 150000, DIS_EVERY = 200000;
+
+/* =====================================================================
+   노동 — 손으로 하는 일
+   scrub  문질러 지우기(끌면서 문지른다 · 여러 겹)   hold  꾹 눌러 채우기
+   pump   연타로 퍼내기(가만 있으면 도로 찬다)
+   고르기와 달리 「아는 것」으로는 못 넘어간다 — 실제로 손을 움직여야 끝난다
+   ===================================================================== */
+const WORK = {
+  panel: { view: 'scrub', skin: 'solar', e: '☀️', t: '태양광 판 닦기', cells: 12, dirt: 2, p: .8,
+    sub: '먼지 앉은 칸을 손가락으로 <b>문질러</b> 닦아요. 두껍게 앉은 곳은 여러 번 문질러야 벗겨져요.',
+    unit: '더러운 칸', end: '✅ 다 닦았어요! 판이 깨끗하면 같은 햇빛으로 전기를 더 많이 만들어요.',
+    note: '판이 더러우면 전기가 3분의 1까지 줄어요. 태양광은 세워 두면 끝이 아니라 <b>계속 닦아 줘야</b> 해요.' },
+  snow: { view: 'scrub', skin: 'snow', e: '🧹', t: '눈 치우기', cells: 12, dirt: 3, p: .95,
+    sub: '쌓인 눈을 손가락으로 <b>밀어서</b> 치워요. 두껍게 쌓인 곳은 여러 번 밀어야 해요.',
+    unit: '남은 눈', end: '✅ 길이 열렸어요! 얼기 전에 치워서 아무도 안 넘어졌어요.',
+    note: '제설제를 뿌리면 편하지만 가로수와 콘크리트를 상하게 해요. <b>삽으로 먼저 치우고</b> 남은 곳에만 조금 뿌려요.' },
+  leaf: { view: 'scrub', skin: 'leaf', e: '🍂', t: '하수구 낙엽 걷기', cells: 12, dirt: 2, p: .85,
+    sub: '쌓인 낙엽을 <b>긁어내요.</b> 겹겹이 쌓인 곳은 여러 번 긁어야 해요.',
+    unit: '막힌 칸', end: '✅ 물길이 열렸어요! 이제 비가 와도 물이 잘 빠져요.',
+    note: '물난리의 절반은 하수구가 막혀서 나요. <b>비 오기 전에</b> 걷어 두는 것이 가장 싼 방법이에요.' },
+  weed: { view: 'scrub', skin: 'weed', e: '🌿', t: '옥상 정원 손질', cells: 12, dirt: 2, p: .75,
+    sub: '웃자란 풀을 <b>문질러</b> 뽑아요. 뿌리 깊은 것은 여러 번 해야 뽑혀요.',
+    unit: '손볼 자리', end: '✅ 말끔해졌어요! 옥상 정원은 손이 가야 오래가요.',
+    note: '옥상 정원은 여름에 건물 안 온도를 몇 도나 낮춰 줘요. 대신 <b>돌보는 사람</b>이 있어야 유지돼요.' },
+  soot: { view: 'scrub', skin: 'soot', e: '🧽', t: '그을음 걷어내기', cells: 12, dirt: 3, p: 1,
+    sub: '새까맣게 탄 자리를 <b>문질러</b> 걷어내요. 깊이 밴 곳은 여러 번 해야 해요.',
+    unit: '남은 자리', end: '✅ 벽이 드러났어요. 이제 어디를 새로 쌓아야 할지 보여요.',
+    note: '불이 난 뒤에는 먼저 걷어내야 <b>어디가 상했는지</b>가 보여요. 덮어 버리면 상한 곳을 놓쳐요.' },
+  wall: { view: 'scrub', skin: 'wall', e: '🔎', t: '벽 먼지 닦고 금 찾기', cells: 12, dirt: 2, p: .9, crack: 2,
+    sub: '벽을 <b>문질러</b> 먼지를 걷어내며 금이 갔는지 봐요.',
+    unit: '안 본 자리', end: '✅ 벽을 다 살펴봤어요. 찾은 금은 자리를 적어 두었어요.',
+    note: '흔들린 뒤에는 겉에서 안 보여도 금이 가 있을 수 있어요. <b>먼지를 걷어내야</b> 비로소 보여요.' },
+
+  bolt: { view: 'hold', e: '🔩', t: '볼트 조이기', pts: 4, ms: 2000, icon: '🔩', lb: '볼트',
+    sub: '볼트를 <b>하나씩 꾹 눌러</b> 조여요. 다 조여질 때까지 손을 떼지 말아요.',
+    end: '✅ 네 개 다 조였어요! 날개가 흔들리지 않아요.',
+    note: '풍력 날개 끝은 시속 300km 로 돌아요. 볼트 하나가 헐거워도 큰 사고가 나서, <b>사람이 올라가 일일이 조여요.</b>' },
+  board: { view: 'hold', e: '🔨', t: '뜯긴 곳에 판 대기', pts: 4, ms: 2200, icon: '🔨', lb: '못 박을 곳',
+    sub: '판을 대고 <b>꾹 눌러</b> 못을 박아요. 네 귀퉁이를 다 박아야 붙어요.',
+    end: '✅ 판을 다 붙였어요! 이제 비바람이 안 들어와요.',
+    note: '부서진 곳은 덮기만 하면 다시 뜯겨요. <b>네 귀퉁이를 다 고정</b>해야 버텨요.' },
+  crack: { view: 'hold', e: '🩹', t: '금 메우기', pts: 5, ms: 2600, icon: '🩹', lb: '금 간 자리',
+    sub: '갈라진 자리마다 <b>꾹 눌러</b> 보수재를 밀어 넣어요. 천천히 스며야 빈틈이 안 남아요.',
+    end: '✅ 다 메웠어요! 이제 굳기를 기다려야 해요.',
+    note: '메운 보수재는 <b>굳는 데 시간이 걸려요.</b> 굳기 전에 쓰면 그대로 다시 갈라져요 — 그래서 다리는 며칠씩 막아 둬요.' },
+  thaw: { view: 'hold', e: '🧣', t: '언 수도관 녹이기', pts: 3, ms: 2400, icon: '🧣', lb: '언 곳',
+    sub: '미지근한 물수건을 대고 <b>꾹 누른 채</b> 기다려요. 천천히 해야 관이 안 깨져요.',
+    end: '✅ 물이 다시 흘러요! 관도 안 깨졌어요.',
+    note: '뜨거운 물을 부으면 관이 깨져요. <b>천천히 녹이는 것</b>말고 빠른 방법은 없어요.' },
+  seal: { view: 'hold', e: '🚰', t: '새는 곳 막기', pts: 3, ms: 2000, icon: '💧', lb: '새는 자리',
+    sub: '물이 새는 자리를 <b>꾹 눌러</b> 테이프를 감아요.',
+    end: '✅ 다 막았어요! 하루에 물 몇 통이 도로 살아났어요.',
+    note: '똑똑 떨어지는 물도 하루면 한 통이 넘어요. <b>새는 것부터 막는 것</b>이 물 아끼기의 첫걸음이에요.' },
+
+  pump: { view: 'pump', e: '🪣', t: '물 퍼내기', need: 42, drain: 1.6,
+    sub: '단추를 <b>빠르게 계속</b> 눌러 물을 퍼내요. 손을 쉬면 물이 도로 차올라요.',
+    end: '✅ 물을 다 퍼냈어요! 이제 말리면 돼요.',
+    note: '물에 잠긴 건물은 물만 빼면 끝이 아니에요. <b>속까지 말려야</b> 곰팡이가 안 슬어요.' },
+};
+
+/* 수리 — 다친 구조물을 직접 고치는 법
+   work  손으로 하는 일(위 WORK)   cure  고친 뒤 굳거나 마르는 데 걸리는 시간(초)
+   맡기면 굳는 시간이 3분의 1이다 — 돈이냐 시간이냐를 아이가 고른다 */
+const FIX = {
+  crack: { n: '금 메우기', work: 'crack', cure: 120, qs: [
+    { q: '메운 자리는 바로 써도 될까요?', opts: [
+      { e: '⏳', n: '굳을 때까지 막아 두고 기다린다', ok: true, why: '보수재가 굳기 전에 차가 지나가면 그대로 다시 갈라져요. 기다리는 것도 공사의 한 부분이에요.' },
+      { e: '🚗', n: '메웠으니 바로 지나다닌다', ok: false, why: '굳지 않은 자리에 무게가 실리면 처음보다 더 크게 갈라져요.' },
+      { e: '🔥', n: '불로 지져서 빨리 굳힌다', ok: false, why: '겉만 굳고 속은 무른 채로 남아요. 오히려 더 약해져요.' } ] },
+    { q: '같은 자리가 또 갈라지지 않게 하려면?', opts: [
+      { e: '💧', n: '물이 스미지 않게 위를 덮고 물길을 내 준다', ok: true, why: '갈라짐의 시작은 거의 물이에요. 물이 못 스미게 하는 것이 가장 오래가는 수리예요.' },
+      { e: '🎨', n: '보기 좋게 색을 칠한다', ok: false, why: '색은 금을 못 막아요. 오히려 금이 자라는 걸 가려요.' } ] } ] },
+  flood: { n: '물 빼고 말리기', work: 'pump', cure: 60, qs: [
+    { q: '물을 퍼낸 뒤 가장 먼저 할 일은?', opts: [
+      { e: '🔌', n: '전기부터 내리고 젖은 콘센트는 만지지 않는다', ok: true, why: '물과 전기가 만나면 감전돼요. 물난리 뒤 사고는 대부분 이때 나요.' },
+      { e: '💡', n: '어두우니까 불부터 켠다', ok: false, why: '젖은 전선에 전기를 넣는 건 아주 위험해요. 전기를 내린 뒤 손전등을 써요.' },
+      { e: '🧹', n: '바로 걸레질부터 한다', ok: false, why: '치우는 건 그다음이에요. 전기를 먼저 내려야 해요.' } ] },
+    { q: '잠겼던 벽은 어떻게 할까요?', opts: [
+      { e: '🌬️', n: '속까지 마를 때까지 열어 두고 말린다', ok: true, why: '겉만 마른 채 덮으면 안에서 곰팡이가 자라요. 잠긴 건물은 며칠씩 말려요.' },
+      { e: '🎨', n: '젖은 채로 새 벽지를 바른다', ok: false, why: '안에 물이 갇혀 곰팡이가 슬고 결국 다시 뜯어내야 해요.' } ] } ] },
+  ice: { n: '언 수도관 녹이기', work: 'thaw', cure: 30, qs: [
+    { q: '녹인 뒤에 또 얼지 않게 하려면?', opts: [
+      { e: '🧣', n: '관을 감싸 두고, 아주 추운 날엔 물을 조금 틀어 둔다', ok: true, why: '흐르는 물은 잘 안 얼어요. 감싸 두면 찬 공기가 관에 바로 닿지 않고요.' },
+      { e: '🚰', n: '꽉 잠가 둔다', ok: false, why: '멈춘 물이 얼면서 부피가 늘어 관을 터뜨려요.' } ] },
+    { q: '관이 이미 터졌다면?', opts: [
+      { e: '🔧', n: '집 안 수도 밸브를 먼저 잠근다', ok: true, why: '잠그지 않으면 물이 계속 쏟아져 집이 잠겨요. 밸브가 어디 있는지 미리 알아 두어야 해요.' },
+      { e: '🪣', n: '양동이를 받쳐 두고 기다린다', ok: false, why: '받치는 속도보다 나오는 물이 훨씬 많아요.' } ] } ] },
+  burn: { n: '그을음 걷고 다시 쌓기', work: 'soot', cure: 90, qs: [
+    { q: '불이 지나간 벽은 어떻게 할까요?', opts: [
+      { e: '🔎', n: '걷어내고 속까지 상했는지 살펴본 뒤 상한 곳만 새로 쌓는다', ok: true, why: '불은 겉보다 속을 더 상하게 해요. 살펴보지 않고 덮으면 언제 무너질지 몰라요.' },
+      { e: '🎨', n: '그을음 위에 페인트를 칠해 가린다', ok: false, why: '냄새도 안 빠지고, 상한 곳이 그대로 남아요.' } ] },
+    { q: '다시 쌓을 때 어떤 재료가 좋을까요?', opts: [
+      { e: '🧱', n: '불에 잘 안 타는 벽돌·콘크리트', ok: true, why: '같은 일이 또 나도 불길이 옆으로 번지지 않아요. 이걸 「방화 구획」이라고 해요.' },
+      { e: '🪵', n: '값싼 얇은 합판', ok: false, why: '빨리 지을 수는 있지만 다음 불에 그대로 또 타요.' } ] } ] },
+  break: { n: '부서진 곳 고치기', work: 'board', cure: 60, qs: [
+    { q: '지붕과 벽이 뜯겼어요. 고칠 때 어떤 재료를 쓸까요?', opts: [
+      { e: '♻️', n: '뜯어낸 것 중 쓸 만한 것을 골라 다시 쓴다', ok: true, why: '망가졌다고 다 못 쓰는 건 아니에요. 고를 수 있는 건 골라 쓰는 게 수리의 첫걸음이에요.' },
+      { e: '🗑️', n: '다 버리고 전부 새것으로 바꾼다', ok: false, why: '빠르지만 쓰레기가 한꺼번에 나오고 돈도 더 들어요.' } ] },
+    { q: '고치면서 같이 해 두면 좋은 것은?', opts: [
+      { e: '🔩', n: '다음에 또 떨어지지 않게 더 튼튼히 고정한다', ok: true, why: '같은 곳이 또 부서지지 않게 하는 것을 「보강」이라고 해요.' },
+      { e: '🎨', n: '보기 좋게 색만 새로 칠한다', ok: false, why: '색은 나중에 칠해도 돼요. 안 보이는 곳부터 튼튼히 해야 해요.' } ] } ] },
+  check: { n: '안전 점검하기', work: 'wall', cure: 0, qs: [
+    { q: '흔들린 뒤에 가장 먼저 살펴볼 곳은?', opts: [
+      { e: '🏛️', n: '건물을 떠받치는 기둥과 벽', ok: true, why: '무게를 받치는 곳이 상하면 건물이 무너져요. 여기부터 봐요.' },
+      { e: '🪟', n: '창문 유리', ok: false, why: '깨진 유리는 눈에 잘 띄지만, 건물이 서 있는 것과는 상관이 적어요.' } ] },
+    { q: '벽에 금이 보여요. 어떤 금이 더 위험할까요?', opts: [
+      { e: '📐', n: '비스듬히 어긋나게 간 금', ok: true, why: '기둥이나 벽이 옆으로 밀린 자국이에요. 곧게 간 금보다 훨씬 위험해요.' },
+      { e: '➖', n: '곧고 얇게 간 금', ok: false, why: '이것도 봐야 하지만, 비스듬히 어긋난 금이 더 급해요.' } ] } ] },
+};
+
+
+/* =====================================================================
+   저장
+   ===================================================================== */
+const KEY = 'gv.state';
+function fresh() {
+  return { v: 1, name: '', coins: 400, map: Array(TILES).fill(null), permits: 0, acts: 0, level: 1,
+           goal: 0, catKnown: {}, events: [], nextEv: 0, last: Date.now(), snd: true, seenLv: 1, cert: false,
+           nextDis: 0, dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0, fixes: 0, survived: 0, seenDis: {},
+           zones: [true, false, false], grade: 0, gradeSeen: 0, left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0 };
+}
+function loadS() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1 && Array.isArray(s.map) && (s.map.length === ZT || s.map.length === TILES)) {
+    // 2026-10-01 이전 판은 지도가 48칸 — 뒤에 빈 구역 둘을 붙인다
+    while (s.map.length < TILES) s.map.push(null);
+    return Object.assign(fresh(), s);
+  } } catch (e) { }
+  return fresh();
+}
+let S = loadS(), wiping = false;
+function save() { if (wiping) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+
+/* =====================================================================
+   소리 (NOTES-escape-room.md 의 SND)
+   ===================================================================== */
+const SND = {
+  ctx: null, vol: .55,
+  init() { if (this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } },
+  tone(f, dur, type, vol, delay, slide) {
+    if (!this.ctx || !S.snd) return;
+    try {
+      const t0 = this.ctx.currentTime + (delay || 0), o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type || 'square'; o.frequency.setValueAtTime(f, t0);
+      if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, slide), t0 + dur);
+      g.gain.setValueAtTime(.0001, t0);
+      g.gain.exponentialRampToValueAtTime((vol ?? .16) * this.vol, t0 + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+      o.connect(g); g.connect(this.ctx.destination); o.start(t0); o.stop(t0 + dur + .05);
+    } catch (e) { }
+  },
+  click() { this.tone(680, .06, 'square', .08); },
+  ok() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .16, 'triangle', .15, i * .075)); },
+  bad() { this.tone(220, .22, 'sawtooth', .12, 0, 110); this.tone(160, .26, 'square', .07, .06, 90); },
+  get() { [784, 1047, 1319].forEach((f, i) => this.tone(f, .14, 'sine', .18, i * .06)); },
+  stamp() { this.tone(110, .18, 'square', .18, 0, 60); },
+  ding() { this.tone(1318, .5, 'sine', .16); this.tone(1976, .4, 'sine', .07, .02); },
+  alarm() { for (let i = 0; i < 3; i++) { this.tone(880, .22, 'square', .17, i * .42); this.tone(660, .22, 'square', .17, i * .42 + .21); } },
+  rub() { this.tone(2400, .05, 'sine', .07); this.tone(1800, .06, 'sine', .05, .03); },
+};
+
+/* =====================================================================
+   도구
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.floor(n).toLocaleString('ko-KR');
+const zoneOf = i => Math.floor(i / ZT);
+const rowOf = i => Math.floor((i % ZT) / COLS);
+const isRiver = i => zoneOf(i) === 0 && i % COLS === RIVER;
+const isEast = i => zoneOf(i) === 0 && i % COLS > RIVER;
+const nearRiver = i => { const c = i % COLS; return zoneOf(i) === 0 && (c === RIVER - 1 || c === RIVER + 1); };
+const isMount = i => zoneOf(i) === 1 && i % COLS === 0;     // 2구역 왼쪽 줄 — 터널만 뚫을 수 있다
+const isSea = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 1;  // 3구역 아랫줄 — 방파제·조력 발전만
+const isCoast = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 2;
+const terr = i => isRiver(i) ? 'river' : isMount(i) ? 'mount' : isSea(i) ? 'sea' : 'land';
+const gateDone = z => z === 1 ? countDone('tunnel') > 0 : z === 2 ? countDone('seawall') > 0 : true;
+const fogged = i => (isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i)));
+function josa(w, a, b) { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 ? a : b; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+/* 보기 섞기 — 정답이 늘 첫 줄에 오지 않게. 데이터는 안 건드리고 사본을 섞는다 */
+const shufQ = qs => qs.map(q => Object.assign({}, q, { opts: shuffle(q.opts.slice()) }));
+const countDone = k => S.map.filter(b => b && b.k === k && b.done).length;
+const countAll = k => S.map.filter(b => b && b.k === k).length;
+const bridgeDone = () => countDone('bridge') > 0;
+const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+function effOf(b, i) {
+  const s = ST[b.k];
+  // 부서진 구조물은 고칠 때까지 멈춰 있다 — 점검 대기(soft)는 그대로 돌아간다
+  if (b.hurt && !b.hurt.soft) return { use: 0, prod: 0, res: 0, jobs: 0, bonus: 0, save: 0 };
+  const now = Date.now();
+  let use = s.use || 0, prod = s.prod || 0;
+  if (b.k === 'wind' && HILLS.has(i)) prod *= 2;
+  if (b.d) {
+    if (b.d.build && OPTM[b.d.build].use) use += OPTM[b.d.build].use;
+    for (const u of b.d.use || []) { use += OPTM[u].use || 0; prod += OPTM[u].prod || 0; }
+  }
+  // 폭염 — 단열·옥상 정원·목재로 지은 곳은 냉방을 덜 쓴다
+  if (S.heatOff > now && !DIS.heat.safe(b)) use = Math.round(use * 1.6);
+  // 미세먼지 — 판이 더러워져 태양광이 줄어든다
+  if (S.smogOff > now && b.d && (b.d.use || []).includes('solar')) prod = Math.max(0, prod - 2);
+  // 가뭄 — 저수지가 낮아져 수력이 줄어든다
+  if (S.dryOff > now && b.k === 'dam') prod = Math.max(0, Math.round(prod * .4));
+  return { use: Math.max(0, use), prod, res: s.res || 0, jobs: s.jobs || 0, bonus: s.bonus || 0, save: s.save || 0 };
+}
+function town() {
+  const t = { use: 0, prod: 0, res: 0, jobs: 0, bonus: 0, save: 0, built: 0 };
+  const serve = {};
+  S.map.forEach((b, i) => {
+    if (!b || !b.done) return; const e = effOf(b, i); for (const k in e) t[k] += e[k]; t.built++;
+    if (ST[b.k].serve && !(b.hurt && !b.hurt.soft)) (serve[b.k] = serve[b.k] || []).push(i);
+  });
+  // 떠난 주민 — 집은 그대로인데 사람이 없다
+  t.raw = t.res; t.left = Math.min(S.left || 0, t.raw); t.res = t.raw - t.left;
+  // 쓸 사람보다 많이 지은 학교·도서관은 비어 있다 — 수입도 일자리도 없이 에너지만 쓴다
+  t.empty = [];
+  for (const k in serve) {
+    const s = ST[k], n = Math.max(1, Math.ceil(t.res / s.serve));
+    for (const i of serve[k].slice(n)) { t.empty.push(i); t.bonus -= s.bonus || 0; t.jobs -= s.jobs || 0; }
+  }
+  // 필수 시설 — 필요한 수는 집에 들어올 수 있는 주민(raw)으로 센다. 떠난 만큼 줄면 위기가 저절로 풀려 버린다
+  t.needs = NEEDS.map(n => {
+    const want = t.raw > n.free ? Math.ceil((t.raw - n.free) / n.per) : 0;
+    let have = 0, coming = 0;
+    S.map.forEach(b => { if (!b || b.k !== n.k) return; if (!b.done) coming++; else if (!(b.hurt && !b.hurt.soft)) have++; });
+    return Object.assign({}, n, { want, have, coming });
+  }).filter(n => n.want > 0);
+  t.lack = t.needs.filter(n => n.have < n.want);                 // 모자란 것
+  t.stuck = t.lack.filter(n => n.have + n.coming < n.want);      // 짓고 있지도 않은 것 — 이것만 주민을 떠나게 한다
+  t.use = Math.max(0, t.use - t.save);
+  t.workers = Math.min(t.res, t.jobs);
+  t.deficit = Math.max(0, t.use - t.prod);
+  t.income = 10 + t.workers * 5 * (1 + t.bonus);
+  if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, t.prod / t.use) : 1)); }
+  t.buy = t.deficit * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다
+  t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
+  return t;
+}
+function priceOf(k, d) {
+  const s = ST[k]; let p = s.cost;
+  if (d) {
+    if (d.build) p += s.cost * OPTM[d.build].rate;
+    if (d.end) p += s.cost * OPTM[d.end].rate;
+    for (const u of d.use || []) p += OPTM[u].add;
+  }
+  return Math.round(p);
+}
+function lockReason(k) {
+  const z = ST[k].zone; if (z && !S.zones[z]) return `${ZONES[z].e} ${ZONES[z].n.split(' · ')[0]} 땅을 사야 해요`;
+  const need = ST[k].need;
+  if (need) for (const n in need) if (countDone(n) < need[n]) return `${ST[n].n} ${need[n]}개가 완공돼야 해요`;
+  return '';
+}
+function canBuildAt(k, i) {
+  if (S.map[i]) return false;
+  if (!S.zones[zoneOf(i)]) return false;
+  if (ST[k].on) return terr(i) === ST[k].on;
+  if (terr(i) !== 'land') return false;
+  return !fogged(i);
+}
+function icon(k, big) {
+  if (k !== 'wind') return ST[k].e;
+  const w = big ? 62 : 40, h = big ? 78 : 50;
+  return `<svg class="turb" viewBox="0 0 62 78" style="width:${w}px;height:${h}px"><rect x="29" y="26" width="4" height="50" rx="2" fill="#8a949c"/><g class="blades"><path d="M31 26 L28 2 Q31 0 34 2 Z" fill="#fff" stroke="#9aa5ad"/><path d="M31 26 L52 38 Q52 42 49 43 Z" fill="#fff" stroke="#9aa5ad"/><path d="M31 26 L12 40 Q9 38 10 35 Z" fill="#fff" stroke="#9aa5ad"/><circle cx="31" cy="26" r="3.5" fill="#6b757c"/></g></svg>`;
+}
+
+let toT = null;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toT); toT = setTimeout(() => t.classList.remove('on'), ms || 3000); }
+
+/* =====================================================================
+   그리기
+   ===================================================================== */
+let placing = null, tab = 'build', zone = 0;   // zone = 지금 보고 있는 구역
+
+function renderMap() {
+  const t = town();
+  let h = '';
+  const z = zone, own = S.zones[z];
+  for (let j = 0; j < ZT; j++) {
+    const i = z * ZT + j, r = Math.floor(j / COLS), c = j % COLS, b = S.map[i], tr = terr(i);
+    let cls = 'tile';
+    if (tr === 'river') cls += ' river'; else if (tr === 'mount') cls += ' mount'; else if (tr === 'sea') cls += ' sea';
+    else if (HILLS.has(i)) cls += ' hill'; else if (z === 2 && r === ROWS - 2) cls += ' sand'; else if ((r + c) % 2) cls += ' g2';
+    if (fogged(i) || !own) cls += ' fog';
+    if (placing && canBuildAt(placing, i)) cls += ' can';
+    let inner = '';
+    if (HILLS.has(i) && !b) inner += '<span class="hillmk">⛰️</span>';
+    if (tr === 'mount' && !b) inner += '<span class="mountmk">🏔️</span>';
+    const fl = FLOWERS[(j + z * 5) % ZT];
+    if (!b && fl && tr === 'land') inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼'}</span>`;
+    if (b) {
+      if (!b.done) {
+        inner += `<div class="bld cons">${b.re ? '🧱' : '🏗️'}<div class="left" data-left="${i}"></div><div class="bar"><i data-bar="${i}"></i></div></div>`;
+      } else {
+        const badges = b.d ? [b.d.build, ...(b.d.use || []), b.d.end].filter(k => k && OPTM[k].eco).map(k => OPTM[k].e).join('') : '';
+        inner += `<div class="bld">${icon(b.k)}<span class="badges">${badges}</span></div>`;
+      }
+    }
+    if (b && b.hurt) { cls += b.hurt.soft ? ' checkq' : ' hurt'; inner += `<div class="hurtmk">${b.hurt.soft ? '🔎' : b.hurt.k === 'ruin' ? '🏚️' : '🚧'}</div>`; }
+    else if (b && b.done && t.empty.includes(i)) { cls += ' idle'; inner += '<div class="hurtmk">💤</div>'; }
+    const ev = S.events.find(e => e.at === i);
+    if (ev) inner += `<div class="evb${ev.type === 'repair' ? ' fix' : ''}">${ev.type === 'repair' ? '🛠️' : EV[ev.type].e}</div>`;
+    h += `<div class="${cls}" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px">${inner}</div>`;
+  }
+  if (!own) h += buyCard(z, t);
+  else if (z === 0 && !bridgeDone()) h += `<div id="fogMsg">🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요</div>`;
+  else if (z > 0 && !gateDone(z)) h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
+  $('map').innerHTML = h;
+  renderZones(t);
+  $('map').classList.toggle('smog', S.smogOff > Date.now() || (t.deficit > 0 && t.built > 0));
+  $('map').classList.toggle('dark', S.powerOff > Date.now());
+  updateBars();
+}
+/* 구역 단추 — 오른쪽 칸 맨 위. 구역마다 고칠 곳·할 일 수를 단다 */
+function renderZones(t) {
+  $('zones').innerHTML = ZONES.map((Z, z) => {
+    const n = S.events.filter(e => zoneOf(e.at) === z).length;
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}">${S.zones[z] ? Z.e : '🔒'} ${Z.n.split(' · ')[1]}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+  }).join('');
+}
+/* 아직 안 산 구역 — 지도 위에 땅 사기 카드 */
+function canBuy(z, t) {
+  const Z = ZONES[z];
+  const checks = [[`${GRADES[Z.grade].e} ${GRADES[Z.grade].n} 등급`, S.grade >= Z.grade], ...(z > 1 ? [[`${ZONES[z - 1].e} ${ZONES[z - 1].n.split(' · ')[0]} 먼저 사기`, S.zones[z - 1]]] : []), ...balChecks(t)];
+  return { checks, ok: checks.every(c => c[1]) };
+}
+function buyCard(z, t) {
+  const Z = ZONES[z], c = canBuy(z, t), money = S.coins >= Z.price;
+  return `<div id="buyCard"><div class="bh">${Z.e} ${Z.n}</div>
+    <div class="bs">아직 우리 마을 땅이 아니에요. <b>균형 잡힌 친환경 마을</b>만 땅을 살 수 있어요.</div>
+    <div class="bc">${c.checks.map(([a, ok]) => `<div class="${ok ? 'ok' : 'no'}">${ok ? '✅' : '❌'} ${a}</div>`).join('')}</div>
+    <button class="gbtn" data-act="buyZone" data-z="${z}"${c.ok && money ? '' : ' disabled'}>${!c.ok ? '조건을 다 채우면 살 수 있어요' : money ? `🪙${fmt(Z.price)} 내고 땅 사기` : `🪙${fmt(Z.price - S.coins)} 모자라요 (땅값 🪙${fmt(Z.price)})`}</button></div>`;
+}
+function updateBars() {
+  const now = Date.now();
+  S.map.forEach((b, i) => {
+    if (!b || b.done) return;
+    const bar = document.querySelector(`[data-bar="${i}"]`), left = document.querySelector(`[data-left="${i}"]`);
+    const total = b.total || ST[b.k].time * 1000, p = 1 - (b.endAt - now) / total;
+    if (bar) bar.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+    if (left) left.textContent = mmss((b.endAt - now) / 1000);
+  });
+}
+function renderTop() {
+  const t = town();
+  $('vname').textContent = (S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || '초록 마을');
+  $('vCoin').textContent = fmt(S.coins);
+  $('vRate').textContent = `분당 +${fmt(t.net)}`;
+  $('vRes').textContent = t.res;
+  $('vJobs').innerHTML = `일자리 ${t.jobs}${t.left ? ` <b style="color:var(--red)">🧳−${t.left}</b>` : ''}`;
+  renderCrisis(t);
+  $('vEnergy').textContent = t.prod - t.use >= 0 ? '+' + (t.prod - t.use) : (t.prod - t.use);
+  $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
+  $('sEnergy').classList.toggle('bad', t.deficit > 0);
+  $('vActs').textContent = S.acts;
+  $('lvl').textContent = ['', '허가 기준 1단계', '허가 기준 2단계', '허가 기준 3단계'][S.level];
+  const cs = curSeason();
+  const sLeft = Math.max(0, (S.seasonAt + SEASON_MS - Date.now()) / 1000);
+  const sb = $('seasonBadge');
+  sb.className = cs.id;
+  sb.textContent = `${cs.e} ${cs.n} · ${mmss(sLeft)}`;
+  const nw = Date.now(), on = [];
+  if (S.powerOff > nw) on.push(['⚡ 정전', S.powerOff]);
+  if (S.heatOff > nw) on.push(['🥵 폭염', S.heatOff]);
+  if (S.smogOff > nw) on.push(['😷 미세먼지', S.smogOff]);
+  if (S.dryOff > nw) on.push(['🏜️ 가뭄', S.dryOff]);
+  const nowEl = $('nowDis');
+  nowEl.hidden = !on.length;
+  if (on.length) nowEl.innerHTML = on.map(([t, e]) => `${t} <b>${mmss((e - nw) / 1000)}</b>`).join(' · ');
+  const n = S.events.length, c = $('todoCnt');
+  c.hidden = !n; c.textContent = n;
+  document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
+}
+/* 지도 아래 띠 — 필수 시설이 모자랄 때 지금 어느 단계인지 */
+function renderCrisis(t) {
+  const el = $('crisis'), names = l => l.map(n => `${n.e} ${n.n}`).join(' · ');
+  let cls = '', msg = '';
+  if (t.stuck.length) {
+    const fix = t.stuck.map(n => ST[n.k].e + ' ' + ST[n.k].n).join(' · ');
+    if (S.lackT < GRACE) { cls = 'warn'; msg = `⚠️ ${names(t.stuck)} 모자라요 — <b>${mmss(GRACE - S.lackT)}</b> 뒤 주민이 떠나기 시작해요 · ${fix} 짓기`; }
+    else if (t.raw && S.left >= t.raw / 2) { cls = 'bad'; msg = `🏚️ 주민 절반이 떠나 <b>마을이 무너지고 있어요!</b> · ${fix} 짓기`; }
+    else { cls = 'bad'; msg = `🧳 ${names(t.stuck)} 없어서 주민이 떠나고 있어요 (${t.left}명 떠남) · ${fix} 짓기`; }
+  } else if (t.lack.length) { cls = 'wait'; msg = `🏗️ ${names(t.lack)} — 공사가 끝나길 주민들이 기다리고 있어요`; }
+  else if (t.left) { cls = 'back'; msg = `🏡 필수 시설을 다 갖췄어요 — 떠났던 주민이 돌아오는 중 (${t.left}명 남음)`; }
+  el.hidden = !msg;
+  if (msg) { el.className = cls; el.firstChild.innerHTML = msg; }
+}
+function renderGoal() {
+  const t = town(), g = GOALS[S.goal];
+  if (!g) {
+    const nx = GRADES[S.grade + 1];
+    if (!nx) { $('goal').innerHTML = `<div class="gh">마을 등급</div><div class="gt">🏆 으뜸 마을이에요!</div><div class="gp">균형을 지키며 마음껏 가꿔요.</div>`; return; }
+    const miss = nx.checks(t).filter(c => !c[1]).map(c => c[0] + (FIXHINT[c[0]] ? ` (${FIXHINT[c[0]]})` : ''));
+    $('goal').innerHTML = `<div class="gh">마을 등급 ${GRADES[S.grade].e} ${GRADES[S.grade].n} → 다음</div><div class="gt">${nx.e} ${nx.n}${nx.opens ? ` <small style="font-size:15px;color:var(--gold)">· ${ZONES[nx.opens].e} 땅을 살 수 있어요</small>` : ''}</div>
+      <div class="gp" style="color:var(--red)">남은 것: ${miss.join(' · ')}</div>`;
+    return;
+  }
+  $('goal').innerHTML = `<div class="gh">목표 ${S.goal + 1} / ${GOALS.length}${g.pay ? ` · 보상 🪙${g.pay}` : ''}</div><div class="gt">${g.t}</div><div class="gp">${g.hint}</div>`;
+}
+function renderPanel() {
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  let h = '';
+  if (tab === 'build') {
+    const lackK = town().lack.map(n => n.k);
+    for (const k of ORDER) {
+      const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '';
+      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small></div><div class="cc">🔒 ${lock}</div></div>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small></div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
+    }
+  } else if (tab === 'todo') {
+    if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
+    const list = S.events.slice().sort((a, c) => (a.type === 'repair' ? -1 : 0) - (c.type === 'repair' ? -1 : 0));
+    for (const ev of list) {
+      const b = S.map[ev.at];
+      if (ev.type === 'repair') {
+        if (!b || !b.hurt) continue;
+        const soft = b.hurt.soft;
+        h += `<div class="todo fix"><div class="te">${soft ? '🔎' : '🚧'}</div><div class="tt">${ST[b.k].n} — ${soft ? '안전 점검' : '수리'}<small>${soft ? '흔들린 뒤엔 꼭 살펴봐요' : '고칠 때까지 멈춰 있어요'} · 🪙${fmt(b.hurt.cost)} 또는 직접</small></div><button class="gbtn red" data-act="event" data-id="${ev.id}">고치러 가기</button></div>`;
+        continue;
+      }
+      const d = EV[ev.type];
+      h += `<div class="todo"><div class="te">${d.e}</div><div class="tt">${b ? ST[b.k].n : ''} — ${d.n}<small>${d.work ? '🖐️ 손으로 하는 일 · ' : ''}${d.sub} · 보상 🪙${reward(ev.type)}</small></div><button class="gbtn" data-act="event" data-id="${ev.id}">${d.work ? '일하러 가기' : '하러 가기'}</button></div>`;
+    }
+  } else {
+    const L = S.level, t = town();
+    const nxG = GRADES[S.grade + 1];
+    if (nxG) h += `<div class="rule"><b>다음 등급 ${nxG.e} ${nxG.n} — 지금 상태</b><br>${nxG.checks(t).map(c => `${c[1] ? '✅' : '❌'} ${c[0]}`).join('<br>')}<br><button class="gbtn ghost" data-act="guide" style="min-height:44px;font-size:16px;margin-top:6px">📖 균형이 뭐예요?</button></div>`;
+    h += `<div class="rule"><b>🏘️ 마을에 꼭 있어야 하는 것</b><br>${NEEDS.map(n => {
+      const x = t.needs.find(y => y.k === n.k);
+      const st = !x ? `<span style="color:var(--muted)">아직 괜찮아요 (주민 ${n.free}명까지)</span>`
+        : x.have >= x.want ? `<b class="ok">${x.have} / ${x.want} ✅</b>` : `<b style="color:var(--red)">${x.have} / ${x.want} ❌</b>`;
+      return `${n.e} ${n.n} — ${ST[n.k].e} ${ST[n.k].n} ${st}`;
+    }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.</small></div>`;
+    h += `<div class="rule"><b>친환경 건설 구조물이란?</b><br>지을 때, 이용할 때, 허물 때 <b>모든 과정에서</b> 환경에 주는 피해를 줄이도록 만든 구조물이에요.</div>`;
+    h += `<div class="rule"><b class="${L >= 1 ? 'ok' : 'no'}">① 이용할 때 ${L >= 1 ? '✅ 지금 기준' : ''}</b><br>에너지를 만들거나 아끼는 장치가 하나 이상 (태양광 · 옥상 정원 · 단열)</div>`;
+    h += `<div class="rule"><b class="${L >= 2 ? 'ok' : 'no'}">② 지을 때 ${L >= 2 ? '✅ 지금 기준' : '🔒 구조물 3개 완공 뒤'}</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
+    h += `<div class="rule"><b class="${L >= 3 ? 'ok' : 'no'}">③ 허물 때 ${L >= 3 ? '✅ 지금 기준' : '🔒 구조물 6개 완공 뒤'}</b><br>나중에 풀어서 다시 쓸 수 있게 (조립식)</div>`;
+    h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
+  }
+  $('pbody').innerHTML = h;
+  renderTop();
+}
+function renderAll() { renderMap(); renderPanel(); renderGoal(); renderTop(); }
+
+/* =====================================================================
+   창
+   ===================================================================== */
+let M = null;   // 지금 열린 창의 상태
+function openModal(state) { M = state; $('modal').hidden = false; drawModal(); }
+function closeModal() { M = null; $('modal').hidden = true; $('mbox').innerHTML = ''; }
+function drawModal() { if (M) $('mbox').innerHTML = VIEWS[M.view](M); }
+
+const VIEWS = {
+  /* ---- 게임 안내 — 시작 화면과 기준 탭에서 연다 ---- */
+  guide() {
+    return `<h2>📖 마을 등급, 어떻게 올려요?</h2>
+      <div class="sub">마을 등급은 <b>🏡 마을 → 🌱 새싹 → 🌿 균형 → 🌳 숲 → 🏆 으뜸</b> 순서로 올라요. 한 번 오르면 내려가지 않아요.</div>
+      <div class="rule"><b>🌱 새싹 마을</b> = 제로에너지 마을 인증<br>화면 위 목표를 차례로 하면 돼요. (마지막 목표가 인증이에요)</div>
+      <div class="rule"><b>🌿 균형 마을부터는 「균형」이 조건이에요.</b><br>
+        <b>구조물의 균형이 아니라, 마을 살림의 균형</b>이에요. 한 가지만 많이 지어서는 안 되고, 아래 다섯 가지가 <b>지금 이 순간 모두</b> 맞아야 해요.<br>
+        1️⃣ <b>필수 시설을 다 갖춰요</b> — 가게·정수장·보건소·소방서·재활용 센터. 주민이 늘면 필요한 수도 늘어요. (📋 기준 칸에서 몇 개 모자란지 봐요)<br>
+        2️⃣ <b>에너지 자립</b> — 만드는 에너지 ≥ 쓰는 에너지. 모자라면 ☀️ 태양광·풍력·수력을 더 짓거나, 🌿 정원·🪟 단열로 아껴요.<br>
+        3️⃣ <b>빈 학교·도서관이 없어요</b> — 학교는 주민 16명, 도서관은 24명까지만 맡아요. 너무 많이 지으면 남는 건물이 에너지만 써요. 🏠 주택·🏢 아파트로 주민을 늘려요.<br>
+        4️⃣ <b>부서지거나 무너진 곳이 없어요</b> — 할 일 칸의 🚧 수리를 끝내요.<br>
+        5️⃣ <b>떠난 주민이 없어요</b> — 필수 시설이 모자라 떠난 주민은, 시설을 갖추면 조금씩 돌아와요.</div>
+      <div class="rule"><b>🌳 숲 마을</b> = 균형 + <b>⛰️ 2구역 땅</b>을 산 마을 + 주민 60명<br><b>🏆 으뜸 마을</b> = 균형 + <b>🏖️ 3구역 땅</b>을 산 마을 + 주민 90명<br>
+        <small style="color:var(--muted)">땅은 🚇 터널(산 너머)·🪨 방파제(바닷가)를 지어야 보이고, <b>살 때도 균형이 맞아야</b> 해요. 새 땅에 건물을 늘리면 균형이 깨지기 쉬우니, 시설과 에너지를 먼저 챙겨요.</small></div>
+      <div class="rule" style="border:none">👀 <b>지금 뭐가 모자란지</b>는 화면 위 <b>마을 등급 칸의 빨간 「남은 것」</b>에 나와요. 그대로 채우면 돼요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
+  },
+  /* ---- 허가 신청 ① 무슨 구조물인가 ---- */
+  cat(m) {
+    const s = ST[m.k];
+    return `<h2>건축 허가 신청서 — ${s.e} ${s.n}</h2>
+      <div class="sub">먼저, ${s.n}${josa(s.n, '은', '는')} 어떤 구조물인가요?</div>
+      <div class="big2">
+        <button class="pick" data-act="cat" data-v="건축"><b>🏠 건축 구조물</b><span>아파트·학교처럼 사람들이 거주하거나 생활하는 데 필요한 공간을 갖춘 구조물</span></button>
+        <button class="pick" data-act="cat" data-v="토목"><b>🛣️ 토목 구조물</b><span>도로·터널처럼 자연환경을 고쳐 모두를 위한 목적으로 쓰는 구조물</span></button>
+      </div>
+      ${m.msg ? `<div class="msg bad">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">취소</button></div>`;
+  },
+  /* ---- 허가 신청 ② 설계 ---- */
+  design(m) {
+    const s = ST[m.k], d = m.d, bld = s.kind === 'bld';
+    const col = (key, title, sub, multi) => {
+      if (!bld && key !== 'build') return `<div class="col na"><h3>${title}</h3><div class="sub" style="font-size:15px">${s.n}에는 해당하지 않아요</div></div>`;
+      const opts = OPT[key].filter(o => bld || !o.bldOnly).map(o => {
+        const on = multi ? d.use.includes(o.k) : d[key] === o.k;
+        const pr = o.add ? `+🪙${o.add}` : o.rate ? `+🪙${Math.round(s.cost * o.rate)}` : '';
+        return `<button class="opt${on ? ' on' : ''}" data-act="opt" data-col="${key}" data-k="${o.k}"><span class="pr">${pr}</span><b>${o.e} ${o.n}</b><span>${o.say}</span></button>`;
+      }).join('');
+      return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}</div>`;
+    };
+    const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
+    const energy = bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : '');
+    return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
+      <div class="sub">세 단계마다 어떻게 할지 골라요. 허가 기준은 📋 기준 칸에 있어요. (지금: <b>${S.level}단계</b>)</div>
+      <div class="cols">${col('build', '🔨 지을 때', '재료')}${col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
+      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span></div>
+        <button class="gbtn ghost" data-act="close">취소</button>
+        <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
+  },
+  /* ---- 허가 신청 ③ 심사 결과 ---- */
+  result(m) {
+    const s = ST[m.k];
+    if (m.rej.length) return `<h2>허가 심사 결과 — ${icon(m.k)} ${s.n}</h2><div class="stamp no">반려</div>
+      <div class="sub">친환경 건축 기준에 맞지 않아 허가가 나지 않았어요. 돈은 나가지 않았어요.</div>
+      <div class="rej">${m.rej.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">그만두기</button><button class="gbtn" data-act="redesign">✏️ 설계 고치기</button></div>`;
+    return `<h2>허가 심사 결과 — ${icon(m.k)} ${s.n}</h2><div class="stamp ok">승인</div>
+      <div class="sub">친환경 건축 기준을 통과했어요!</div>
+      <div class="msg good">${[m.d.build, ...(m.d.use || []), m.d.end].filter(k => k && OPTM[k].eco).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '친환경 요소'}</div>
+      <div class="foot"><div class="grow">공사비 🪙${fmt(priceOf(m.k, m.d))} · 공사 기간 ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">공사는 태블릿을 꺼 둬도 계속돼요.</span></div><button class="gbtn" data-act="startBuild">🏗️ 공사 시작</button></div>`;
+  },
+  /* ---- 구조물 정보 ---- */
+  info(m) {
+    const b = S.map[m.i], s = ST[b.k], e = effOf(b, m.i);
+    const parts = b.d ? [['🔨 지을 때', b.d.build], ['💡 이용할 때', (b.d.use || []).join(',')], ['🧹 허물 때', b.d.end]] : [];
+    const rows = parts.map(([t, v]) => {
+      if (!v) return '';
+      const names = v.split(',').filter(Boolean).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '없음';
+      return `<div><b style="color:var(--ink);flex-basis:130px">${t}</b><span>${names}</span></div>`;
+    }).join('');
+    const status = b.done ? [e.res && `👥 주민 ${e.res}명`, e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
+                        : b.re ? `🧱 고친 자리가 굳는 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`
+                        : `🏗️ 공사 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`;
+    const refund = b.done ? (b.d && b.d.end === 'prefab' ? Math.round(b.paid / 2) : 0) : b.paid;
+    return `<h2>${icon(b.k, true)} ${s.n}</h2><div class="sub">${status}</div>
+      ${rows ? `<div class="rej">${rows}</div>` : ''}
+      ${m.msg ? `<div class="msg ${m.msgc || 'info'}">${m.msg}</div>` : ''}
+      ${b.done && !b.hurt && s.emptySay && town().empty.includes(m.i) ? `<div class="msg bad">${s.emptySay}</div>` : ''}
+      ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
+      ${b.re ? '<div class="msg info">굳는 동안은 손댈 수 없어요. 그동안 다른 일을 하고 있으면 저절로 끝나요.</div>' : ''}
+      <div class="foot"><div class="grow"></div>
+        ${b.re ? ''
+          : m.armed ? `<button class="gbtn red" data-act="demolish">${b.done ? `정말 허물기 (🪙${refund} 돌려받기)` : `공사 취소 (🪙${refund} 돌려받기)`}</button>`
+                    : `<button class="gbtn ghost" data-act="arm">${b.done ? '🧹 허물기' : '공사 취소'}</button>`}
+        <button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 친환경 행동: 분리배출 ---- */
+  sort(m) {
+    const it = m.items[m.n];
+    return `<h2>🗑️ 분리배출 (${m.n + 1} / ${m.items.length})</h2><div class="sub">알맞은 통을 눌러요.</div>
+      <div class="item"><div class="ie">${it.e}</div><div class="in">${it.n}</div></div>
+      <div class="bins">${BINS.map(b => `<button class="bin" data-act="bin" data-k="${b.k}"${m.lock ? ' disabled' : ''}><span>${b.e}</span>${b.n}</button>`).join('')}</div>
+      ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  light(m) {
+    return `<h2>💡 불 끄기</h2><div class="sub">사람이 없는데 켜진 방의 불만 눌러서 꺼요.</div>
+      <div class="rooms">${m.rooms.map((r, i) => `<button class="room${r === 'dark' ? '' : ' lit'}" data-act="room" data-i="${i}">${r === 'people' ? '🧑‍🏫' : ''}</button>`).join('')}</div>
+      ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  plug(m) {
+    return `<h2>🔌 멀티탭 정리</h2><div class="sub">안 쓰는 것은 끄고, 꼭 필요한 것은 켜 둬요. 다 했으면 확인!</div>
+      <div class="devs">${m.devs.map((d, i) => `<div class="dev"><div class="de">${d.e}</div><div class="dn">${d.n}</div><button class="sw${m.on[i] ? '' : ' off'}" data-act="sw" data-i="${i}">${m.on[i] ? '켜짐' : '꺼짐'}</button></div>`).join('')}</div>
+      ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button><button class="gbtn" data-act="plugCheck">확인</button></div>`;
+  },
+  temp(m) {
+    const summer = m.season === 'summer';
+    return `<h2>🌡️ ${summer ? '☀️ 여름 — 에어컨' : '❄️ 겨울 — 난방'} 온도</h2><div class="sub">${summer ? '더운 여름이에요. 에어컨을 몇 도로 맞출까요?' : '추운 겨울이에요. 난방을 몇 도로 맞출까요?'}</div>
+      <div class="thermo"><button data-act="t" data-v="-1">▼</button><div class="tv">${m.v}°C</div><button data-act="t" data-v="1">▲</button></div>
+      ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button><button class="gbtn" data-act="tempCheck">이 온도로</button></div>`;
+  },
+  level(m) {
+    return `<h2>📢 마을 의회 알림</h2><div class="stamp ok" style="font-size:40px">${m.lv}단계</div>
+      <div class="sub" style="font-size:21px;margin-top:14px">마을이 커져서 <b>친환경 건축 기준이 강화</b>되었어요.</div>
+      <div class="msg info">${m.lv === 2 ? '이제 <b>🔨 지을 때</b>도 봐요. 새 콘크리트만 쓰면 허가가 나지 않아요 — 재활용 재료나 친환경 목재를 써요.' : '이제 <b>🧹 허물 때</b>도 봐요. 나중에 풀어서 다시 쓸 수 있게 조립식으로 지어야 해요.'}</div>
+      <div class="msg good">친환경 건설 구조물은 지을 때, 이용할 때, 허물 때 <b>모든 과정</b>에서 환경 피해를 줄여요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
+  },
+  /* ---- 필수 시설 알림 — 모자랄 때 · 처음 무너질 때 ---- */
+  needs(m) {
+    const t = town();
+    const rows = t.needs.map(n => {
+      const ok = n.have >= n.want, wait = !ok && n.have + n.coming >= n.want;
+      return `<div><b style="flex-basis:190px;color:${ok ? 'var(--green-d)' : wait ? 'var(--gold)' : 'var(--red)'}">${ok ? '✅' : wait ? '🏗️' : '❌'} ${n.e} ${n.n}</b>
+        <span>${ST[n.k].e} ${ST[n.k].n} <b>${n.have} / ${n.want}</b>${ok ? '' : wait ? ' · 공사 중이에요' : ' — ' + n.why}</span></div>`;
+    }).join('');
+    const head = m.ruin
+      ? `<div class="dishd"><div class="dise">🏚️</div><div><h2>마을이 무너지기 시작했어요</h2><div class="sub">주민 절반이 떠나서 건물을 돌볼 사람이 없어요.</div></div></div>`
+      : `<div class="dishd"><div class="dise">📢</div><div><h2>마을 의회 알림 — 꼭 있어야 할 것이 모자라요</h2><div class="sub">주민 ${t.raw}명이 살려면 이것들이 있어야 해요.</div></div></div>`;
+    return `${head}
+      <div class="rej">${rows || '<div><span>지금은 다 갖췄어요.</span></div>'}</div>
+      ${m.ruin
+        ? '<div class="msg bad">빈 건물부터 1분마다 하나씩 무너져요. 모자란 시설을 지으면 멈추고, 무너진 곳은 할 일 칸에서 <b>무료로도</b> 고칠 수 있어요.</div>'
+        : S.lackT >= GRACE ? '<div class="msg bad">🧳 주민이 이미 떠나고 있어요. 절반이 떠나면 돌볼 사람이 없어 <b>건물이 무너져요.</b> 빨리 짓기 시작해요!</div>'
+        : `<div class="msg bad">⏳ <b>${mmss(GRACE - S.lackT)}</b> 안에 짓기 시작하지 않으면 주민이 하나둘 <b>마을을 떠나요.</b> 절반이 떠나면 돌볼 사람이 없어 <b>건물이 무너져요.</b></div>`}
+      <div class="msg info">집이나 학교만 많다고 좋은 마을이 아니에요. 사람이 살아가는 데 필요한 것이 <b>고루</b> 있어야 해요. 주민이 늘면 필요한 시설도 늘어요.</div>
+      <div class="msg good">공사를 시작하면 주민들이 기다려 줘요. 다 갖추면 떠났던 주민도 돌아와요.</div>
+      <div class="foot"><div class="grow"></div><button class="gbtn" data-act="close">알겠어요</button></div>`;
+  },
+  grade(m) {
+    const G = GRADES[m.g], o = G.opens;
+    return `<div class="cert"><div class="ce">${G.e}</div><h2>${G.n}</h2>
+      <p>${m.g === 1 ? '제로에너지 마을 인증을 받아 <b>새싹 마을</b>이 되었어요.<br>이제 필수 시설·에너지·빈 건물까지 <b>고루 균형</b>을 맞추면 다음 등급이에요.'
+        : m.g === 4 ? '두 구역까지 넓히고도 균형을 지킨 <b>으뜸 마을</b>이에요!<br>크게 키우는 것보다 고루 갖추는 것이 더 어려운 일이에요.'
+        : '필수 시설 · 에너지 자립 · 빈 건물 없음 — <b>균형 잡힌 친환경 마을</b>이에요.'}
+      ${o ? `<br><br>${ZONES[o].e} <b>${ZONES[o].n}</b> 땅을 살 수 있게 되었어요! (🪙${fmt(ZONES[o].price)})<br><small style="color:var(--muted)">오른쪽 위 구역 단추를 눌러 보세요. 살 때도 균형이 맞아야 해요.</small>` : ''}</p></div>
+      <div class="foot"><button class="gbtn" data-act="close">계속 가꾸기</button></div>`;
+  },
+  cert(m) {
+    const t = town();
+    return `<div class="cert"><div class="ce">🏆</div><h2>제로에너지 마을 인증서</h2>
+      <p><b style="font-size:28px">${S.name || '초록 마을'}</b><br>
+      주민 ${t.res}명이 사는 이 마을은 쓰는 에너지(${t.use})보다 만드는 에너지(${t.prod})가 많고,<br>
+      친환경 건축 허가를 ${S.permits}번 받았으며 친환경 행동을 ${S.acts}번 실천했기에<br>제로에너지 마을로 인증합니다.</p></div>
+      <div class="foot"><button class="gbtn" data-act="close">계속 가꾸기</button></div>`;
+  },
+  /* ---- 재난 경보 — 닫을 수 없다. 대응을 골라야 넘어간다 ---- */
+  dis(m) {
+    const k = S.dis.k, d = DIS[k];
+    if (S.dis.phase === 'warn') {
+      return `<div class="dishd"><div class="dise">${d.e}</div><div><h2>${d.n} 경보</h2><div class="sub">${d.warn}</div></div></div>
+        <div class="disask">${d.ask}</div>
+        <div class="disopts">${(S.dis.ord || d.opts.map((_, i) => i)).map(i => { const o = d.opts[i];
+          return `<button class="disopt${m.outI === i ? ' no' : ''}" data-act="disPick" data-i="${i}"${m.outI === i ? ' disabled' : ''}>${o.n}</button>`; }).join('')}</div>
+        ${m.msg ? `<div class="msg bad">🤔 ${m.msg}</div>` : '<div class="sub" style="margin-top:14px">셋 중 하나를 골라야 이야기가 이어져요.</div>'}`;
+    }
+    const rp = S.dis.rp, lines = [];
+    if (rp.hurt.length) {
+      const soft = rp.soft;
+      lines.push(`<div class="msg bad"><b>${soft ? '🔎 살펴봐야 할 곳' : '🚧 다친 곳'} ${rp.hurt.length}곳</b><br>${(rp.names || []).join(' · ')}${soft ? '' : ' — 고칠 때까지 멈춰 있어요.'}</div>`);
+    }
+    if (rp.gone) lines.push(`<div class="msg bad">👥 주민 ${rp.gone}명이 <b>잠시 친척 집으로 갔어요.</b> 집을 고치면 돌아와요.</div>`);
+    if (rp.safed.length) lines.push(`<div class="msg good"><b>🛡️ 멀쩡한 곳 ${rp.safed.length}곳</b><br>${d.safeSay}</div>`);
+    for (const t of rp.notes) lines.push(`<div class="msg info">${t}</div>`);
+    if (d.checkSay) lines.push(`<div class="msg info">${d.checkSay}</div>`);
+    if (!lines.length) lines.push('<div class="msg good">🛡️ 마을이 잘 버텼어요! 다친 곳이 하나도 없어요.</div>');
+    return `<div class="dishd"><div class="dise">${d.e}</div><div><h2>${d.n}이 지나갔어요</h2>
+        <div class="sub">${S.dis.good ? '✅ 대응을 잘해서 피해를 줄였어요.' : '처음 고른 대응이 알맞지 않아 피해가 더 컸어요.'}</div></div></div>
+      ${lines.join('')}
+      ${rp.hurt.length ? '<div class="sub" style="margin-top:14px">🌱 <b>할 일</b> 칸에 고칠 일이 생겼어요. 🪙을 내고 맡기거나, 직접 고칠 수 있어요.</div>' : ''}
+      <div class="foot"><button class="gbtn" data-act="disDone">알겠어요</button></div>`;
+  },
+  /* ---- 수리 — 맡기거나 직접 고치거나 ---- */
+  repair(m) {
+    const b = S.map[m.i]; if (!b || !b.hurt) return '<h2>이미 고쳤어요</h2><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>';
+    const s = ST[b.k], h = b.hurt, d = DIS[h.k], soft = h.soft;
+    return `<div class="dishd"><div class="dise">${soft ? '🔎' : '🚧'}</div><div><h2>${s.e || '🌀'} ${s.n} ${soft ? '안전 점검' : '수리'}</h2>
+        <div class="sub">${h.k === 'ruin' ? '🏚️ 주민이 떠나 돌볼 사람이 없는 사이 무너졌어요.' : `${d ? d.e + ' ' + d.n : '사고'} 뒤에 ${soft ? '금이 갔는지 살펴봐야 해요.' : '망가진 곳이 생겼어요.'}`}</div></div></div>
+      <div class="msg ${soft ? 'info' : 'bad'}">${soft ? '점검은 미뤄도 마을은 돌아가요. 하지만 흔들린 뒤에는 꼭 봐야 해요.'
+        : '고칠 때까지 이 구조물은 <b>멈춰 있어요</b>' + (ST[b.k].res ? ' — 살던 주민 ' + ST[b.k].res + '명도 잠시 떠나 있어요.' : '.')}</div>
+      <div class="big2">
+        <button class="pick fix" data-act="payFix"${S.coins < h.cost ? ' disabled' : ''}><b>🪙 ${fmt(h.cost)} 내고 맡기기</b>
+          <span>${S.coins < h.cost ? '돈이 🪙' + fmt(h.cost - S.coins) + ' 모자라요' : '전문 업체가 바로 고쳐 줘요.'}</span></button>
+        <button class="pick fix on" data-act="selfFix"><b>🛠️ 내가 고치기 · 무료</b>
+          <span>어떻게 고칠지 두 가지를 정하면 돼요. 돈이 없어도 할 수 있어요.</span></button>
+      </div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  /* ---- 고르기 — 할 일과 수리가 함께 쓴다 ---- */
+  quiz(m) {
+    const q = m.qs[m.n];
+    return `<h2>${m.e} ${m.title}</h2>${m.sub ? `<div class="sub">${m.sub}</div>` : ''}
+      <div class="disask">${m.qs.length > 1 ? (m.n + 1) + '. ' : ''}${q.q}</div>
+      <div class="qopts">${q.opts.map((o, i) => `<button class="qopt${m.outs && m.outs.includes(i) ? ' no' : ''}" data-act="qpick" data-i="${i}"${m.lock || (m.outs && m.outs.includes(i)) ? ' disabled' : ''}><span class="qe">${o.e}</span><b>${o.n}</b></button>`).join('')}</div>
+      ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button><div class="grow"></div>
+        <div style="font-size:17px;color:var(--muted)">${m.n + 1} / ${m.qs.length}</div></div>`;
+  },
+  /* ---- 노동 ① 문질러 지우기 — 끌면서 문지른다 ---- */
+  scrub(m) {
+    const w = m.w, left = m.cells.filter(Boolean).length;
+    return `<h2>${w.e} ${w.t}</h2><div class="sub">${w.sub}</div>
+      <div class="scrubg ${w.skin}" id="scrubg">${m.cells.map((c, i) =>
+        `<div class="scell${c ? ' d' + c : ''}${m.crack && m.crack.includes(i) && !c ? ' crack' : ''}" data-act="rub" data-i="${i}"></div>`).join('')}</div>
+      <div class="msg ${left ? 'info' : 'good'}" id="workmsg">${left ? w.unit + ' ' + left + '개 남았어요 — 문지르세요' : w.end}</div>
+      <div class="worknote">💡 ${w.note}</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  /* ---- 노동 ② 꾹 눌러 채우기 — 손을 떼면 멈춘다 ---- */
+  hold(m) {
+    const w = m.w, done = m.pts.filter(p => p >= 1).length;
+    return `<h2>${w.e} ${w.t}</h2><div class="sub">${w.sub}</div>
+      <div class="holdw"><div class="holdg" id="holdg">${m.pts.map((p, i) =>
+        `<div class="hpt${p >= 1 ? ' full' : ''}" data-i="${i}"><div class="hfill" style="height:${Math.round(p * 100)}%"></div>
+          <div class="hin">${p >= 1 ? '✅' : w.icon}</div><div class="hlb">${p >= 1 ? '끝' : w.lb + ' ' + (i + 1)}</div></div>`).join('')}</div></div>
+      <div class="msg ${done >= m.pts.length ? 'good' : 'info'}" id="workmsg">${done >= m.pts.length ? w.end : `${done} / ${m.pts.length} 끝냈어요 — 남은 곳을 꾹 누르고 계세요`}</div>
+      <div class="worknote">💡 ${w.note}</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  /* ---- 노동 ③ 연타 — 쉬면 도로 찬다 ---- */
+  pump(m) {
+    const w = m.w, pct = Math.min(100, Math.round(m.have / w.need * 100));
+    return `<h2>${w.e} ${w.t}</h2><div class="sub">${w.sub}</div>
+      <div class="pumpw"><div class="pumpbar"><i id="pumpfill" style="width:${pct}%"></i></div>
+        <button class="pumpbtn" data-act="pumpTap">🪣 퍼내기</button></div>
+      <div class="msg info" id="workmsg">퍼낸 만큼 ${pct}%</div>
+      <div class="worknote">💡 ${w.note}</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  settings() {
+    return `<h2>⚙️ 설정</h2>
+      <div class="foot" style="justify-content:flex-start"><button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
+      <button class="gbtn ghost" data-act="${M.armed ? 'wipe' : 'armWipe'}" style="${M.armed ? 'background:#fdeeee;color:#9b2c29' : ''}">${M.armed ? '정말 지워요? 한 번 더 누르면 마을이 사라져요' : '처음부터 다시'}</button></div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+};
+
+/* =====================================================================
+   허가 · 공사
+   ===================================================================== */
+function review(k, d) {
+  const s = ST[k], r = [];
+  if (s.kind === 'bld' && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
+  if (S.level >= 2 && !OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
+  if (S.level >= 3 && s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
+  return r;
+}
+function startPermit(k, i) {
+  const s = ST[k];
+  const d = { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null };
+  openModal({ view: s.cat && !S.catKnown[k] ? 'cat' : 'design', k, i, d, rej: [] });
+}
+function complete(b, i) {
+  const s = ST[b.k];
+  SND.ding();
+  if (b.re) {   // 수리한 뒤 굳기를 기다리던 것
+    b.re = false; b.total = 0;
+    toast(`${s.e || '🌀'} ${s.n} 수리 완료! 굳었어요 — 다시 돌아가요${s.res ? ` · 주민 ${s.res}명이 돌아왔어요` : ''}`, 4200);
+    return;
+  }
+  let m = `${s.e || '🌀'} ${s.n} 완공!`;
+  if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
+  else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
+  else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
+  toast(m, 3500);
+}
+
+/* =====================================================================
+   친환경 행동
+   ===================================================================== */
+function reward(type) {
+  if (type === 'repair') return 0;
+  const t = town();
+  let r = Math.min(70, 25 + t.res);
+  if (type === 'sort' && countDone('recycle')) r *= 2;
+  if (EV[type] && EV[type].work) r = Math.round(r * 1.4);   // 몸으로 한 일은 더 쳐 준다
+  return r;
+}
+const evFits = (d, b, i) => d.okAt ? d.okAt(b, i) : d.on.includes(b.k);
+/* 저절로 생기는 할 일만 5개 한도에 센다 — 수리와 재난이 뿌린 것은 따로 쌓인다
+   (재난이 왔는데 할 일이 꽉 차서 못 치우는 일이 없어야 한다) */
+const chores = () => S.events.filter(e => e.type !== 'repair' && !e.urgent).length;
+function spawnEvents(now) {
+  if (!S.nextEv) S.nextEv = now + 20000;
+  const cs = curSeason(now);
+  while (now >= S.nextEv) {
+    if (chores() < EV_MAX) {
+      const allKeys = Object.keys(EV);
+      const seasonal = shuffle(allKeys.filter(k => !EV[k].seasons || EV[k].seasons.includes(cs.id)));
+      const fallback = shuffle(allKeys.filter(k => EV[k].seasons && !EV[k].seasons.includes(cs.id)));
+      const types = [...seasonal, ...fallback];
+      let made = false;
+      for (const ty of types) {
+        const spots = [];
+        S.map.forEach((b, i) => { if (b && b.done && !b.hurt && evFits(EV[ty], b, i) && !S.events.some(e => e.at === i)) spots.push(i); });
+        if (spots.length) { S.events.push({ id: Date.now() + Math.random(), type: ty, at: spots[Math.floor(Math.random() * spots.length)] }); made = true; break; }
+      }
+      if (!made) { S.nextEv = now + EV_EVERY; break; }
+    }
+    S.nextEv += EV_EVERY;
+    if (chores() >= EV_MAX) { S.nextEv = Math.max(S.nextEv, now + EV_EVERY); break; }
+  }
+}
+function openEvent(id) {
+  const ev = S.events.find(e => e.id === id); if (!ev) return;
+  const base = { ev: id, wrong: 0, msg: '' };
+  if (ev.type === 'repair') { openModal({ view: 'repair', i: ev.at, ev: id }); return; }
+  const d = EV[ev.type];
+  if (d.work) { openWork(d.work, base, w => finishEvent(w)); return; }
+  if (d.view === 'quiz') { openModal(Object.assign(base, { view: 'quiz', mode: 'ev', e: d.e, title: d.n, sub: d.sub, qs: shufQ(d.qs), n: 0 })); return; }
+  if (ev.type === 'sort') openModal(Object.assign(base, { view: 'sort', items: shuffle(ITEMS.slice()).slice(0, 3), n: 0 }));
+  else if (ev.type === 'light') {
+    const rooms = shuffle(['empty', 'empty', 'empty', 'empty', 'people', 'people', 'dark', 'dark', 'dark']);
+    openModal(Object.assign(base, { view: 'light', rooms }));
+  } else if (ev.type === 'plug') {
+    const keep = shuffle(DEVICES.filter(d => d.keep)).slice(0, 1 + (Math.random() < .4 ? 1 : 0));
+    const devs = shuffle([...keep, ...shuffle(DEVICES.filter(d => !d.keep)).slice(0, 4 - keep.length)]);
+    openModal(Object.assign(base, { view: 'plug', devs, on: devs.map(() => true) }));
+  } else {
+    const season = curSeason().id === 'winter' ? 'winter' : 'summer';
+    openModal(Object.assign(base, { view: 'temp', season, v: season === 'summer' ? 21 : 25 }));
+  }
+}
+/* =====================================================================
+   노동 엔진 — 화면을 다시 그리지 않고 손이 닿은 칸만 고친다
+   (drawModal 은 innerHTML 을 통째로 갈아서, 끌고 있는 중에 부르면 손이 떨어진다)
+   ===================================================================== */
+function openWork(key, extra, after) {
+  const w = WORK[key]; if (!w) { after && after(); return; }
+  const st = Object.assign({ view: w.view, w, wk: key, after, wrong: 0, msg: '' }, extra || {});
+  if (w.view === 'scrub') {
+    st.cells = Array(w.cells).fill(0).map(() => Math.random() < w.p ? 1 + Math.floor(Math.random() * w.dirt) : 0);
+    if (!st.cells.some(Boolean)) st.cells[Math.floor(Math.random() * w.cells)] = w.dirt;
+    if (w.crack) st.crack = shuffle(st.cells.map((_, i) => i)).slice(0, w.crack);
+  } else if (w.view === 'hold') st.pts = Array(w.pts).fill(0);
+  else if (w.view === 'pump') { st.have = 0; st.at = Date.now(); }
+  openModal(st);
+}
+function workDone(m) {
+  if (m.finished) return;                  // 두 번 넘어가지 않게
+  m.finished = true; SND.ok();
+  const el = $('workmsg'); if (el) { el.className = 'msg good'; el.innerHTML = m.w.end; }
+  setTimeout(() => { if (M === m && m.after) m.after(m); }, 1200);
+}
+/* --- ① 문지르기: 끌고 다니면 지나간 칸이 한 겹씩 벗겨진다 --- */
+let rubbing = false, lastRub = 0, lastCell = -1;
+function rubAt(e) {
+  const m = M; if (!m || m.view !== 'scrub' || m.finished) return;
+  const t = document.elementFromPoint(e.clientX, e.clientY) || e.target;
+  const cell = t && t.closest ? t.closest('.scell') : null; if (!cell) return;
+  const i = +cell.dataset.i, now = Date.now();
+  if (i === lastCell && now - lastRub < 130) return;
+  lastCell = i; lastRub = now;
+  if (!m.cells[i]) return;
+  m.cells[i]--; SND.rub();
+  cell.className = 'scell' + (m.cells[i] ? ' d' + m.cells[i] : '') + (m.crack && m.crack.includes(i) && !m.cells[i] ? ' crack' : '');
+  const left = m.cells.filter(Boolean).length, msg = $('workmsg');
+  if (left) { if (msg) msg.textContent = m.w.unit + ' ' + left + '개 남았어요 — 문지르세요'; }
+  else workDone(m);
+}
+/* --- ② 꾹 누르기: 누르고 있는 동안만 찬다 --- */
+let holdI = -1, holdT = null;
+function holdStart(e) {
+  const m = M; if (!m || m.view !== 'hold' || m.finished) return;
+  const t = document.elementFromPoint(e.clientX, e.clientY) || e.target;
+  const pt = t && t.closest ? t.closest('.hpt') : null; if (!pt) return;
+  const i = +pt.dataset.i; if (m.pts[i] >= 1) return;
+  holdI = i; pt.classList.add('on');
+  clearInterval(holdT);
+  holdT = setInterval(() => {
+    if (!M || M !== m || holdI < 0) return holdStop();
+    m.pts[holdI] = Math.min(1, m.pts[holdI] + 80 / m.w.ms);
+    const el = document.querySelector(`.hpt[data-i="${holdI}"]`); if (!el) return holdStop();
+    const f = el.querySelector('.hfill'); if (f) f.style.height = Math.round(m.pts[holdI] * 100) + '%';
+    if (m.pts[holdI] % .34 < .05) SND.tone(300 + m.pts[holdI] * 260, .05, 'square', .05);
+    if (m.pts[holdI] >= 1) {
+      SND.ding(); el.classList.add('full'); el.classList.remove('on');
+      el.querySelector('.hin').textContent = '✅'; el.querySelector('.hlb').textContent = '끝';
+      holdStop();
+      const done = m.pts.filter(p => p >= 1).length, msg = $('workmsg');
+      if (done >= m.pts.length) workDone(m);
+      else if (msg) msg.textContent = `${done} / ${m.pts.length} 끝냈어요 — 남은 곳을 꾹 누르고 계세요`;
+    }
+  }, 80);
+}
+function holdStop() {
+  clearInterval(holdT); holdT = null;
+  if (holdI >= 0) { const el = document.querySelector(`.hpt[data-i="${holdI}"]`); if (el) el.classList.remove('on'); }
+  holdI = -1;
+}
+/* --- ③ 연타: 쉬면 도로 찬다 (0 아래로는 안 내려간다) --- */
+function pumpDrain() {
+  const m = M; if (!m || m.view !== 'pump' || m.finished) return;
+  const now = Date.now();
+  m.have = Math.max(0, m.have - (now - m.at) / 1000 * m.w.drain); m.at = now;
+  pumpDraw(m);
+}
+function pumpDraw(m) {
+  const pct = Math.min(100, Math.round(m.have / m.w.need * 100));
+  const f = $('pumpfill'); if (f) f.style.width = pct + '%';
+  const msg = $('workmsg'); if (msg && !m.finished) msg.textContent = `퍼낸 만큼 ${pct}%`;
+}
+
+function doneFix(i, evId, how, cure) {
+  const b = S.map[i]; if (!b || !b.hurt) { closeModal(); renderAll(); return; }
+  const back = ST[b.k].res || 0, soft = b.hurt.soft;
+  b.hurt = null; S.fixes++;
+  S.events = S.events.filter(e => e.id !== evId && e.at !== i);
+  // 굳거나 마르는 시간 — 그동안은 아직 안 돌아간다. 공사 진행 막대를 그대로 쓴다
+  if (cure > 0) { b.done = false; b.re = true; b.total = cure * 1000; b.endAt = Date.now() + cure * 1000; }
+  SND.get(); save();
+  setTimeout(() => {
+    closeModal(); renderAll();
+    toast(cure > 0 ? `${how} · 🧱 굳는 데 ${mmss(cure)} 걸려요`
+                   : how + (back ? ` · 주민 ${back}명이 돌아왔어요` : (soft ? ' · 이상 없어요' : '')), 4200);
+  }, soft ? 200 : 600);
+}
+function finishEvent(m) {
+  const ev = S.events.find(e => e.id === m.ev); if (!ev) return;
+  const r = Math.max(5, reward(ev.type) - m.wrong * 5);
+  S.events = S.events.filter(e => e.id !== m.ev);
+  S.coins += r; S.acts++;
+  SND.get(); save();
+  setTimeout(() => { closeModal(); toast(`🌱 친환경 행동 완료! 🪙${r}`); renderAll(); }, 1300);
+}
+
+/* =====================================================================
+   재난 — 갑자기 오지만, 고르기 전에는 아무 일도 일어나지 않는다
+   ===================================================================== */
+function disPool() {
+  const t = town();
+  return Object.keys(DIS).filter(k => {
+    const d = DIS[k];
+    if (t.built < d.need) return false;
+    if (d.kind === 'break' && !S.map.some((b, i) => b && b.done && !b.hurt && (!d.can || d.can(b, i)))) return false;
+    if (d.kind === 'check' && !S.map.some(b => b && b.done && !b.hurt)) return false;
+    // 할 일을 뿌리는 재난은 앉을 자리가 있어야 한다
+    if (d.kind === 'chore' && !S.map.some((b, i) => b && b.done && !b.hurt && evFits(EV[d.chore], b, i) && !S.events.some(e => e.at === i))) return false;
+    if (k === 'smog' && !S.map.some(b => b && b.done && b.d && (b.d.use || []).includes('solar'))) return false;
+    if (k === 'heat' && !S.map.some(b => b && b.done && ST[b.k].use)) return false;
+    return true;
+  });
+}
+function startDis(now) {
+  const pool = disPool();
+  if (!pool.length) { S.nextDis = now + 60000; return; }
+  const unseen = pool.filter(k => !S.seenDis[k]);      // 안 겪어 본 재난부터
+  const p = unseen.length ? unseen : pool;
+  const k = p[Math.floor(Math.random() * p.length)];
+  S.seenDis[k] = true;
+  // 보기 차례를 재난마다 새로 섞는다 — 골라 둔 차례는 저장해 두어야 다시 열어도 안 흔들린다
+  S.dis = { k, phase: 'warn', first: -1, ord: shuffle(DIS[k].opts.map((_, n) => n)) };
+  S.nextDis = now + DIS_EVERY;
+  save(); SND.alarm();
+  openModal({ view: 'dis' });
+}
+/* 고른 대응에 따라 실제로 일어난다. good = 첫 판단이 옳았다 */
+function applyDis(good) {
+  const k = S.dis.k, d = DIS[k], now = Date.now();
+  const rp = { hurt: [], safed: [], notes: [] };
+  const pickable = [];
+  S.map.forEach((b, i) => { if (b && b.done && !b.hurt && (!d.can || d.can(b, i))) pickable.push(i); });
+  shuffle(pickable);
+
+  if (d.kind === 'break') {
+    let left = good ? Math.max(1, d.hits - 1) : d.hits;
+    // 소방서가 있으면 불이 번지기 전에 끈다
+    if (k === "fire" && S.map.some(b => b && b.k === "fire" && b.done && !b.hurt)) { left--; rp.notes.push("🚒 <b>소방서</b>가 가까이 있어서 불이 번지기 전에 껐어요!"); }
+    for (const i of pickable) {
+      if (left <= 0) break;
+      const b = S.map[i];
+      if (d.safe && d.safe(b)) { if (rp.safed.length < 3) rp.safed.push(i); continue; }
+      b.hurt = { k, fix: d.fix || 'break', cost: Math.round(ST[b.k].cost * .25) };
+      rp.hurt.push(i); left--;
+    }
+  } else if (d.kind === 'check') {
+    for (const i of pickable.slice(0, good ? 1 : 2)) { S.map[i].hurt = { k, fix: 'check', cost: 40, soft: true }; rp.hurt.push(i); }
+  } else if (d.kind === 'chore') {
+    // 다치지는 않는다 — 대신 손으로 해야 할 일이 한꺼번에 생긴다
+    const ty = d.chore, spots = [];
+    S.map.forEach((b, i) => { if (b && b.done && !b.hurt && evFits(EV[ty], b, i) && !S.events.some(e => e.at === i)) spots.push(i); });
+    const want = good ? Math.max(1, d.hits - 1) : d.hits;
+    const got = shuffle(spots).slice(0, want);
+    got.forEach(i => S.events.push({ id: Date.now() + Math.random(), type: ty, at: i, urgent: true }));
+    if (d.flag && d.mins) S[d.flag] = now + (good ? d.mins - 1 : d.mins) * 60000;
+    if (d.note) rp.notes.push(d.note);
+    if (got.length) rp.notes.push(`🧰 <b>${EV[ty].n}</b> — ${got.length}곳에 할 일이 생겼어요.`
+      + (EV[ty].work ? ' 이건 골라서 넘어가는 게 아니라 <b>직접 손으로</b> 해야 해요.' : ' 할 일 칸에서 하나씩 해 주세요.'));
+  } else if (d.kind === 'power') {
+    const t = town();
+    if (t.prod >= t.use) rp.notes.push('⚡ 우리가 만든 에너지가 쓰는 만큼 되어서 <b>마을이 그대로 돌아갔어요!</b> 스스로 전기를 만드는 마을은 정전에도 버텨요.');
+    else {
+      S.powerOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+      const pct = t.use ? Math.round(t.prod / t.use * 100) : 100;
+      rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지가 쓰는 양의 <b>' + pct + '%</b> 라, 그만큼만 돌아가요.');
+      rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
+    }
+  } else if (d.kind === 'heat') {
+    S.heatOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+    const safeN = S.map.filter(b => b && b.done && ST[b.k].use && d.safe(b)).length;
+    rp.notes.push('더위를 식히느라 마을이 쓰는 에너지가 <b>확 늘었어요.</b>');
+    if (safeN) rp.notes.push('🌿 그래도 ' + safeN + '곳은 ' + d.safeSay);
+    else rp.notes.push('🌿 단열창·옥상 정원·친환경 목재로 지은 건물은 이럴 때 냉방을 훨씬 덜 써요.');
+  } else if (d.kind === 'smog') {
+    S.smogOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+    rp.notes.push('☀️ 태양광 판에 먼지가 앉아 <b>전기가 줄었어요.</b> 할 일에 「판 닦기」가 생겼어요.');
+    const dirty = [];
+    S.map.forEach((b, i) => { if (b && b.done && !b.hurt && b.d && (b.d.use || []).includes('solar') && !S.events.some(e => e.at === i)) dirty.push(i); });
+    shuffle(dirty).slice(0, 2).forEach(i => S.events.push({ id: Date.now() + Math.random(), type: 'panelChk', at: i }));
+  }
+
+  // 부서진 곳마다 수리 할 일을 붙인다
+  for (const i of rp.hurt) {
+    S.events = S.events.filter(e => e.at !== i);
+    S.events.push({ id: Date.now() + Math.random(), type: 'repair', at: i });
+  }
+  rp.gone = rp.hurt.reduce((a, i) => a + (ST[S.map[i].k].res || 0), 0);
+  rp.names = rp.hurt.map(i => (ST[S.map[i].k].e || '🌀') + ' ' + ST[S.map[i].k].n);
+  rp.soft = rp.hurt.length ? !!S.map[rp.hurt[0]].hurt.soft : false;
+  S.survived++;
+  S.dis.phase = 'result'; S.dis.rp = rp; S.dis.good = good;
+  save();
+}
+
+/* =====================================================================
+   흐름
+   ===================================================================== */
+/* 필수 시설 — 없으면 경고 → 주민이 떠남 → 절반 넘게 떠나면 건물이 무너짐.
+   시계(adt)는 켜 두고 노는 동안만 간다 — 태블릿을 덮어 두면 멈춘다(방치 벌칙이 아니다).
+   짓기 시작하면 멈추고, 다 갖추면 주민이 돌아온다. 무너진 곳은 무료로도 고칠 수 있다. */
+function needsTick(t, adt) {
+  let ch = false;
+  if (t.stuck.length) {
+    if (!S.lackT) { S.lackWarn = true; S.lackT = .01; ch = true; }
+    S.lackT += adt; S.backT = 0;
+    if (S.lackT >= GRACE) {
+      S.leaveT += adt;
+      if (S.leaveT >= LEAVE_EVERY && t.res > 0) {
+        S.leaveT = 0; S.left = Math.min(t.raw, (S.left || 0) + LEAVE_N); ch = true; SND.bad();
+        toast(`🧳 주민 ${LEAVE_N}명이 마을을 떠났어요 — ${t.stuck[0].why}`, 3500);
+      }
+      if (t.raw && S.left >= t.raw / 2) {
+        S.ruinT += adt;
+        if (S.ruinT >= RUIN_EVERY) { S.ruinT = 0; if (ruinOne(t)) ch = true; }
+      }
+    }
+  } else if (!t.lack.length) {
+    if (S.lackT) { S.lackT = 0; S.leaveT = 0; S.ruinT = 0; ch = true; }
+    if (S.left > 0) {
+      S.backT += adt;
+      if (S.backT >= BACK_EVERY) {
+        S.backT = 0; S.left = Math.max(0, S.left - LEAVE_N); ch = true;
+        if (!S.left) { SND.get(); toast('🏡 떠났던 주민이 모두 돌아왔어요!', 3500); }
+      }
+    }
+  }
+  // 모자란데 공사 중이면(t.lack 만 있고 t.stuck 은 없음) 시계를 멈추고 기다린다
+  return ch;
+}
+/* 돌볼 사람이 없어 하나가 무너진다 — 빈 학교·도서관부터, 집은 맨 나중에. 필수 시설은 안 무너뜨린다 */
+function ruinOne(t) {
+  const groups = [[], [], []];
+  S.map.forEach((b, i) => {
+    if (!b || !b.done || b.hurt || NEEDM[b.k]) return;
+    if (t.empty.includes(i)) groups[0].push(i);
+    else if (!ST[b.k].res) groups[1].push(i);
+    else groups[2].push(i);
+  });
+  const g = groups.find(x => x.length); if (!g) return false;
+  const i = g[Math.floor(Math.random() * g.length)], b = S.map[i], s = ST[b.k];
+  b.hurt = { k: 'ruin', fix: 'break', cost: Math.round(s.cost * .25) };
+  S.events = S.events.filter(e => e.at !== i);
+  S.events.push({ id: Date.now() + Math.random(), type: 'repair', at: i });
+  S.ruins++; SND.bad();
+  if (!S.ruinSeen) { S.ruinSeen = true; S.ruinNow = true; }
+  toast(`🏚️ ${s.e || ''} ${s.n}${josa(s.n, '이', '가')} 무너졌어요 — 돌볼 사람이 없어요`, 4000);
+  return true;
+}
+function tick() {
+  const now = Date.now();
+  let changed = false;
+  S.map.forEach((b, i) => { if (b && !b.done && now >= b.endAt) { b.done = true; changed = true; complete(b, i); } });
+  const t = town();
+  const dt = Math.max(0, Math.min((now - S.last) / 1000, 600));   // 꺼 둔 동안은 10분 치까지만
+  // 필수 시설 시계는 화면을 보고 있는 동안만 간다 — 쉬는 시간에 덮어 둔 동안·다른 앱에 가 있는 동안은 멈춘다.
+  // 덮었다 다시 열어도 그 사이는 1틱(3초)만 친다. ⚠ 이 3초 상한과 document.hidden 검사를 지우지 말 것(엘리 조건)
+  const adt = document.hidden ? 0 : Math.min(dt, 3);
+  S.coins += t.net * dt / 60;
+  S.last = now;
+  if (needsTick(t, adt)) changed = true;
+  if (!S.seasonAt) S.seasonAt = now;
+  if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
+  if (now >= S.seasonAt + SEASON_MS) {
+    S.seasonIdx = (S.seasonIdx + 1) % SEASONS.length;
+    S.seasonAt = now;
+    changed = true;
+    const cs = curSeason(now);
+    toast(cs.msg, 3500);
+  }
+  // 마을 등급 — 한 번 오르면 내려가지 않는다. 대신 땅을 살 때는 그때 균형이 맞아야 한다(canBuy)
+  const ng = GRADES[S.grade + 1];
+  if (ng && ng.checks(t).every(c => c[1])) { S.grade++; changed = true; }
+  const before = S.events.length;
+  spawnEvents(now);
+  if (S.events.length !== before) changed = true;
+  // 허가 기준 강화
+  if (S.level < 3 && t.built >= (S.level === 1 ? 3 : 6)) { S.level++; changed = true; }
+  // 목표
+  const g = GOALS[S.goal];
+  if (g && g.done(t)) {
+    S.goal++; S.coins += g.pay; changed = true;
+    SND.get();
+    if (!GOALS[S.goal]) S.certDue = true;
+    else toast(`🎯 목표 달성: ${g.t}${g.pay ? ` · 🪙${g.pay}` : ''}`, 3500);
+  }
+  if (M && M.view === 'pump') pumpDrain();      // 손을 쉬면 물이 도로 차오른다
+  for (const [key, msg] of [['powerOff', '💡 전기가 다시 들어왔어요!'], ['heatOff', '🌤️ 더위가 한풀 꺾였어요.'], ['smogOff', '😮‍💨 공기가 맑아졌어요.'], ['dryOff', '🌧️ 비가 내려 저수지가 다시 찼어요.']]) {
+    if (S[key] && S[key] <= now) { S[key] = 0; changed = true; toast(msg, 3500); SND.ding(); }
+  }
+  if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
+  else updateBars();
+  renderTop();
+  if (!M) {
+    if (S.seenLv < S.level) { S.seenLv = S.level; save(); SND.stamp(); openModal({ view: 'level', lv: S.level }); }
+    else if (S.gradeSeen < S.grade) { S.gradeSeen = S.grade; save(); SND.ok(); openModal({ view: 'grade', g: S.grade }); }
+    else if (S.lackWarn) { S.lackWarn = false; save(); SND.alarm(); openModal({ view: 'needs' }); }
+    else if (S.ruinNow) { S.ruinNow = false; save(); SND.bad(); openModal({ view: 'needs', ruin: true }); }
+    else if (S.certDue && !S.cert) { S.cert = true; S.certDue = false; save(); SND.ok(); openModal({ view: 'cert' }); }
+    else if (S.dis) { openModal({ view: 'dis' }); }
+    else if (t.built >= 3) {
+      if (!S.nextDis) { S.nextDis = now + DIS_FIRST; save(); }
+      else if (now >= S.nextDis) startDis(now);
+    }
+  } else if (M.view === 'info') {
+    const b = S.map[M.i]; if (b && !b.done && !M.armed) drawModal();
+  }
+}
+
+/* =====================================================================
+   입력 — 한 군데에서 받는다
+   ===================================================================== */
+$('stage').addEventListener('click', e => {
+  SND.init();
+  const tabBtn = e.target.closest('[data-tab]');
+  if (tabBtn) { SND.click(); tab = tabBtn.dataset.tab; renderPanel(); return; }
+  const tile = e.target.closest('.tile');
+  if (tile && !M) { onTile(+tile.dataset.i); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a || a.disabled) return;
+  act(a.dataset.act, a, e);
+});
+function onTile(i) {
+  const b = S.map[i];
+  if (placing) {
+    if (!canBuildAt(placing, i)) {
+      SND.bad();
+      const on = ST[placing].on, tr = terr(i);
+      if (!S.zones[zoneOf(i)]) toast('🔒 아직 우리 땅이 아니에요');
+      else if (on) toast(on === 'river' ? '💧 강 위에만 지을 수 있어요' : on === 'mount' ? '🏔️ 산에만 뚫을 수 있어요' : '🌊 바다에만 지을 수 있어요');
+      else if (tr === 'river') toast('강 위에는 지을 수 없어요');
+      else if (tr === 'mount') toast('🏔️ 산에는 터널만 뚫을 수 있어요');
+      else if (tr === 'sea') toast('🌊 바다에는 방파제·조력 발전소만 지을 수 있어요');
+      else if (isEast(i) && !bridgeDone()) toast('🌉 다리를 먼저 놓아야 건너갈 수 있어요');
+      else if (zoneOf(i) === 1) toast('🚇 터널을 먼저 뚫어야 산 너머로 갈 수 있어요');
+      else if (zoneOf(i) === 2) toast('🪨 방파제를 먼저 쌓아야 바닷가에 지을 수 있어요');
+      return;
+    }
+    const k = placing; placing = null; $('placing').hidden = true; renderMap();
+    SND.click(); startPermit(k, i); return;
+  }
+  const ev = S.events.find(x => x.at === i);
+  if (ev) { SND.click(); openEvent(ev.id); return; }
+  if (b) { SND.click(); openModal({ view: 'info', i }); return; }
+}
+function act(name, el) {
+  const m = M;
+  switch (name) {
+    case 'guide': SND.click(); openModal({ view: 'guide' }); break;
+    case 'close': SND.click(); closeModal(); renderAll(); break;
+    case 'zone': SND.click(); zone = +el.dataset.z; renderMap(); break;
+    case 'buyZone': {
+      const z = +el.dataset.z, Z = ZONES[z], t = town();
+      if (S.zones[z] || !canBuy(z, t).ok || S.coins < Z.price) { SND.bad(); renderMap(); return; }
+      S.coins -= Z.price; S.zones[z] = true; zone = z;
+      SND.ok(); save(); renderAll();
+      toast(`${Z.e} ${Z.n} 땅을 샀어요! 먼저 ${ST[Z.gate].e} ${ST[Z.gate].n}${josa(ST[Z.gate].n, '을', '를')} 지어야 들어갈 수 있어요`, 5000);
+      break;
+    }
+    case 'needs': SND.click(); openModal({ view: 'needs' }); break;
+    case 'pick': {
+      const k = el.dataset.k;
+      if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
+      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(ST[k].on === 'river' ? '빈 강 칸이 없어요' : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
+      // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
+      if (!S.map.some((_, i) => zoneOf(i) === zone && canBuildAt(k, i))) zone = zoneOf(S.map.findIndex((_, i) => canBuildAt(k, i)));
+      SND.click(); placing = k; $('placeTxt').textContent = `${ST[k].e || '🌀'} ${ST[k].n} — 지을 자리를 눌러요`; $('placing').hidden = false; renderMap();
+      break;
+    }
+    case 'cancelPlace': placing = null; $('placing').hidden = true; renderMap(); break;
+    case 'cat': {
+      if (el.dataset.v === ST[m.k].cat) { SND.ok(); S.catKnown[m.k] = true; save(); m.view = 'design'; m.msg = ''; }
+      else { SND.bad(); m.msg = '🤔 ' + ST[m.k].catWhy; }
+      drawModal(); break;
+    }
+    case 'opt': {
+      SND.click();
+      const col = el.dataset.col, k = el.dataset.k;
+      if (col === 'use') m.d.use = m.d.use.includes(k) ? m.d.use.filter(x => x !== k) : [...m.d.use, k];
+      else m.d[col] = k;
+      drawModal(); break;
+    }
+    case 'submit': {
+      const p = priceOf(m.k, m.d);
+      if (S.coins < p) return;
+      m.rej = review(m.k, m.d); m.view = 'result';
+      SND.stamp(); setTimeout(() => m.rej.length ? SND.bad() : SND.ok(), 250);
+      drawModal(); break;
+    }
+    case 'redesign': SND.click(); m.view = 'design'; drawModal(); break;
+    case 'startBuild': {
+      const p = priceOf(m.k, m.d);
+      if (S.coins < p || S.map[m.i]) { closeModal(); renderAll(); return; }
+      S.coins -= p; S.permits++;
+      S.map[m.i] = { k: m.k, d: m.d, paid: p, endAt: Date.now() + ST[m.k].time * 1000, done: false };
+      SND.get(); save(); closeModal(); renderAll();
+      toast(`🏗️ ${ST[m.k].n} 공사를 시작했어요`);
+      break;
+    }
+    case 'arm': SND.click(); m.armed = true; drawModal(); break;
+    case 'demolish': {
+      const b = S.map[m.i]; if (!b || b.re) { closeModal(); return; }
+      if (b.k === 'bridge' && b.done && countDone('bridge') === 1 && S.map.some((x, j) => x && isEast(j))) {
+        SND.bad(); m.armed = false; m.msg = '강 건너 마을이 이 다리를 쓰고 있어요. 건너편 구조물을 먼저 허물어야 해요.'; m.msgc = 'bad'; drawModal(); return;
+      }
+      const gz = ZONES.findIndex(Z => Z.gate === b.k);
+      if (gz > 0 && b.done && countDone(b.k) === 1 && S.map.some((x, j) => x && zoneOf(j) === gz && terr(j) === 'land')) {
+        SND.bad(); m.armed = false; m.msg = `${ZONES[gz].n.split(' · ')[1]} 마을이 이 ${ST[b.k].n}${josa(ST[b.k].n, '을', '를')} 쓰고 있어요. 그쪽 구조물을 먼저 허물어야 해요.`; m.msgc = 'bad'; drawModal(); return;
+      }
+      let refund, msg;
+      if (!b.done) { refund = b.paid; msg = `공사를 취소했어요. 🪙${refund}을 돌려받았어요.`; }
+      else if (b.d && b.d.end === 'prefab') { refund = Math.round(b.paid / 2); msg = `🔩 조립식이라 풀어서 재료를 다시 팔았어요. 🪙${refund}을 돌려받았어요.`; }
+      else { refund = 0; msg = b.d ? '💥 통째로 부숴서 쓰레기만 잔뜩 나왔어요. 다시 쓸 수 있는 게 없어요.' : `${ST[b.k].n}을 허물었어요.`; }
+      S.coins += refund; S.map[m.i] = null; S.events = S.events.filter(x => x.at !== m.i);
+      save(); closeModal(); renderAll(); toast(msg, 4000);
+      break;
+    }
+    /* 분리배출 */
+    case 'bin': {
+      if (m.lock) return;
+      const it = m.items[m.n], k = el.dataset.k;
+      if (k === it.bin) {
+        SND.ok(); m.msg = `✅ ${BINM[k].e} ${BINM[k].n}! ${it.tip}`; m.msgc = 'good'; m.lock = true; drawModal();
+        if (m.n + 1 >= m.items.length) finishEvent(m);
+        else setTimeout(() => { if (M === m) { m.n++; m.msg = ''; m.lock = false; drawModal(); } }, 1400);
+      } else {
+        SND.bad(); m.wrong++;
+        m.msg = `🤔 ${BINM[k].n}${josa(BINM[k].n, '이', '가')} 아니에요. ` + ((it.why && it.why[k]) || it.hint); m.msgc = 'bad'; drawModal();
+      }
+      break;
+    }
+    /* 불 끄기 */
+    case 'room': {
+      const i = +el.dataset.i, r = m.rooms[i];
+      if (r === 'empty') { SND.click(); m.rooms[i] = 'dark'; m.msg = ''; }
+      else if (r === 'people') { SND.bad(); m.wrong++; m.msg = '📖 이 방엔 사람이 있어요! 사람이 쓰는 방은 켜 둬요.'; m.msgc = 'bad'; }
+      else { m.msg = '이미 꺼져 있는 방이에요.'; m.msgc = 'info'; }
+      if (!m.rooms.includes('empty')) { m.msg = '✅ 빈 방 불을 다 껐어요! 안 쓰는 불을 끄는 것만으로도 에너지를 아껴요.'; m.msgc = 'good'; drawModal(); finishEvent(m); }
+      else drawModal();
+      break;
+    }
+    /* 멀티탭 */
+    case 'sw': SND.click(); m.on[+el.dataset.i] = !m.on[+el.dataset.i]; m.msg = ''; drawModal(); break;
+    case 'plugCheck': {
+      const bad = m.devs.map((d, i) => ({ d, on: m.on[i] })).filter(x => x.on !== x.d.keep);
+      if (!bad.length) { SND.ok(); m.msg = '✅ 딱 맞아요! 안 쓰는 건 끄고, 필요한 건 켜 뒀어요.'; m.msgc = 'good'; drawModal(); finishEvent(m); }
+      else { SND.bad(); m.wrong++; const x = bad[0]; m.msg = `🤔 ${x.d.e} ${x.d.n}: ${x.d.why}`; m.msgc = 'bad'; drawModal(); }
+      break;
+    }
+    /* 온도 */
+    case 't': SND.click(); m.v = Math.max(14, Math.min(32, m.v + +el.dataset.v)); m.msg = ''; drawModal(); break;
+    case 'tempCheck': {
+      const v = m.v, s = m.season === 'summer';
+      let ok = false, msg;
+      if (s) {
+        if (v >= 26 && v <= 28) { ok = true; msg = `✅ ${v}°C! 여름 실내 온도는 26~28°C가 알맞아요. 선풍기를 같이 틀면 더 시원해요.`; }
+        else if (v < 26) msg = `🥶 ${v}°C는 너무 차가워요. 온도를 낮출수록 전기가 훨씬 많이 들고 감기에도 걸려요.`;
+        else msg = `🥵 ${v}°C는 너무 더워서 공부하기 힘들어요. 조금만 더 낮춰요.`;
+      } else {
+        if (v >= 18 && v <= 20) { ok = true; msg = `✅ ${v}°C! 겨울 실내 온도는 18~20°C가 알맞아요. 내복을 입으면 따뜻해요.`; }
+        else if (v > 20) msg = `🥵 ${v}°C는 너무 더워요. 반팔 입을 만큼 난방하면 에너지가 많이 들어요. 옷을 따뜻하게 입고 낮춰요.`;
+        else msg = `🥶 ${v}°C는 너무 추워서 감기에 걸려요. 조금만 올려요.`;
+      }
+      m.msg = msg; m.msgc = ok ? 'good' : 'bad';
+      if (ok) { SND.ok(); drawModal(); finishEvent(m); } else { SND.bad(); m.wrong++; drawModal(); }
+      break;
+    }
+    /* 재난 */
+    case 'disPick': {
+      const i = +el.dataset.i, o = DIS[S.dis.k].opts[i];
+      if (S.dis.first < 0) S.dis.first = i;
+      if (o.ok) { SND.ok(); applyDis(S.dis.first === i); m.outI = -1; m.msg = ''; drawModal(); renderAll(); }
+      else { SND.bad(); m.outI = i; m.msg = o.why; drawModal(); }
+      break;
+    }
+    case 'disDone': {
+      SND.click(); S.dis = null; save(); closeModal(); renderAll();
+      break;
+    }
+    /* 수리 */
+    case 'payFix': {
+      const b = S.map[m.i]; if (!b || !b.hurt || S.coins < b.hurt.cost) return;
+      const f = FIX[b.hurt.fix] || FIX.break;
+      S.coins -= b.hurt.cost;
+      // 맡겨도 굳는 시간은 있다 — 다만 빠른 재료를 써서 3분의 1이다
+      doneFix(m.i, m.ev, '🚚 업체가 와서 고쳤어요', Math.round((f.cure || 0) / 3));
+      break;
+    }
+    case 'selfFix': {
+      const b = S.map[m.i]; if (!b || !b.hurt) return;
+      const f = FIX[b.hurt.fix] || FIX.break, fk = b.hurt.fix, i = m.i, ev = m.ev, soft = b.hurt.soft;
+      SND.click();
+      const quiz = () => openModal({ view: 'quiz', mode: 'fix', fk, i, ev, e: soft ? '🔎' : '🛠️', title: f.n,
+        sub: ST[b.k].n, qs: shufQ(f.qs), n: 0, wrong: 0, outs: [], msg: '' });
+      if (f.work) openWork(f.work, { mode: 'fix', fk, i, ev }, quiz); else quiz();
+      break;
+    }
+    /* 고르기 */
+    case 'qpick': {
+      if (m.lock) return;
+      const q = m.qs[m.n], o = q.opts[+el.dataset.i];
+      if (!o.ok) { SND.bad(); m.wrong++; (m.outs = m.outs || []).push(+el.dataset.i); m.msg = '🤔 ' + o.why; m.msgc = 'bad'; drawModal(); return; }
+      SND.ok(); m.msg = '✅ ' + o.why; m.msgc = 'good'; m.lock = true; drawModal();
+      if (m.n + 1 >= m.qs.length) {
+        if (m.mode === 'fix') setTimeout(() => { if (M === m) doneFix(m.i, m.ev, '🛠️ 직접 고쳤어요', (FIX[m.fk] || {}).cure || 0); }, 1500);
+        else finishEvent(m);
+      } else setTimeout(() => { if (M === m) { m.n++; m.msg = ''; m.lock = false; m.outs = []; drawModal(); } }, 1600);
+      break;
+    }
+    /* 닦기 — 끌지 않고 톡 누르기만 해도 한 겹은 벗겨진다 (pointer 가 안 먹는 기기 대비) */
+    case 'rub': {
+      const i = +el.dataset.i; if (m.finished || !m.cells || !m.cells[i]) return;
+      if (i === lastCell && Date.now() - lastRub < 260) return;   // 끌기가 이미 벗긴 칸을 두 번 세지 않게
+      lastCell = i; lastRub = Date.now();
+      m.cells[i]--; SND.rub(); drawModal();
+      if (!m.cells.some(Boolean)) workDone(m);
+      break;
+    }
+    /* 연타 */
+    case 'pumpTap': {
+      if (m.finished) return;
+      pumpDrain(); m.have += 1; SND.rub(); SND.tone(180 + Math.min(1, m.have / m.w.need) * 220, .07, 'square', .06);
+      pumpDraw(m);
+      if (m.have >= m.w.need) workDone(m);
+      break;
+    }
+    case 'event': SND.click(); openEvent(+el.dataset.id); break;
+    case 'snd': S.snd = !S.snd; save(); SND.init(); SND.click(); drawModal(); break;
+    case 'armWipe': m.armed = true; drawModal(); break;
+    case 'wipe': wiping = true; try { localStorage.removeItem(KEY); } catch (e) { } location.reload(); break;
+  }
+}
+$('bSet').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'settings' }); });
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'level', 'cert', 'dis'].includes(M.view)) { closeModal(); renderAll(); } });
+
+/* 노동 입력 — 손가락을 끌고 다니는 동안은 화면을 다시 안 그린다.
+   터치는 처음 누른 칸으로 이벤트가 몰리므로 elementFromPoint 로 지금 닿은 칸을 찾는다 */
+$('modal').addEventListener('pointerdown', e => {
+  if (!M) return;
+  if (M.view === 'scrub') { rubbing = true; lastCell = -1; rubAt(e); }
+  else if (M.view === 'hold') holdStart(e);
+});
+$('modal').addEventListener('pointermove', e => { if (rubbing) rubAt(e); });
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) addEventListener(ev, () => { rubbing = false; holdStop(); });
+
+/* =====================================================================
+   화면 맞추기 · 시작
+   ===================================================================== */
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); $('stage').style.transform = `scale(${s})`; }
+addEventListener('resize', fit); fit();
+
+if (S.name) {
+  $('nameIn').hidden = true;
+  $('startSub').innerHTML = `<b style="font-size:30px;color:var(--ink)">${S.name.replace(/[<>&]/g, '')}</b><br>마을이 기다리고 있어요.`;
+  $('bStart').textContent = '이어하기';
+}
+$('bGuide').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'guide' }); });
+$('bStart').addEventListener('click', e => {
+  e.stopPropagation();
+  SND.init(); SND.ok();
+  if (!S.name) { S.name = ($('nameIn').value || '').trim().replace(/[<>&]/g, '') || '초록 마을'; S.last = Date.now(); }
+  $('start').hidden = true;
+  tick(); renderAll(); save();
+});
+renderAll();
+setInterval(() => { if ($('start').hidden) tick(); }, 1000);
+setInterval(save, 10000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { if ($('start').hidden) tick(); checkBuild(); } });
+
+/* 새 판 알아채기 — 깃허브에 고친 판을 올리면, 이미 열어 둔 태블릿도 스스로 새로고침한다.
+   2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
+   ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
+   ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
+const BUILD = '2026-10-02a';
+let newBuild = false;
+function checkBuild() { }
+setInterval(() => {
+  if (!newBuild || M || placing) return;
+  save(); wiping = true;   // 새로고침 직전 저장 뒤엔 더 쓰지 않는다
+  toast('🔄 새로 바뀐 게임으로 다시 불러와요', 1500);
+  setTimeout(() => location.reload(), 1200);
+  newBuild = false;
+}, 2000);
+setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
+addEventListener('pagehide', save);
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, get M() { return M; } };
+
+/* QR 크게 보기 */
+/* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
+document.getElementById("qr").addEventListener("click", e=>{
+  e.stopPropagation();
+  const box=document.getElementById("qrBig");
+  document.getElementById("qrBigIn").innerHTML=document.getElementById("qr").innerHTML;
+  box.classList.add("on");
+  box.onclick=()=>box.classList.remove("on");
+});
+</script>
+<div id="qrBig">
+  <div id="qrBigIn"></div>
+  <div class="u">https://leixlix-pixel.github.io/toolbox/green-village-builder.html</div>
+  <div class="x">아무 데나 누르면 닫혀요</div>
+</div>
+<script>
+/* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
