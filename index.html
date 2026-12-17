@@ -42,7 +42,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 /* ---------- 위 칸 ---------- */
 #top{position:absolute; left:0; top:0; width:1280px; height:72px; display:flex; align-items:center; gap:10px; padding:0 20px; background:#fff; border-bottom:2px solid var(--line); z-index:195}
 #vname{font-size:30px; flex:0 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px}
-.stat{display:flex; align-items:center; gap:6px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; font-size:19px; white-space:nowrap}
+.stat{display:flex; align-items:center; gap:5px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:6px 12px; font-size:19px; white-space:nowrap}
 .stat b{font-weight:900}
 .stat small{font-size:14px; color:var(--muted)}
 #sCoin b{color:var(--gold)}
@@ -364,7 +364,8 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
   linear-gradient(160deg, rgba(128,122,112,.6), rgba(152,147,136,.45))}
 #sPoll{background:#efe8e0; border-color:#d9cdc0; padding:5px 9px; font-size:16px; gap:5px}
 #sPoll b{color:#8a5a2a; font-size:20px}
-#sPoll small{font-size:11px}
+#sPoll small{display:none}
+#stage.city #vname{font-size:27px}
 #nowDis{max-width:260px}
 /* ---------- 오염 6단계 등급 칩 ---------- */
 .pg{font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:999px; white-space:nowrap; line-height:1.35}
@@ -383,6 +384,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .bvTunnel .btTrain{font-size:30px; line-height:1; transform:translateY(-4px); filter:drop-shadow(0 2px 2px rgba(0,0,0,.5)); animation:tunnelBob 1.8s ease-in-out infinite}
 @keyframes tunnelBob{50%{transform:translateY(-7px)}}
 .bvTunnel .btLb{position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); white-space:nowrap; font-size:12.5px; font-weight:900; color:#fff; background:#2e7a3b; border:2px solid #fff; border-radius:999px; padding:2px 8px; box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bvTunnel.edgeR .btLb{left:auto; right:-4px; transform:none}
 #stage.city .bvTunnel .btLb{background:#7a5a3a}
 .bvTunnel.locked .btArch{filter:grayscale(.55) brightness(.85); border-color:#b8b3a3}
 .bvTunnel.locked .btTrain{animation:none}
@@ -1308,8 +1310,8 @@ function renderMap() {
   }
   if (z === 2 && !S.map[tSpot]) h += tunnelMarkup(tSpot);
   if (!own) h += buyCard(z, t);
-  else if (z === 0 && !bridgeDone()) h += `<div id="fogMsg">🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요</div>`;
-  else if (z > 0 && !gateDone(z)) h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
+  else if (z === 0 && !bridgeDone() && S.mode !== 'sandbox') h += `<div id="fogMsg">🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요</div>`;
+  else if (z > 0 && !gateDone(z) && S.mode !== 'sandbox') h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
   $('map').innerHTML = h;
   renderZones(t);
   $('map').classList.toggle('smog', S.smogOff > Date.now() || (t.deficit > 0 && t.built > 0));
@@ -1321,7 +1323,7 @@ function tunnelMarkup(i) {
   const j = i - TUNNEL_ZONE * ZT, r = Math.floor(j / COLS), c = j % COLS;
   const city = S.mapId === 'city', open = tunnelOpen();
   const lb = city ? '초록 마을 터널' : '오염된 마을 터널';
-  return `<button class="bvTunnel${open ? '' : ' locked'}" data-act="beachTunnel" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px" aria-label="${lb}${open ? '' : ' (잠김)'}">
+  return `<button class="bvTunnel${open ? '' : ' locked'}${c === COLS - 1 ? ' edgeR' : ''}" data-act="beachTunnel" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px" aria-label="${lb}${open ? '' : ' (잠김)'}">
     <span class="btArch"><span class="btTrain">🚇</span></span>
     <span class="btLb">${open ? '' : '🔒 '}${lb}</span></button>`;
 }
@@ -1362,7 +1364,7 @@ function renderTop() {
   const t = town();
   const city = S.mapId === 'city';
   $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
-  $('vname').style.maxWidth = city ? '240px' : '300px';
+  $('vname').style.maxWidth = city ? '230px' : '300px';
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
