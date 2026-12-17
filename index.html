@@ -368,12 +368,12 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #nowDis{max-width:260px}
 
 /* ---------- 샌드박스 툴바 ---------- */
-#sbBar{display:flex; flex-wrap:wrap; gap:5px; align-items:center; background:#fffaea; border:2px solid #e8d9a8; border-radius:14px; padding:7px 9px}
-#sbBar .sbt{font-size:14px; font-weight:900; color:#8a6a12; white-space:nowrap}
-#sbBar .sbs{width:1px; height:22px; background:#e8d9a8; margin:0 2px}
+#sbBar{display:flex; flex-direction:column; gap:5px; align-items:stretch; background:#fffaea; border:2px solid #e8d9a8; border-radius:14px; padding:7px 9px}
+.sbrow{display:flex; gap:5px; align-items:center; flex-wrap:nowrap}
+#sbBar .sbt{font-size:14px; font-weight:900; color:#8a6a12; white-space:nowrap; margin-right:2px}
 #sbBar button{min-height:32px; padding:0 9px; border-radius:9px; background:#fff; border:1.5px solid #e8d9a8; font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap}
 #sbBar button.on{background:var(--green); color:#fff; border-color:var(--green)}
-#sbBar b{font-size:15px; color:#8a5a2a; min-width:28px; text-align:center}
+#sbBar b{font-size:15px; color:#8a5a2a; min-width:30px; text-align:center}
 </style>
 </head>
 <body>
@@ -1359,19 +1359,22 @@ function switchMap(id) {
   toast(id === 'city' ? '🏭 아주 오염된 도시에 왔어요 — 오염도 100! 친환경 시설로 도시를 맑게 해 주세요' : '🌿 초록 마을로 돌아왔어요', 5000);
 }
 /* 샌드박스 툴바 */
+let sbSig = '';
 function renderSB() {
   const bar = $('sbBar'), on = S.mode === 'sandbox';
   bar.hidden = !on;
   if (!on) return;
   const city = S.mapId === 'city';
-  bar.innerHTML = `<span class="sbt">🧪 샌드박스</span>`
+  // 내용이 그대로면 다시 그리지 않는다 — 누르는 순간 단추가 갈려나가지 않게
+  const sig = [S.mapId, (S.seasonIdx || 0), S.sbDis, S.sbFast, Math.round(S.pollution)].join('|');
+  if (sig === sbSig) return;
+  sbSig = sig;
+  bar.innerHTML = `<div class="sbrow"><span class="sbt">🧪 샌드박스</span>`
     + SEASONS.map((s, i) => `<button data-act="sbSeason" data-s="${i}" class="${(S.seasonIdx || 0) % 4 === i ? 'on' : ''}" title="${s.n}로">${s.e}</button>`).join('')
-    + `<span class="sbs"></span>`
-    + (city ? `<button data-act="sbPol" data-d="-10">오염 −</button><b>${Math.round(S.pollution)}</b><button data-act="sbPol" data-d="10">오염 +</button>` : '')
-    + `<button data-act="sbDis" class="${S.sbDis ? 'on' : ''}">재난 ${S.sbDis ? '켜짐' : '꺼짐'}</button>`
-    + `<button data-act="sbDisNow">🌀 재난 체험</button>`
-    + `<button data-act="sbChore">🧰 할 일 +1</button>`
-    + `<button data-act="sbFast" class="${S.sbFast ? 'on' : ''}">⚡ 즉시 완공</button>`;
+    + `<button data-act="sbDis" class="${S.sbDis ? 'on' : ''}" style="margin-left:auto">재난 ${S.sbDis ? '켜짐' : '꺼짐'}</button></div>`
+    + (city ? `<div class="sbrow"><span class="sbt">오염도</span><button data-act="sbPol" data-d="-10">−</button><b>${Math.round(S.pollution)}</b><button data-act="sbPol" data-d="10">+</button>
+        <span style="font-size:12px;color:#9a8a5a">100이 가장 나빠요</span></div>` : '')
+    + `<div class="sbrow"><button data-act="sbDisNow">🌀 재난 체험</button><button data-act="sbChore">🧰 할 일 +1</button><button data-act="sbFast" class="${S.sbFast ? 'on' : ''}">⚡ 즉시 완공</button></div>`;
 }
 /* 지도 아래 띠 — 필수 시설이 모자랄 때 지금 어느 단계인지 */
 function renderCrisis(t) {
