@@ -1054,11 +1054,11 @@ const SLOT_KEYS = ['gv.slot1', 'gv.slot2', 'gv.slot3'];
 const MAPTAG = { green: '🌿 초록 마을', city: '🏭 오염된 도시' };
 
 function freshWorld(mapId) {
-  return { name: '', map: Array(TILES).fill(null), permits: 0, acts: 0, level: 1, goal: 0, catKnown: {}, events: [], nextEv: 0,
+  return { name: '', map: Array(TILES).fill(null), permits: 0, acts: 0, level: 3, goal: 0, catKnown: {}, events: [], nextEv: 0,
            cert: false, certDue: false, nextDis: 0, dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0,
            fixes: 0, survived: 0, seenDis: {}, zones: [true, false, false], grade: 0, gradeSeen: 0,
            left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0,
-           seasonIdx: 0, seasonAt: 0, seenLv: 1, pollution: mapId === 'city' ? 100 : 0,
+           seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
            sbDis: true, sbFast: false, curZone: 0 };
 }
@@ -1075,6 +1075,8 @@ function normalize(s) {
   while (s.map.length < TILES) s.map.push(null);
   const o = Object.assign(fresh({ mode: s.mode === 'sandbox' ? 'sandbox' : 'normal', mapId: s.mapId === 'city' ? 'city' : 'green' }), s);
   if (!Array.isArray(o.zones) || o.zones.length !== 3) o.zones = [true, false, false];
+  if (!(o.level >= 3)) o.level = 3;      // 1·2단계를 없앴다 — 예전 저장도 처음부터 세 기준 모두
+  if (!(o.seenLv >= 3)) o.seenLv = 3;
   if (!Array.isArray(o.events)) o.events = [];
   if (!o.park || typeof o.park !== 'object') o.park = {};
   if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? 100 : 0;
@@ -1382,7 +1384,7 @@ function renderTop() {
     $('vTrophy').hidden = !S.cityTrophy;
     $('sPoll').title = `오염도 ${Math.round(S.pollution)} · ${cg.n}${S.cityTrophy ? ' · 🏆 맑은 도시 트로피' : ''}`;
   }
-  $('lvl').textContent = ['', '허가 기준 1단계', '허가 기준 2단계', '허가 기준 3단계'][S.level];
+  $('lvl').textContent = '🌿 친환경 허가 기준';
   updateSmog(); renderSB();
   const cs = curSeason();
   const sLeft = Math.max(0, (S.seasonAt + SEASON_MS - Date.now()) / 1000);
@@ -1524,7 +1526,7 @@ function renderPanel() {
       h += `<div class="todo"><div class="te">${d.e}</div><div class="tt">${b ? ST[b.k].n : ''} — ${d.n}<small>${d.work ? '🖐️ 손으로 하는 일 · ' : ''}${d.sub} · 보상 🪙${reward(ev.type)}</small></div><button class="gbtn" data-act="event" data-id="${ev.id}">${d.work ? '일하러 가기' : '하러 가기'}</button></div>`;
     }
   } else {
-    const L = S.level, t = town();
+    const t = town();
     const nxG = GRADES[S.grade + 1];
     if (nxG) h += `<div class="rule"><b>다음 등급 ${nxG.e} ${nxG.n} — 지금 상태</b><br>${nxG.checks(t).map(c => `${c[1] ? '✅' : '❌'} ${c[0]}`).join('<br>')}<br><button class="gbtn ghost" data-act="guide" style="min-height:44px;font-size:16px;margin-top:6px">📖 균형이 뭐예요?</button></div>`;
     h += `<div class="rule"><b>🏘️ 마을에 꼭 있어야 하는 것</b><br>${NEEDS.map(n => {
@@ -1534,9 +1536,10 @@ function renderPanel() {
       return `${n.e} ${n.n} — ${ST[n.k].e} ${ST[n.k].n} ${st}`;
     }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.</small></div>`;
     h += `<div class="rule"><b>친환경 건설 구조물이란?</b><br>지을 때, 이용할 때, 허물 때 <b>모든 과정에서</b> 환경에 주는 피해를 줄이도록 만든 구조물이에요.</div>`;
-    h += `<div class="rule"><b class="${L >= 1 ? 'ok' : 'no'}">① 이용할 때 ${L >= 1 ? '✅ 지금 기준' : ''}</b><br>에너지를 만들거나 아끼는 장치가 하나 이상 (태양광 · 옥상 정원 · 단열)</div>`;
-    h += `<div class="rule"><b class="${L >= 2 ? 'ok' : 'no'}">② 지을 때 ${L >= 2 ? '✅ 지금 기준' : '🔒 구조물 3개 완공 뒤'}</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
-    h += `<div class="rule"><b class="${L >= 3 ? 'ok' : 'no'}">③ 허물 때 ${L >= 3 ? '✅ 지금 기준' : '🔒 구조물 6개 완공 뒤'}</b><br>나중에 풀어서 다시 쓸 수 있게 (조립식)</div>`;
+    h += `<div class="rule"><b class="ok">① 💡 이용할 때 ✅ 심사해요</b><br>에너지를 만들거나 아끼는 장치가 하나 이상 (태양광 · 옥상 정원 · 단열)</div>`;
+    h += `<div class="rule"><b class="ok">② 🔨 지을 때 ✅ 심사해요</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
+    h += `<div class="rule"><b class="ok">③ 🧹 허물 때 ✅ 심사해요</b><br>나중에 풀어서 다시 쓸 수 있게 (조립식)</div>`;
+    h += `<div class="rule" style="border:none;color:var(--muted)">세 가지를 <b>처음부터 모두</b> 심사해요. 하나라도 어긋나면 허가가 나지 않아요. 단계가 올라가며 기준이 늘어나지는 않아요.</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
   }
   $('pbody').innerHTML = h;
@@ -1657,7 +1660,7 @@ const VIEWS = {
     const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
     const energy = bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : '');
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
-      <div class="sub">세 단계마다 어떻게 할지 골라요. 허가 기준은 📋 기준 칸에 있어요. (지금: <b>${S.level}단계</b>)</div>
+      <div class="sub">세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.</div>
       <div class="cols">${col('build', '🔨 지을 때', '재료')}${col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
       <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span></div>
         <button class="gbtn ghost" data-act="close">취소</button>
@@ -1727,13 +1730,6 @@ const VIEWS = {
       <div class="thermo"><button data-act="t" data-v="-1">▼</button><div class="tv">${m.v}°C</div><button data-act="t" data-v="1">▲</button></div>
       ${m.msg ? `<div class="msg ${m.msgc}">${m.msg}</div>` : ''}
       <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button><button class="gbtn" data-act="tempCheck">이 온도로</button></div>`;
-  },
-  level(m) {
-    return `<h2>📢 마을 의회 알림</h2><div class="stamp ok" style="font-size:40px">${m.lv}단계</div>
-      <div class="sub" style="font-size:21px;margin-top:14px">마을이 커져서 <b>친환경 건축 기준이 강화</b>되었어요.</div>
-      <div class="msg info">${m.lv === 2 ? '이제 <b>🔨 지을 때</b>도 봐요. 새 콘크리트만 쓰면 허가가 나지 않아요 — 재활용 재료나 친환경 목재를 써요.' : '이제 <b>🧹 허물 때</b>도 봐요. 나중에 풀어서 다시 쓸 수 있게 조립식으로 지어야 해요.'}</div>
-      <div class="msg good">친환경 건설 구조물은 지을 때, 이용할 때, 허물 때 <b>모든 과정</b>에서 환경 피해를 줄여요.</div>
-      <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 필수 시설 알림 — 모자랄 때 · 처음 무너질 때 ---- */
   needs(m) {
@@ -1923,10 +1919,10 @@ const VIEWS = {
    ===================================================================== */
 function review(k, d) {
   const s = ST[k], r = [];
-  if (S.mode === 'sandbox') return r;           // 샌드박스는 허가 심사 없이 바로 통과
+  /* 일반 모드 · 샌드박스 모두 같은 심사를 받는다. 단계 구분 없이 세 기준을 처음부터 다 본다. */
   if (s.kind === 'bld' && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
-  if (S.level >= 2 && !OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
-  if (S.level >= 3 && s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
+  if (!OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
+  if (s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
   return r;
 }
 function startPermit(k, i) {
@@ -2291,8 +2287,6 @@ function tick() {
   const before = S.events.length;
   spawnEvents(now);
   if (S.events.length !== before) changed = true;
-  // 허가 기준 강화
-  if (S.level < 3 && t.built >= (S.level === 1 ? 3 : 6)) { S.level++; changed = true; }
   // 목표
   const g = GOALS[S.goal];
   if (g && g.done(t)) {
@@ -2309,8 +2303,7 @@ function tick() {
   else updateBars();
   renderTop();
   if (!M) {
-    if (S.seenLv < S.level) { S.seenLv = S.level; save(); SND.stamp(); openModal({ view: 'level', lv: S.level }); }
-    else if (S.cityTrophyDue && !S.cityTrophy && Math.round(S.pollution) <= 0) { S.cityTrophy = true; S.cityTrophyDue = false; S.cleanDue = false; save(); SND.get(); renderTop(); openModal({ view: 'trophy' }); }
+    if (S.cityTrophyDue && !S.cityTrophy && Math.round(S.pollution) <= 0) { S.cityTrophy = true; S.cityTrophyDue = false; S.cleanDue = false; save(); SND.get(); renderTop(); openModal({ view: 'trophy' }); }
     else if (S.cleanDue) { S.cleanDue = false; save(); }
     else if (S.mapId === 'green' && S.grade >= 4 && !S.awarded) { S.awarded = true; S.gradeSeen = Math.max(S.gradeSeen, S.grade); save(); SND.ok(); openModal({ view: 'award' }); }
     else if (S.gradeSeen < S.grade) { S.gradeSeen = S.grade; save(); SND.ok(); openModal({ view: 'grade', g: S.grade }); }
@@ -2628,7 +2621,7 @@ function act(name, el) {
   }
 }
 $('bSet').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'settings' }); });
-$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'level', 'cert', 'dis'].includes(M.view)) { closeModal(); renderAll(); } });
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'cert', 'dis'].includes(M.view)) { closeModal(); renderAll(); } });
 
 /* 노동 입력 — 손가락을 끌고 다니는 동안은 화면을 다시 안 그린다.
    터치는 처음 누른 칸으로 이벤트가 몰리므로 elementFromPoint 로 지금 닿은 칸을 찾는다 */
