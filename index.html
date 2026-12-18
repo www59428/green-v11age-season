@@ -194,6 +194,8 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #nowDis{font-size:16px; font-weight:700; color:#9b2c29; background:#fdeeee; border:1.5px solid #f1b5b3; border-radius:999px; padding:6px 14px; white-space:nowrap}
 #map.dark{filter:brightness(.62) saturate(.7)}
 .tile.hurt{background:#e8d9c9}
+.tile.hall{box-shadow:inset 0 0 0 3px #e2b53a}
+.tile.hall .bld{filter:drop-shadow(0 0 6px rgba(226,181,58,.6))}
 .tile.idle .bld{filter:grayscale(.9) opacity(.6)}
 #crisis{position:absolute; left:20px; top:636px; width:800px; display:flex; justify-content:center; z-index:30; pointer-events:none}
 #crisis div{pointer-events:auto; cursor:pointer; max-width:780px; border-radius:16px; padding:9px 18px; font-size:17px; font-weight:700; line-height:1.4; text-align:center; color:#fff; box-shadow:0 4px 14px rgba(0,0,0,.25); word-break:keep-all}
@@ -578,19 +580,23 @@ const ST = {
              desc: '에너지 +5 · 언덕에 세우면 +10' },
   dam:     { e: '💧', n: '작은 수력 발전 둑', cat: '토목', kind: 'civ', cost: 450, time: 120, prod: 6, on: 'river', need: { school: 1 },
              desc: '강 위에만 · 흐르는 물로 에너지 +6', catWhy: '둑은 사람이 사는 곳이 아니라 흐르는 강물(자연환경)을 고쳐 모두를 위해 쓰는 구조물이에요.' },
-  library: { e: '🏛️', n: '도서관', cat: '건축', kind: 'bld', cost: 600, time: 180, jobs: 2, use: 3, bonus: .2, need: { school: 1 }, serve: 24,
+  library: { e: '📚', n: '도서관', cat: '건축', kind: 'bld', cost: 600, time: 180, jobs: 2, use: 3, bonus: .2, need: { school: 1 }, serve: 24,
              emptySay: '💤 찾아오는 사람이 없는 빈 도서관이에요. 도서관 하나가 <b>주민 24명</b>까지 맡아요 — 남는 도서관은 <b>에너지만 써요.</b>',
              desc: '마을 수입 +20% · 일자리 2 · 에너지 3 · 주민 24명마다 하나', catWhy: '도서관은 사람들이 그 안에 머물며 책을 읽는 공간이에요.' },
   apt:     { e: '🏢', n: '아파트', cat: '건축', kind: 'bld', cost: 750, time: 240, res: 12, use: 8, need: { school: 1 },
              desc: '주민 12명이 살아요 · 에너지 8', catWhy: '아파트는 여러 가족이 그 안에서 사는 곳이에요.' },
 };
+/* 시청 — 구역(지역)마다 1개씩. 친환경·자연 친화 행정 건물로 세 기준을 모두 심사한다 */
+ST.cityhall = { e: '🏛️', n: '시청', cat: '건축', kind: 'bld', cost: 400, time: 120, jobs: 2, use: 2,
+  desc: '구역마다 1개 · 그 구역 관리 · 도둑 방어 · 일자리 2 · 에너지 2',
+  catWhy: '시청은 공무원이 그 안에서 일하고 주민이 일을 보러 오는 건물이에요. 사람이 생활하는 공간을 갖춘 건축 구조물이에요.' };
 ST.tunnel = { e: '🚇', n: '터널', cat: '토목', kind: 'civ', cost: 600, time: 150, on: 'mount', zone: 1,
   desc: '2구역 산에만 · 산 너머 땅이 열려요', catWhy: '터널 안에서 사는 사람은 없어요. 산(자연환경)을 뚫어 모두가 지나다니게 만든 길이에요.' };
 ST.seawall = { e: '🪨', n: '방파제', cat: '토목', kind: 'civ', cost: 500, time: 120, on: 'sea', zone: 2,
   desc: '3구역 바다에만 · 바닷가 땅이 열려요', catWhy: '방파제 안에서 사는 사람은 없어요. 바다의 거친 파도(자연환경)를 막아 마을 모두를 지키려고 쌓은 구조물이에요.' };
 ST.tidal = { e: '🌊', n: '조력 발전소', cat: null, kind: 'civ', cost: 700, time: 150, prod: 8, on: 'sea', zone: 2, need: { seawall: 1 },
   desc: '3구역 바다에만 · 밀물과 썰물로 에너지 +8' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'apt', 'tunnel', 'seawall', 'tidal'];
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'apt', 'tunnel', 'seawall', 'tidal'];
 
 /* 구역 — 땅을 사려면 마을이 균형 잡혀 있어야 한다(GRADES) */
 const ZONES = [
@@ -1019,6 +1025,11 @@ const DIS_FIRST = 150000, DIS_EVERY = 200000;
 const disMul = () => hardMul();
 const disFirstWait = () => Math.round(DIS_FIRST / disMul());
 const disEveryWait = () => Math.round(DIS_EVERY / disMul());
+/* 도둑 — 일반·하드모드에서 가끔 들어요. 하드모드는 2배 자주 (첫 도둑 90초 → 45초, 간격 120초 → 60초 안팎) */
+const THIEF_FIRST = 90000, THIEF_EVERY = 120000;
+const thiefMul = () => (S && S.mode === 'hard') ? 0.5 : 1;
+const thiefFirstWait = () => Math.round(THIEF_FIRST * thiefMul());
+const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * (0.8 + Math.random() * 0.4));
 
 /* =====================================================================
    노동 — 손으로 하는 일
@@ -1140,7 +1151,7 @@ const MAPTAG = { green: '🌿 초록 마을', city: '🏭 오염된 도시' };
 
 function freshWorld(mapId) {
   return { name: '', map: Array(TILES).fill(null), permits: 0, acts: 0, level: 3, goal: 0, catKnown: {}, events: [], nextEv: 0,
-           cert: false, certDue: false, nextDis: 0, nextOC: 0, dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0,
+           cert: false, certDue: false, nextDis: 0, nextOC: 0, nextThief: 0, thiefLog: [], dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0,
            fixes: 0, survived: 0, seenDis: {}, zones: [true, false, false], grade: 0, gradeSeen: 0,
            left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0,
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
@@ -1168,7 +1179,15 @@ function normalize(s) {
   // 예전 하드모드의 60초 오버클럭 흔적(ocUntil)은 새 상시/스위치 방식으로 옮긴다
   o.map.forEach(b => { if (b && typeof b === 'object' && 'ocUntil' in b) delete b.ocUntil; });
   if (!o.park || typeof o.park !== 'object') o.park = {};
-  Object.values(o.park).forEach(w => { if (w && Array.isArray(w.map)) w.map.forEach(b => { if (b && typeof b === 'object' && 'ocUntil' in b) delete b.ocUntil; }); });
+  // 도둑 이벤트 — 예전 저장에도 기본값을 채운다 (초록 마을·오염된 도시 두 판 모두)
+  if (typeof o.nextThief !== 'number' || !isFinite(o.nextThief)) o.nextThief = 0;
+  if (!Array.isArray(o.thiefLog)) o.thiefLog = [];
+  Object.values(o.park).forEach(w => {
+    if (!w || typeof w !== 'object') return;
+    if (typeof w.nextThief !== 'number' || !isFinite(w.nextThief)) w.nextThief = 0;
+    if (!Array.isArray(w.thiefLog)) w.thiefLog = [];
+    if (Array.isArray(w.map)) w.map.forEach(b => { if (b && typeof b === 'object' && 'ocUntil' in b) delete b.ocUntil; });
+  });
   if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? cityMax(o.mode) : 0;
   if (!o.cityTrophy && (o.cleanDue || (o.mapId === 'city' && Math.round(o.pollution) <= 0))) o.cityTrophyDue = true;
   return o;
@@ -1280,6 +1299,24 @@ const shufQ = qs => qs.map(q => Object.assign({}, q, { opts: shuffle(q.opts.slic
 const countDone = k => S.map.filter(b => b && b.k === k && b.done).length;
 const countAll = k => S.map.filter(b => b && b.k === k).length;
 const bridgeDone = () => countDone('bridge') > 0;
+/* 시청 — 구역마다 1개. 완공해서 정상인 시청이 있는 구역 수만큼 도둑을 막아 준다 */
+const isCityHall = b => !!(b && b.k === 'cityhall');
+const cityHallOk = b => !!(b && b.k === 'cityhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
+const zoneHasCityHall = z => S.map.some((b, i) => isCityHall(b) && zoneOf(i) === z);
+function cityHallZones() { const zs = new Set(); S.map.forEach((b, i) => { if (cityHallOk(b)) zs.add(zoneOf(i)); }); return zs; }
+const cityHallCount = () => cityHallZones().size;
+function thiefDefense() {
+  const halls = cityHallCount();
+  return { halls, block: Math.min(0.6, halls * 0.2), cut: Math.min(0.45, halls * 0.15) };
+}
+function thiefStealAmount(coins, halls) {
+  const base = Math.min(250, Math.max(15, Math.round(coins * 0.10)));
+  return Math.max(1, Math.min(Math.floor(coins), Math.round(base * (1 - Math.min(0.45, halls * 0.15)))));
+}
+function hallStatsText() {
+  const d = thiefDefense();
+  return `시청 ${d.halls}곳 · 도둑 방어 확률 ${Math.round(d.block * 100)}% · 도둑 피해 ${Math.round(d.cut * 100)}% 감소`;
+}
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 /* 오버클럭 — 하드모드는 모든 발전소가 상시 ON(1.5배) · 일반 모드는 정보 창의 스위치(b.ocOn)를 켠 발전소만 ON(1.5배) */
@@ -1370,6 +1407,7 @@ function lockReason(k) {
 }
 function canBuildAt(k, i) {
   if (S.map[i]) return false;
+  if (k === 'cityhall' && zoneHasCityHall(zoneOf(i))) return false;   // 구역마다 시청은 1개 (오염된 도시도 같다)
   if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
   if (S.mode === 'sandbox') {                   // 샌드박스 — 땅·안개 상관없이 놓을 수 있다
     if (ST[k].on) return terr(i) === ST[k].on;
@@ -1404,6 +1442,7 @@ function renderMap() {
     if (tr === 'river') cls += ' river'; else if (tr === 'mount') cls += ' mount'; else if (tr === 'sea') cls += ' sea';
     else if (HILLS.has(i)) cls += ' hill'; else if (z === 2 && r === ROWS - 2) cls += ' sand'; else if ((r + c) % 2) cls += ' g2';
     if (fogged(i) || !own) cls += ' fog';
+    if (b && b.k === 'cityhall' && b.done) cls += ' hall';
     if (placing && canBuildAt(placing, i)) cls += ' can';
     let inner = '';
     if (HILLS.has(i) && !b) inner += '<span class="hillmk">⛰️</span>';
@@ -1447,7 +1486,8 @@ function tunnelMarkup(i) {
 function renderZones(t) {
   $('zones').innerHTML = ZONES.map((Z, z) => {
     const n = S.events.filter(e => zoneOf(e.at) === z).length;
-    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}">${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+    const hall = S.map.some((b, i) => b && b.k === 'cityhall' && b.done && zoneOf(i) === z);
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${hall ? ' title="🏛️ 이 구역에 시청이 있어요"' : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${hall ? ' 🏛️' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
   }).join('');
 }
 /* 구역 이름 — 오염된 도시에서는 시내·외곽·항구로 부른다 */
@@ -1518,9 +1558,12 @@ function renderTop() {
   const ocTag = S.mode === 'normal' && ocN
     ? `<span title="스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요 · 가끔 과부하 미니게임이 떠요">⚡ 오버클럭 ON</span>` : '';
   if (ocTag) parts.push(ocTag);
+  const tl = S.thiefLog && S.thiefLog[0];
+  const thiefFresh = !!(tl && tl.at && nw - tl.at < 12000);
+  if (thiefFresh) parts.push(tl.blocked ? `<span title="시청이 도둑을 막았어요">🏛️ 도둑 막음</span>` : `<span title="도둑이 코인을 훔쳐 갔어요">🦹 도둑 -🪙${fmt(tl.lost)}</span>`);
   nowEl.hidden = !parts.length;
   if (parts.length) nowEl.innerHTML = parts.join(' · ');
-  nowEl.classList.toggle('oc', !on.length && !!ocTag);
+  nowEl.classList.toggle('oc', !on.length && (thiefFresh ? !!tl.blocked : !!ocTag));
   $('sEnergy').title = S.mode === 'hard'
     ? '하드모드 — 발전소가 항상 상시 오버클럭 1.5배로 생산해요'
     : S.mode === 'normal'
@@ -1652,11 +1695,12 @@ function renderPanel() {
     const lackK = town().lack.map(n => n.k);
     for (const k of ORDER) {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = S.mapId === 'city' ? polBadge(k) : '';
+      const hallPd = k === 'cityhall' ? `<em class="pd" title="구역마다 1개씩 지을 수 있어요 · 시청이 있는 구역 ${[0, 1, 2].filter(zoneHasCityHall).length}곳 (완공 ${cityHallCount()}곳)">🏛️ 시청 있는 구역 ${cityHallCount()}/3</em>` : '';
       const hpd = S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
-      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
-      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
+      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
     }
   } else if (tab === 'todo') {
     if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
@@ -1706,7 +1750,19 @@ function renderPanel() {
     h += `<div class="rule" style="border:none;color:var(--muted)">세 가지를 <b>처음부터 모두</b> 심사해요. 하나라도 어긋나면 허가가 나지 않아요. 단계가 올라가며 기준이 늘어나지는 않아요.</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
   }
-  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력) <b>상시 오버클럭 1.5배</b> · 가끔 뜨는 ⚡ 과부하 미니게임에서 과부하면 <b>파괴</b></div>`;
+  /* 시청과 도둑 이벤트 규칙 — 두 지도 모두에 보여 준다 */
+  {
+    const td = thiefDefense();
+    const tlog = (S.thiefLog || []).slice(0, 5);
+    const fmtT = at => { const d = new Date(at); return `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+    h += `<div class="rule"><b>🏛️ 시청과 도둑 이벤트</b><br>
+      · 🏛️ 시청은 <b>구역마다 1개씩</b>만 지을 수 있어요 (오염된 도시도 구역마다 1개).<br>
+      · 완공한 시청이 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어 확률 +20%</b>(최대 60%) · 뺏기는 <b>피해 -15%</b>(최대 -45%)예요. 시청이 있어도 가끔 도둑은 들어요.<br>
+      · 도둑은 일반·하드모드에서 가끔 들어요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스는 코인이 999,999로 고정되어 도둑이 들지 않아요.<br>
+      · 지금: ${hallStatsText()}<br>
+      <small style="color:var(--muted)">🦹 최근 도둑 기록: ${tlog.length ? tlog.map(e => `${fmtT(e.at)} ${e.blocked ? '🏛️ 막음' : `-🪙${fmt(e.lost)}`}${e.halls ? ` (시청 ${e.halls}곳)` : ''}`).join(' · ') : '아직 없어요'}</small></div>`;
+  }
+  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 도둑 이벤트 <b>2배 자주</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력) <b>상시 오버클럭 1.5배</b> · 가끔 뜨는 ⚡ 과부하 미니게임에서 과부하면 <b>파괴</b></div>`;
   if (S.mode !== 'sandbox') h += `<div class="rule" style="border:none;color:var(--muted)">⚡ <b>발전소 오버클럭</b> — 하드모드는 발전소가 항상 <b>상시 오버클럭(1.5배)</b>, 일반 모드는 발전소 정보 창의 <b>오버클럭 스위치</b>를 켜면 <b>1.5배</b>로 생산해요. 오버클럭 중인 발전소가 있을 때만 가끔 <b>과부하 미니게임</b>이 뜨고, 과부하 구간(87~100)에 닿으면 그 발전소가 <b>파괴</b>돼요. 스위치를 끄면 미니게임이 나오지 않아요.</div>`;
   $('pbody').innerHTML = h;
   renderTop();
@@ -1874,6 +1930,10 @@ const VIEWS = {
                         : b.re ? `🧱 고친 자리가 굳는 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`
                         : `🏗️ 공사 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`;
     const refund = b.done ? (b.d && b.d.end === 'prefab' ? Math.round(b.paid / 2) : 0) : b.paid;
+    const zh = zoneOf(m.i);
+    const hallInfo = b.k === 'cityhall' && b.done && !b.hurt
+      ? `<div class="msg good">🏛️ <b>${zoneFull(zh)} 시청</b> — 이 구역을 관리해요. 완공한 시청이 있는 구역이 1곳 늘 때마다 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>씩 도와줘요.<br>지금: ${hallStatsText()}</div>`
+      : b.k === 'cityhall' ? `<div class="msg info">🏛️ <b>${zoneFull(zh)} 시청</b> — 완공하면 이 구역을 관리하고 도둑을 막아 줘요 (구역마다 1개).</div>` : '';
     const ocInfo = ocReady && S.mode === 'hard'
       ? `<div class="msg info">⚡ <b>하드모드 상시 오버클럭</b> — 이 발전소는 버튼 없이 항상 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 오버클럭 중인 발전소가 있으면 가끔 <b>과부하 미니게임</b>이 자동으로 떠요. <b style="color:var(--red)">과부하 구간(87~100)</b>에 닿으면 이 발전소가 <b>파괴</b>돼요!</div>` : '';
     const ocSwitch = ocReady && S.mode === 'normal' ? `<div class="ocsw${b.ocOn ? ' on' : ''}">
@@ -1888,6 +1948,7 @@ const VIEWS = {
       ${S.mapId === 'city' ? `<div class="msg good">🌿 ${b.done ? `이 건물을 완공할 때 오염도가 <b>-${polDropOf(b.d)}</b> 내려갔어요.` : `완공하면 오염도가 <b>-${polDropOf(b.d)}</b> 내려가요.`}</div>` : ''}
       ${m.msg ? `<div class="msg ${m.msgc || 'info'}">${m.msg}</div>` : ''}
       ${b.done && !b.hurt && s.emptySay && town().empty.includes(m.i) ? `<div class="msg bad">${s.emptySay}</div>` : ''}
+      ${hallInfo}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
       ${ocInfo}
       ${ocSwitch}
@@ -1994,6 +2055,25 @@ const VIEWS = {
       주민 ${t.res}명이 사는 이 마을은 쓰는 에너지(${t.use})보다 만드는 에너지(${t.prod})가 많고,<br>
       친환경 건축 허가를 ${S.permits}번 받았으며 친환경 행동을 ${S.acts}번 실천했기에<br>제로에너지 마을로 인증합니다.</p></div>
       <div class="foot"><button class="gbtn" data-act="close">계속 가꾸기</button></div>`;
+  },
+  /* ---- 도둑 이벤트 — 가끔 들어 코인을 훔쳐 간다 (시청이 막거나 덜 뺏기게 한다) ---- */
+  thief(m) {
+    const e = m.e || (S.thiefLog && S.thiefLog[0]);
+    if (!e) return `<h2>🦹 도둑 이벤트</h2><div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
+    const td = thiefDefense();
+    const cutPct = Math.round(td.cut * 100), blockPct = Math.round(td.block * 100);
+    const head = e.blocked
+      ? `<div class="dishd"><div class="dise">🏛️</div><div><h2>도둑을 막았어요!</h2><div class="sub">시청이 지켜 줘서 코인을 잃지 않았어요.</div></div></div>
+        <div class="msg good">🏛️ <b>시청 ${e.halls}곳</b>이 도둑을 막았어요 — 도난 <b>🪙0</b> · 보유 코인 🪙${fmt(e.after)} 그대로</div>
+        <div class="msg info">시청이 있는 구역이 1곳 늘 때마다 방어 확률이 20%씩 올라요 (지금 ${blockPct}%). 시청이 있어도 가끔은 도둑이 들 수 있어요.</div>`
+      : `<div class="dishd"><div class="dise">🦹</div><div><h2>도둑이 들었어요</h2><div class="sub">보유 코인에서 🪙${fmt(e.lost)}을 훔쳐 갔어요.</div></div></div>
+        <div class="msg bad">🪙${fmt(e.before)} → <b>🪙${fmt(e.after)}</b> · 도둑에게 <b>🪙${fmt(e.lost)}</b>을 잃었어요.</div>
+        ${e.halls ? `<div class="msg info">🏛️ 시청 ${e.halls}곳이 피해를 <b>${cutPct}%</b> 줄여 줬어요. 시청이 없었다면 더 많이 뺏겼을 거예요.</div>`
+          : `<div class="msg info">🏛️ 구역마다 시청을 지으면 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>씩 도와줘요. (지금 시청 0곳)</div>`}`;
+    return `${head}
+      ${e.halls ? `<div class="msg info">🏛️ 지금 시청 ${td.halls}곳 — 방어 확률 ${blockPct}% · 피해 ${cutPct}% 감소</div>` : ''}
+      <div class="worknote">💡 도둑은 일반·하드모드에서 가끔 찾아와요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스에서는 들지 않아요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 재난 경보 — 닫을 수 없다. 대응을 골라야 넘어간다 ---- */
   dis(m) {
@@ -2173,7 +2253,8 @@ function complete(b, i) {
     return;
   }
   let m = `${s.e || '🌀'} ${s.n} 완공!`;
-  if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
+  if (b.k === 'cityhall') { const td = thiefDefense(); m = `🏛️ ${zoneFull(zoneOf(i))} 시청 완공! 시청 ${td.halls}곳 — 도둑 방어 확률 ${Math.round(td.block * 100)}% · 피해 ${Math.round(td.cut * 100)}% 감소`; }
+  else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
   toast(m, 3500);
@@ -2423,6 +2504,27 @@ function disPool() {
     return true;
   });
 }
+/* 도둑 — 코인이 있을 때만. 시청이 있는 구역 수만큼 막거나 덜 뺏긴다. 샌드박스는 코인 고정이라 들지 않는다 */
+function startThief(now) {
+  if (S.mode !== 'normal' && S.mode !== 'hard') return false;
+  const before = Math.floor(S.coins);
+  if (before <= 0) { S.nextThief = now + thiefEveryWait(); save(); return false; }
+  const d = thiefDefense();
+  const blocked = Math.random() < d.block;
+  let lost = 0;
+  if (!blocked) { lost = Math.min(before, thiefStealAmount(before, d.halls)); S.coins = Math.max(0, before - lost); }
+  const after = Math.floor(S.coins);
+  const entry = { at: now, lost, blocked, halls: d.halls, before, after };
+  S.thiefLog = [entry, ...(Array.isArray(S.thiefLog) ? S.thiefLog : [])].slice(0, 5);
+  S.thiefCount = (S.thiefCount || 0) + 1;
+  S.nextThief = now + thiefEveryWait();
+  save();
+  if (blocked) { SND.ding(); toast(`🏛️ 시청이 도둑을 막았어요! 도난 🪙0 (시청 ${d.halls}곳)`, 5000); }
+  else { SND.alarm(); toast(`🦹 도둑이 🪙${fmt(lost)}을 훔쳐 갔어요! ${fmt(before)} → ${fmt(after)}${d.halls ? ` (시청 ${d.halls}곳 피해 -${Math.round(d.cut * 100)}%)` : ''}`, 5200); }
+  renderTop(); renderPanel();
+  openModal({ view: 'thief', e: entry });
+  return true;
+}
 function startDis(now) {
   const pool = disPool();
   if (!pool.length) { S.nextDis = now + Math.round(60000 / disMul()); return; }
@@ -2622,6 +2724,14 @@ function tick() {
         if (!S.nextOC) { S.nextOC = now + ocFirstWait(); save(); }
         else if (now >= S.nextOC) startOC(now);
       } else if (S.nextOC) { S.nextOC = 0; save(); }
+      // 도둑 — 일반·하드모드에서 가끔. 코인이 있을 때만, 다른 창이 없을 때만
+      if (!M && (S.mode === 'normal' || S.mode === 'hard')) {
+        if (!S.nextThief) { S.nextThief = now + thiefFirstWait(); save(); }
+        else if (now >= S.nextThief) {
+          if (Math.floor(S.coins) > 0) startThief(now);
+          else { S.nextThief = now + thiefEveryWait(); save(); }
+        }
+      }
     }
   } else if (M.view === 'info') {
     const b = S.map[M.i]; if (b && !b.done && !M.armed) drawModal();
@@ -2646,6 +2756,7 @@ function onTile(i) {
   if (placing) {
     if (!canBuildAt(placing, i)) {
       SND.bad();
+      if (placing === 'cityhall' && zoneHasCityHall(zoneOf(i))) { toast('🏛️ 이 구역엔 이미 시청이 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       const on = ST[placing].on, tr = terr(i);
       if (!S.zones[zoneOf(i)]) toast('🔒 아직 우리 땅이 아니에요');
       else if (on) toast(on === 'river' ? '💧 강 위에만 지을 수 있어요' : on === 'mount' ? '🏔️ 산에만 뚫을 수 있어요' : '🌊 바다에만 지을 수 있어요');
@@ -2757,7 +2868,8 @@ function act(name, el) {
     case 'pick': {
       const k = el.dataset.k;
       if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
-      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(ST[k].on === 'river' ? '빈 강 칸이 없어요' : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
+      if (k === 'cityhall' && [0, 1, 2].every(z => zoneHasCityHall(z))) { SND.bad(); toast('🏛️ 구역마다 시청은 1개씩 — 모든 구역에 이미 시청이 있어요'); return; }
+      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요 — 시청이 없는 구역에 빈 땅이 있어야 해요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
       // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
       if (!S.map.some((_, i) => zoneOf(i) === zone && canBuildAt(k, i))) zone = zoneOf(S.map.findIndex((_, i) => canBuildAt(k, i)));
       SND.click(); placing = k; $('placeTxt').textContent = `${ST[k].e || '🌀'} ${ST[k].n} — 지을 자리를 눌러요`; $('placing').hidden = false; renderMap();
@@ -3060,7 +3172,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18f';
+const BUILD = '2026-12-18g';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -3072,7 +3184,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, get M() { return M; } };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
