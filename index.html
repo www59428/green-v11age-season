@@ -548,6 +548,19 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .achcard.done .achbar i{background:#5fae4c}
 .achp{font-size:13px; color:var(--muted); font-weight:700; margin-top:3px}
 #toast{z-index:450}
+#top > *{flex-shrink:0}
+#top #vname{flex:0 1 auto}
+#top .spacer{flex:1 1 0}
+/* 🔥 하드모드 — 상단 칸이 한 줄에 꽉 차도록 조금 더 좁게 */
+#top.hard{gap:4px}
+#top.hard .stat{padding:4px 7px; font-size:16px; gap:3px}
+#top.hard .stat small{font-size:12px}
+#top.hard #modeTag{font-size:13px; padding:4px 8px}
+#top.hard #seasonBadge{font-size:13px; padding:4px 8px}
+#top.hard .ibtn{width:42px; height:42px; font-size:20px}
+#top.hard .ibtn.rbtn, #top.hard .ibtn.abtn{width:auto; min-width:60px; font-size:13px; padding:0 6px}
+#top.hard #sPoll{padding:4px 7px; font-size:13px}
+#top.hard #sPoll b{font-size:17px}
 </style>
 </head>
 <body>
@@ -1908,7 +1921,8 @@ function renderTop() {
   // 오염된 도시이거나, 초록 마을에서 원자로가 폭발해 오염도가 올라간 경우에도 오염도를 보여 준다
   const showPoll = city || (S.pollution || 0) > 0;
   $('sPoll').hidden = !showPoll;
-  $('lvl').hidden = showPoll;      // 오염도 칸이 보일 맨은 정적 허가 기준 표시를 잠시 숨겨 상단 바가 넘치지 않게 한다
+  $('top').classList.toggle('hard', S.mode === 'hard');
+  $('lvl').hidden = showPoll || S.mode === 'hard';      // 오염도 칸이 보일 땐 정적 허가 기준 표시를 잠시 숨겨 상단 바가 넘치지 않게 한다 (하드모드도 숨깜)
   if (showPoll) {
     $('vPoll').textContent = Math.round(S.pollution);
     const cg = cityGrade(S.pollution), pg = $('vPollGrade');
@@ -4027,7 +4041,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18m';
+const BUILD = '2026-12-18n';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
