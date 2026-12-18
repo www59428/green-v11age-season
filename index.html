@@ -1500,8 +1500,9 @@ function renderTop() {
   nowEl.classList.toggle('oc', !on.length && !!ocTag);
   $('sEnergy').title = S.mode === 'hard'
     ? '하드모드 — 발전소가 항상 상시 오버클럭 1.5배로 생산해요'
-    : S.mode === 'normal' && ocN ? `일반 모드 — 오버클럭 스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요`
-    : '일반 모드 — 발전소 오버클럭 스위치는 꺼져 있어요 (기본 생산량)';
+    : S.mode === 'normal'
+      ? (ocN ? `일반 모드 — 오버클럭 스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요` : '일반 모드 — 발전소 오버클럭 스위치는 꺼져 있어요 (기본 생산량)')
+      : '';
   const n = S.events.length, c = $('todoCnt');
   c.hidden = !n; c.textContent = n;
   document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
@@ -1630,7 +1631,7 @@ function renderPanel() {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = S.mapId === 'city' ? polBadge(k) : '';
       const hpd = S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
-        : (s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '');
+        : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
       if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
       else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
     }
@@ -1835,7 +1836,8 @@ const VIEWS = {
   /* ---- 구조물 정보 ---- */
   info(m) {
     const b = S.map[m.i], s = ST[b.k], e = effOf(b, m.i);
-    const plant = (s.prod || 0) > 0, ocReady = plant && ocWorking(b);
+    const plant = (s.prod || 0) > 0, ocMode = S.mode === 'hard' || S.mode === 'normal';
+    const ocReady = ocMode && plant && ocWorking(b);
     const ocStatus = ocReady
       ? (S.mode === 'hard' ? '⚡ 상시 오버클럭 ON (1.5배)' : (b.ocOn ? '⚡ 오버클럭 스위치 ON (1.5배)' : '⚡ 오버클럭 스위치 OFF'))
       : '';
@@ -2989,7 +2991,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18d';
+const BUILD = '2026-12-18e';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
