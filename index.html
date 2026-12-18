@@ -510,6 +510,43 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .spbtn.on{border-color:var(--green); background:var(--leaf)}
 #nowDis .safe{color:#2e7a3b; font-weight:900}
 #nowDis .resrun{color:#255a8a; font-weight:900}
+
+/* ---------- 2026-12-18 업데이트 — 😊 행복도 · 📊 세율 · 🏥 병원/🚒 소방서 방어 · 🏅 업적 ---------- */
+#top{gap:5px; padding:0 10px}
+#top .stat{padding:5px 8px; font-size:17px; gap:4px}
+#top .stat small{font-size:13px}
+#top .ibtn{width:46px; height:46px; font-size:22px}
+#top .ibtn.rbtn, #top .ibtn.abtn{width:auto; min-width:66px; padding:0 7px; font-size:14px}
+#top #seasonBadge{font-size:14px; padding:5px 9px}
+#top #vname{font-size:27px}
+#sHappy b{color:#2e7a3b}
+#sHappy.low{border-color:#f1b5b3; background:#fdeeee}
+#sHappy.low b{color:var(--red)}
+#sHappy.high{border-color:#b9dcb0; background:#f2f9ee}
+.ibtn.abtn{background:#fff7e2; border-color:#ecd28f; color:#8a5a08}
+#zones button{font-size:15px}
+.taxbox{margin-top:14px; border-radius:16px; padding:12px 14px; background:#f7f9f2; border:2px solid var(--line)}
+.taxbox .taxhead{display:flex; align-items:center; gap:8px; font-size:17px; flex-wrap:wrap}
+.taxbox .taxhead span{font-size:15px; color:var(--muted); font-weight:700}
+.taxrow{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px}
+.taxbtn{border:2.5px solid var(--line); border-radius:14px; background:#fff; padding:8px 6px; text-align:center; min-height:64px}
+.taxbtn b{display:block; font-size:18px}
+.taxbtn small{display:block; font-size:13px; color:var(--muted); line-height:1.35}
+.taxbtn.on{border-color:var(--green); background:var(--leaf)}
+.taxnote{font-size:13.5px; color:var(--muted); line-height:1.45; margin-top:7px; word-break:keep-all}
+.achgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.achcard{display:flex; align-items:center; gap:12px; background:var(--paper); border:2px solid var(--line); border-radius:16px; padding:10px 12px}
+.achcard.done{border-color:#e3c463; background:#fffaea}
+.achcard .ache{font-size:38px; flex:0 0 46px; text-align:center; filter:grayscale(1) opacity(.55)}
+.achcard.done .ache{filter:none}
+.achcard .acht{flex:1; min-width:0}
+.achcard .acht b{display:block; font-size:18px}
+.achcard .acht small{display:block; font-size:13.5px; color:var(--muted); line-height:1.35; word-break:keep-all}
+.achcard .achok{font-size:13px; color:#8a5a08; background:#f3d568; border-radius:999px; padding:1px 7px; margin-left:4px; white-space:nowrap}
+.achbar{height:9px; border-radius:5px; background:#e4e8d8; overflow:hidden; margin-top:5px}
+.achbar i{display:block; height:100%; background:#e0b53a}
+.achcard.done .achbar i{background:#5fae4c}
+.achp{font-size:13px; color:var(--muted); font-weight:700; margin-top:3px}
 </style>
 </head>
 <body>
@@ -520,6 +557,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
     <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
     <div class="stat">🌱 <b id="vActs">0</b></div>
+    <div class="stat sHappy" id="sHappy" title="시민 행복도">😊 <b id="vHappy">60%</b></div>
     <div class="stat" id="sPoll" hidden>🏭 <b id="vPoll">100</b><small>오염도</small><span id="vPollGrade" class="pg g0">매우 오염</span><span id="vTrophy" hidden title="맑은 도시 트로피">🏆</span></div>
     <div class="spacer"></div>
     <div id="nowDis" hidden></div>
@@ -527,6 +565,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
     <div id="lvl"></div>
     <button class="ibtn rbtn" id="bResearch" title="연구소에서 연구하기">🔬 연구</button>
+    <button class="ibtn abtn" id="bAch" title="업적 도감">🏅 업적</button>
     <button class="ibtn" id="bSet">⚙️</button>
   </div>
   <div id="map"></div>
@@ -600,10 +639,10 @@ const ST = {
              desc: '강 위에만 · 강 건너 땅이 열려요', catWhy: '다리 안에서 사는 사람은 없어요. 강이라는 자연환경을 넘어 모두가 지나다니게 만든 것이에요.' },
   water:   { e: '🚰', n: '정수장', cat: '토목', kind: 'civ', cost: 300, time: 90, jobs: 2, use: 2, need: { house: 1 },
              desc: '필수 · 깨끗한 물 · 일자리 2 · 에너지 2', catWhy: '정수장은 사람이 사는 곳이 아니에요. 강물(자연환경)을 끌어와 깨끗하게 걸러 관을 따라 모두에게 보내는 시설이에요.' },
-  clinic:  { e: '🏥', n: '보건소', cat: '건축', kind: 'bld', cost: 350, time: 120, jobs: 3, use: 3, need: { house: 2 },
-             desc: '필수 · 아픈 주민 진료 · 일자리 3 · 에너지 3', catWhy: '보건소는 의사·간호사가 그 안에서 일하고 주민이 들어와 진료를 받는 공간이에요.' },
+  clinic:  { e: '🏥', n: '병원', cat: '건축', kind: 'bld', cost: 350, time: 120, jobs: 3, use: 3, need: { house: 2 },
+             desc: '필수 · 아픈 주민 진료 · 재해 치료 · 일자리 3 · 에너지 3', catWhy: '병원은 의사·간호사가 그 안에서 일하고 주민이 들어와 진료를 받는 공간이에요.' },
   fire:    { e: '🚒', n: '소방서', cat: '건축', kind: 'bld', cost: 300, time: 90, jobs: 2, use: 2, need: { house: 2 },
-             desc: '필수 · 화재 피해 줄임 · 일자리 2 · 에너지 2', catWhy: '소방서는 소방관이 그 안에서 지내며 일하는 공간이에요.' },
+             desc: '구역마다 1개 · 재난 방어 · 화재 진압 · 일자리 2 · 에너지 2', catWhy: '소방서는 소방관이 그 안에서 지내며 일하는 공간이에요.' },
   school:  { e: '🏫', n: '학교', cat: '건축', kind: 'bld', cost: 550, time: 180, jobs: 3, use: 4, bonus: .3, need: { house: 2 }, serve: 16,
              emptySay: '💤 다닐 학생이 없는 빈 학교예요. 학교 하나가 <b>주민 16명</b>까지 맡아요 — 남는 학교는 수입도 일자리도 없이 <b>에너지만 써요.</b>',
              desc: '마을 수입 +30% · 일자리 3 · 에너지 4 · 주민 16명마다 하나', catWhy: '학교는 학생과 선생님이 그 안에서 배우고 생활하는 공간이에요.' },
@@ -659,6 +698,8 @@ const STAB_KEYS = ['', 'stab1', 'stab2', 'stab3'];
 const RESEARCH = {
   nuclear: { e: '☢️', n: '원자력 발전', cost: 300, sec: 60, mode: 'hard',
     desc: '하드모드에서 ☢️ 원자로 건설을 열어요. 하드모드 원자로는 자동 멜트다운이 없고 지진 0.1% 확률 폭발만 남아요.' },
+  purify: { e: '🌿', n: '오염 정화 강화', cost: 400, sec: 60, mode: 'any',
+    desc: '완료하면 건물 완공 시 오염 감소가 +4 늘고(일반 -15~-17 · 토목·발전 -13), 오염도가 10초마다 1씩 저절로 줄어요 (초록 마을·오염된 도시 공통).' },
   stab1: { e: '🛡️', n: '원자로 안정성 1레벨', cost: 200, sec: 60, mode: 'normal', lv: 1, desc: '원자로 멜트다운 12분 · 지진 폭발 0.08%' },
   stab2: { e: '🛡️', n: '원자로 안정성 2레벨', cost: 350, sec: 75, mode: 'normal', lv: 2, desc: '원자로 멜트다운 15분 · 지진 폭발 0.04%' },
   stab3: { e: '🛡️', n: '원자로 안정성 3레벨', cost: 500, sec: 75, mode: 'normal', lv: 3, desc: '원자로 멜트다운 20분 · 지진 폭발 0.01%' },
@@ -675,7 +716,7 @@ const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || 
 const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor));
 /* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 */
 function fixResearch(r) {
-  const o = { nuclear: !!(r && r.nuclear), stability: Math.max(0, Math.min(3, Math.round(Number(r && r.stability) || 0))), job: null };
+  const o = { nuclear: !!(r && r.nuclear), purify: !!(r && r.purify), stability: Math.max(0, Math.min(3, Math.round(Number(r && r.stability) || 0))), job: null };
   if (r && r.job && RESEARCH[r.job.key] && typeof r.job.endAt === 'number' && isFinite(r.job.endAt)) {
     const sp = SPEED[r.job.sp] ? r.job.sp : 'slow';
     o.job = { key: r.job.key, sp, endAt: r.job.endAt, total: typeof r.job.total === 'number' && r.job.total > 0 ? r.job.total : researchSec(r.job.key, sp) * 1000 };
@@ -723,7 +764,7 @@ const NEEDS = [
   { k: 'shop',    e: '🛒', n: '장 볼 곳',     free: 8,  per: 24, why: '먹을 것과 생활용품을 살 데가 없어요' },
   { k: 'water',   e: '💧', n: '깨끗한 물',    free: 8,  per: 32, why: '마시고 씻을 물이 모자라요' },
   { k: 'clinic',  e: '🩺', n: '병원',         free: 16, per: 32, why: '아파도 진료받을 곳이 없어요' },
-  { k: 'fire',    e: '🧯', n: '불 끌 사람',   free: 16, per: 40, why: '불이 나도 끌 사람이 없어요' },
+  { k: 'fire',    e: '🧯', n: '불 끌 사람',   free: 16, per: 60, cap: 3, why: '불이 나도 끌 사람이 없어요' },
   { k: 'recycle', e: '🗑️', n: '쓰레기 처리', free: 20, per: 40, why: '쓰레기가 쌓여 냄새가 나요' },
 ];
 const NEEDM = Object.fromEntries(NEEDS.map(n => [n.k, n]));
@@ -1114,7 +1155,7 @@ const disEveryWait = () => Math.round(DIS_EVERY / disMul());
 const THIEF_FIRST = 90000, THIEF_EVERY = 120000;
 const thiefMul = () => (S && S.mode === 'hard') ? 0.5 : 1;
 const thiefFirstWait = () => Math.round(THIEF_FIRST * thiefMul());
-const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * (0.8 + Math.random() * 0.4));
+const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * thiefHappyMul() * (0.8 + Math.random() * 0.4));
 
 /* =====================================================================
    노동 — 손으로 하는 일
@@ -1241,10 +1282,12 @@ function freshWorld(mapId) {
            left: 0, lackT: 0, leaveT: 0, ruinT: 0, backT: 0, lackWarn: false, ruinSeen: false, ruins: 0,
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
-           sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0 };
+           sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0,
+           tax: ['normal', 'normal', 'normal'], purifyT: 0 };
 }
 function fresh(opts) {
-  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, stability: 0, job: null } };
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, job: null },
+    ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
   if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
@@ -1258,11 +1301,24 @@ function fixBld(b) {
   if (b.k === 'reactor' && b.d && typeof b.d === 'object' && (typeof b.d.stab !== 'number' || !isFinite(b.d.stab))) b.d.stab = 0;
   if (b.k === 'reactor' && (typeof b.ocElapsed !== 'number' || !isFinite(b.ocElapsed) || b.ocElapsed < 0)) b.ocElapsed = 0;
 }
+/* 새 업데이트 필드 보정 — 예전 세이브에 세율·정화·업적 칸이 없어도 기본값으로 채운다 */
+function fixWorldFields(w) {
+  if (!w || typeof w !== 'object') return;
+  if (!Array.isArray(w.tax) || w.tax.length !== 3) w.tax = ['normal', 'normal', 'normal'];
+  w.tax = [0, 1, 2].map(z => (w.tax[z] === 'low' || w.tax[z] === 'high') ? w.tax[z] : 'normal');
+  if (typeof w.purifyT !== 'number' || !isFinite(w.purifyT) || w.purifyT < 0) w.purifyT = 0;
+}
+function fixSaveFields(s) {
+  if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
+  ['catchCount', 'fireSaves', 'resDone', 'maxHappy'].forEach(k => { if (typeof s[k] !== 'number' || !isFinite(s[k]) || s[k] < 0) s[k] = 0; });
+  if (typeof s.cleanReached !== 'boolean') s.cleanReached = false;
+}
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
 function normalize(s) {
   if (!s || typeof s !== 'object' || !Array.isArray(s.map)) return null;
   while (s.map.length < TILES) s.map.push(null);
   const o = Object.assign(fresh({ mode: s.mode === 'sandbox' ? 'sandbox' : s.mode === 'hard' ? 'hard' : 'normal', mapId: s.mapId === 'city' ? 'city' : 'green' }), s);
+  fixWorldFields(o); fixSaveFields(o);
   if (!Array.isArray(o.zones) || o.zones.length !== 3) o.zones = [true, false, false];
   if (!(o.level >= 3)) o.level = 3;      // 1·2단계를 없앴다 — 예전 저장도 처음부터 세 기준 모두
   if (!(o.seenLv >= 3)) o.seenLv = 3;
@@ -1282,6 +1338,7 @@ function normalize(s) {
   if (typeof o.explodeCount !== 'number' || !isFinite(o.explodeCount)) o.explodeCount = 0;
   Object.values(o.park).forEach(w => {
     if (!w || typeof w !== 'object') return;
+    fixWorldFields(w);
     if (typeof w.nextThief !== 'number' || !isFinite(w.nextThief)) w.nextThief = 0;
     if (!Array.isArray(w.thiefLog)) w.thiefLog = [];
     if (!Array.isArray(w.zoneDead) || w.zoneDead.length !== 3) w.zoneDead = [0, 0, 0];
@@ -1291,6 +1348,7 @@ function normalize(s) {
   });
   if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? cityMax(o.mode) : 0;
   if (!o.cityTrophy && (o.cleanDue || (o.mapId === 'city' && Math.round(o.pollution) <= 0))) o.cityTrophyDue = true;
+  if (o.mapId === 'city' && Math.round(o.pollution || 0) <= 0) o.cleanReached = true;
   return o;
 }
 function readSlot(n) {
@@ -1430,6 +1488,147 @@ function hallStatsText() {
   const d = thiefDefense();
   return `시청 ${d.halls}곳 · 경찰 ${d.police}곳 · 도둑 방어 확률 ${Math.round(d.block * 100)}% · 도둑 피해 ${Math.round(d.cut * 100)}% 감소`;
 }
+/* 🏥 병원 — 재해 치료. 완공·정상 가동 중이면 재난 때 주민 피해(이탈·사망)를 줄인다.
+   🚒 소방서 — 구역마다 1개. 완공·정상 가동 중이면 재난 때 건물 피해를 막는다 */
+const isHospital = b => !!(b && b.k === 'clinic');
+const hospitalOk = b => !!(b && b.k === 'clinic' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
+const zoneHasHospital = z => S.map.some((b, i) => isHospital(b) && zoneOf(i) === z);
+function hospitalZones() { const zs = new Set(); S.map.forEach((b, i) => { if (hospitalOk(b)) zs.add(zoneOf(i)); }); return zs; }
+const hospitalCount = () => hospitalZones().size;
+function hospitalDefense() {
+  const zones = hospitalZones(), count = zones.size;
+  return { count, zones, goneCut: count ? Math.min(0.70, count * 0.35) : 0, guard: count ? Math.min(0.75, count * 0.25) : 0, deathCut: count ? 0.5 : 0 };
+}
+function hospitalStatsText() {
+  const d = hospitalDefense();
+  return `병원 ${d.count}곳 · 주민 이탈 ${Math.round(d.goneCut * 100)}% 감소 · 주거 피해 방어 ${Math.round(d.guard * 100)}%${d.count ? ' · 원자로 폭발 사망 50% 방어' : ''}`;
+}
+const isFire = b => !!(b && b.k === 'fire');
+const fireOk = b => !!(b && b.k === 'fire' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
+const zoneHasFire = z => S.map.some((b, i) => isFire(b) && zoneOf(i) === z);
+function fireZones() { const zs = new Set(); S.map.forEach((b, i) => { if (fireOk(b)) zs.add(zoneOf(i)); }); return zs; }
+const fireCount = () => fireZones().size;
+function fireDefense() {
+  const zones = fireZones(), count = zones.size;
+  return {
+    count, zones,
+    zoneBlock: count ? Math.min(0.85, 0.35 + 0.15 * (count - 1)) : 0,
+    anywhereBlock: Math.min(0.45, 0.15 * count),
+    cut: Math.min(2, Math.floor((count + 1) / 2)),
+  };
+}
+function fireStatsText() {
+  const d = fireDefense();
+  return `소방서 ${d.count}곳 · 관할 구역 방어율 ${Math.round(d.zoneBlock * 100)}% · 그 밖 ${Math.round(d.anywhereBlock * 100)}% · 피해 건물 수 -${d.cut}`;
+}
+/* 📊 구역별 세금 — 시청이 있는 구역에서 고른다. 세율은 그 구역 수입과 마을 행복도에 영향을 준다 */
+const TAX = {
+  low: { e: '🌿', n: '낮음', income: -0.25, happy: 4, desc: '수입 -25% · 행복도 +4' },
+  normal: { e: '⚖️', n: '보통', income: 0, happy: 0, desc: '기본 세율' },
+  high: { e: '💰', n: '높음', income: 0.40, happy: -7, desc: '수입 +40% · 행복도 -7' },
+};
+const TAX_ORDER = ['low', 'normal', 'high'];
+function taxOf(z) {
+  const k = S.tax && S.tax[z];
+  return TAX[k] ? k : 'normal';
+}
+/* 😊 시민 행복도 (0~100%) — 공원(옥상 정원)·병원·경찰·소방서·시청은 높이고 높은 오염도·원자로 폭발·높은 세율은 낮춘다 */
+function happiness() {
+  let h = 60;
+  const c = { hall: 0, hosp: 0, pol: 0, fire: 0, park: 0 };
+  S.map.forEach(b => {
+    if (!b || !b.done || b.re || (b.hurt && !b.hurt.soft)) return;
+    if (b.k === 'cityhall') c.hall++;
+    else if (b.k === 'clinic') c.hosp++;
+    else if (b.k === 'police') c.pol++;
+    else if (b.k === 'fire') c.fire++;
+    if (b.d && (b.d.use || []).includes('garden')) c.park++;   // 옥상 정원 = 공원 몫
+  });
+  const plus = {
+    hall: Math.min(15, c.hall * 5),
+    hosp: Math.min(12, c.hosp * 4),
+    pol: Math.min(12, c.pol * 4),
+    fire: Math.min(12, c.fire * 4),
+    park: Math.min(8, c.park * 2),
+  };
+  let tax = 0;
+  for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) tax += TAX[taxOf(z)].happy;
+  const pct = Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100));
+  const pollMinus = -Math.round(pct * 0.30);
+  const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + tax + pollMinus + boomMinus;
+  h = Math.max(0, Math.min(100, Math.round(h)));
+  return { h, c, plus, tax, pct: Math.round(pct), pollMinus, boomMinus };
+}
+function happyReason() {
+  const x = happiness();
+  const bits = [];
+  if (x.plus.hall) bits.push(`🏛️ 시청 +${x.plus.hall}`);
+  if (x.plus.hosp) bits.push(`🏥 병원 +${x.plus.hosp}`);
+  if (x.plus.pol) bits.push(`🚓 경찰 +${x.plus.pol}`);
+  if (x.plus.fire) bits.push(`🚒 소방 +${x.plus.fire}`);
+  if (x.plus.park) bits.push(`🌿 공원·정원 +${x.plus.park}`);
+  if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
+  if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
+  if (x.boomMinus) bits.push(`☢️ 원자로 폭발 ${x.boomMinus}`);
+  return `😊 행복도 ${x.h}% (기본 60${bits.length ? ' · ' + bits.join(' · ') : ''})`;
+}
+const HAPPY_THIEF_LOW = 40, HAPPY_THIEF_HIGH = 75;
+function thiefHappyMul() {
+  const h = happiness().h;
+  if (h <= HAPPY_THIEF_LOW) return 0.65;      // 행복도 40% 이하 — 도둑이 더 자주
+  if (h >= HAPPY_THIEF_HIGH) return 1.5;      // 행복도 75% 이상 — 도둑이 덜 자주
+  return 0.65 + (h - HAPPY_THIEF_LOW) / (HAPPY_THIEF_HIGH - HAPPY_THIEF_LOW) * (1.5 - 0.65);
+}
+/* 🌿 오염 정화 강화 — 연구를 마치면 건물 오염 감소 +4 · 오염도가 저절로 줄어든다 (샌드박스 제외) */
+const PURIFY_EVERY = 10, PURIFY_BONUS = 4;
+const purifyActive = () => !!(S && S.mode !== 'sandbox' && S.research && S.research.purify);
+/* 🏅 업적 — 이 세이브에 저장되어 새로고침해도 남는다 (샌드박스 제외) */
+const ACH = [
+  { id: 'admin', e: '🏛️', n: '행정의 달인', d: '3구역 모두에 시청을 완공했어요', goal: 3,
+    cur: () => maxWorld(cur => { const zs = new Set(); (cur.map || []).forEach((b, j) => { if (b && b.k === 'cityhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) zs.add(zoneOf(j)); }); return zs.size; }) },
+  { id: 'detective', e: '🚓', n: '민완 형사', d: '도둑을 5회 체포했어요', goal: 5, cur: () => S.catchCount || 0 },
+  { id: 'safety', e: '🚒', n: '안전 제일', d: '소방서 출동으로 재해 건물 피해를 막았어요', goal: 1, cur: () => S.fireSaves || 0 },
+  { id: 'science', e: '🔬', n: '과학의 힘', d: '연구를 1회 이상 완료했어요', goal: 1, cur: () => S.resDone || 0 },
+  { id: 'healthy', e: '🏥', n: '건강한 마을', d: '병원·경찰서·소방서·연구소를 모두 완공했어요', goal: 4,
+    cur: () => maxWorld(cur => ['clinic', 'police', 'fire', 'lab'].filter(k => (cur.map || []).some(b => b && b.k === k && b.done && !b.re && !(b.hurt && !b.hurt.soft))).length) },
+  { id: 'clean', e: '🌿', n: '맑은 하늘', d: '오염도 0을 달성했어요', goal: 1, cur: () => cleanAchieved() ? 1 : 0 },
+  { id: 'hard', e: '🔥', n: '하드 정복자', d: '하드모드에서 친환경 으뜸 또는 맑음 등급을 달성했어요', goal: 1, cur: () => hardConquered() ? 1 : 0 },
+  { id: 'happy', e: '😊', n: '웃음꽃 마을', d: '시민 행복도 85% 이상을 달성했어요', goal: 85, unit: '%', cur: () => Math.min(85, S.maxHappy || 0) },
+];
+function maxWorld(fn) {
+  let m = fn(S);
+  const park = S.park || {};
+  for (const k in park) { const w = park[k]; if (w && Array.isArray(w.map)) m = Math.max(m, fn(w)); }
+  return m;
+}
+function cleanAchieved() {
+  if (S.cleanReached) return true;
+  if (S.mapId === 'city' && Math.round(S.pollution || 0) <= 0 && (S.cityTrophy || S.cityTrophyDue)) return true;
+  return false;
+}
+function hardConquered() {
+  if (S.mode !== 'hard') return false;
+  const g = S.mapId === 'green' ? S : (S.park && S.park.green);
+  const c = S.mapId === 'city' ? S : (S.park && S.park.city);
+  const greenOk = !!(g && (g.awarded || (g.grade || 0) >= 4));
+  const cityOk = !!(c && Math.round(c.pollution || 0) <= 0);
+  return greenOk || cityOk;
+}
+const achCount = () => ACH.filter(a => S.ach && S.ach[a.id]).length;
+function checkAch() {
+  if (S.mode === 'sandbox') return false;
+  if (!S.ach || typeof S.ach !== 'object' || Array.isArray(S.ach)) S.ach = {};
+  const got = [];
+  for (const a of ACH) {
+    if (S.ach[a.id]) continue;
+    if (a.cur() >= a.goal) { S.ach[a.id] = Date.now(); got.push(a); }
+  }
+  if (!got.length) return false;
+  SND.get();
+  toast(`🏅 업적 달성! ${got.map(a => `${a.e} ${a.n}`).join(' · ')}`, 5200);
+  return true;
+}
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 /* 오버클럭 — 하드모드는 모든 발전소가 상시 ON(1.5배) · 일반 모드는 정보 창의 스위치(b.ocOn)를 켠 발전소만 ON(1.5배) */
@@ -1522,7 +1721,8 @@ function town() {
   }
   // 필수 시설 — 필요한 수는 집에 들어올 수 있는 주민(raw)으로 센다. 떠난 만큼 줄면 위기가 저절로 풀려 버린다
   t.needs = NEEDS.map(n => {
-    const want = t.raw > n.free ? Math.ceil((t.raw - n.free) / n.per) : 0;
+    let want = t.raw > n.free ? Math.ceil((t.raw - n.free) / n.per) : 0;
+    if (n.cap) want = Math.min(n.cap, want);         // 구역마다 1개짜리 시설(소방서)은 최대 3곳까지만 요구한다
     let have = 0, coming = 0;
     S.map.forEach(b => { if (!b || b.k !== n.k) return; if (!b.done) coming++; else if (!(b.hurt && !b.hurt.soft)) have++; });
     return Object.assign({}, n, { want, have, coming });
@@ -1532,10 +1732,15 @@ function town() {
   t.use = Math.max(0, t.use - t.save);
   t.workers = Math.min(t.res, t.jobs);
   t.deficit = Math.max(0, t.use - t.prod);
-  t.income = 10 + t.workers * 5 * (1 + t.bonus);
+  t.baseIncome = 10 + t.workers * 5 * (1 + t.bonus);
+  let taxSum = 0, taxN = 0;                         // 📊 구역별 세율 — 땅을 산 구역의 세율을 평균 내 수입에 반영한다
+  for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) { taxN++; taxSum += TAX[taxOf(z)].income; }
+  t.taxMul = taxN ? 1 + taxSum / taxN : 1;
+  t.income = t.baseIncome * t.taxMul;
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, t.prod / t.use) : 1)); }
   t.buy = t.deficit * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
+  t.happy = happiness().h;
   return t;
 }
 function priceOf(k, d) {
@@ -1559,6 +1764,7 @@ function canBuildAt(k, i) {
   if (S.map[i]) return false;
   if (k === 'cityhall' && zoneHasCityHall(zoneOf(i))) return false;   // 구역마다 시청은 1개 (오염된 도시도 같다)
   if (k === 'police' && zoneHasPolice(zoneOf(i))) return false;       // 구역마다 경찰서는 1개
+  if (k === 'fire' && zoneHasFire(zoneOf(i))) return false;           // 구역마다 소방서는 1개
   if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
   if (S.mode === 'sandbox') {                   // 샌드박스 — 땅·안개 상관없이 놓을 수 있다
     if (ST[k].on) return terr(i) === ST[k].on;
@@ -1642,8 +1848,9 @@ function renderZones(t) {
     const n = S.events.filter(e => zoneOf(e.at) === z).length;
     const hall = S.map.some((b, i) => b && b.k === 'cityhall' && b.done && zoneOf(i) === z);
     const pol = S.map.some((b, i) => b && b.k === 'police' && b.done && zoneOf(i) === z);
-    const tip = [hall ? '🏛️ 이 구역에 시청이 있어요' : '', pol ? '🚓 이 구역에 경찰서가 있어요' : ''].filter(Boolean).join(' · ');
-    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${hall ? ' 🏛️' : ''}${pol ? ' 🚓' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+    const fir = S.map.some((b, i) => b && b.k === 'fire' && b.done && zoneOf(i) === z);
+    const tip = [hall ? '🏛️ 이 구역에 시청이 있어요' : '', pol ? '🚓 이 구역에 경찰서가 있어요' : '', fir ? '🚒 이 구역에 소방서가 있어요' : ''].filter(Boolean).join(' · ');
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? '🚇' : ''}${hall ? '🏛️' : ''}${pol ? '🚓' : ''}${fir ? '🚒' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
   }).join('');
 }
 /* 구역 이름 — 오염된 도시에서는 시내·외곽·항구로 부른다 */
@@ -1676,7 +1883,7 @@ function renderTop() {
   const t = town();
   const city = S.mapId === 'city';
   $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
-  $('vname').style.maxWidth = city ? '230px' : '300px';
+  $('vname').style.maxWidth = city ? '190px' : '220px';
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
@@ -1686,6 +1893,14 @@ function renderTop() {
   $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
   $('sEnergy').classList.toggle('bad', t.deficit > 0);
   $('vActs').textContent = S.acts;
+  // 😊 시민 행복도 — 상단 배지 + 마우스를 올리면 이유를 보여 준다
+  const hap = happiness();
+  $('vHappy').textContent = hap.h + '%';
+  const shEl = $('sHappy');
+  shEl.classList.toggle('low', hap.h <= HAPPY_THIEF_LOW);
+  shEl.classList.toggle('high', hap.h >= HAPPY_THIEF_HIGH);
+  shEl.title = happyReason() + (hap.h <= HAPPY_THIEF_LOW ? ' · 행복도가 낮아 도둑이 더 자주 와요!' : hap.h >= HAPPY_THIEF_HIGH ? ' · 행복도가 높아 도둑이 덜 와요' : '');
+  $('bAch').title = `업적 도감 — ${achCount()}/${ACH.length} 달성`;
   // 오염된 도시이거나, 초록 마을에서 원자로가 폭발해 오염도가 올라간 경우에도 오염도를 보여 준다
   const showPoll = city || (S.pollution || 0) > 0;
   $('sPoll').hidden = !showPoll;
@@ -1762,6 +1977,7 @@ function updateSmog() {
 }
 /* 오염도가 0(맑음)에 닿았는지 살피고, 한 번도 트로피를 주지 않았으면 수여 대기로 표시 */
 function cityReachClean() {
+  if (Math.round(S.pollution || 0) <= 0) S.cleanReached = true;
   if (S.mapId !== 'city') return;
   if (Math.round(S.pollution) <= 0 && !S.cityTrophy && !S.cityTrophyDue) {
     S.cityTrophyDue = true; S.cleanSeen = true; save();
@@ -1769,12 +1985,12 @@ function cityReachClean() {
 }
 /* 완공할 때 오염도가 얼마나 내려가는지 — complete()가 쓰는 계산식 그대로 */
 function polDropOf(d) {
-  return 8 + (d ? [d.build, ...(d.use || []), d.end].filter(k => k && OPTM[k] && OPTM[k].eco).length : 0);
+  return 8 + (d ? [d.build, ...(d.use || []), d.end].filter(k => k && OPTM[k] && OPTM[k].eco).length : 0) + (purifyActive() ? PURIFY_BONUS : 0);
 }
 /* 건설 목록 배지에 쓸 범위 — 허가를 받아 지을 수 있는 설계만 센다.
    재료(🔨 지을 때)는 반드시 친환경이어야 허가가 나므로 가장 적게 줄여도 8+1. */
 function polDropRange(k) {
-  const s = ST[k], base = 8 + 1;
+  const s = ST[k], base = 8 + 1 + (purifyActive() ? PURIFY_BONUS : 0);
   if (s.kind !== 'bld') return [base, base];                 // 토목·발전은 지을 때만 봐요
   return [base + 2, base + 1 + OPT.use.length];              // 이용 1~3개 + 허물 때(조립식)
 }
@@ -1791,12 +2007,13 @@ function polDown(n) {
   updateSmog(); renderTop();
   if (S.pollution === before) return;
   if (S.pollution === 0) {
+    S.cleanReached = true;
     cityReachClean();
     toast('🌤️ 오염도 0 — 맑음 등급에 도달했어요!', 2600);
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -1875,6 +2092,8 @@ function renderPanel() {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = (S.mapId === 'city' || (S.pollution || 0) > 0) ? polBadge(k) : '';
       const hallPd = k === 'cityhall' ? `<em class="pd" title="구역마다 1개씩 지을 수 있어요 · 시청이 있는 구역 ${[0, 1, 2].filter(zoneHasCityHall).length}곳 (완공 ${cityHallCount()}곳)">🏛️ 시청 있는 구역 ${cityHallCount()}/3</em>` : '';
       const polPd = k === 'police' ? `<em class="pd" title="구역마다 1개 · 완공한 경찰서가 있는 구역 ${policeCount()}/3곳 (구역당 도둑 방어 +35% · 체포 시 포상금)">🚓 경찰서 있는 구역 ${policeCount()}/3</em>` : '';
+      const firePd = k === 'fire' ? `<em class="pd" title="구역마다 1개 · 완공한 소방서가 있는 구역 ${fireCount()}/3곳 (재난 때 건물 피해 방어)">🚒 소방서 있는 구역 ${fireCount()}/3</em>` : '';
+      const hospPd = k === 'clinic' ? `<em class="pd" title="재해 때 주민 피해를 줄여요 · 완공한 병원이 있는 구역 ${hospitalCount()}/3곳">🏥 재해 치료 · 병원 ${hospitalCount()}/3</em>` : '';
       const meltPd = k === 'reactor'
         ? (S.mode === 'hard'
           ? (R().nuclear
@@ -1889,8 +2108,8 @@ function renderPanel() {
       const hpd = S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
-      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${polPd}${meltPd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
-      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${polPd}${meltPd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
+      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
     }
   } else if (tab === 'todo') {
     if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
@@ -1924,7 +2143,7 @@ function renderPanel() {
           ? `${nx ? `<small class="cgnote">오염도를 <b>${hiOf(ci + 1)}</b>까지 내리면 「${nx.n}」 등급이 돼요.</small>` : '<small class="cgnote">가장 맑은 등급이에요.</small>'}
         ${!S.cityTrophy && !(nx && nx.n === '맑음') ? '<small class="cgnote">오염도 <b>0</b>까지 내리면 「맑음」 — 🏆 맑은 도시 트로피를 받아요.</small>' : ''}
         ${S.cityTrophy ? '<small class="cgnote">🏆 맑은 도시 트로피를 받았어요 — 맑은 등급을 지켜 봐요.</small>' : ''}
-        <small class="cgnote">건물을 완공하면 <b>오염도 -11~-13</b>(토목·발전 -9), 청소·분리배출 같은 친환경 행동은 <b>-2~-3</b> 내려가요.</small>`
+        <small class="cgnote">건물을 완공하면 <b>오염도 ${purifyActive() ? '-15~-17' : '-11~-13'}</b>(토목·발전 ${purifyActive() ? '-13' : '-9'}), 청소·분리배출 같은 친환경 행동은 <b>-2~-3</b> 내려가요.${purifyActive() ? ' 🌿 오염 정화 강화 연구 완료 — <b>10초마다 오염도 -1</b>' : ''}</small>`
           : `<small class="cgnote">☢️ 원자로 폭발 — 오염도가 일반 모드 <b>100</b> · 하드모드 <b>1000</b>으로 즉시 올라갔어요. 건물 완공·친환경 행동으로 조금씩 다시 내릴 수 있어요.</small>`}</div>`;
     }
     if (S.mapId !== 'city') {
@@ -1936,7 +2155,7 @@ function renderPanel() {
       const st = !x ? `<span style="color:var(--muted)">아직 괜찮아요 (주민 ${n.free}명까지)</span>`
         : x.have >= x.want ? `<b class="ok">${x.have} / ${x.want} ✅</b>` : `<b style="color:var(--red)">${x.have} / ${x.want} ❌</b>`;
       return `${n.e} ${n.n} — ${ST[n.k].e} ${ST[n.k].n} ${st}`;
-    }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.</small></div>`;
+    }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.${NEEDM.fire ? ' 🚒 소방서는 구역마다 1곳(최대 3곳)이라 하나가 주민 60명까지 맡아요.' : ''}</small></div>`;
     h += `<div class="rule"><b>친환경 건설 구조물이란?</b><br>지을 때, 이용할 때, 허물 때 <b>모든 과정에서</b> 환경에 주는 피해를 줄이도록 만든 구조물이에요.</div>`;
     h += `<div class="rule"><b class="ok">① 💡 이용할 때 ✅ 심사해요</b><br>에너지를 만들거나 아끼는 장치가 하나 이상 (태양광 · 옥상 정원 · 단열)</div>`;
     h += `<div class="rule"><b class="ok">② 🔨 지을 때 ✅ 심사해요</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
@@ -1954,8 +2173,24 @@ function renderPanel() {
       · 완공한 시청이 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어 확률 +20%</b> · 뺏기는 <b>피해 -15%</b>예요 (시청 최대 3곳).<br>
       · 완공·정상 가동 중인 🚓 경찰서가 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요 (최대 95%). 도둑을 체포하면 <b>🚓 경찰 출동! 도둑을 잡았어요</b> 알림과 함께 <b>피해 0 · 소액 포상금 🪙30</b>을 받아요.<br>
       · 도둑은 일반·하드모드에서 가끔 들어요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스는 코인이 999,999로 고정되어 도둑이 들지 않아요.<br>
+      · 😊 <b>행복도</b>가 <b>${HAPPY_THIEF_LOW}% 이하</b>면 도둑이 <b>더 자주(간격 ×0.65)</b>, <b>${HAPPY_THIEF_HIGH}% 이상</b>이면 <b>덜 오게(간격 ×1.5)</b> 돼요. 지금 행복도 <b>${happiness().h}%</b> · 도둑 간격 ×${thiefHappyMul().toFixed(2)}.<br>
       · 지금: ${hallStatsText()}<br>
       <small style="color:var(--muted)">🦹 최근 도둑 기록: ${tlog.length ? tlog.map(e => `${fmtT(e.at)} ${e.caught ? '🚓 체포' : e.blocked ? '🏛️ 막음' : `-🪙${fmt(e.lost)}`}${(e.halls || e.police) ? ` (시청 ${e.halls || 0}곳·경찰 ${e.police || 0}곳)` : ''}`).join(' · ') : '아직 없어요'}</small></div>`;
+    /* 📊 세금 · 😊 행복도 · 🏥 병원 / 🚒 소방서 재난 방어 · 🏅 업적 안내 */
+    const hx = happiness(), hd = hospitalDefense(), fd = fireDefense();
+    h += `<div class="rule" style="border-color:#ecd28f;background:#fffdf3"><b style="border-color:#e6c56a">📊 세금 · 😊 시민 행복도</b><br>
+      · <b>시청 정보 창</b>에서 그 구역의 세율을 <b>🌿 낮음 · ⚖️ 보통 · 💰 높음</b> 중에 골라요 (시청이 없는 구역은 기본 「보통」).<br>
+      · 💰 <b>높음</b>: 그 구역 코인 수입 <b>+40%</b> · 행복도 <b>-7</b> / 🌿 <b>낮음</b>: 수입 <b>-25%</b> · 행복도 <b>+4</b> / ⚖️ 보통: 기본.<br>
+      · 행복도 = 기본 60 + 🏛️ 시청 +5 + 🏥 병원 +4 + 🚓 경찰 +4 + 🚒 소방 +4 + 🌿 공원(옥상 정원) +2 (각 최대치 있음) − 🏭 오염도(오염 %×0.3) − ☢️ 원자로 폭발 10 + 📊 세율.<br>
+      · 😊 지금 행복도 <b>${hx.h}%</b>${happyReason().replace(/^😊 행복도 \d+% \(/, ' (').replace(/\)$/, '')}<br>
+      <small style="color:var(--muted)">구역 세율: 1구역 ${TAX[taxOf(0)].e} ${TAX[taxOf(0)].n} · 2구역 ${TAX[taxOf(1)].e} ${TAX[taxOf(1)].n} · 3구역 ${TAX[taxOf(2)].e} ${TAX[taxOf(2)].n} (땅을 산 구역만 반영)</small></div>`;
+    h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">🏥 병원 · 🚒 소방서 재난 방어</b><br>
+      · 🏥 <b>병원</b>(필수 시설 · 구역 제한 없음): 완공·정상 가동 중이면 재해 때 주민 피해를 줄여요. 병원 1곳당 떠나는 주민 <b>35% 감소</b>(최대 70%), 관할 구역 주택·아파트 피해 <b>25% 방어</b>(최대 75%), ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.<br>
+      · 🚒 <b>소방서</b>(구역마다 1개 · 최대 3곳): 완공·정상 가동 중이면 폭풍·지진·재난 때 건물 피해를 막아요. 관할 구역 건물 방어율 <b>${Math.round(fd.zoneBlock * 100)}%</b> · 다른 구역 <b>${Math.round(fd.anywhereBlock * 100)}%</b> · 한 번에 다치는 건물 수 <b>-${fd.cut}</b>. 방어에 성공하면 <b>🚒 소방서 출동! 건물 피해를 막았어요</b> 알림이 떠요.<br>
+      · 지금: 🏥 ${hospitalStatsText()} / 🚒 ${fireStatsText()}</div>`;
+    h += `<div class="rule" style="border-color:#ecd28f;background:#fffaf0"><b style="border-color:#e6c56a">🏅 업적 (트로피 도감) — ${achCount()}/${ACH.length} 달성</b><br>
+      ${ACH.map(a => `${S.ach && S.ach[a.id] ? '✅' : '🔒'} ${a.e} ${a.n} — ${a.d}`).join('<br>')}<br>
+      <small style="color:var(--muted)">상단 🏅 업적 버튼에서 진행도를 볼 수 있어요. 업적은 이 세이브에 저장되어 새로고침해도 남아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스에서는 열리지 않아요.' : ''}</small></div>`;
   }
   if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 도둑 이벤트 <b>2배 자주</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력·원자로) <b>상시 오버클럭 1.5배</b> · 가끔 뜨는 ⚡ 과부하 미니게임에서 과부하면 <b>파괴</b><br>🔬 연구소에서 <b>☢️ 원자력 발전</b> 연구 후 <b>☢️ 원자로</b> 건설 · 🛡️ 하드모드 원자로는 <b>자동 멜트다운 없음</b> (지진 0.1% 확률 폭발만) · 🔬 연구비·속도 추가금 <b>2배</b></div>`;
   if (S.mode !== 'sandbox') h += `<div class="rule" style="border:none;color:var(--muted)">⚡ <b>발전소 오버클럭</b> — 하드모드는 발전소가 항상 <b>상시 오버클럭(1.5배)</b>, 일반 모드는 발전소 정보 창의 <b>오버클럭 스위치</b>를 켜면 <b>1.5배</b>로 생산해요. 오버클럭 중인 발전소가 있을 때만 가끔 <b>과부하 미니게임</b>이 뜨고, 과부하 구간(87~100)에 닿으면 그 발전소가 <b>파괴</b>돼요. 스위치를 끄면 미니게임이 나오지 않아요.</div>`;
@@ -1964,6 +2199,7 @@ function renderPanel() {
     · 연구는 기본 연구비가 들고, <b>🐢 느리게(추가금 🪙0) · ⚖️ 기본(+🪙1,000) · ⚡ 빠르게(+🪙2,000)</b> 중 속도를 골라요. 🔥 하드모드는 기본 연구비와 속도 추가금이 <b>모두 2배</b>(느리게 +🪙0 · 기본 +🪙2,000 · 빠르게 +🪙4,000)예요.<br>
     · 🔥 하드모드: <b>☢️ 원자력 발전</b> 연구를 완료해야 ☢️ 원자로를 지을 수 있고, 하드모드 원자로는 <b>🛡️ 자동 멜트다운이 없어요</b>.<br>
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
+    · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요.</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
@@ -2082,7 +2318,7 @@ const VIEWS = {
       <div class="rule"><b>🌱 새싹 마을</b> = 제로에너지 마을 인증<br>화면 위 목표를 차례로 하면 돼요. (마지막 목표가 인증이에요${S.mode === 'hard' ? ` — 주민 ${resNeed(48)}명 · 구조물 ${builtNeed(15)}개` : ''})</div>
       <div class="rule"><b>🌿 균형 마을부터는 「균형」이 조건이에요.</b><br>
         <b>구조물의 균형이 아니라, 마을 살림의 균형</b>이에요. 한 가지만 많이 지어서는 안 되고, 아래 다섯 가지가 <b>지금 이 순간 모두</b> 맞아야 해요.<br>
-        1️⃣ <b>필수 시설을 다 갖춰요</b> — 가게·정수장·보건소·소방서·재활용 센터. 주민이 늘면 필요한 수도 늘어요. (📋 기준 칸에서 몇 개 모자란지 봐요)<br>
+        1️⃣ <b>필수 시설을 다 갖춰요</b> — 가게·정수장·병원·소방서·재활용 센터. 주민이 늘면 필요한 수도 늘어요. (📋 기준 칸에서 몇 개 모자란지 봐요)<br>
         2️⃣ <b>에너지 자립</b> — 만드는 에너지 ≥ 쓰는 에너지. 모자라면 ☀️ 태양광·풍력·수력을 더 짓거나, 🌿 정원·🪟 단열로 아껴요.<br>
         3️⃣ <b>빈 학교·도서관이 없어요</b> — 학교는 주민 16명, 도서관은 24명까지만 맡아요. 너무 많이 지으면 남는 건물이 에너지만 써요. 🏠 주택·🏢 아파트로 주민을 늘려요.<br>
         4️⃣ <b>부서지거나 무너진 곳이 없어요</b> — 할 일 칸의 🚧 수리를 끝내요.<br>
@@ -2116,46 +2352,44 @@ const VIEWS = {
       const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
       return `기본 연구비 🪙${fmt(c.base)}${c.add ? ` + ${sd.e} ${sd.n} 추가금 🪙${fmt(c.add)}` : ` + ${sd.e} ${sd.n} 추가금 🪙0`} = <b>🪙${fmt(c.total)}</b> · ⏱ ${sec}초${mul2 ? ' <span style="color:#b23b2e">(🔥 하드모드 2배)</span>' : ''}`;
     };
-    let intro = '', items = '', showSpeed = false;
-    if (S.mode === 'hard') {
-      intro = `<div class="sub">🔥 <b>하드모드 연구</b> — <b>☢️ 원자력 발전</b>을 연구하면 ☢️ 원자로를 지을 수 있어요.<br>🛡️ 하드모드의 원자로는 <b>자동 멜트다운이 없어요</b> — 지진 0.1% 확률 폭발만 남아 있어요.<br><b style="color:#b23b2e">하드모드는 기본 연구비·속도 추가금이 모두 2배예요.</b></div>`;
-      const key = 'nuclear', def = RESEARCH[key], done = researchDone(key), active = !!(job && job.key === key);
-      showSpeed = !done && !job;
+    const itemFor = (key) => {
+      const def = RESEARCH[key], lv = def.lv;
+      const done = researchDone(key), active = !!(job && job.key === key);
+      const open = lv ? (lv <= 1 || (r.stability || 0) >= lv - 1) : true;
       const c = researchCost(key, sp);
-      items = `<div class="resitem${done ? ' done' : ''}">
+      const title = lv ? `${lv}레벨 — ${def.n}` : def.n;
+      const doneTxt = key === 'nuclear' ? '✅ 연구 완료 — 이제 ☢️ 원자로를 지을 수 있어요'
+        : key === 'purify' ? '✅ 연구 완료 — 건물 완공 오염 감소 +4 · 10초마다 오염도 -1'
+        : '✅ 연구 완료 — 설계 창 「💡 이용할 때」에서 고를 수 있어요';
+      const lockTxt = lv ? `🔒 ${lv - 1}레벨 연구 완료 후 열려요` : '';
+      return `<div class="resitem${done ? ' done' : ''}${(!done && !active && !open) ? ' lock' : ''}">
         <div class="rese">${def.e}</div>
-        <div class="rest"><b>${def.n}</b><small>${def.desc}</small>
-          ${done ? '<em class="resok">✅ 연구 완료 — 이제 ☢️ 원자로를 지을 수 있어요</em>'
-            : active ? jobBar(def, key)
-            : `<em class="rescost">${costText(key)}</em>`}
+        <div class="rest"><b>${title}</b><small>${def.desc}</small>
+          ${done ? `<em class="resok">${doneTxt}</em>` : active ? jobBar(def, key) : !open ? `<em class="reslock">${lockTxt}</em>` : `<em class="rescost">${costText(key)}</em>`}
         </div>
-        ${done ? '' : `<button class="gbtn" data-act="researchStart" data-k="${key}"${(job || S.coins < c.total) ? ' disabled' : ''}>${job ? '다른 연구 중…' : S.coins < c.total ? `🪙${fmt(c.total - S.coins)} 모자라요` : `🔬 연구 시작 · 🪙${fmt(c.total)}`}</button>`}
+        ${done ? '' : `<button class="gbtn" data-act="researchStart" data-k="${key}"${(job || !open || S.coins < c.total) ? ' disabled' : ''}>${!open ? '🔒 잠김' : job ? '다른 연구 중…' : S.coins < c.total ? `🪙${fmt(c.total - S.coins)} 모자라요` : `🔬 연구 시작 · 🪙${fmt(c.total)}`}</button>`}
       </div>`;
-    } else if (S.mode === 'normal') {
-      intro = `<div class="sub">🙂 <b>일반 모드 연구</b> — <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구해요. 연구한 레벨은 ☢️ 원자로 설계 창의 <b>💡 이용할 때</b>에서 골라 지어요.<br>연구 전 기본 원자로는 멜트다운 10분 · 지진 0.1% 폭발이에요.</div>`;
-      showSpeed = !job && STAB_KEYS.slice(1).some(k => !(r.stability >= RESEARCH[k].lv));
-      items = STAB_KEYS.slice(1).map(key => {
-        const def = RESEARCH[key], lv = def.lv, done = (r.stability || 0) >= lv, active = !!(job && job.key === key);
-        const open = lv <= 1 || (r.stability || 0) >= lv - 1;
-        const c = researchCost(key, sp);
-        return `<div class="resitem${done ? ' done' : ''}${(!done && !active && !open) ? ' lock' : ''}">
-          <div class="rese">${def.e}</div>
-          <div class="rest"><b>${lv}레벨 — ${def.n}</b><small>${def.desc}</small>
-            ${done ? '<em class="resok">✅ 연구 완료 — 설계 창 「💡 이용할 때」에서 고를 수 있어요</em>'
-              : active ? jobBar(def, key)
-              : !open ? `<em class="reslock">🔒 ${lv - 1}레벨 연구 완료 후 열려요</em>`
-              : `<em class="rescost">${costText(key)}</em>`}
-          </div>
-          ${done ? '' : `<button class="gbtn" data-act="researchStart" data-k="${key}"${(job || !open || S.coins < c.total) ? ' disabled' : ''}>${!open ? '🔒 잠김' : job ? '다른 연구 중…' : S.coins < c.total ? `🪙${fmt(c.total - S.coins)} 모자라요` : `🔬 연구 시작 · 🪙${fmt(c.total)}`}</button>`}
-        </div>`;
-      }).join('');
-    } else {
+    };
+    let intro = '', items = '', showSpeed = false;
+    if (S.mode === 'sandbox') {
       intro = `<div class="sub">🧪 <b>샌드박스</b> — 모든 연구가 열려 있어요. ☢️ 원자로를 지을 때 안정성 1·2·3레벨을 자유롭게 고를 수 있고, 자동 멜트다운·폭발이 없어요.</div>`;
-      items = ['nuclear', ...STAB_KEYS.slice(1)].map(key => {
+      items = ['nuclear', 'purify', ...STAB_KEYS.slice(1)].map(key => {
         const def = RESEARCH[key];
-        const desc = key === 'nuclear' ? '☢️ 원자로 건설 — 샌드박스에서 자유롭게 지을 수 있어요' : `${def.desc} — 설계 창에서 자유롭게 선택`;
+        const desc = key === 'nuclear' ? '☢️ 원자로 건설 — 샌드박스에서 자유롭게 지을 수 있어요'
+          : key === 'purify' ? '🌿 오염 정화 강화 — 샌드박스에서는 오염도를 직접 조절해요'
+          : `${def.desc} — 설계 창에서 자유롭게 선택`;
         return `<div class="resitem done"><div class="rese">${def.e}</div><div class="rest"><b>${def.n}</b><small>${desc}</small><em class="resok">✅ 샌드박스 — 열려 있어요</em></div></div>`;
       }).join('');
+    } else if (S.mode === 'hard') {
+      intro = `<div class="sub">🔥 <b>하드모드 연구</b> — <b>☢️ 원자력 발전</b>을 연구하면 ☢️ 원자로를 지을 수 있어요.<br>🛡️ 하드모드의 원자로는 <b>자동 멜트다운이 없어요</b> — 지진 0.1% 확률 폭발만 남아 있어요.<br>🌿 <b>오염 정화 강화</b> 연구로 건물 오염 감소 +4 · 10초마다 오염도 -1을 얻을 수 있어요.<br><b style="color:#b23b2e">하드모드는 기본 연구비·속도 추가금이 모두 2배예요.</b></div>`;
+      const keys = ['nuclear', 'purify'];
+      showSpeed = !job && keys.some(k => !researchDone(k));
+      items = keys.map(itemFor).join('');
+    } else {
+      intro = `<div class="sub">🙂 <b>일반 모드 연구</b> — <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구해요. 연구한 레벨은 ☢️ 원자로 설계 창의 <b>💡 이용할 때</b>에서 골라 지어요.<br>연구 전 기본 원자로는 멜트다운 10분 · 지진 0.1% 폭발이에요. 🌿 <b>오염 정화 강화</b>는 언제든 연구할 수 있어요.</div>`;
+      const keys = ['stab1', 'stab2', 'stab3', 'purify'];
+      showSpeed = !job && keys.some(k => !researchDone(k));
+      items = keys.map(itemFor).join('');
     }
     const speedHtml = showSpeed ? `<div class="sub" style="margin-top:14px"><b>연구 속도</b>를 고른 뒤 시작해요${researchMul() === 2 ? ' — 🔥 하드모드는 추가금도 2배' : ''}</div>
       <div class="rspeed">${SPEED_ORDER.map(k => {
@@ -2166,6 +2400,26 @@ const VIEWS = {
     return `${head}${intro}${speedHtml}<div class="reslist">${items}</div>
       <div class="worknote">💡 연구는 한 번에 하나씩 진행해요. 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🏅 업적 — 트로피 도감 ---- */
+  ach() {
+    const unlocked = achCount();
+    const cards = ACH.map(a => {
+      const done = !!(S.ach && S.ach[a.id]);
+      const cur = Math.min(a.goal, Math.max(0, Math.round(a.cur())));
+      const pct = Math.max(0, Math.min(100, Math.round(cur / a.goal * 100)));
+      const txt = a.unit ? `${cur}${a.unit} / ${a.goal}${a.unit}` : `${cur} / ${a.goal}`;
+      return `<div class="achcard${done ? ' done' : ''}">
+        <div class="ache">${a.e}</div>
+        <div class="acht"><b>${a.n}${done ? '<span class="achok">✅ 달성</span>' : ''}</b><small>${a.d}</small>
+          <div class="achbar"><i style="width:${pct}%"></i></div>
+          <div class="achp">${done ? '🏅 달성했어요!' : `진행 ${txt}`}</div>
+        </div></div>`;
+    }).join('');
+    return `<h2>🏅 업적 — 트로피 도감</h2>
+      <div class="sub">달성한 업적 <b>${unlocked} / ${ACH.length}</b> · 업적은 이 세이브에 저장되어 새로고침해도 남아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스에서는 업적이 열리지 않아요.' : ''}</div>
+      <div class="achgrid">${cards}</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">업적을 달성하면 🏅 축하 알림이 떠요.</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 허가 신청 ① 무슨 구조물인가 ---- */
   cat(m) {
@@ -2281,6 +2535,18 @@ const VIEWS = {
         <button class="ocswitch${b.ocOn ? ' on' : ''}" data-act="ocToggle" data-i="${m.i}" role="switch" aria-checked="${!!b.ocOn}" aria-label="오버클럭 스위치"><span class="olb on">ON</span><span class="olb off">OFF</span><i class="knob"></i></button>
       </div>` : '';
     const labInfo = b.k === 'lab' && labOk(b) ? `<div class="msg good">🔬 <b>연구소 정상 가동 중</b> — 상단 <b>🔬 연구</b> 버튼에서 연구할 수 있어요. (연구는 한 번에 하나씩)</div>` : '';
+    const hospInfo = b.k === 'clinic' && hospitalOk(b)
+      ? `<div class="msg good">🏥 <b>${zoneFull(zh)} 병원 정상 가동 중</b> — 재해 때 주민 피해를 줄여요.<br>지금: ${hospitalStatsText()}<br>완공한 병원이 있는 구역은 재해 주민 이탈이 <b>병원 1곳당 35%</b>(최대 70%) 줄고, 그 구역 주택·아파트의 재해 피해를 <b>25%</b>(최대 75%) 막아요. ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.</div>`
+      : b.k === 'clinic' ? `<div class="msg info">🏥 <b>병원</b> — 완공하면 재해 때 주민 피해를 줄여요 (떠나는 주민 감소 · 주거 피해 방어 · 원자로 폭발 사망 방어).</div>` : '';
+    const firInfo = b.k === 'fire' && fireOk(b)
+      ? `<div class="msg good">🚒 <b>${zoneFull(zh)} 소방서 정상 가동 중</b> — 재난 때 건물 피해를 막아요.<br>지금: ${fireStatsText()}<br>관할 구역 건물 방어율 <b>${Math.round(fireDefense().zoneBlock * 100)}%</b> · 다른 구역 <b>${Math.round(fireDefense().anywhereBlock * 100)}%</b> · 한 번에 다치는 건물 수 <b>-${fireDefense().cut}</b>. 방어에 성공하면 <b>🚒 소방서 출동! 건물 피해를 막았어요</b> 알림이 떠요.</div>`
+      : b.k === 'fire' ? `<div class="msg info">🚒 <b>${zoneFull(zh)} 소방서</b> — 완공하면 폭풍·지진·재난 때 건물 피해를 막아요 (구역마다 1개 · 최대 3곳).</div>` : '';
+    const taxHtml = b.k === 'cityhall' && b.done && !b.hurt && !b.re ? (() => {
+      const cur = taxOf(zh), tx = TAX[cur];
+      return `<div class="taxbox"><div class="taxhead"><b>📊 ${zoneFull(zh)} 세율</b><span>지금: ${tx.e} ${tx.n} — ${tx.desc}</span></div>
+        <div class="taxrow">${TAX_ORDER.map(k => { const x = TAX[k]; return `<button class="taxbtn${k === cur ? ' on' : ''}" data-act="tax" data-z="${zh}" data-v="${k}" title="${x.desc}"><b>${x.e} ${x.n}</b><small>${x.desc}</small></button>`; }).join('')}</div>
+        <div class="taxnote">세율은 이 구역 코인 수입과 마을 😊 행복도(지금 ${happiness().h}%)에 영향을 줘요. 🌿 낮음은 수입이 줄고 행복도가 올라가며, 💰 높음은 수입이 늘고 행복도가 내려가요. 행복도가 40% 이하이면 도둑이 더 자주 와요.</div></div>`;
+    })() : b.k === 'cityhall' ? `<div class="msg info">📊 이 구역 세율은 시청을 완공하면 고를 수 있어요 (지금은 기본 「보통」).</div>` : '';
     return `<h2>${icon(b.k, true)} ${s.n}</h2><div class="sub">${status}</div>
       ${rows ? `<div class="rej">${rows}</div>` : ''}
       ${(S.mapId === 'city' || (S.pollution || 0) > 0) ? `<div class="msg good">🌿 ${b.done ? `이 건물을 완공할 때 오염도가 <b>-${polDropOf(b.d)}</b> 내려갔어요.` : `완공하면 오염도가 <b>-${polDropOf(b.d)}</b> 내려가요.`}</div>` : ''}
@@ -2288,9 +2554,12 @@ const VIEWS = {
       ${b.done && !b.hurt && s.emptySay && town().empty.includes(m.i) ? `<div class="msg bad">${s.emptySay}</div>` : ''}
       ${deadInfo}
       ${hallInfo}
+      ${taxHtml}
       ${polInfo}
+      ${hospInfo}
+      ${firInfo}
       ${labInfo}
-      ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
+      ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (구역마다 1곳 · 최대 ${NEEDM[b.k].cap}곳)` : ''}.</div>` : ''}
       ${ocInfo}
       ${ocSwitch}
       ${b.re ? '<div class="msg info">굳는 동안은 손댈 수 없어요. 그동안 다른 일을 하고 있으면 저절로 끝나요.</div>' : ''}
@@ -2328,9 +2597,10 @@ const VIEWS = {
     const x = m.info || {};
     const isQuake = x.cause === '지진';
     const deadTxt = x.dead > 0 ? `<b>${x.dead}명</b> 전원 사망` : `거주 주민 없음 (사망 <b>0명</b>)`;
+    const savedTxt = x.saved > 0 ? ` · 🏥 병원이 <b>${x.saved}명</b> 구조` : '';
     return `<div class="dishd"><div class="dise">☢️</div><div><h2>☢️ 원자로 ${isQuake ? '폭발' : '멜트다운'}!</h2><div class="sub">${isQuake ? '지진 충격으로 원자로가 폭발했어요 — 지진 발생 시 안정성 레벨별 확률(기본 0.1% · 1레벨 0.08% · 2레벨 0.04% · 3레벨 0.01%, 하드모드 0.1%)!' : '오버클럭 상태를 오래 유지해 원자로가 녹아내려 폭발했어요! (안정성 레벨에 따라 10~20분)'}</div></div></div>
-      <div class="msg bad">☢️ <b>${x.zname || ''}</b> ${deadTxt} · 오염도 <b>${x.pollution}</b> (${x.mode === 'hard' ? '하드모드' : '일반 모드'})</div>
-      <div class="msg bad">폭발한 원자로 타일은 파괴되었고, <b>${x.zname || ''}</b>의 모든 주택에 살던 주민이 전부 사망했어요. 다른 구역 주민은 그대로 살아 있어요.</div>
+      <div class="msg bad">☢️ <b>${x.zname || ''}</b> ${deadTxt}${savedTxt} · 오염도 <b>${x.pollution}</b> (${x.mode === 'hard' ? '하드모드' : '일반 모드'})</div>
+      <div class="msg bad">폭발한 원자로 타일은 파괴되었고, <b>${x.zname || ''}</b>의 주택에 살던 주민이 사망했어요.${x.saved > 0 ? ` 🏥 그 구역에 있던 병원이 부상자를 치료해 <b>${x.saved}명</b>이 살아남았어요.` : ' 다른 구역 주민은 그대로 살아 있어요.'}</div>
       <div class="msg info">🏭 오염도가 <b>${x.pollution}</b>으로 즉시 올라가 <b>매우 오염</b> 등급이 되었어요. 상단 오염도 표시와 지도 스모그로 확인할 수 있어요.</div>
       <div class="worknote">☢️ 일반 모드 원자로는 오버클럭 상태가 이어지면 멜트다운되고(안정성 1레벨 12분 · 2레벨 15분 · 3레벨 20분 · 기본 10분), 지진 때는 레벨별 확률(기본 0.1% · 1레벨 0.08% · 2레벨 0.04% · 3레벨 0.01%)로 폭발해요. 하드모드는 자동 멜트다운이 없어요.</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
@@ -2429,7 +2699,7 @@ const VIEWS = {
           : `<div class="msg info">🏛️ 시청을 지으면 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>, 🚓 경찰서를 지으면 <b>방어 +35%</b> · <b>피해 -10%</b>씩 도와줘요. (지금 시청 0곳 · 경찰 0곳)</div>`}`;
     return `${head}
       ${(e.halls || e.police) ? `<div class="msg info">🏛️ 지금 시청 ${td.halls}곳 · 🚓 경찰 ${td.police}곳 — 방어 확률 ${blockPct}% · 피해 ${cutPct}% 감소</div>` : ''}
-      <div class="worknote">💡 도둑은 일반·하드모드에서 가끔 찾아와요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스에서는 들지 않아요.</div>
+      <div class="worknote">💡 도둑은 일반·하드모드에서 가끔 찾아와요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스에서는 들지 않아요. 😊 행복도 <b>${happiness().h}%</b> — 도둑 간격 ×${thiefHappyMul().toFixed(2)} (${happiness().h <= HAPPY_THIEF_LOW ? '40% 이하라 더 자주 와요' : happiness().h >= HAPPY_THIEF_HIGH ? '75% 이상이라 덜 와요' : '40~75% 사이'}).</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 재난 경보 — 닫을 수 없다. 대응을 골라야 넘어간다 ---- */
@@ -2884,6 +3154,7 @@ function startThief(now) {
   const entry = { at: now, lost, blocked, caught, reward, halls: d.halls, police: d.police, before, after };
   S.thiefLog = [entry, ...(Array.isArray(S.thiefLog) ? S.thiefLog : [])].slice(0, 5);
   S.thiefCount = (S.thiefCount || 0) + 1;
+  if (caught) S.catchCount = (S.catchCount || 0) + 1;
   S.nextThief = now + thiefEveryWait();
   save();
   if (caught) { SND.ding(); toast(`🚓 경찰 출동! 도둑을 잡았어요 — 도난 🪙0 · 포상금 +🪙${reward} (경찰 ${d.police}곳)`, 5400); }
@@ -2918,20 +3189,41 @@ function applyDis(good) {
     ? S.map.map((b, i) => (b && b.k === 'reactor' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) ? i : -1).filter(i => i >= 0)
     : [];
 
+  const fd = fireDefense(), hd = hospitalDefense();
+  let fireSaved = 0, hospSaved = 0;
+  // 🚒 소방서 — 관할 구역은 강하게, 다른 구역은 약하게 건물 피해를 막는다
+  // 🏥 병원 — 관할 구역의 주택·아파트는 주민 피해를 막는다
+  const guardRoll = (b, i) => {
+    const fp = fd.zones.has(zoneOf(i)) ? fd.zoneBlock : fd.anywhereBlock;
+    if (fp > 0 && Math.random() < fp) { fireSaved++; return true; }
+    if (ST[b.k].res && hd.zones.has(zoneOf(i)) && hd.guard > 0 && Math.random() < hd.guard) { hospSaved++; return true; }
+    return false;
+  };
+
   if (d.kind === 'break') {
     const hits = (d.hits || 1) * dm;
     let left = good ? Math.max(1, hits - 1) : hits;
-    // 소방서가 있으면 불이 번지기 전에 끈다
-    if (k === "fire" && S.map.some(b => b && b.k === "fire" && b.done && !b.hurt)) { left--; rp.notes.push("🚒 <b>소방서</b>가 가까이 있어서 불이 번지기 전에 껐어요!"); }
+    const cutActual = Math.min(left, fd.cut);           // 🚒 소방서 — 한 번에 다치는 건물 수를 줄인다
+    if (cutActual > 0) { left -= cutActual; fireSaved += cutActual; }
     for (const i of pickable) {
       if (left <= 0) break;
       const b = S.map[i];
       if (d.safe && d.safe(b)) { if (rp.safed.length < 3) rp.safed.push(i); continue; }
+      if (guardRoll(b, i)) continue;
       b.hurt = { k, fix: d.fix || 'break', cost: Math.round(ST[b.k].cost * .25) };
       rp.hurt.push(i); left--;
     }
   } else if (d.kind === 'check') {
-    for (const i of pickable.slice(0, (good ? 1 : 2) * dm)) { S.map[i].hurt = { k, fix: 'check', cost: 40, soft: true }; rp.hurt.push(i); }
+    let needCheck = (good ? 1 : 2) * dm;
+    const cutActual = Math.min(Math.max(0, needCheck - 1), fd.cut);
+    if (cutActual > 0) { needCheck -= cutActual; fireSaved += cutActual; }
+    let doneN = 0;
+    for (const i of pickable) {
+      if (doneN >= needCheck) break;
+      const b = S.map[i];
+      if (guardRoll(b, i)) continue;
+      b.hurt = { k, fix: 'check', cost: 40, soft: true }; rp.hurt.push(i); doneN++;
+    }
   } else if (d.kind === 'chore') {
     // 다치지는 않는다 — 대신 손으로 해야 할 일이 한꺼번에 생긴다
     const ty = d.chore, spots = [];
@@ -2967,6 +3259,17 @@ function applyDis(good) {
     shuffle(dirty).slice(0, 2).forEach(i => S.events.push({ id: Date.now() + Math.random(), type: 'panelChk', at: i }));
   }
 
+  // 🚒 소방서 출동 — 방어에 성공하면 알림을 띄우고 방어 횟수를 센다
+  if (fireSaved > 0) {
+    S.fireSaves = (S.fireSaves || 0) + 1;
+    rp.fireSaved = fireSaved;
+    rp.notes.push(`🚒 <b>소방서 출동! 건물 피해를 막았어요</b> — ${fireSaved}곳을 지켰어요 (${fireStatsText()})`);
+    toast('🚒 소방서 출동! 건물 피해를 막았어요', 4200);
+  }
+  if (hospSaved > 0) {
+    rp.hospSaved = hospSaved;
+    rp.notes.push(`🏥 <b>병원이 재해 피해를 막았어요</b> — 주거 ${hospSaved}곳의 주민이 무사해요 (${hospitalStatsText()})`);
+  }
   // 지진으로 터진 원자로 — 안정성 레벨별 확률(하드모드 0.1%). 폭발 결과는 재난 결과 안내와 멜트다운 경고 창으로 이어진다
   for (const i of quakeReactors) {
     const qp = quakeProbOf(S.map[i]);
@@ -2986,7 +3289,15 @@ function applyDis(good) {
     S.events = S.events.filter(e => e.at !== i);
     S.events.push({ id: Date.now() + Math.random(), type: 'repair', at: i });
   }
-  rp.gone = rp.hurt.reduce((a, i) => a + (ST[S.map[i].k].res || 0), 0);
+  rp.goneRaw = rp.hurt.reduce((a, i) => a + (ST[S.map[i].k].res || 0), 0);
+  let gone = rp.goneRaw;
+  // 🏥 병원 — 재해로 떠날 주민을 병원 1곳당 35% (최대 70%) 줄인다
+  if (hd.count && gone > 0) {
+    const savedN = Math.round(gone * hd.goneCut);
+    gone = gone - savedN;
+    rp.notes.push(`🏥 <b>병원 ${hd.count}곳이 부상자를 치료했어요</b> — 떠날 주민 ${rp.goneRaw}명 중 ${savedN}명이 머물 수 있었어요 (${Math.round(hd.goneCut * 100)}% 감소)`);
+  }
+  rp.gone = gone;
   rp.names = rp.hurt.map(i => (ST[S.map[i].k].e || '🌀') + ' ' + ST[S.map[i].k].n);
   rp.soft = rp.hurt.length ? !!S.map[rp.hurt[0]].hurt.soft : false;
   S.survived++;
@@ -3060,27 +3371,33 @@ function explodeReactor(i, cause) {
   S.events = S.events.filter(e => e.at !== i);
   const pol = S.mode === 'hard' ? 1000 : 100;        // 일반 100 · 하드 1000
   S.pollution = pol;
-  // 원자로가 있던 구역의 모든 주택/거주 인원 전원 사망
-  let dead = 0, houses = 0;
+  // 원자로가 있던 구역의 주택 — 🏥 병원이 있으면 그 구역 주민의 절반을 살려낸다
+  const housesIn = [];
   S.map.forEach((x, j) => {
     if (!x || zoneOf(j) !== z) return;
-    // 그 구역의 모든 주택(점검 중·수리 중이던 집 포함)에 살던 주민 전원 사망
-    if (ST[x.k] && ST[x.k].res > 0 && x.done && !x.dead) {
-      dead += ST[x.k].res; x.dead = true; houses++;
-      x.hurt = null;
-      S.events = S.events.filter(e => e.at !== j);
-    }
+    if (ST[x.k] && ST[x.k].res > 0 && x.done && !x.dead) housesIn.push(j);
+  });
+  const hospIn = S.map.some((x, j) => zoneOf(j) === z && hospitalOk(x));
+  const totalRes = housesIn.reduce((a, j) => a + ST[S.map[j].k].res, 0);
+  let saveLeft = hospIn ? Math.round(totalRes * 0.5) : 0, saved = 0;
+  let dead = 0, houses = 0;
+  housesIn.forEach(j => {
+    const x = S.map[j], res = ST[x.k].res;
+    if (saveLeft >= res) { saveLeft -= res; saved += res; return; }   // 🏥 병원이 살려 낸 집 — 집과 주민이 그대로 남는다
+    dead += res; x.dead = true; houses++;
+    x.hurt = null;
+    S.events = S.events.filter(e => e.at !== j);
   });
   if (!Array.isArray(S.zoneDead) || S.zoneDead.length !== 3) S.zoneDead = [0, 0, 0];
   S.zoneDead[z] = (S.zoneDead[z] || 0) + dead;
   S.explodeCount = (S.explodeCount || 0) + 1;
-  const info = { cause: cause || '멜트다운', zone: z, zname: zoneFull(z), zoneShort: zoneName(z), dead, houses, pollution: pol, mode: S.mode, at: Date.now() };
+  const info = { cause: cause || '멜트다운', zone: z, zname: zoneFull(z), zoneShort: zoneName(z), dead, houses, saved, hospital: hospIn, pollution: pol, mode: S.mode, at: Date.now() };
   if (!Array.isArray(S.explodeQueue)) S.explodeQueue = [];
   S.explodeQueue.push(info);
   updateSmog();
   renderTop();
   SND.alarm();
-  toast(`☢️ 원자로 ${info.cause}! ${info.zname} 주민 ${dead}명 전원 사망 · 오염도 ${pol}`, 6500);
+  toast(`☢️ 원자로 ${info.cause}! ${info.zname} 주민 ${dead}명 사망${saved ? ` · 🏥 병원이 ${saved}명 구조` : ''} · 오염도 ${pol}`, 6500);
   return info;
 }
 /* 매 틱: 일반 모드에서만 오버클럭 중인 원자로의 타이머를 dt초만큼 늘리고, 선택한 안정성 레벨의 시간에 닿으면 멜트다운.
@@ -3107,12 +3424,18 @@ function completeResearch(key) {
   const def = RESEARCH[key]; if (!def) return;
   if (!S.research) S.research = fixResearch(null);
   if (key === 'nuclear') S.research.nuclear = true;
+  else if (key === 'purify') S.research.purify = true;
   else if (def.lv) S.research.stability = Math.max(S.research.stability || 0, def.lv);
   if (S.research.job && S.research.job.key === key) S.research.job = null;
+  S.resDone = (S.resDone || 0) + 1;
   save(); SND.ok();
-  toast(`🔬 연구 완료 — ${def.e} ${def.n}! ${key === 'nuclear' ? '이제 ☢️ 원자로를 지을 수 있어요' : '원자로 설계 창 「💡 이용할 때」에서 고를 수 있어요'}`, 4600);
+  const msg = key === 'nuclear' ? '이제 ☢️ 원자로를 지을 수 있어요'
+    : key === 'purify' ? '이제 건물 완공 시 오염 감소 +4 · 오염도가 10초마다 1씩 저절로 줄어요'
+    : '원자로 설계 창 「💡 이용할 때」에서 고를 수 있어요';
+  toast(`🔬 연구 완료 — ${def.e} ${def.n}! ${msg}`, 4800);
   if (M && M.view === 'research') drawModal();
   renderAll();
+  checkAch();
 }
 function tick() {
   const now = Date.now();
@@ -3129,6 +3452,12 @@ function tick() {
   if (needsTick(t, adt)) changed = true;
   // ☢️ 원자로 — 일반 모드에서만 오버클럭 유지 시간이 차면 멜트다운 (하드모드·샌드박스는 자동 멜트다운 없음)
   if (reactorTick(dt)) changed = true;
+  // 🌿 오염 정화 강화 — 연구를 마치면 오염도가 10초마다 1씩 저절로 줄어든다 (초록 마을·오염된 도시)
+  if (purifyActive() && S.pollution > 0) {
+    S.purifyT = (S.purifyT || 0) + dt;
+    const pstep = Math.floor(S.purifyT / PURIFY_EVERY);
+    if (pstep > 0) { S.purifyT -= pstep * PURIFY_EVERY; polDown(pstep); changed = true; }
+  }
   // 🔬 연구 — 연구소가 정상 가동 중이면 시간이 다 된 연구를 완료한다. 연구소가 멈춰 있으면 기다린다
   if (S.research && S.research.job) {
     const job = S.research.job, def = RESEARCH[job.key];
@@ -3166,6 +3495,11 @@ function tick() {
   }
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   else updateBars();
+  // 😊 행복도 최고 기록 · 🏅 업적 살피기
+  const hapNow = happiness().h;
+  if (hapNow > (S.maxHappy || 0)) { S.maxHappy = hapNow; changed = true; }
+  if (checkAch()) changed = true;
+  if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   renderTop();
   if (!M) {
     if (Array.isArray(S.explodeQueue) && S.explodeQueue.length) {
@@ -3227,6 +3561,7 @@ function onTile(i) {
       SND.bad();
       if (placing === 'cityhall' && zoneHasCityHall(zoneOf(i))) { toast('🏛️ 이 구역엔 이미 시청이 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       if (placing === 'police' && zoneHasPolice(zoneOf(i))) { toast('🚓 이 구역엔 이미 경찰서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
+      if (placing === 'fire' && zoneHasFire(zoneOf(i))) { toast('🚒 이 구역엔 이미 소방서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       const on = ST[placing].on, tr = terr(i);
       if (!S.zones[zoneOf(i)]) toast('🔒 아직 우리 땅이 아니에요');
       else if (on) toast(on === 'river' ? '💧 강 위에만 지을 수 있어요' : on === 'mount' ? '🏔️ 산에만 뚫을 수 있어요' : '🌊 바다에만 지을 수 있어요');
@@ -3280,6 +3615,18 @@ function act(name, el) {
     }
     case 'close': SND.click(); closeModal(); renderAll(); break;
     case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
+    /* 📊 구역별 세율 — 시청 정보 창의 낮음/보통/높음 버튼 */
+    case 'tax': {
+      const z = +el.dataset.z, v = el.dataset.v;
+      if (!m || m.view !== 'info' || !TAX[v] || !(z >= 0 && z <= 2)) break;
+      const b = S.map[m.i];
+      if (!b || b.k !== 'cityhall' || !b.done || b.re || b.hurt || zoneOf(m.i) !== z) break;
+      if (!S.tax || S.tax.length !== 3) S.tax = ['normal', 'normal', 'normal'];
+      S.tax[z] = v; save(); SND.click();
+      toast(`📊 ${zoneFull(z)} 세율 — ${TAX[v].e} ${TAX[v].n} (${TAX[v].desc})`, 3400);
+      renderAll(); drawModal();
+      break;
+    }
     /* ---- 세이브 슬롯 ---- */
     case 'loadSlot': {
       const n = +el.dataset.n, st = readSlot(n);
@@ -3369,7 +3716,8 @@ function act(name, el) {
       if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
       if (k === 'cityhall' && [0, 1, 2].every(z => zoneHasCityHall(z))) { SND.bad(); toast('🏛️ 구역마다 시청은 1개씩 — 모든 구역에 이미 시청이 있어요'); return; }
       if (k === 'police' && [0, 1, 2].every(z => zoneHasPolice(z))) { SND.bad(); toast('🚓 구역마다 경찰서는 1개씩 — 모든 구역에 이미 경찰서가 있어요'); return; }
-      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요 — 시청이 없는 구역에 빈 땅이 있어야 해요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요 — 경찰서가 없는 구역에 빈 땅이 있어야 해요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
+      if (k === 'fire' && [0, 1, 2].every(z => zoneHasFire(z))) { SND.bad(); toast('🚒 구역마다 소방서는 1개씩 — 모든 구역에 이미 소방서가 있어요'); return; }
+      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요 — 시청이 없는 구역에 빈 땅이 있어야 해요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요 — 경찰서가 없는 구역에 빈 땅이 있어야 해요' : k === 'fire' ? '🚒 소방서를 지을 빈 땅이 없어요 — 소방서가 없는 구역에 빈 땅이 있어야 해요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
       // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
       if (!S.map.some((_, i) => zoneOf(i) === zone && canBuildAt(k, i))) zone = zoneOf(S.map.findIndex((_, i) => canBuildAt(k, i)));
       SND.click(); placing = k; $('placeTxt').textContent = `${ST[k].e || '🌀'} ${ST[k].n} — 지을 자리를 눌러요`; $('placing').hidden = false; renderMap();
@@ -3559,6 +3907,7 @@ function act(name, el) {
 }
 $('bSet').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'settings' }); });
 $('bResearch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'research', sp: 'slow' }); });
+$('bAch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'ach' }); });
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'cert', 'dis', 'meltdown'].includes(M.view)) { closeModal(); renderAll(); } });
 
 /* 노동 입력 — 손가락을 끌고 다니는 동안은 화면을 다시 안 그린다.
@@ -3674,7 +4023,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18i';
+const BUILD = '2026-12-18j';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -3686,7 +4035,8 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, checkBuild };
+window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
