@@ -547,6 +547,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .achbar i{display:block; height:100%; background:#e0b53a}
 .achcard.done .achbar i{background:#5fae4c}
 .achp{font-size:13px; color:var(--muted); font-weight:700; margin-top:3px}
+#toast{z-index:450}
 </style>
 </head>
 <body>
@@ -1853,7 +1854,7 @@ function renderZones(t) {
     const pol = S.map.some((b, i) => b && b.k === 'police' && b.done && zoneOf(i) === z);
     const fir = S.map.some((b, i) => b && b.k === 'fire' && b.done && zoneOf(i) === z);
     const tip = [hall ? '🏛️ 이 구역에 시청이 있어요' : '', pol ? '🚓 이 구역에 경찰서가 있어요' : '', fir ? '🚒 이 구역에 소방서가 있어요' : ''].filter(Boolean).join(' · ');
-    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? '🚇' : ''}${hall ? '🏛️' : ''}${pol ? '🚓' : ''}${fir ? '🚒' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${hall ? ' 🏛️' : ''}${pol ? ' 🚓' : ''}${fir ? ' 🚒' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
   }).join('');
 }
 /* 구역 이름 — 오염된 도시에서는 시내·외곽·항구로 부른다 */
@@ -4026,7 +4027,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18l';
+const BUILD = '2026-12-18m';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
