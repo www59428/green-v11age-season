@@ -40,9 +40,9 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .jua{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400}
 
 /* ---------- 위 칸 ---------- */
-#top{position:absolute; left:0; top:0; width:1280px; height:72px; display:flex; align-items:center; gap:8px; padding:0 14px; background:#fff; border-bottom:2px solid var(--line); z-index:195}
+#top{position:absolute; left:0; top:0; width:1280px; height:72px; display:flex; align-items:center; gap:6px; padding:0 12px; background:#fff; border-bottom:2px solid var(--line); z-index:195}
 #vname{font-size:30px; flex:0 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:300px}
-.stat{display:flex; align-items:center; gap:5px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:6px 12px; font-size:19px; white-space:nowrap}
+.stat{display:flex; align-items:center; gap:5px; background:var(--paper); border:1.5px solid var(--line); border-radius:999px; padding:6px 10px; font-size:19px; white-space:nowrap}
 .stat b{font-weight:900}
 .stat small{font-size:14px; color:var(--muted)}
 #sCoin b{color:var(--gold)}
@@ -485,7 +485,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #exitScreen .exNote{font-size:15px; color:var(--muted); line-height:1.45; word-break:keep-all}
 
 /* ---------- 🔬 연구소 · 연구 창 ---------- */
-.ibtn.rbtn{width:auto; min-width:78px; padding:0 10px; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; background:#eef5ff; border-color:#bcd3ee; color:#255a8a}
+.ibtn.rbtn{width:auto; min-width:72px; padding:0 8px; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; background:#eef5ff; border-color:#bcd3ee; color:#255a8a}
 .reslist{margin-top:14px; display:flex; flex-direction:column; gap:10px}
 .resitem{display:flex; align-items:center; gap:14px; background:var(--paper); border:2px solid var(--line); border-radius:16px; padding:12px 14px}
 .resitem.done{border-color:#b9dcb0; background:#f2f9ee}
@@ -1689,6 +1689,7 @@ function renderTop() {
   // 오염된 도시이거나, 초록 마을에서 원자로가 폭발해 오염도가 올라간 경우에도 오염도를 보여 준다
   const showPoll = city || (S.pollution || 0) > 0;
   $('sPoll').hidden = !showPoll;
+  $('lvl').hidden = showPoll;      // 오염도 칸이 보일 맨은 정적 허가 기준 표시를 잠시 숨겨 상단 바가 넘치지 않게 한다
   if (showPoll) {
     $('vPoll').textContent = Math.round(S.pollution);
     const cg = cityGrade(S.pollution), pg = $('vPollGrade');
