@@ -2719,7 +2719,8 @@ function applyDis(good) {
       const info = explodeReactor(i, '지진');
       if (info) {
         rp.notes.push(`☢️ <b>지진으로 원자로가 폭발했어요!</b> ${info.zname} 주민 ${info.dead}명 전원 사망 · 오염도 ${info.pollution} (확률 0.1%)`);
-        rp.hurt = rp.hurt.filter(j => j !== i);   // 터진 원자로의 점검 할 일은 지운다
+        // 터진 원자로와 폭발 구역에서 죽은 주택의 점검 할 일은 지운다
+        rp.hurt = rp.hurt.filter(j => j !== i && S.map[j] && !S.map[j].dead);
       }
     }
   }
@@ -2807,8 +2808,11 @@ function explodeReactor(i, cause) {
   let dead = 0, houses = 0;
   S.map.forEach((x, j) => {
     if (!x || zoneOf(j) !== z) return;
-    if (ST[x.k] && ST[x.k].res > 0 && x.done && !x.hurt && !x.dead) {
+    // 그 구역의 모든 주택(점검 중·수리 중이던 집 포함)에 살던 주민 전원 사망
+    if (ST[x.k] && ST[x.k].res > 0 && x.done && !x.dead) {
       dead += ST[x.k].res; x.dead = true; houses++;
+      x.hurt = null;
+      S.events = S.events.filter(e => e.at !== j);
     }
   });
   if (!Array.isArray(S.zoneDead) || S.zoneDead.length !== 3) S.zoneDead = [0, 0, 0];
