@@ -51,6 +51,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .spacer{flex:1}
 .ibtn{width:52px; height:52px; border-radius:14px; background:var(--paper); border:1.5px solid var(--line); font-size:24px}
 #lvl{font-size:16px; padding:6px 12px; border-radius:999px; background:var(--leaf); color:var(--green-d); font-weight:700; white-space:nowrap}
+#modeTag{font-size:15px; padding:6px 11px; border-radius:999px; background:#fde8e4; color:#b23b2e; font-weight:900; white-space:nowrap; border:1.5px solid #f3b9b0}
 
 /* ---------- 지도 ---------- */
 #map{position:absolute; left:20px; top:90px; width:800px; height:600px; border-radius:18px; overflow:hidden; box-shadow:0 0 0 4px #fff, 0 6px 18px rgba(40,60,30,.15); transition:filter .8s}
@@ -440,6 +441,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div class="stat" id="sPoll" hidden>🏭 <b id="vPoll">100</b><small>오염도</small><span id="vPollGrade" class="pg g0">매우 오염</span><span id="vTrophy" hidden title="맑은 도시 트로피">🏆</span></div>
     <div class="spacer"></div>
     <div id="nowDis" hidden></div>
+    <div id="modeTag" hidden>🔥 하드모드</div>
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
     <div id="lvl"></div>
     <button class="ibtn" id="bSet">⚙️</button>
@@ -471,6 +473,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
         <span class="nglb">놀이 방식</span>
         <button class="ngbtn on" data-mode="normal">🙂 일반 모드</button>
         <button class="ngbtn" data-mode="sandbox">🧪 샌드박스</button>
+        <button class="ngbtn" data-mode="hard">🔥 하드모드</button>
         <span class="nglb" id="mapLb" hidden>지도</span>
         <button class="ngbtn" data-pickmap="green" hidden>🌿 초록 마을</button>
         <button class="ngbtn" data-pickmap="city" hidden>🏭 오염된 도시</button>
@@ -541,6 +544,10 @@ const ZONES = [
   { e: '⛰️', n: '2구역 · 산 너머', price: 1500, grade: 2, gate: 'tunnel', fog: '🚇 왼쪽 산에 터널을 뚫으면<br>산 너머 땅을 쓸 수 있어요', fogX: 250 },
   { e: '🏖️', n: '3구역 · 바닷가', price: 2500, grade: 3, gate: 'seawall', fog: '🪨 아래 바다에 방파제를 쌓으면<br>바닷가 땅을 쓸 수 있어요', fogX: 250 },
 ];
+/* 하드모드 — 등급·랭킹 기준값 2배 */
+const hardMul = () => (S && S.mode === 'hard') ? 2 : 1;
+const resNeed = n => n * hardMul();
+const builtNeed = n => n * hardMul();
 /* 마을 등급 — 「유지」가 조건이다. 하나만 많이 지으면 못 오른다 */
 const balChecks = t => [
   ['필수 시설 다 갖춤', !t.lack.length],
@@ -560,8 +567,8 @@ const GRADES = [
   { e: '🏡', n: '마을' },
   { e: '🌱', n: '새싹 마을', checks: () => [['제로에너지 마을 인증', S.cert]] },
   { e: '🌿', n: '균형 마을', opens: 1, checks: t => [['🌱 새싹 마을', S.grade >= 1], ...balChecks(t)] },
-  { e: '🌳', n: '숲 마을', opens: 2, checks: t => [['⛰️ 2구역 땅', S.zones[1]], ['주민 60명', t.res >= 60], ...balChecks(t)] },
-  { e: '🏆', n: '친환경 으뜸', checks: t => [['🏖️ 3구역 땅', S.zones[2]], ['주민 90명', t.res >= 90], ...balChecks(t)] },
+  { e: '🌳', n: '숲 마을', opens: 2, checks: t => [['⛰️ 2구역 땅', S.zones[1]], [`주민 ${resNeed(60)}명`, t.res >= resNeed(60)], ...balChecks(t)] },
+  { e: '🏆', n: '친환경 으뜸', checks: t => [['🏖️ 3구역 땅', S.zones[2]], [`주민 ${resNeed(90)}명`, t.res >= resNeed(90)], ...balChecks(t)] },
 ];
 
 /* 마을에 꼭 있어야 하는 것 — 주민이 늘면 필요한 수도 는다.
@@ -605,7 +612,7 @@ const GOALS = [
   { t: '에너지 자립: 만드는 에너지 ≥ 쓰는 에너지', hint: '태양광·풍력·단열로 맞춰 봐요 (건물 4개 이상)', done: t => t.built >= 4 && t.prod >= t.use, pay: 150 },
   { t: '주민 24명', hint: '🏢 아파트는 12명이 살아요', done: t => t.res >= 24, pay: 200 },
   { t: '친환경 행동 15번', hint: '할 일은 조금씩 계속 생겨요', done: () => S.acts >= 15, pay: 200 },
-  { t: '🏆 제로에너지 마을 인증', hint: '주민 48명 · 에너지 자립 · 구조물 15개 · 필수 시설 다 갖추기', done: t => t.res >= 48 && t.prod >= t.use && t.built >= 15 && !t.lack.length, pay: 0 },
+  { get t() { return '🏆 제로에너지 마을 인증'; }, get hint() { return `주민 ${resNeed(48)}명 · 에너지 자립 · 구조물 ${builtNeed(15)}개 · 필수 시설 다 갖추기`; }, done: t => t.res >= resNeed(48) && t.prod >= t.use && t.built >= builtNeed(15) && !t.lack.length, pay: 0 },
 ];
 
 /* 친환경 행동 */
@@ -826,6 +833,13 @@ const SEASONS = [
   { id: 'winter', e: '❄️', n: '겨울', msg: '❄️ 겨울이 왔어요! 눈 치우기와 동파·누수 점검 할 일이 나와요.' }
 ];
 const SEASON_MS = 90000;
+/* 하드모드 계절 길이 — 봄 1분 · 여름 10분 · 가을 1분 · 겨울 12분 (일반·샌드박스는 90초) */
+const HARD_SEASON_MS = { spring: 60000, summer: 600000, autumn: 60000, winter: 720000 };
+function seasonMs(idx) {
+  if (!(S && S.mode === 'hard')) return SEASON_MS;
+  const s = SEASONS[(typeof idx === 'number' ? idx : (S.seasonIdx || 0)) % SEASONS.length];
+  return HARD_SEASON_MS[s.id] || SEASON_MS;
+}
 function curSeason(now = Date.now()) {
   if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
   if (!S.seasonAt) S.seasonAt = now;
@@ -947,6 +961,10 @@ const DIS = {
     note: '🗑️ 집집마다 <b>분리배출</b> 할 일이 생겼어요. 제대로 가른 만큼 처리장이 숨을 돌려요.' },
 };
 const DIS_FIRST = 150000, DIS_EVERY = 200000;
+/* 하드모드 — 자연재해가 2배 자주 오고(간격 절반), 한 번에 다치는 건물 수도 2배 */
+const disMul = () => hardMul();
+const disFirstWait = () => Math.round(DIS_FIRST / disMul());
+const disEveryWait = () => Math.round(DIS_EVERY / disMul());
 
 /* =====================================================================
    노동 — 손으로 하는 일
@@ -1080,19 +1098,20 @@ function fresh(opts) {
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
   if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
+  if (o.mode === 'hard' && o.mapId === 'city') o.pollution = cityMax('hard');   // 하드모드 오염된 도시 — 오염도 1000에서 시작
   return o;
 }
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
 function normalize(s) {
   if (!s || typeof s !== 'object' || !Array.isArray(s.map)) return null;
   while (s.map.length < TILES) s.map.push(null);
-  const o = Object.assign(fresh({ mode: s.mode === 'sandbox' ? 'sandbox' : 'normal', mapId: s.mapId === 'city' ? 'city' : 'green' }), s);
+  const o = Object.assign(fresh({ mode: s.mode === 'sandbox' ? 'sandbox' : s.mode === 'hard' ? 'hard' : 'normal', mapId: s.mapId === 'city' ? 'city' : 'green' }), s);
   if (!Array.isArray(o.zones) || o.zones.length !== 3) o.zones = [true, false, false];
   if (!(o.level >= 3)) o.level = 3;      // 1·2단계를 없앴다 — 예전 저장도 처음부터 세 기준 모두
   if (!(o.seenLv >= 3)) o.seenLv = 3;
   if (!Array.isArray(o.events)) o.events = [];
   if (!o.park || typeof o.park !== 'object') o.park = {};
-  if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? 100 : 0;
+  if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? cityMax(o.mode) : 0;
   if (!o.cityTrophy && (o.cleanDue || (o.mapId === 'city' && Math.round(o.pollution) <= 0))) o.cityTrophyDue = true;
   return o;
 }
@@ -1176,18 +1195,24 @@ function tunnelSpot() {
   return TUNNEL_ZONE * ZT + TUNNEL_J;
 }
 const tunnelOpen = () => S.mode === 'sandbox' || !!S.awarded || !!(S.park && S.park.green && S.park.green.awarded);
-/* 오염된 도시 6단계 등급 — 오염도 100 → 0. '맑음'은 오염도 0(스모그가 완전히 걷히는 순간)과 맞물린다 */
+/* 오염된 도시 6단계 등급 — 일반 모드 100 · 하드모드 1000 기준. '맑음'은 오염도 0(스모그가 완전히 걷히는 순간)과 맞물린다 */
+function cityMax(mode) { return (mode || (S && S.mode)) === 'hard' ? 1000 : 100; }
 const CITY_GRADES = [
-  { n: '매우 오염', min: 85, cls: 'g0' },
-  { n: '오염', min: 65, cls: 'g1' },
-  { n: '매우 나쁨', min: 45, cls: 'g2' },
-  { n: '나쁨', min: 25, cls: 'g3' },
+  { n: '매우 오염', pct: 85, min: 85, cls: 'g0' },
+  { n: '오염', pct: 65, min: 65, cls: 'g1' },
+  { n: '매우 나쁨', pct: 45, min: 45, cls: 'g2' },
+  { n: '나쁨', pct: 25, min: 25, cls: 'g3' },
   { n: '보통', min: 1, cls: 'g4' },
   { n: '맑음', min: 0, cls: 'g5' },
 ];
-function cityGrade(p) {
-  p = Math.max(0, Math.min(100, Math.round(Number(p) || 0)));
-  for (const g of CITY_GRADES) if (p >= g.min) return g;
+function cityMin(g, mode) {
+  if (!g.pct) return g.min;                     // 보통(1) · 맑음(0)
+  return Math.round(cityMax(mode) * g.pct / 100);
+}
+function cityGrade(p, mode) {
+  const mx = cityMax(mode);
+  p = Math.max(0, Math.min(mx, Math.round(Number(p) || 0)));
+  for (const g of CITY_GRADES) if (p >= cityMin(g, mode)) return g;
   return CITY_GRADES[CITY_GRADES.length - 1];
 }
 function josa(w, a, b) { const c = w.charCodeAt(w.length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 ? a : b; }
@@ -1398,9 +1423,10 @@ function renderTop() {
     $('sPoll').title = `오염도 ${Math.round(S.pollution)} · ${cg.n}${S.cityTrophy ? ' · 🏆 맑은 도시 트로피' : ''}`;
   }
   $('lvl').textContent = '🌿 친환경 허가 기준';
+  $('modeTag').hidden = S.mode !== 'hard';
   updateSmog(); renderSB();
   const cs = curSeason();
-  const sLeft = Math.max(0, (S.seasonAt + SEASON_MS - Date.now()) / 1000);
+  const sLeft = Math.max(0, (S.seasonAt + seasonMs() - Date.now()) / 1000);
   const sb = $('seasonBadge');
   sb.className = cs.id;
   sb.textContent = `${cs.e} ${cs.n} · ${mmss(sLeft)}`;
@@ -1422,8 +1448,8 @@ function renderTop() {
 function updateSmog() {
   const city = S.mapId === 'city';
   $('stage').classList.toggle('city', city);
-  const p = Math.min(100, Math.max(0, S.pollution || 0));
-  $('smog').style.opacity = city ? (p / 100 * .55).toFixed(3) : 0;
+  const p = Math.min(cityMax(), Math.max(0, S.pollution || 0));
+  $('smog').style.opacity = city ? (p / cityMax() * .55).toFixed(3) : 0;
 }
 /* 오염도가 0(맑음)에 닿았는지 살피고, 한 번도 트로피를 주지 않았으면 수여 대기로 표시 */
 function cityReachClean() {
@@ -1473,6 +1499,7 @@ function switchMap(id) {
   if (!w) {
     w = freshWorld(id);
     w.name = id === 'city' ? '오염된 도시' : '초록 마을';
+    if (id === 'city') w.pollution = cityMax();      // 하드모드는 1000 · 일반은 100
     if (S.mode === 'sandbox') w.zones = [true, true, true];
   }
   S.mapId = id;
@@ -1481,8 +1508,8 @@ function switchMap(id) {
   placing = null; $('placing').hidden = true;
   save(); renderAll();
   toast(id === 'city'
-    ? (Math.round(S.pollution) >= 100
-      ? '🏭 아주 오염된 도시에 왔어요 — 오염도 100! 친환경 시설로 도시를 맑게 해 주세요'
+    ? (Math.round(S.pollution) >= cityMax()
+      ? `🏭 아주 오염된 도시에 왔어요 — 오염도 ${cityMax()}! 친환경 시설로 도시를 맑게 해 주세요`
       : `🏭 오염된 도시에 왔어요 — 오염도 ${Math.round(S.pollution)} · ${cityGrade(S.pollution).n}`)
     : '🌿 초록 마을로 돌아왔어요', 5000);
 }
@@ -1559,11 +1586,11 @@ function renderPanel() {
     if (S.mapId === 'city') {
       /* 오염된 도시 — 초록 마을 등급 대신 오염도 6단계 등급을 보여 준다 */
       const p = Math.round(S.pollution), cg = cityGrade(p), ci = CITY_GRADES.indexOf(cg), nx = CITY_GRADES[ci + 1];
-      const hiOf = j => j === 0 ? 100 : CITY_GRADES[j - 1].min - 1;
+      const hiOf = j => j === 0 ? cityMax() : cityMin(CITY_GRADES[j - 1], S.mode) - 1;
       h += `<div class="rule" style="border-bottom:2px solid var(--line)"><b>🏭 오염된 도시 마을 등급</b>
         <div class="cgnow">지금 오염도 <b>${p}</b> <span class="pg ${cg.cls}">${cg.n}</span>${S.cityTrophy ? '<span title="맑은 도시 트로피">🏆</span>' : ''}</div>
         <div class="cglist">${CITY_GRADES.map((g, j) => {
-          const hi = hiOf(j), lo = g.min;
+          const hi = hiOf(j), lo = cityMin(g, S.mode);
           return `<div class="cgline${g === cg ? ' on' : ''}"><span class="pg ${g.cls}">${g.n}</span><small>오염도 ${hi === lo ? lo : `${hi}~${lo}`}</small>${g === cg ? '<em>← 지금 여기</em>' : ''}</div>`;
         }).join('')}</div>
         ${nx ? `<small class="cgnote">오염도를 <b>${hiOf(ci + 1)}</b>까지 내리면 「${nx.n}」 등급이 돼요.</small>`
@@ -1588,6 +1615,7 @@ function renderPanel() {
     h += `<div class="rule" style="border:none;color:var(--muted)">세 가지를 <b>처음부터 모두</b> 심사해요. 하나라도 어긋나면 허가가 나지 않아요. 단계가 올라가며 기준이 늘어나지는 않아요.</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
   }
+  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 오염된 도시 오염도 <b>1000</b>에서 시작</div>`;
   $('pbody').innerHTML = h;
   renderTop();
 }
@@ -1611,8 +1639,9 @@ function slotCard(n, where) {
       : where === 'game' ? `<button data-act="doSave" data-n="${n}">💾 여기에 저장</button>` : '';
     return `<div class="slot empty">${head}<div class="sname">빈 슬롯</div><div class="smeta">새 마을을 시작하면<br>여기에 저장돼요.</div><div class="sbtns">${b}</div></div>`;
   }
-  const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${inf.mode === 'sandbox' ? '🧪 샌드박스' : '일반'}${inf.trophy ? ' · 🏆' : ''}`;
-  const stat = inf.mapId === 'city' ? `오염도 ${Math.round(inf.pollution)} · ${cityGrade(inf.pollution).n}` : `${inf.grade.e} ${inf.grade.n}`;
+  const modeLb = inf.mode === 'sandbox' ? '🧪 샌드박스' : inf.mode === 'hard' ? '🔥 하드모드' : '일반';
+  const tag = `${inf.mapId === 'city' ? '🏭 오염된 도시' : '🌿 초록 마을'} · ${modeLb}${inf.trophy ? ' · 🏆' : ''}`;
+  const stat = inf.mapId === 'city' ? `오염도 ${Math.round(inf.pollution)} · ${cityGrade(inf.pollution, inf.mode).n}` : `${inf.grade.e} ${inf.grade.n}`;
   const d = inf.at ? new Date(inf.at) : null;
   const when = d ? `${d.getMonth() + 1}. ${d.getDate()}. ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
   let btns;
@@ -1666,7 +1695,7 @@ const VIEWS = {
   guide() {
     return `<h2>📖 마을 등급, 어떻게 올려요?</h2>
       <div class="sub">마을 등급은 <b>🏡 마을 → 🌱 새싹 → 🌿 균형 → 🌳 숲 → 🏆 친환경 으뜸</b> 순서로 올라요. 한 번 오르면 내려가지 않아요.</div>
-      <div class="rule"><b>🌱 새싹 마을</b> = 제로에너지 마을 인증<br>화면 위 목표를 차례로 하면 돼요. (마지막 목표가 인증이에요)</div>
+      <div class="rule"><b>🌱 새싹 마을</b> = 제로에너지 마을 인증<br>화면 위 목표를 차례로 하면 돼요. (마지막 목표가 인증이에요${S.mode === 'hard' ? ` — 주민 ${resNeed(48)}명 · 구조물 ${builtNeed(15)}개` : ''})</div>
       <div class="rule"><b>🌿 균형 마을부터는 「균형」이 조건이에요.</b><br>
         <b>구조물의 균형이 아니라, 마을 살림의 균형</b>이에요. 한 가지만 많이 지어서는 안 되고, 아래 다섯 가지가 <b>지금 이 순간 모두</b> 맞아야 해요.<br>
         1️⃣ <b>필수 시설을 다 갖춰요</b> — 가게·정수장·보건소·소방서·재활용 센터. 주민이 늘면 필요한 수도 늘어요. (📋 기준 칸에서 몇 개 모자란지 봐요)<br>
@@ -1674,7 +1703,7 @@ const VIEWS = {
         3️⃣ <b>빈 학교·도서관이 없어요</b> — 학교는 주민 16명, 도서관은 24명까지만 맡아요. 너무 많이 지으면 남는 건물이 에너지만 써요. 🏠 주택·🏢 아파트로 주민을 늘려요.<br>
         4️⃣ <b>부서지거나 무너진 곳이 없어요</b> — 할 일 칸의 🚧 수리를 끝내요.<br>
         5️⃣ <b>떠난 주민이 없어요</b> — 필수 시설이 모자라 떠난 주민은, 시설을 갖추면 조금씩 돌아와요.</div>
-      <div class="rule"><b>🌳 숲 마을</b> = 균형 + <b>⛰️ 2구역 땅</b>을 산 마을 + 주민 60명<br><b>🏆 친환경 으뜸</b> = 균형 + <b>🏖️ 3구역 땅</b>을 산 마을 + 주민 90명<br>
+      <div class="rule">${S.mode === 'hard' ? '<b style="color:#b23b2e">🔥 하드모드</b> — 마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>' : ''}<b>🌳 숲 마을</b> = 균형 + <b>⛰️ 2구역 땅</b>을 산 마을 + 주민 ${resNeed(60)}명<br><b>🏆 친환경 으뜸</b> = 균형 + <b>🏖️ 3구역 땅</b>을 산 마을 + 주민 ${resNeed(90)}명<br>
         <small style="color:var(--muted)">땅은 🚇 터널(산 너머)·🪨 방파제(바닷가)를 지어야 보이고, <b>살 때도 균형이 맞아야</b> 해요. 새 땅에 건물을 늘리면 균형이 깨지기 쉬우니, 시설과 에너지를 먼저 챙겨요.</small></div>
       <div class="rule" style="border:none">👀 <b>지금 뭐가 모자란지</b>는 화면 위 <b>마을 등급 칸의 빨간 「남은 것」</b>에 나와요. 그대로 채우면 돼요.</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
@@ -1926,7 +1955,7 @@ const VIEWS = {
     return `<div class="trophyBox">
       ${TROPHY_SVG}
       <h2>🏆 맑은 도시 트로피</h2>
-      <div class="trSub">오염도 <b>100</b>에서 <b>0</b>까지 — 도시가 마침내 <b>'맑음'</b> 등급에 도달했습니다!<br>버려진 땅에 나무를 심고 맑은 에너지를 세운 덕분에<br>공기가 다시 맑아지고 도시가 숨을 쉬기 시작했어요.</div>
+      <div class="trSub">오염도 <b>${cityMax()}</b>에서 <b>0</b>까지 — 도시가 마침내 <b>'맑음'</b> 등급에 도달했습니다!<br>버려진 땅에 나무를 심고 맑은 에너지를 세운 덕분에<br>공기가 다시 맑아지고 도시가 숨을 쉬기 시작했어요.</div>
       <div class="trRib">🏅 맑음 등급 달성 · ${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일</div>
       <div><button class="gbtn" data-act="close">🏆 트로피 받기</button></div>
     </div>`;
@@ -1954,8 +1983,8 @@ const VIEWS = {
          <span style="font-size:14px;color:var(--muted);line-height:1.4">바닷가 터널로 초록 마을에 돌아가요. 초록 마을은 그대로 남아 있어요.</span>`
       : open
         ? `<button class="gbtn ghost" data-act="switchMap" data-m="city">🚇 바닷가 터널로 오염된 도시 가기</button>
-           <span style="font-size:14px;color:var(--muted);line-height:1.4">${S.mode === 'sandbox' ? '🧪 샌드박스 — 언제든 바로 갈 수 있어요.' : '아주 오염된 도시에서 새로 시작해요. 오염도 100.'}</span>`
-        : `<span class="lockNote">🔒 🚇 바닷가 터널은 🏆 친환경 으뜸 단계를 달성하면 열려요! <small>(${S.mode === 'sandbox' ? '' : '일반 모드'})</small></span>`;
+           <span style="font-size:14px;color:var(--muted);line-height:1.4">${S.mode === 'sandbox' ? '🧪 샌드박스 — 언제든 바로 갈 수 있어요.' : `아주 오염된 도시에서 새로 시작해요. 오염도 ${cityMax()}.`}</span>`
+        : `<span class="lockNote">🔒 🚇 바닷가 터널은 🏆 친환경 으뜸 단계를 달성하면 열려요! <small>(${S.mode === 'sandbox' ? '' : S.mode === 'hard' ? '하드모드' : '일반 모드'})</small></span>`;
     return `<h2>⚙️ 설정 · 세이브 슬롯</h2>
       <div class="sub">슬롯은 세 칸이에요. 지금 마을은 <b>슬롯 ${S.slot || '-'}</b>에 자동으로 저장되고 있어요.</div>
       <div class="slotrow">${rows}</div>
@@ -2179,27 +2208,28 @@ function disPool() {
 }
 function startDis(now) {
   const pool = disPool();
-  if (!pool.length) { S.nextDis = now + 60000; return; }
+  if (!pool.length) { S.nextDis = now + Math.round(60000 / disMul()); return; }
   const unseen = pool.filter(k => !S.seenDis[k]);      // 안 겪어 본 재난부터
   const p = unseen.length ? unseen : pool;
   const k = p[Math.floor(Math.random() * p.length)];
   S.seenDis[k] = true;
   // 보기 차례를 재난마다 새로 섞는다 — 골라 둔 차례는 저장해 두어야 다시 열어도 안 흔들린다
   S.dis = { k, phase: 'warn', first: -1, ord: shuffle(DIS[k].opts.map((_, n) => n)) };
-  S.nextDis = now + DIS_EVERY;
+  S.nextDis = now + disEveryWait();
   save(); SND.alarm();
   openModal({ view: 'dis' });
 }
 /* 고른 대응에 따라 실제로 일어난다. good = 첫 판단이 옳았다 */
 function applyDis(good) {
-  const k = S.dis.k, d = DIS[k], now = Date.now();
+  const k = S.dis.k, d = DIS[k], now = Date.now(), dm = disMul();   // 하드모드 — 재난 피해 2배
   const rp = { hurt: [], safed: [], notes: [] };
   const pickable = [];
   S.map.forEach((b, i) => { if (b && b.done && !b.hurt && (!d.can || d.can(b, i))) pickable.push(i); });
   shuffle(pickable);
 
   if (d.kind === 'break') {
-    let left = good ? Math.max(1, d.hits - 1) : d.hits;
+    const hits = (d.hits || 1) * dm;
+    let left = good ? Math.max(1, hits - 1) : hits;
     // 소방서가 있으면 불이 번지기 전에 끈다
     if (k === "fire" && S.map.some(b => b && b.k === "fire" && b.done && !b.hurt)) { left--; rp.notes.push("🚒 <b>소방서</b>가 가까이 있어서 불이 번지기 전에 껐어요!"); }
     for (const i of pickable) {
@@ -2210,15 +2240,16 @@ function applyDis(good) {
       rp.hurt.push(i); left--;
     }
   } else if (d.kind === 'check') {
-    for (const i of pickable.slice(0, good ? 1 : 2)) { S.map[i].hurt = { k, fix: 'check', cost: 40, soft: true }; rp.hurt.push(i); }
+    for (const i of pickable.slice(0, (good ? 1 : 2) * dm)) { S.map[i].hurt = { k, fix: 'check', cost: 40, soft: true }; rp.hurt.push(i); }
   } else if (d.kind === 'chore') {
     // 다치지는 않는다 — 대신 손으로 해야 할 일이 한꺼번에 생긴다
     const ty = d.chore, spots = [];
     S.map.forEach((b, i) => { if (b && b.done && !b.hurt && evFits(EV[ty], b, i) && !S.events.some(e => e.at === i)) spots.push(i); });
-    const want = good ? Math.max(1, d.hits - 1) : d.hits;
+    const hits = d.hits * dm;
+    const want = good ? Math.max(1, hits - 1) : hits;
     const got = shuffle(spots).slice(0, want);
     got.forEach(i => S.events.push({ id: Date.now() + Math.random(), type: ty, at: i, urgent: true }));
-    if (d.flag && d.mins) S[d.flag] = now + (good ? d.mins - 1 : d.mins) * 60000;
+    if (d.flag && d.mins) S[d.flag] = now + (good ? d.mins - 1 : d.mins) * dm * 60000;
     if (d.note) rp.notes.push(d.note);
     if (got.length) rp.notes.push(`🧰 <b>${EV[ty].n}</b> — ${got.length}곳에 할 일이 생겼어요.`
       + (EV[ty].work ? ' 이건 골라서 넘어가는 게 아니라 <b>직접 손으로</b> 해야 해요.' : ' 할 일 칸에서 하나씩 해 주세요.'));
@@ -2226,19 +2257,19 @@ function applyDis(good) {
     const t = town();
     if (t.prod >= t.use) rp.notes.push('⚡ 우리가 만든 에너지가 쓰는 만큼 되어서 <b>마을이 그대로 돌아갔어요!</b> 스스로 전기를 만드는 마을은 정전에도 버텨요.');
     else {
-      S.powerOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+      S.powerOff = now + (good ? d.mins - 1 : d.mins) * dm * 60000;
       const pct = t.use ? Math.round(t.prod / t.use * 100) : 100;
       rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지가 쓰는 양의 <b>' + pct + '%</b> 라, 그만큼만 돌아가요.');
       rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
     }
   } else if (d.kind === 'heat') {
-    S.heatOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+    S.heatOff = now + (good ? d.mins - 1 : d.mins) * dm * 60000;
     const safeN = S.map.filter(b => b && b.done && ST[b.k].use && d.safe(b)).length;
     rp.notes.push('더위를 식히느라 마을이 쓰는 에너지가 <b>확 늘었어요.</b>');
     if (safeN) rp.notes.push('🌿 그래도 ' + safeN + '곳은 ' + d.safeSay);
     else rp.notes.push('🌿 단열창·옥상 정원·친환경 목재로 지은 건물은 이럴 때 냉방을 훨씬 덜 써요.');
   } else if (d.kind === 'smog') {
-    S.smogOff = now + (good ? d.mins - 1 : d.mins) * 60000;
+    S.smogOff = now + (good ? d.mins - 1 : d.mins) * dm * 60000;
     rp.notes.push('☀️ 태양광 판에 먼지가 앉아 <b>전기가 줄었어요.</b> 할 일에 「판 닦기」가 생겼어요.');
     const dirty = [];
     S.map.forEach((b, i) => { if (b && b.done && !b.hurt && b.d && (b.d.use || []).includes('solar') && !S.events.some(e => e.at === i)) dirty.push(i); });
@@ -2271,13 +2302,13 @@ function needsTick(t, adt) {
     S.lackT += adt; S.backT = 0;
     if (S.lackT >= GRACE) {
       S.leaveT += adt;
-      if (S.leaveT >= LEAVE_EVERY && t.res > 0) {
+      if (S.leaveT >= LEAVE_EVERY / hardMul() && t.res > 0) {
         S.leaveT = 0; S.left = Math.min(t.raw, (S.left || 0) + LEAVE_N); ch = true; SND.bad();
         toast(`🧳 주민 ${LEAVE_N}명이 마을을 떠났어요 — ${t.stuck[0].why}`, 3500);
       }
       if (t.raw && S.left >= t.raw / 2) {
         S.ruinT += adt;
-        if (S.ruinT >= RUIN_EVERY) { S.ruinT = 0; if (ruinOne(t)) ch = true; }
+        if (S.ruinT >= RUIN_EVERY / hardMul()) { S.ruinT = 0; if (ruinOne(t)) ch = true; }
       }
     }
   } else if (!t.lack.length) {
@@ -2327,7 +2358,7 @@ function tick() {
   if (needsTick(t, adt)) changed = true;
   if (!S.seasonAt) S.seasonAt = now;
   if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
-  if (now >= S.seasonAt + SEASON_MS) {
+  if (now >= S.seasonAt + seasonMs()) {
     S.seasonIdx = (S.seasonIdx + 1) % SEASONS.length;
     S.seasonAt = now;
     changed = true;
@@ -2365,7 +2396,7 @@ function tick() {
     else if (S.certDue && !S.cert) { S.cert = true; S.certDue = false; save(); SND.ok(); openModal({ view: 'cert' }); }
     else if (S.dis) { openModal({ view: 'dis' }); }
     else if (t.built >= 3 && (S.mode !== 'sandbox' || S.sbDis)) {
-      if (!S.nextDis) { S.nextDis = now + DIS_FIRST; save(); }
+      if (!S.nextDis) { S.nextDis = now + disFirstWait(); save(); }
       else if (now >= S.nextDis) startDis(now);
     }
   } else if (M.view === 'info') {
@@ -2701,15 +2732,17 @@ function renderSlots() {
 }
 function updatePickUI() {
   document.querySelectorAll('#start [data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === pickMode));
-  const sb = pickMode === 'sandbox';
-  if (!sb) pickMap = 'green';              // 일반 모드 — 오염된 도시를 처음부터 바로 고를 수 없다
+  const sb = pickMode === 'sandbox', hd = pickMode === 'hard';
+  if (!sb) pickMap = 'green';              // 일반·하드 모드 — 오염된 도시를 처음부터 바로 고를 수 없다
   $('mapLb').hidden = !sb;
   document.querySelectorAll('#start [data-pickmap]').forEach(b => { b.hidden = !sb; b.classList.toggle('on', b.dataset.pickmap === pickMap); });
-  $('bStart').textContent = sb ? '🧪 샌드박스 시작' : '새 마을 시작';
+  $('bStart').textContent = sb ? '🧪 샌드박스 시작' : hd ? '🔥 하드모드 시작' : '새 마을 시작';
   const note = $('pickNote');
   if (note) note.textContent = sb
     ? '🧪 샌드박스 — 🌿 초록 마을 · 🏭 오염된 도시 중 골라 바로 시작할 수 있어요.'
-    : '🏭 오염된 도시는 일반 모드에서 바로 고를 수 없어요 — 🏆 친환경 으뜸 달성 뒤 🌿 초록 마을의 🚇 바닷가 터널로 가요.';
+    : hd
+      ? '🔥 하드모드 — 등급 기준 2배 · 계절 봄 1분/여름 10분/가을 1분/겨울 12분 · 자연재해·건물 파괴·주민 이탈 2배 · 오염된 도시 오염도 1000.'
+      : '🏭 오염된 도시는 일반 모드에서 바로 고를 수 없어요 — 🏆 친환경 으뜸 달성 뒤 🌿 초록 마을의 🚇 바닷가 터널로 가요.';
 }
 function startName() { return (($('nameIn').value || '').trim()).replace(/[<>&]/g, ''); }
 function startNew(slot, nm) {
@@ -2723,8 +2756,8 @@ function startNew(slot, nm) {
   SND.ok(); save(); $('start').hidden = true;
   renderAll(); tick();
   toast(mapId === 'city'
-    ? '🏭 아주 오염된 도시 — 오염도 100. 친환경 건물을 지어 도시를 맑게 해 주세요!'
-    : '새 마을을 시작했어요!', 4200);
+    ? `🏭 아주 오염된 도시 — 오염도 ${cityMax()}. 친환경 건물을 지어 도시를 맑게 해 주세요!`
+    : S.mode === 'hard' ? '🔥 하드모드 시작! 등급 기준 2배 · 계절 봄 1분/여름 10분/가을 1분/겨울 12분 · 재난 2배' : '새 마을을 시작했어요!', 4200);
 }
 $('start').addEventListener('click', e => {
   const mb = e.target.closest('[data-mode]');
@@ -2750,7 +2783,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-17b';
+const BUILD = '2026-12-18a';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -2762,7 +2795,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, get M() { return M; } };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
