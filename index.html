@@ -400,6 +400,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #sPoll small{display:none}
 #stage.city #vname{font-size:27px}
 #nowDis{max-width:300px}
+#nowDis.oc{color:#2e7a3b; background:#eaf6e4; border-color:#b9dcb0}
 /* ---------- 기준 칸: 오염된 도시 등급 ---------- */
 .cgnow{display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:16px; margin-top:3px}
 .cgnow b{font-size:22px; color:#8a5a2a}
@@ -1489,14 +1490,18 @@ function renderTop() {
   if (S.dryOff > nw) on.push(['🏜️ 가뭄', S.dryOff]);
   const nowEl = $('nowDis');
   const parts = on.map(([t, e]) => `${t} <b>${mmss((e - nw) / 1000)}</b>`);
-  if (S.mode === 'hard') {
-    if (S.map.some(b => ocEligible(b))) parts.push('<span title="하드모드 발전소는 항상 상시 오버클럭 1.5배로 생산해요">⚡ 상시 오버클럭</span>');
-  } else if (S.mode === 'normal') {
-    const ocN = S.map.filter(b => ocEligible(b)).length;
-    if (ocN) parts.push(`<span title="스위치를 켠 발전소가 1.5배로 생산해요 · 가끔 과부하 미니게임이 떠요">⚡ 오버클럭 ${ocN}곳 ON</span>`);
-  }
+  // 상단 전력 합계의 숫자는 이미 오버클럭 상태를 반영한다 — 일반 모드는 켜 둔 곳이 있을 때만 배지를 띄운다
+  const ocN = S.map.filter(b => ocEligible(b)).length;
+  const ocTag = S.mode === 'normal' && ocN
+    ? `<span title="스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요 · 가끔 과부하 미니게임이 떠요">⚡ 오버클럭 ON</span>` : '';
+  if (ocTag) parts.push(ocTag);
   nowEl.hidden = !parts.length;
   if (parts.length) nowEl.innerHTML = parts.join(' · ');
+  nowEl.classList.toggle('oc', !on.length && !!ocTag);
+  $('sEnergy').title = S.mode === 'hard'
+    ? '하드모드 — 발전소가 항상 상시 오버클럭 1.5배로 생산해요'
+    : S.mode === 'normal' && ocN ? `일반 모드 — 오버클럭 스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요`
+    : '일반 모드 — 발전소 오버클럭 스위치는 꺼져 있어요 (기본 생산량)';
   const n = S.events.length, c = $('todoCnt');
   c.hidden = !n; c.textContent = n;
   document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
@@ -2984,7 +2989,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18c';
+const BUILD = '2026-12-18d';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
