@@ -1650,16 +1650,18 @@ function researchDone(key) {
   if (S.mode === 'sandbox') return true;
   const r = R();
   if (key === 'nuclear') return !!r.nuclear;
+  if (key === 'purify') return !!r.purify;
   const m = /^stab([123])$/.exec(key);
   return !!m && (r.stability || 0) >= +m[1];
 }
-/* 연구를 시작할 수 있는지 — 1→2→3레벨 순서. 원자력 발전은 하드모드 전용 */
+/* 연구를 시작할 수 있는지 — 1→2→3레벨 순서. 원자력 발전은 하드모드 전용, 오염 정화 강화는 일반·하드 모두 */
 function researchOpen(key) {
   if (!RESEARCH[key]) return false;
   if (S.mode === 'sandbox') return true;
-  if (RESEARCH[key].mode !== S.mode) return false;
-  if (key === 'nuclear') return true;
-  const lv = RESEARCH[key].lv;
+  const def = RESEARCH[key];
+  if (def.mode !== 'any' && def.mode !== S.mode) return false;
+  if (key === 'nuclear' || key === 'purify') return true;
+  const lv = def.lv;
   return lv <= 1 || (R().stability || 0) >= lv - 1;
 }
 const stabOf = b => {
@@ -4024,7 +4026,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18k';
+const BUILD = '2026-12-18l';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
