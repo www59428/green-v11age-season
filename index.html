@@ -483,6 +483,33 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #exitScreen .exSub{font-size:clamp(19px,3.4vw,24px); color:var(--muted); line-height:1.5; word-break:keep-all}
 #exitScreen .gbtn{min-height:58px; font-size:22px; padding:0 36px; border-radius:16px; margin-top:12px}
 #exitScreen .exNote{font-size:15px; color:var(--muted); line-height:1.45; word-break:keep-all}
+
+/* ---------- 🔬 연구소 · 연구 창 ---------- */
+.ibtn.rbtn{width:auto; min-width:78px; padding:0 10px; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; background:#eef5ff; border-color:#bcd3ee; color:#255a8a}
+.reslist{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+.resitem{display:flex; align-items:center; gap:14px; background:var(--paper); border:2px solid var(--line); border-radius:16px; padding:12px 14px}
+.resitem.done{border-color:#b9dcb0; background:#f2f9ee}
+.resitem.lock{opacity:.6}
+.resitem .rese{font-size:40px; flex:0 0 50px; text-align:center}
+.resitem .rest{flex:1; min-width:0}
+.resitem .rest b{display:block; font-size:20px}
+.resitem .rest small{display:block; font-size:14px; color:var(--muted); line-height:1.45}
+.resitem .gbtn{flex:0 0 auto; white-space:nowrap}
+.resitem em{display:block; font-style:normal; font-size:15px; font-weight:700; margin-top:4px}
+.resitem .resok{color:var(--green-d)}
+.resitem .reslock{color:var(--red)}
+.resitem .rescost{color:var(--gold)}
+.resjob{margin-top:6px}
+.resbar{height:12px; border-radius:6px; background:#dde6ef; overflow:hidden}
+.resbar i{display:block; height:100%; background:#4a8fd0}
+.resjob small{display:block; font-size:15px; font-weight:800; color:#255a8a; margin-top:3px}
+.rspeed{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px}
+.spbtn{border:2.5px solid var(--line); border-radius:14px; background:#fff; padding:8px 6px; text-align:center; min-height:64px}
+.spbtn b{display:block; font-size:18px}
+.spbtn small{display:block; font-size:14px; color:var(--muted); line-height:1.35}
+.spbtn.on{border-color:var(--green); background:var(--leaf)}
+#nowDis .safe{color:#2e7a3b; font-weight:900}
+#nowDis .resrun{color:#255a8a; font-weight:900}
 </style>
 </head>
 <body>
@@ -499,6 +526,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div id="modeTag" hidden>🔥 하드모드</div>
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
     <div id="lvl"></div>
+    <button class="ibtn rbtn" id="bResearch" title="연구소에서 연구하기">🔬 연구</button>
     <button class="ibtn" id="bSet">⚙️</button>
   </div>
   <div id="map"></div>
@@ -607,11 +635,53 @@ ST.tidal = { e: '🌊', n: '조력 발전소', cat: null, kind: 'civ', cost: 700
 ST.police = { e: '🚓', n: '경찰서', cat: '건축', kind: 'bld', cost: 380, time: 120, jobs: 3, use: 2, need: { house: 2 },
   desc: '구역마다 1개 · 치안 관리 · 도둑 체포 · 일자리 3 · 에너지 2',
   catWhy: '경찰서는 경찰관이 그 안에서 일하고 주민이 사건을 신고하러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-/* 원자로 — 고출력 발전소. 오버클럭 상태로 10분(600초)을 계속 유지하면 멜트다운, 지진 때 0.1% 확률로 폭발한다 */
+/* 연구소 — 완공·정상 가동 중이면 상단 🔬 연구 버튼으로 연구를 할 수 있다 */
+ST.lab = { e: '🔬', n: '연구소', cat: '건축', kind: 'bld', cost: 500, time: 120, jobs: 3, use: 3, need: { school: 1 },
+  desc: '연구 · 원자력 발전·원자로 안정성 연구 · 일자리 3 · 에너지 3',
+  catWhy: '연구소는 연구원이 그 안에서 일하며 실험하고 공부하는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 원자로 — 일반 모드에서는 오버클럭 상태로 안정성 레벨별 시간만큼 지나면 멜트다운, 지진에서 레벨별 확률로 폭발한다.
+   하드모드는 원자력 발전 연구로 건설을 열고, 자동 멜트다운이 없다 (지진 0.1% 폭발만) */
 ST.reactor = { e: '☢️', n: '원자로', cat: '토목', kind: 'civ', cost: 1200, time: 240, prod: 28,
-  desc: '발전 · 고출력 에너지 +28 · 오버클럭 1.5배(+42) · ⚠️ 10분 오버클럭 시 멜트다운 · 지진 0.1% 폭발',
+  desc: '발전 · 고출력 에너지 +28 · 오버클럭 1.5배(+42) · 연구로 안정성 강화 · 지진 폭발 위험',
   catWhy: '원자로는 사람이 사는 곳이 아니라 전기를 만들기 위한 발전 시설이에요. 자연환경을 바꿔 모두를 위해 쓰는 토목 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'reactor'];
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor'];
+
+/* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
+   0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
+const STAB = {
+  0: { melt: 600, quake: 0.1, n: '기본', e: '☢️', desc: '멜트다운 10분 · 지진 폭발 0.1%' },
+  1: { melt: 720, quake: 0.08, n: '안정성 1레벨', e: '🛡️', desc: '멜트다운 12분 · 지진 폭발 0.08%' },
+  2: { melt: 900, quake: 0.04, n: '안정성 2레벨', e: '🛡️', desc: '멜트다운 15분 · 지진 폭발 0.04%' },
+  3: { melt: 1200, quake: 0.01, n: '안정성 3레벨', e: '🛡️', desc: '멜트다운 20분 · 지진 폭발 0.01%' },
+};
+const STAB_KEYS = ['', 'stab1', 'stab2', 'stab3'];
+/* 연구 항목 — cost = 기본 연구비, sec = 🐢 느리게 기준 연구 시간(초) */
+const RESEARCH = {
+  nuclear: { e: '☢️', n: '원자력 발전', cost: 300, sec: 60, mode: 'hard',
+    desc: '하드모드에서 ☢️ 원자로 건설을 열어요. 하드모드 원자로는 자동 멜트다운이 없고 지진 0.1% 확률 폭발만 남아요.' },
+  stab1: { e: '🛡️', n: '원자로 안정성 1레벨', cost: 200, sec: 60, mode: 'normal', lv: 1, desc: '원자로 멜트다운 12분 · 지진 폭발 0.08%' },
+  stab2: { e: '🛡️', n: '원자로 안정성 2레벨', cost: 350, sec: 75, mode: 'normal', lv: 2, desc: '원자로 멜트다운 15분 · 지진 폭발 0.04%' },
+  stab3: { e: '🛡️', n: '원자로 안정성 3레벨', cost: 500, sec: 75, mode: 'normal', lv: 3, desc: '원자로 멜트다운 20분 · 지진 폭발 0.01%' },
+};
+/* 연구 속도 — 🐢 느리게(+0원) · ⚖️ 기본(+1,000원) · ⚡ 빠르게(+2,000원). 하드모드는 기본 연구비·추가금 모두 2배 */
+const SPEED = {
+  slow: { e: '🐢', n: '느리게', add: 0, factor: 1 },
+  mid: { e: '⚖️', n: '기본', add: 1000, factor: .5 },
+  fast: { e: '⚡', n: '빠르게', add: 2000, factor: .2 },
+};
+const SPEED_ORDER = ['slow', 'mid', 'fast'];
+const researchMul = () => (S && S.mode === 'hard') ? 2 : 1;
+const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(); const base = def.cost * m, add = s.add * m; return { base, add, total: base + add }; };
+const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor));
+/* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 */
+function fixResearch(r) {
+  const o = { nuclear: !!(r && r.nuclear), stability: Math.max(0, Math.min(3, Math.round(Number(r && r.stability) || 0))), job: null };
+  if (r && r.job && RESEARCH[r.job.key] && typeof r.job.endAt === 'number' && isFinite(r.job.endAt)) {
+    const sp = SPEED[r.job.sp] ? r.job.sp : 'slow';
+    o.job = { key: r.job.key, sp, endAt: r.job.endAt, total: typeof r.job.total === 'number' && r.job.total > 0 ? r.job.total : researchSec(r.job.key, sp) * 1000 };
+  }
+  return o;
+}
 
 /* 구역 — 땅을 사려면 마을이 균형 잡혀 있어야 한다(GRADES) */
 const ZONES = [
@@ -1174,7 +1244,7 @@ function freshWorld(mapId) {
            sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0 };
 }
 function fresh(opts) {
-  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {} };
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, stability: 0, job: null } };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
   if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
@@ -1185,6 +1255,7 @@ function fresh(opts) {
 function fixBld(b) {
   if (!b || typeof b !== 'object') return;
   if ('ocUntil' in b) delete b.ocUntil;
+  if (b.k === 'reactor' && b.d && typeof b.d === 'object' && (typeof b.d.stab !== 'number' || !isFinite(b.d.stab))) b.d.stab = 0;
   if (b.k === 'reactor' && (typeof b.ocElapsed !== 'number' || !isFinite(b.ocElapsed) || b.ocElapsed < 0)) b.ocElapsed = 0;
 }
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
@@ -1195,6 +1266,8 @@ function normalize(s) {
   if (!Array.isArray(o.zones) || o.zones.length !== 3) o.zones = [true, false, false];
   if (!(o.level >= 3)) o.level = 3;      // 1·2단계를 없앴다 — 예전 저장도 처음부터 세 기준 모두
   if (!(o.seenLv >= 3)) o.seenLv = 3;
+  o.research = fixResearch(o.research);            // 예전 세이브 — 연구 상태가 없으면 기본값으로
+  if (o.mode === 'hard') o.map.forEach(b => { if (b && b.k === 'reactor') b.ocElapsed = 0; });
   if (!Array.isArray(o.events)) o.events = [];
   if (typeof o.nextOC !== 'number' || !isFinite(o.nextOC)) o.nextOC = 0;
   // 예전 하드모드의 60초 오버클럭 흔적(ocUntil)은 새 상시/스위치 방식으로 옮긴다
@@ -1363,10 +1436,41 @@ const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + '
 const ocWorking = b => !!(b && b.done && !b.re && !(b.hurt && !b.hurt.soft));
 const isPlantB = b => !!(b && ST[b.k] && ST[b.k].prod > 0);
 const ocEligible = b => ocWorking(b) && isPlantB(b) && S.mode !== 'sandbox' && (S.mode === 'hard' || b.ocOn === true);
-/* 원자로 — 오버클럭 상태로 10분(600초)을 계속 유지하면 멜트다운. 일반 모드에서 스위치를 끄면 타이머가 0으로 돌아간다 */
+/* 원자로 — 일반 모드에서 오버클럭 상태를 유지하면 안정성 레벨별 시간이 차면 멜트다운한다.
+   0단계(연구 전 기본) 10분 · 1레벨 12분 · 2레벨 15분 · 3레벨 20분.
+   하드모드·샌드박스는 자동 멜트다운이 없다 (지진 폭발 확률은 일반 레벨별 0.1/0.08/0.04/0.01%, 하드 0.1%) */
 const MELT_SEC = 600;
 const isReactor = b => !!(b && b.k === 'reactor');
-const meltLeftOf = b => Math.max(0, MELT_SEC - (b && typeof b.ocElapsed === 'number' ? b.ocElapsed : 0));
+const isLab = b => !!(b && b.k === 'lab');
+const labOk = b => !!(b && b.k === 'lab' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
+const hasLab = () => S.map.some(labOk);
+const R = () => (S && S.research) || { nuclear: false, stability: 0, job: null };
+/* 연구가 이미 완료됐는지 — 샌드박스는 모든 연구가 열려 있다 */
+function researchDone(key) {
+  if (S.mode === 'sandbox') return true;
+  const r = R();
+  if (key === 'nuclear') return !!r.nuclear;
+  const m = /^stab([123])$/.exec(key);
+  return !!m && (r.stability || 0) >= +m[1];
+}
+/* 연구를 시작할 수 있는지 — 1→2→3레벨 순서. 원자력 발전은 하드모드 전용 */
+function researchOpen(key) {
+  if (!RESEARCH[key]) return false;
+  if (S.mode === 'sandbox') return true;
+  if (RESEARCH[key].mode !== S.mode) return false;
+  if (key === 'nuclear') return true;
+  const lv = RESEARCH[key].lv;
+  return lv <= 1 || (R().stability || 0) >= lv - 1;
+}
+const stabOf = b => {
+  if (S.mode === 'hard') return 0;
+  const lv = b && b.d ? Math.round(Number(b.d.stab) || 0) : 0;
+  return Math.max(0, Math.min(3, lv));
+};
+const reactorStabDef = b => STAB[stabOf(b)] || STAB[0];
+const meltSecOf = b => S.mode === 'hard' ? Infinity : reactorStabDef(b).melt;
+const quakeProbOf = b => S.mode === 'hard' ? 0.001 : reactorStabDef(b).quake / 100;
+const meltLeftOf = b => { const sec = meltSecOf(b); if (!isFinite(sec)) return Infinity; return Math.max(0, sec - (b && typeof b.ocElapsed === 'number' ? b.ocElapsed : 0)); };
 const reactorOverclocked = b => isReactor(b) && ocEligible(b);
 function ocPool() {
   const out = [];
@@ -1445,6 +1549,7 @@ function priceOf(k, d) {
 }
 function lockReason(k) {
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다
+  if (S.mode === 'hard' && k === 'reactor' && !R().nuclear) return '🔬 연구소에서 「☢️ 원자력 발전」 연구가 필요해요';
   const z = ST[k].zone; if (z && !S.zones[z]) return `${ZONES[z].e} ${ZONES[z].n.split(' · ')[0]} 땅을 사야 해요`;
   const need = ST[k].need;
   if (need) for (const n in need) if (countDone(n) < need[n]) return `${ST[n].n} ${need[n]}개가 완공돼야 해요`;
@@ -1611,21 +1716,30 @@ function renderTop() {
   const ocTag = S.mode === 'normal' && ocN
     ? `<span title="스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요 · 가끔 과부하 미니게임이 떠요">⚡ 오버클럭 ON</span>` : '';
   if (ocTag) parts.push(ocTag);
-  // ☢️ 원자로가 오버클럭 중이면 상단 상태에 멜트다운 남은 시간을 보여 준다 (임박하면 깜빡 경고)
+  // ☢️ 원자로 멜트다운 카운트다운 — 일반 모드에서만. 하드모드는 자동 멜트다운이 없다고 알려 준다
   const meltL = [];
-  S.map.forEach(b => { if (b && isReactor(b) && reactorOverclocked(b)) meltL.push(meltLeftOf(b)); });
+  if (S.mode === 'normal') S.map.forEach(b => { if (b && isReactor(b) && reactorOverclocked(b)) meltL.push(meltLeftOf(b)); });
   let meltTag = '';
   if (meltL.length) {
     const ml = Math.min(...meltL);
-    meltTag = `<span class="melt${ml <= 60 ? ' soon' : ''}" title="☢️ 원자로가 오버클럭 상태로 ${Math.ceil(ml)}초 뒤 멜트다운해요! 일반 모드는 스위치를 OFF로 끄면 타이머가 초기화돼요">☢️ 멜트다운까지 ${mmss(ml)}</span>`;
+    meltTag = `<span class="melt${ml <= 60 ? ' soon' : ''}" title="☢️ 원자로가 오버클럭 상태로 ${mmss(ml)} 뒤 멜트다운해요! 일반 모드는 스위치를 OFF로 끄면 타이머가 초기화돼요">☢️ 멜트다운까지 ${mmss(ml)}</span>`;
     parts.push(meltTag);
+  }
+  const hardSafe = S.mode === 'hard' && S.map.some(b => isReactor(b) && ocWorking(b));
+  if (hardSafe) parts.push(`<span class="safe" title="하드모드에서는 원자로가 상시 오버클럭 상태여도 자동으로 멜트다운되지 않아요 · 지진 0.1% 확률 폭발만 남아 있어요">🛡️ 하드모드: 자동 멜트다운 없음</span>`);
+  // 🔬 진행 중인 연구 — 남은 시간을 상단에서도 보여 준다
+  const rjob = R().job;
+  const resRun = !!(rjob && RESEARCH[rjob.key]);
+  if (resRun) {
+    const def = RESEARCH[rjob.key], left = Math.max(0, (rjob.endAt - nw) / 1000);
+    parts.push(`<span class="resrun" title="🔬 ${def.n} 연구 중 — 완료되면 알려 드려요">🔬 ${def.n} 연구 중 ${mmss(left)}</span>`);
   }
   const tl = S.thiefLog && S.thiefLog[0];
   const thiefFresh = !!(tl && tl.at && nw - tl.at < 12000);
   if (thiefFresh) parts.push(tl.caught ? `<span title="경찰이 도둑을 체포했어요">🚓 도둑 체포!</span>` : tl.blocked ? `<span title="시청이 도둑을 막았어요">🏛️ 도둑 막음</span>` : `<span title="도둑이 코인을 훔쳐 갔어요">🦹 도둑 -🪙${fmt(tl.lost)}</span>`);
   nowEl.hidden = !parts.length;
   if (parts.length) nowEl.innerHTML = parts.join(' · ');
-  nowEl.classList.toggle('oc', !on.length && !meltL.length && (thiefFresh ? !!tl.blocked : !!ocTag) && !(thiefFresh && tl.caught));
+  nowEl.classList.toggle('oc', !on.length && !meltL.length && !hardSafe && (resRun || (thiefFresh ? !!tl.blocked : !!ocTag)) && !(thiefFresh && tl.caught));
   $('sEnergy').title = S.mode === 'hard'
     ? '하드모드 — 발전소가 항상 상시 오버클럭 1.5배로 생산해요'
     : S.mode === 'normal'
@@ -1681,7 +1795,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -1760,7 +1874,17 @@ function renderPanel() {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = (S.mapId === 'city' || (S.pollution || 0) > 0) ? polBadge(k) : '';
       const hallPd = k === 'cityhall' ? `<em class="pd" title="구역마다 1개씩 지을 수 있어요 · 시청이 있는 구역 ${[0, 1, 2].filter(zoneHasCityHall).length}곳 (완공 ${cityHallCount()}곳)">🏛️ 시청 있는 구역 ${cityHallCount()}/3</em>` : '';
       const polPd = k === 'police' ? `<em class="pd" title="구역마다 1개 · 완공한 경찰서가 있는 구역 ${policeCount()}/3곳 (구역당 도둑 방어 +35% · 체포 시 포상금)">🚓 경찰서 있는 구역 ${policeCount()}/3</em>` : '';
-      const meltPd = k === 'reactor' ? `<em class="pd" style="background:#fde8e4;color:#b23b2e" title="오버클럭 10분 지속 시 멜트다운 · 지진 0.1% 확률 폭발">☢️ 10분 멜트다운 · 지진 0.1% 폭발</em>` : '';
+      const meltPd = k === 'reactor'
+        ? (S.mode === 'hard'
+          ? (R().nuclear
+            ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="하드모드 원자로 — 자동 멜트다운 없음 · 지진 0.1% 확률 폭발">🛡️ 자동 멜트다운 없음 · 지진 0.1% 폭발</em>`
+            : `<em class="pd" style="background:#fde8e4;color:#b23b2e" title="🔬 연구소를 짓고 상단 🔬 연구에서 ☢️ 원자력 발전을 연구하면 원자로를 지을 수 있어요">🔬 원자력 발전 연구 필요</em>`)
+          : S.mode === 'sandbox'
+            ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="샌드박스 — 폭발하지 않고 안정성 1~3레벨을 자유롭게 고를 수 있어요">🧪 폭발 없음 · 안정성 1~3레벨 자유 선택</em>`
+            : (R().stability > 0
+              ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="연구한 안정성 1~${R().stability}레벨을 설계 창 「💡 이용할 때」에서 고를 수 있어요. 기본은 멜트다운 10분 · 지진 0.1%">🛡️ 안정성 1~${R().stability}레벨 연구 완료 · 선택 가능</em>`
+              : `<em class="pd" style="background:#fde8e4;color:#b23b2e" title="오버클럭 10분 지속 시 멜트다운 · 지진 0.1% 확률 폭발 — 🔬 연구소에서 안정성 레벨을 연구하면 줄여요">☢️ 10분 멜트다운 · 지진 0.1% 폭발</em>`))
+        : '';
       const hpd = S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
@@ -1832,14 +1956,24 @@ function renderPanel() {
       · 지금: ${hallStatsText()}<br>
       <small style="color:var(--muted)">🦹 최근 도둑 기록: ${tlog.length ? tlog.map(e => `${fmtT(e.at)} ${e.caught ? '🚓 체포' : e.blocked ? '🏛️ 막음' : `-🪙${fmt(e.lost)}`}${(e.halls || e.police) ? ` (시청 ${e.halls || 0}곳·경찰 ${e.police || 0}곳)` : ''}`).join(' · ') : '아직 없어요'}</small></div>`;
   }
-  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 도둑 이벤트 <b>2배 자주</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력·원자로) <b>상시 오버클럭 1.5배</b> · 가끔 뜨는 ⚡ 과부하 미니게임에서 과부하면 <b>파괴</b></div>`;
+  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 도둑 이벤트 <b>2배 자주</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력·원자로) <b>상시 오버클럭 1.5배</b> · 가끔 뜨는 ⚡ 과부하 미니게임에서 과부하면 <b>파괴</b><br>🔬 연구소에서 <b>☢️ 원자력 발전</b> 연구 후 <b>☢️ 원자로</b> 건설 · 🛡️ 하드모드 원자로는 <b>자동 멜트다운 없음</b> (지진 0.1% 확률 폭발만) · 🔬 연구비·속도 추가금 <b>2배</b></div>`;
   if (S.mode !== 'sandbox') h += `<div class="rule" style="border:none;color:var(--muted)">⚡ <b>발전소 오버클럭</b> — 하드모드는 발전소가 항상 <b>상시 오버클럭(1.5배)</b>, 일반 모드는 발전소 정보 창의 <b>오버클럭 스위치</b>를 켜면 <b>1.5배</b>로 생산해요. 오버클럭 중인 발전소가 있을 때만 가끔 <b>과부하 미니게임</b>이 뜨고, 과부하 구간(87~100)에 닿으면 그 발전소가 <b>파괴</b>돼요. 스위치를 끄면 미니게임이 나오지 않아요.</div>`;
+  h += `<div class="rule" style="border-color:#bcd3ee;background:#f3f8ff"><b style="border-color:#9fc0e8">🔬 연구소 · 연구 규칙</b><br>
+    · 🔬 연구소(건축 · 일자리 3 · 에너지 3)를 완공해 정상 가동 중이면 상단 <b>🔬 연구</b> 버튼으로 연구할 수 있어요. 연구소가 없으면 연구할 수 없어요.<br>
+    · 연구는 기본 연구비가 들고, <b>🐢 느리게(추가금 🪙0) · ⚖️ 기본(+🪙1,000) · ⚡ 빠르게(+🪙2,000)</b> 중 속도를 골라요. 🔥 하드모드는 기본 연구비와 속도 추가금이 <b>모두 2배</b>(느리게 +🪙0 · 기본 +🪙2,000 · 빠르게 +🪙4,000)예요.<br>
+    · 🔥 하드모드: <b>☢️ 원자력 발전</b> 연구를 완료해야 ☢️ 원자로를 지을 수 있고, 하드모드 원자로는 <b>🛡️ 자동 멜트다운이 없어요</b>.<br>
+    · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
+    · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요.</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
-    · 원자로가 <b>오버클럭 상태로 10분(600초)을 계속 유지</b>하면 <b>멜트다운(폭발)</b>해요. 일반 모드에서는 10분이 되기 전에 정보 창의 오버클럭 스위치를 <b>OFF</b>로 끄면 멜트다운 타이머가 <b>0으로 초기화</b>돼요. (하드모드는 상시 오버클럭이라 끌 수 없어요)<br>
-    · 🌏 <b>지진</b>이 오면 완공·정상 원자로마다 <b>0.1% 확률</b>로 폭발해요.<br>
-    · 폭발하면 원자로 타일은 파괴되고, <b>오염도가 일반 모드 100 · 하드모드 1000</b>으로 즉시 올라가며, <b>원자로가 있던 구역의 주민 전원이 사망</b>해요. (다른 구역 주민은 그대로예요)<br>
-    · 🧪 샌드박스에서는 오버클럭되지 않고 폭발하지 않아요.</div>`;
+    ${S.mode === 'hard'
+      ? `· 🔥 하드모드: 상시 오버클럭(1.5배)이지만 <b>🛡️ 자동 멜트다운은 없어요.</b> 🌏 지진이 오면 완공·정상 원자로마다 <b>0.1% 확률</b>로 폭발해요.<br>`
+      : S.mode === 'normal'
+        ? `· 🙂 일반 모드: 안정성 레벨별 효과 — <b>기본</b> 멜트다운 10분 · 지진 0.1%, <b>1레벨</b> 12분 · 0.08%, <b>2레벨</b> 15분 · 0.04%, <b>3레벨</b> 20분 · 0.01%예요.<br>
+    · 원자로가 오버클럭 상태로 그 시간을 계속 채우면 <b>멜트다운(폭발)</b>해요. 정보 창의 오버클럭 스위치를 <b>OFF</b>로 끄면 타이머가 <b>0으로 초기화</b>돼요.<br>
+    · 🌏 <b>지진</b>이 오면 완공·정상 원자로가 선택한 안정성 레벨의 확률로 폭발해요.<br>`
+        : `· 🧪 샌드박스에서는 오버클럭·멜트다운·폭발이 없고, 안정성 1~3레벨을 자유롭게 고를 수 있어요.<br>`}
+    · 폭발하면 원자로 타일은 파괴되고, <b>오염도가 일반 모드 100 · 하드모드 1000</b>으로 즉시 올라가며, <b>원자로가 있던 구역의 주민 전원이 사망</b>해요. (다른 구역 주민은 그대로예요)</div>`;
   $('pbody').innerHTML = h;
   renderTop();
 }
@@ -1917,6 +2051,28 @@ const TROPHY_SVG = `<svg class="trArt" viewBox="0 0 260 240" role="img" aria-lab
   </g>
 </svg>`;
 
+/* ☢️ 원자로 설계 — 「💡 이용할 때」에서 안정성 레벨을 하나 고른다.
+   일반 모드: 연구한 레벨만 선택 가능(미연구 레벨은 잠금 + 연구 필요 안내). 기본(0)은 연구 없이도 선택 가능.
+   샌드박스: 0~3레벨 모두 자유. 하드모드: 자동 멜트다운이 없어 레벨 선택이 없어요. */
+function reactorStabCol(m) {
+  const cur = Math.max(0, Math.min(3, Math.round(Number(m.d && m.d.stab) || 0)));
+  if (S.mode === 'hard') {
+    return `<div class="col"><h3>💡 이용할 때<small>원자로 안정성</small></h3>
+      <div class="msg info" style="font-size:15px;padding:10px 12px;margin-top:8px">🛡️ <b>하드모드: 자동 멜트다운 없음</b><br>상시 오버클럭 상태여도 저절로 멜트다운되지 않아요. 🌏 지진이 오면 <b>0.1% 확률</b>로만 폭발해요.</div></div>`;
+  }
+  const maxLv = S.mode === 'sandbox' ? 3 : (R().stability || 0);
+  const opt = lv => {
+    const d = STAB[lv], ok = lv === 0 || lv <= maxLv, on = cur === lv;
+    const pr = lv === 0 ? '기본' : ok ? '✅ 연구 완료' : '🔒 잠김';
+    const name = lv === 0 ? '☢️ 기본 (연구 전)' : `${d.e} ${d.n}`;
+    const txt = ok ? d.desc : `연구소에서 ${lv}레벨 연구 필요`;
+    return `<button class="opt${on ? ' on' : ''}" data-act="stab" data-lv="${lv}"${ok ? '' : ' disabled'} style="${ok ? '' : 'opacity:.55'}"><span class="pr">${pr}</span><b>${name}</b><span>${txt}</span></button>`;
+  };
+  return `<div class="col"><h3>💡 이용할 때<small>안정성 하나를 골라요</small></h3>
+    ${[0, 1, 2, 3].map(opt).join('')}
+    <div class="sub" style="font-size:13px;margin-top:6px">${S.mode === 'sandbox' ? '🧪 샌드박스 — 모든 레벨을 고를 수 있어요.' : maxLv === 0 ? '🔬 연구소에서 안정성 1레벨을 연구하면 고를 수 있어요.' : `🔬 연구한 안정성 ${maxLv}레벨까지 고를 수 있어요.`}</div></div>`;
+}
+
 const VIEWS = {
   /* ---- 게임 안내 — 시작 화면과 기준 탭에서 연다 ---- */
   guide() {
@@ -1934,6 +2090,81 @@ const VIEWS = {
         <small style="color:var(--muted)">땅은 🚇 터널(산 너머)·🪨 방파제(바닷가)를 지어야 보이고, <b>살 때도 균형이 맞아야</b> 해요. 새 땅에 건물을 늘리면 균형이 깨지기 쉬우니, 시설과 에너지를 먼저 챙겨요.</small></div>
       <div class="rule" style="border:none">👀 <b>지금 뭐가 모자란지</b>는 화면 위 <b>마을 등급 칸의 빨간 「남은 것」</b>에 나와요. 그대로 채우면 돼요.</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
+  },
+  /* ---- 🔬 연구 — 연구소가 있어야 열린다. 하드: 원자력 발전 / 일반: 원자로 안정성 1→2→3레벨 / 샌드박스: 전부 열림 ---- */
+  research(m) {
+    const head = `<h2>🔬 연구</h2>`;
+    if (!hasLab()) {
+      return `${head}
+        <div class="sub">연구는 완공·정상 가동 중인 🔬 연구소에서 할 수 있어요.</div>
+        <div class="msg bad">🔬 연구소를 먼저 지어야 연구할 수 있어요</div>
+        <div class="rule" style="border:none;color:var(--muted)">🏗️ <b>짓기</b>에서 🔬 연구소를 지어 보세요. 친환경 기준 세 가지를 모두 심사해요.</div>
+        <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
+    }
+    const r = R(), job = r.job;
+    const sp = SPEED[m.sp] ? m.sp : 'slow';
+    const jobBar = (def, key) => {
+      const total = job.total || researchSec(key || job.key, job.sp || 'slow') * 1000;
+      const left = Math.max(0, (job.endAt - Date.now()) / 1000);
+      const pct = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / total) * 100)));
+      const jsp = SPEED[job.sp] || SPEED.slow;
+      return `<div class="resjob"><div class="resbar"><i style="width:${pct}%"></i></div>
+        <small>🔬 ${jsp.e} ${jsp.n} 속도 · 남은 시간 ${mmss(left)}${hasLab() ? '' : ' · 🔬 연구소가 멈춰 기다리는 중'}</small></div>`;
+    };
+    const costText = (key) => {
+      const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
+      return `기본 연구비 🪙${fmt(c.base)}${c.add ? ` + ${sd.e} ${sd.n} 추가금 🪙${fmt(c.add)}` : ` + ${sd.e} ${sd.n} 추가금 🪙0`} = <b>🪙${fmt(c.total)}</b> · ⏱ ${sec}초${mul2 ? ' <span style="color:#b23b2e">(🔥 하드모드 2배)</span>' : ''}`;
+    };
+    let intro = '', items = '', showSpeed = false;
+    if (S.mode === 'hard') {
+      intro = `<div class="sub">🔥 <b>하드모드 연구</b> — <b>☢️ 원자력 발전</b>을 연구하면 ☢️ 원자로를 지을 수 있어요.<br>🛡️ 하드모드의 원자로는 <b>자동 멜트다운이 없어요</b> — 지진 0.1% 확률 폭발만 남아 있어요.<br><b style="color:#b23b2e">하드모드는 기본 연구비·속도 추가금이 모두 2배예요.</b></div>`;
+      const key = 'nuclear', def = RESEARCH[key], done = researchDone(key), active = !!(job && job.key === key);
+      showSpeed = !done && !job;
+      const c = researchCost(key, sp);
+      items = `<div class="resitem${done ? ' done' : ''}">
+        <div class="rese">${def.e}</div>
+        <div class="rest"><b>${def.n}</b><small>${def.desc}</small>
+          ${done ? '<em class="resok">✅ 연구 완료 — 이제 ☢️ 원자로를 지을 수 있어요</em>'
+            : active ? jobBar(def, key)
+            : `<em class="rescost">${costText(key)}</em>`}
+        </div>
+        ${done ? '' : `<button class="gbtn" data-act="researchStart" data-k="${key}"${(job || S.coins < c.total) ? ' disabled' : ''}>${job ? '다른 연구 중…' : S.coins < c.total ? `🪙${fmt(c.total - S.coins)} 모자라요` : `🔬 연구 시작 · 🪙${fmt(c.total)}`}</button>`}
+      </div>`;
+    } else if (S.mode === 'normal') {
+      intro = `<div class="sub">🙂 <b>일반 모드 연구</b> — <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구해요. 연구한 레벨은 ☢️ 원자로 설계 창의 <b>💡 이용할 때</b>에서 골라 지어요.<br>연구 전 기본 원자로는 멜트다운 10분 · 지진 0.1% 폭발이에요.</div>`;
+      showSpeed = !job && STAB_KEYS.slice(1).some(k => !(r.stability >= RESEARCH[k].lv));
+      items = STAB_KEYS.slice(1).map(key => {
+        const def = RESEARCH[key], lv = def.lv, done = (r.stability || 0) >= lv, active = !!(job && job.key === key);
+        const open = lv <= 1 || (r.stability || 0) >= lv - 1;
+        const c = researchCost(key, sp);
+        return `<div class="resitem${done ? ' done' : ''}${(!done && !active && !open) ? ' lock' : ''}">
+          <div class="rese">${def.e}</div>
+          <div class="rest"><b>${lv}레벨 — ${def.n}</b><small>${def.desc}</small>
+            ${done ? '<em class="resok">✅ 연구 완료 — 설계 창 「💡 이용할 때」에서 고를 수 있어요</em>'
+              : active ? jobBar(def, key)
+              : !open ? `<em class="reslock">🔒 ${lv - 1}레벨 연구 완료 후 열려요</em>`
+              : `<em class="rescost">${costText(key)}</em>`}
+          </div>
+          ${done ? '' : `<button class="gbtn" data-act="researchStart" data-k="${key}"${(job || !open || S.coins < c.total) ? ' disabled' : ''}>${!open ? '🔒 잠김' : job ? '다른 연구 중…' : S.coins < c.total ? `🪙${fmt(c.total - S.coins)} 모자라요` : `🔬 연구 시작 · 🪙${fmt(c.total)}`}</button>`}
+        </div>`;
+      }).join('');
+    } else {
+      intro = `<div class="sub">🧪 <b>샌드박스</b> — 모든 연구가 열려 있어요. ☢️ 원자로를 지을 때 안정성 1·2·3레벨을 자유롭게 고를 수 있고, 자동 멜트다운·폭발이 없어요.</div>`;
+      items = ['nuclear', ...STAB_KEYS.slice(1)].map(key => {
+        const def = RESEARCH[key];
+        const desc = key === 'nuclear' ? '☢️ 원자로 건설 — 샌드박스에서 자유롭게 지을 수 있어요' : `${def.desc} — 설계 창에서 자유롭게 선택`;
+        return `<div class="resitem done"><div class="rese">${def.e}</div><div class="rest"><b>${def.n}</b><small>${desc}</small><em class="resok">✅ 샌드박스 — 열려 있어요</em></div></div>`;
+      }).join('');
+    }
+    const speedHtml = showSpeed ? `<div class="sub" style="margin-top:14px"><b>연구 속도</b>를 고른 뒤 시작해요${researchMul() === 2 ? ' — 🔥 하드모드는 추가금도 2배' : ''}</div>
+      <div class="rspeed">${SPEED_ORDER.map(k => {
+        const s = SPEED[k], add = s.add * researchMul();
+        const factorTxt = k === 'slow' ? '시간 ×1' : k === 'mid' ? '시간 절반' : '시간 1/5';
+        return `<button class="spbtn${sp === k ? ' on' : ''}" data-act="rspeed" data-sp="${k}"><b>${s.e} ${s.n}</b><small>추가금 ${add ? '+' : ''}🪙${fmt(add)} · ${factorTxt}</small></button>`;
+      }).join('')}</div>` : '';
+    return `${head}${intro}${speedHtml}<div class="reslist">${items}</div>
+      <div class="worknote">💡 연구는 한 번에 하나씩 진행해요. 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 허가 신청 ① 무슨 구조물인가 ---- */
   cat(m) {
@@ -1960,9 +2191,11 @@ const VIEWS = {
       return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}</div>`;
     };
     const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
+    const reactor = m.k === 'reactor';
     const energy = (bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : ''))
       + (S.mode === 'hard' && (bld || s.prod || s.save) ? ' · 🔥 하드모드 기준(씀 2배 · 발전소 상시 오버클럭 1.5배)' : '')
-      + (S.mode === 'normal' && s.prod ? ` · 🔌 오버클럭 스위치 ON 시 만듦 ${Math.round(e.prod * 1.5)} (1.5배)` : '');
+      + (S.mode === 'normal' && s.prod ? ` · 🔌 오버클럭 스위치 ON 시 만듦 ${Math.round(e.prod * 1.5)} (1.5배)` : '')
+      + (reactor ? (S.mode === 'hard' ? ' · 🛡️ 하드모드: 자동 멜트다운 없음 · 지진 0.1% 폭발' : S.mode === 'sandbox' ? ` · 🧪 ${(d.stab || 0) ? STAB[d.stab].n + ' (' + STAB[d.stab].desc + ')' : '기본 (폭발 없음)'}` : ` · 🛡️ ${(d.stab || 0) ? STAB[d.stab].n + ' (' + STAB[d.stab].desc + ')' : STAB[0].desc}`) : '');
     /* 오염된 도시 — 지금 고른 설계로 완공하면 오염도가 얼마나 내려가는지 실시간으로 */
     let polLine = '';
     if (S.mapId === 'city' || (S.pollution || 0) > 0) {
@@ -1970,8 +2203,8 @@ const VIEWS = {
       polLine = `<br><span class="pdline">🌿 완공하면 오염도 ${now} → ${after} (${cityGrade(after).n}) · -${drop}</span>`;
     }
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
-      <div class="sub">세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.</div>
-      <div class="cols">${col('build', '🔨 지을 때', '재료')}${col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
+      <div class="sub">${reactor ? `🔨 지을 때 재료를 고르고, <b>💡 이용할 때</b>에서 원자로 안정성 레벨을 골라요. 연구한 레벨만 고를 수 있고, 연구 전 기본 원자로도 지을 수 있어요.` : '세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.'}</div>
+      <div class="cols">${col('build', '🔨 지을 때', '재료')}${reactor ? reactorStabCol(m) : col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
       <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
         <button class="gbtn ghost" data-act="close">취소</button>
         <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
@@ -1994,17 +2227,29 @@ const VIEWS = {
     const plant = (s.prod || 0) > 0, ocMode = S.mode === 'hard' || S.mode === 'normal';
     const ocReady = ocMode && plant && ocWorking(b);
     const reactor = isReactor(b);
-    const mLeft = meltLeftOf(b);
+    const stab = reactor ? stabOf(b) : 0, sdef = STAB[stab];
+    const meltSec = meltSecOf(b), mLeft = meltLeftOf(b);
     const ocStatus = ocReady
       ? (S.mode === 'hard' ? '⚡ 상시 오버클럭 ON (1.5배)' : (b.ocOn ? '⚡ 오버클럭 스위치 ON (1.5배)' : '⚡ 오버클럭 스위치 OFF'))
-        + (reactor && reactorOverclocked(b) ? ` · ☢️ 멜트다운까지 ${mmss(mLeft)}` : '')
+        + (reactor && S.mode === 'normal' && reactorOverclocked(b) ? ` · ☢️ 멜트다운까지 ${mmss(mLeft)}` : '')
+        + (reactor && S.mode === 'hard' ? ' · 🛡️ 자동 멜트다운 없음' : '')
       : '';
     const parts = b.d ? [['🔨 지을 때', b.d.build], ['💡 이용할 때', (b.d.use || []).join(',')], ['🧹 허물 때', b.d.end]] : [];
-    const rows = parts.map(([t, v]) => {
+    let rows = parts.map(([t, v]) => {
       if (!v) return '';
       const names = v.split(',').filter(Boolean).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '없음';
       return `<div><b style="color:var(--ink);flex-basis:130px">${t}</b><span>${names}</span></div>`;
     }).join('');
+    /* ☢️ 원자로 — 선택한 안정성 레벨과 효과를 정보 창에 그대로 보여 준다 */
+    if (reactor) {
+      const stabName = S.mode === 'hard' ? '☢️ 하드모드 기본 (자동 멜트다운 없음)'
+        : S.mode === 'sandbox' ? '🧪 샌드박스 (폭발 없음)'
+        : stab === 0 ? '☢️ 기본 (연구 전)' : `${sdef.e} ${sdef.n}`;
+      const stabEffect = S.mode === 'hard' ? '🌏 지진 0.1% 확률 폭발만 남아 있어요'
+        : S.mode === 'sandbox' ? '오버클럭·멜트다운·폭발이 없어요'
+        : `${sdef.desc}${stab === 0 ? ' — 🔬 연구소에서 1~3레벨을 연구하면 더 안전해져요' : ''}`;
+      rows += `<div><b style="color:var(--ink);flex-basis:130px">🛡️ 안정성</b><span><b>${stabName}</b> · ${stabEffect}</span></div>`;
+    }
     const status = b.done ? [e.res && `👥 주민 ${e.res}명`, b.dead && '☢️ 주민 0명 (방사능 피해)', e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, ocStatus, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
                         : b.re ? `🧱 고친 자리가 굳는 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`
                         : `🏗️ 공사 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`;
@@ -2018,9 +2263,9 @@ const VIEWS = {
       : b.k === 'police' ? `<div class="msg info">🚓 <b>${zoneFull(zh)} 경찰서</b> — 완공하면 이 구역 치안을 맡고 도둑을 체포해요 (구역마다 1개).</div>` : '';
     const deadInfo = b.dead ? `<div class="msg bad">☢️ 원자로 폭발로 <b>${zoneFull(zh)}</b> 주민이 모두 사망했어요 — 이 집에는 이제 사는 사람이 없어요 (주민 0명).</div>` : '';
     const ocInfo = ocReady && S.mode === 'hard'
-      ? `<div class="msg info">⚡ <b>하드모드 상시 오버클럭</b> — 이 발전소는 버튼 없이 항상 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 오버클럭 중인 발전소가 있으면 가끔 <b>과부하 미니게임</b>이 자동으로 떠요. <b style="color:var(--red)">과부하 구간(87~100)</b>에 닿으면 이 발전소가 <b>파괴</b>돼요!${reactor ? '<br>☢️ <b>원자로</b>는 상시 오버클럭 상태로 <b>10분(600초)</b>을 계속 유지하면 <b>멜트다운</b>돼요. 하드모드에서는 오버클럭을 끌 수 없어요!' : ''}</div>`
+      ? `<div class="msg info">⚡ <b>하드모드 상시 오버클럭</b> — 이 발전소는 버튼 없이 항상 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 오버클럭 중인 발전소가 있으면 가끔 <b>과부하 미니게임</b>이 자동으로 떠요. <b style="color:var(--red)">과부하 구간(87~100)</b>에 닿으면 이 발전소가 <b>파괴</b>돼요!${reactor ? '<br>🛡️ <b>하드모드: 자동 멜트다운 없음</b> — 원자로가 상시 오버클럭 상태여도 저절로 멜트다운되지 않아요. 🌏 지진이 오면 <b>0.1% 확률</b>로만 폭발해요.' : ''}</div>`
       : ocReady && reactor && S.mode === 'normal'
-        ? `<div class="msg ${reactorOverclocked(b) && mLeft <= 60 ? 'bad' : 'info'}">☢️ <b>원자로 멜트다운 타이머</b> — ${reactorOverclocked(b) ? `오버클럭 상태로 <b>${mmss(mLeft)}</b> 뒤 멜트다운(폭발)해요!` : '오버클럭 스위치를 켜면 10분 타이머가 시작돼요.'} 일반 모드에서는 스위치를 <b>OFF</b>로 끄면 타이머가 <b>0으로 초기화</b>돼요.<br>🌏 지진이 오면 <b>0.1% 확률</b>로 폭발해요. 폭발하면 이 구역 주민 전원이 사망하고 오염도가 일반 100 · 하드 1000이 돼요.</div>`
+        ? `<div class="msg ${reactorOverclocked(b) && mLeft <= 60 ? 'bad' : 'info'}">☢️ <b>원자로 멜트다운 타이머</b> — ${reactorOverclocked(b) ? `오버클럭 상태로 <b>${mmss(mLeft)}</b> 뒤 멜트다운(폭발)해요!` : `오버클럭 스위치를 켜면 <b>${Math.round(meltSec / 60)}분</b> 타이머가 시작돼요.`} 일반 모드에서는 스위치를 <b>OFF</b>로 끄면 타이머가 <b>0으로 초기화</b>돼요.<br>🛡️ <b>${stab === 0 ? '기본 원자로' : sdef.n}</b>: ${sdef.desc} — 🌏 지진이 오면 <b>${sdef.quake}% 확률</b>로 폭발해요. 폭발하면 이 구역 주민 전원이 사망하고 오염도가 일반 100 · 하드 1000이 돼요.</div>`
         : '';
     const meltLine = reactor && ocReady && S.mode === 'normal'
       ? (b.ocOn
@@ -2030,10 +2275,11 @@ const VIEWS = {
     const ocSwitch = ocReady && S.mode === 'normal' ? `<div class="ocsw${b.ocOn ? ' on' : ''}">
         <div class="ocswt"><b>⚡ 오버클럭 스위치</b>
           <small>${b.ocOn
-            ? `ON — 이 발전소가 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 켜 둔 동안 가끔 <b>과부하 미니게임</b>이 뜨고, 과부하 구간(87~100)에 닿으면 발전소가 <b>파괴</b>돼요!${reactor ? '<br>☢️ 원자로를 ON으로 10분 두면 <b>멜트다운</b>돼요!' : ''}`
+            ? `ON — 이 발전소가 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 켜 둔 동안 가끔 <b>과부하 미니게임</b>이 뜨고, 과부하 구간(87~100)에 닿으면 발전소가 <b>파괴</b>돼요!${reactor ? `<br>☢️ 원자로를 ON으로 ${Math.round(meltSec / 60)}분 두면 <b>멜트다운</b>돼요! (${stab === 0 ? '기본' : sdef.n})` : ''}`
             : `OFF — 기본 생산량(만듦 ${e.prod})으로 돌아가요. 스위치를 끄면 오버클럭 미니게임은 나오지 않아요.${reactor ? '<br>☢️ 멜트다운 타이머도 0으로 초기화돼요.' : ''}`}${meltLine}</small></div>
         <button class="ocswitch${b.ocOn ? ' on' : ''}" data-act="ocToggle" data-i="${m.i}" role="switch" aria-checked="${!!b.ocOn}" aria-label="오버클럭 스위치"><span class="olb on">ON</span><span class="olb off">OFF</span><i class="knob"></i></button>
       </div>` : '';
+    const labInfo = b.k === 'lab' && labOk(b) ? `<div class="msg good">🔬 <b>연구소 정상 가동 중</b> — 상단 <b>🔬 연구</b> 버튼에서 연구할 수 있어요. (연구는 한 번에 하나씩)</div>` : '';
     return `<h2>${icon(b.k, true)} ${s.n}</h2><div class="sub">${status}</div>
       ${rows ? `<div class="rej">${rows}</div>` : ''}
       ${(S.mapId === 'city' || (S.pollution || 0) > 0) ? `<div class="msg good">🌿 ${b.done ? `이 건물을 완공할 때 오염도가 <b>-${polDropOf(b.d)}</b> 내려갔어요.` : `완공하면 오염도가 <b>-${polDropOf(b.d)}</b> 내려가요.`}</div>` : ''}
@@ -2042,6 +2288,7 @@ const VIEWS = {
       ${deadInfo}
       ${hallInfo}
       ${polInfo}
+      ${labInfo}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
       ${ocInfo}
       ${ocSwitch}
@@ -2080,11 +2327,11 @@ const VIEWS = {
     const x = m.info || {};
     const isQuake = x.cause === '지진';
     const deadTxt = x.dead > 0 ? `<b>${x.dead}명</b> 전원 사망` : `거주 주민 없음 (사망 <b>0명</b>)`;
-    return `<div class="dishd"><div class="dise">☢️</div><div><h2>☢️ 원자로 ${isQuake ? '폭발' : '멜트다운'}!</h2><div class="sub">${isQuake ? '지진 충격으로 원자로가 폭발했어요 — 지진 발생 시 원자로마다 0.1% 확률!' : '오버클럭 상태로 10분(600초)을 계속 유지해 원자로가 녹아내려 폭발했어요!'}</div></div></div>
+    return `<div class="dishd"><div class="dise">☢️</div><div><h2>☢️ 원자로 ${isQuake ? '폭발' : '멜트다운'}!</h2><div class="sub">${isQuake ? '지진 충격으로 원자로가 폭발했어요 — 지진 발생 시 안정성 레벨별 확률(기본 0.1% · 1레벨 0.08% · 2레벨 0.04% · 3레벨 0.01%, 하드모드 0.1%)!' : '오버클럭 상태를 오래 유지해 원자로가 녹아내려 폭발했어요! (안정성 레벨에 따라 10~20분)'}</div></div></div>
       <div class="msg bad">☢️ <b>${x.zname || ''}</b> ${deadTxt} · 오염도 <b>${x.pollution}</b> (${x.mode === 'hard' ? '하드모드' : '일반 모드'})</div>
       <div class="msg bad">폭발한 원자로 타일은 파괴되었고, <b>${x.zname || ''}</b>의 모든 주택에 살던 주민이 전부 사망했어요. 다른 구역 주민은 그대로 살아 있어요.</div>
       <div class="msg info">🏭 오염도가 <b>${x.pollution}</b>으로 즉시 올라가 <b>매우 오염</b> 등급이 되었어요. 상단 오염도 표시와 지도 스모그로 확인할 수 있어요.</div>
-      <div class="worknote">☢️ 원자로는 오버클럭 상태로 10분(600초)을 계속 유지하면 멜트다운되고, 지진 때는 0.1% 확률로 폭발해요. 일반 모드에서는 오버클럭 스위치를 OFF로 끄면 멜트다운 타이머가 초기화돼요.</div>
+      <div class="worknote">☢️ 일반 모드 원자로는 오버클럭 상태가 이어지면 멜트다운되고(안정성 1레벨 12분 · 2레벨 15분 · 3레벨 20분 · 기본 10분), 지진 때는 레벨별 확률(기본 0.1% · 1레벨 0.08% · 2레벨 0.04% · 3레벨 0.01%)로 폭발해요. 하드모드는 자동 멜트다운이 없어요.</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 오버클럭 과부하 — 발전소 파괴 ---- */
@@ -2351,6 +2598,7 @@ function review(k, d) {
 function startPermit(k, i) {
   const s = ST[k];
   const d = { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null };
+  if (k === 'reactor') d.stab = 0;      // 원자로 안정성 — 기본(0)은 연구 전에도 고를 수 있다
   openModal({ view: s.cat && !S.catKnown[k] && S.mode !== 'sandbox' ? 'cat' : 'design', k, i, d, rej: [] });
 }
 function complete(b, i) {
@@ -2364,7 +2612,12 @@ function complete(b, i) {
   let m = `${s.e || '🌀'} ${s.n} 완공!`;
   if (b.k === 'cityhall') { const td = thiefDefense(); m = `🏛️ ${zoneFull(zoneOf(i))} 시청 완공! 시청 ${td.halls}곳 · 경찰 ${td.police}곳 — 도둑 방어 확률 ${Math.round(td.block * 100)}% · 피해 ${Math.round(td.cut * 100)}% 감소`; }
   else if (b.k === 'police') { const td = thiefDefense(); m = `🚓 ${zoneFull(zoneOf(i))} 경찰서 완공! 경찰 ${td.police}곳 — 도둑 체포 확률 ${Math.round(td.block * 100)}% · 체포 시 포상금 🪙30`; }
-  else if (b.k === 'reactor') m = `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 오버클럭 ${S.mode === 'hard' ? '상시(하드모드)' : '스위치 ON'}으로 10분 유지 시 멜트다운!`;
+  else if (b.k === 'reactor') m = S.mode === 'hard'
+    ? `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ 하드모드: 자동 멜트다운 없음 · 지진 0.1% 확률 폭발`
+    : S.mode === 'sandbox'
+      ? `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🧪 샌드박스: 폭발 없음`
+      : `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ ${reactorStabDef(b).n}: ${reactorStabDef(b).desc}`;
+  else if (b.k === 'lab') m = `🔬 연구소 완공! 상단 🔬 연구 버튼에서 연구할 수 있어요`;
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
@@ -2659,7 +2912,7 @@ function applyDis(good) {
   const pickable = [];
   S.map.forEach((b, i) => { if (b && b.done && !b.hurt && (!d.can || d.can(b, i))) pickable.push(i); });
   shuffle(pickable);
-  // 🌏 지진 — 완공·정상 원자로마다 0.1% 확률로 폭발한다 (샌드박스 제외)
+  // 🌏 지진 — 완공·정상 원자로마다 선택한 안정성 레벨의 확률로 폭발한다 (하드모드 0.1% · 샌드박스 제외)
   const quakeReactors = k === 'quake' && S.mode !== 'sandbox'
     ? S.map.map((b, i) => (b && b.k === 'reactor' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) ? i : -1).filter(i => i >= 0)
     : [];
@@ -2713,12 +2966,14 @@ function applyDis(good) {
     shuffle(dirty).slice(0, 2).forEach(i => S.events.push({ id: Date.now() + Math.random(), type: 'panelChk', at: i }));
   }
 
-  // 지진으로 터진 원자로 — 0.1% 확률. 폭발 결과는 재난 결과 안내와 멜트다운 경고 창으로 이어진다
+  // 지진으로 터진 원자로 — 안정성 레벨별 확률(하드모드 0.1%). 폭발 결과는 재난 결과 안내와 멜트다운 경고 창으로 이어진다
   for (const i of quakeReactors) {
-    if (Math.random() < 0.001) {
+    const qp = quakeProbOf(S.map[i]);
+    if (Math.random() < qp) {
       const info = explodeReactor(i, '지진');
       if (info) {
-        rp.notes.push(`☢️ <b>지진으로 원자로가 폭발했어요!</b> ${info.zname} 주민 ${info.dead}명 전원 사망 · 오염도 ${info.pollution} (확률 0.1%)`);
+        const qpct = +(qp * 100).toFixed(2);
+        rp.notes.push(`☢️ <b>지진으로 원자로가 폭발했어요!</b> ${info.zname} 주민 ${info.dead}명 전원 사망 · 오염도 ${info.pollution} (확률 ${qpct}%)`);
         // 터진 원자로와 폭발 구역에서 죽은 주택의 점검 할 일은 지운다
         rp.hurt = rp.hurt.filter(j => j !== i && S.map[j] && !S.map[j].dead);
       }
@@ -2793,7 +3048,7 @@ function ruinOne(t) {
   return true;
 }
 /* =====================================================================
-   ☢️ 원자로 — 오버클럭 10분 멜트다운 · 지진 0.1% 폭발
+   ☢️ 원자로 — 안정성 레벨별 멜트다운 · 지진 폭발 (하드모드 자동 멜트다운 없음)
    ===================================================================== */
 function explodeReactor(i, cause) {
   const b = S.map[i];
@@ -2827,23 +3082,36 @@ function explodeReactor(i, cause) {
   toast(`☢️ 원자로 ${info.cause}! ${info.zname} 주민 ${dead}명 전원 사망 · 오염도 ${pol}`, 6500);
   return info;
 }
-/* 매 틱: 오버클럭 중인 원자로의 타이머를 dt초만큼 늘리고, 600초에 닿으면 멜트다운.
-   오버클럭이 꺼진(스위치 OFF · 샌드박스 · 고장) 원자로는 타이머를 0으로 초기화한다 */
+/* 매 틱: 일반 모드에서만 오버클럭 중인 원자로의 타이머를 dt초만큼 늘리고, 선택한 안정성 레벨의 시간에 닿으면 멜트다운.
+   하드모드·샌드박스는 자동 멜트다운이 없다 — 타이머가 남아 있으면 0으로 되돌린다. 오버클럭이 꺼진 원자로도 0으로 초기화한다 */
 function reactorTick(dt) {
   let changed = false;
   const boom = [];
   S.map.forEach((b, i) => {
     if (!b || b.k !== 'reactor') return;
+    if (S.mode !== 'normal') { if (b.ocElapsed) { b.ocElapsed = 0; changed = true; } return; }
     if (b.done && !b.re && reactorOverclocked(b)) {
       b.ocElapsed = (typeof b.ocElapsed === 'number' ? b.ocElapsed : 0) + dt;
       changed = true;
-      if (b.ocElapsed >= MELT_SEC) boom.push(i);
+      if (b.ocElapsed >= meltSecOf(b)) boom.push(i);
     } else if (b.ocElapsed) {
       b.ocElapsed = 0; changed = true;
     }
   });
   for (const i of boom) { if (explodeReactor(i, '멜트다운')) changed = true; }
   return changed;
+}
+/* 🔬 연구 완료 — 하드: 원자력 발전 해금 / 일반: 원자로 안정성 레벨 상승 */
+function completeResearch(key) {
+  const def = RESEARCH[key]; if (!def) return;
+  if (!S.research) S.research = fixResearch(null);
+  if (key === 'nuclear') S.research.nuclear = true;
+  else if (def.lv) S.research.stability = Math.max(S.research.stability || 0, def.lv);
+  if (S.research.job && S.research.job.key === key) S.research.job = null;
+  save(); SND.ok();
+  toast(`🔬 연구 완료 — ${def.e} ${def.n}! ${key === 'nuclear' ? '이제 ☢️ 원자로를 지을 수 있어요' : '원자로 설계 창 「💡 이용할 때」에서 고를 수 있어요'}`, 4600);
+  if (M && M.view === 'research') drawModal();
+  renderAll();
 }
 function tick() {
   const now = Date.now();
@@ -2858,8 +3126,16 @@ function tick() {
   else if (S.coins < 999999) S.coins = 999999;   // 샌드박스 — 코인이 마르지 않는다
   S.last = now;
   if (needsTick(t, adt)) changed = true;
-  // ☢️ 원자로 — 오버클럭 유지 시간(10분)이 차면 멜트다운, 스위치 OFF면 타이머 초기화
+  // ☢️ 원자로 — 일반 모드에서만 오버클럭 유지 시간이 차면 멜트다운 (하드모드·샌드박스는 자동 멜트다운 없음)
   if (reactorTick(dt)) changed = true;
+  // 🔬 연구 — 연구소가 정상 가동 중이면 시간이 다 된 연구를 완료한다. 연구소가 멈춰 있으면 기다린다
+  if (S.research && S.research.job) {
+    const job = S.research.job, def = RESEARCH[job.key];
+    if (def && now >= job.endAt) {
+      if (hasLab()) { completeResearch(job.key); changed = true; }
+      else { job.endAt = now + 500; changed = true; }
+    }
+  }
   if (!S.seasonAt) S.seasonAt = now;
   if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
   if (now >= S.seasonAt + seasonMs()) {
@@ -2923,8 +3199,10 @@ function tick() {
     }
   } else if (M.view === 'info') {
     const b = S.map[M.i];
-    // 공사 중 진행 막대 · 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
-    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode !== 'sandbox'))) drawModal();
+    // 공사 중 진행 막대 · 일반 모드 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
+    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal'))) drawModal();
+  } else if (M.view === 'research') {
+    if (R().job) drawModal();          // 진행 중인 연구의 남은 시간 갱신
   }
 }
 
@@ -2970,6 +3248,35 @@ function act(name, el) {
   const m = M;
   switch (name) {
     case 'guide': SND.click(); openModal({ view: 'guide' }); break;
+    /* ---- 🔬 연구 ---- */
+    case 'rspeed': if (M && M.view === 'research') { SND.click(); M.sp = el.dataset.sp; drawModal(); } break;
+    case 'researchStart': {
+      const key = el.dataset.k, def = RESEARCH[key];
+      if (!def || S.mode === 'sandbox') break;
+      if (!hasLab()) { SND.bad(); toast('🔬 연구소를 먼저 지어야 연구할 수 있어요'); break; }
+      if (researchDone(key)) { SND.bad(); break; }
+      if (!researchOpen(key)) { SND.bad(); toast(def.lv ? `🔒 ${def.lv - 1}레벨 연구를 먼저 완료해 주세요` : '지금은 연구할 수 없어요'); break; }
+      const r = R();
+      if (r.job) { SND.bad(); toast('🔬 이미 다른 연구가 진행 중이에요'); break; }
+      const sp = (m && SPEED[m.sp]) ? m.sp : 'slow';
+      const cost = researchCost(key, sp), sec = researchSec(key, sp);
+      if (S.coins < cost.total) { SND.bad(); toast(`🪙${fmt(cost.total - S.coins)} 모자라요 — ${def.n} 연구에는 🪙${fmt(cost.total)}이 들어요`); break; }
+      S.coins -= cost.total;
+      r.job = { key, sp, endAt: Date.now() + sec * 1000, total: sec * 1000, paid: cost.total };
+      SND.ok(); save();
+      toast(`🔬 ${def.e} ${def.n} 연구를 시작했어요 — ${SPEED[sp].e} ${SPEED[sp].n} · 🪙${fmt(cost.total)} 차감 · ⏱ ${sec}초`, 3400);
+      if (M && M.view === 'research') drawModal();
+      renderTop();
+      break;
+    }
+    /* ☢️ 원자로 설계 — 안정성 레벨 선택 */
+    case 'stab': {
+      if (!m || m.view !== 'design' || S.mode === 'hard') break;
+      const lv = +el.dataset.lv;
+      if (!(lv >= 0 && lv <= 3)) break;
+      if (lv > 0 && S.mode !== 'sandbox' && (R().stability || 0) < lv) { SND.bad(); toast(`🔒 연구소에서 안정성 ${lv}레벨을 먼저 연구해 주세요`); break; }
+      SND.click(); m.d.stab = lv; drawModal(); break;
+    }
     case 'close': SND.click(); closeModal(); renderAll(); break;
     case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
     /* ---- 세이브 슬롯 ---- */
@@ -3237,7 +3544,7 @@ function act(name, el) {
       save(); SND.click(); renderAll();
       if (M && M.view === 'info') drawModal();
       toast(b.ocOn
-        ? (isReactor(b) ? `☢️ 원자로 오버클럭 ON — 생산 1.5배! 10분(600초) 뒤 멜트다운돼요` : `⚡ ${ST[b.k].n} 오버클럭 ON — 생산 1.5배! 가끔 과부하 미니게임이 떠요`)
+        ? (isReactor(b) ? `☢️ 원자로 오버클럭 ON — 생산 1.5배! ${Math.round(meltSecOf(b) / 60)}분(${meltSecOf(b)}초) 뒤 멜트다운돼요` : `⚡ ${ST[b.k].n} 오버클럭 ON — 생산 1.5배! 가끔 과부하 미니게임이 떠요`)
         : (isReactor(b) ? `🔌 원자로 오버클럭 OFF — 멜트다운 타이머가 0으로 초기화됐어요` : `🔌 ${ST[b.k].n} 오버클럭 OFF — 기본 생산량으로 돌아갔어요`), 3000);
       break;
     }
@@ -3250,6 +3557,7 @@ function act(name, el) {
   }
 }
 $('bSet').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'settings' }); });
+$('bResearch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'research', sp: 'slow' }); });
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'cert', 'dis', 'meltdown'].includes(M.view)) { closeModal(); renderAll(); } });
 
 /* 노동 입력 — 손가락을 끌고 다니는 동안은 화면을 다시 안 그린다.
@@ -3365,7 +3673,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18h';
+const BUILD = '2026-12-18i';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -3377,7 +3685,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
