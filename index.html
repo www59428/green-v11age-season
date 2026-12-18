@@ -284,6 +284,19 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .pumpbar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#7fc2e0,#4a9fd0); transition:width .1s linear}
 .pumpbtn{width:100%; min-height:150px; border-radius:22px; border:4px solid var(--green); background:var(--leaf); font-family:inherit; font-size:34px; font-weight:700; color:var(--green-d); touch-action:manipulation}
 .pumpbtn:active{transform:translateY(4px); background:#cfe9bb}
+/* ---- 하드모드: 발전소 오버클럭 미니게임 ---- */
+.ocwrap{margin-top:16px; text-align:center; user-select:none; -webkit-user-select:none}
+.ocbar{position:relative; height:46px; border-radius:999px; border:3px solid var(--line); background:#e9eef0; overflow:hidden}
+.oczone{position:absolute; top:0; bottom:0}
+.oczone.low{left:0; background:#dfe9ee}
+.oczone.ok{background:repeating-linear-gradient(135deg,#a9dc8f,#a9dc8f 10px,#96d07a 10px,#96d07a 20px)}
+.oczone.danger{background:repeating-linear-gradient(135deg,#f2a39c,#f2a39c 10px,#e8877f 10px,#e8877f 20px)}
+.ocfill{position:absolute; left:0; top:0; bottom:0; width:0%; background:linear-gradient(90deg,#7fc2e0,#3a8fc4); opacity:.78; transition:width .05s linear}
+.ocmark{position:absolute; top:0; bottom:0; width:3px; background:#2f3a2c; opacity:.6; z-index:2}
+.ocv{font-family:'Jua','Noto Sans KR',sans-serif; font-size:30px; margin-top:6px; color:var(--ink)}
+.ocbtn{width:100%; min-height:120px; border-radius:22px; border:4px solid var(--green); background:var(--leaf); font-family:inherit; font-size:28px; font-weight:700; color:var(--green-d); touch-action:none}
+.ocbtn:active{transform:translateY(4px); background:#cfe9bb}
+.ocbtn.danger{border-color:var(--red); background:#fdeeee; color:#9b2c29}
 .worknote{margin-top:12px; font-size:18px; color:var(--muted); line-height:1.5; word-break:keep-all}
 
 #toast{position:absolute; left:50%; top:84px; transform:translate(-50%,-10px); z-index:200; background:var(--ink); color:#fff; font-size:20px; padding:12px 24px; border-radius:999px; opacity:0; transition:all .25s; pointer-events:none; white-space:nowrap}
@@ -1241,6 +1254,14 @@ function effOf(b, i) {
   if (S.smogOff > now && b.d && (b.d.use || []).includes('solar')) prod = Math.max(0, prod - 2);
   // 가뭄 — 저수지가 낮아져 수력이 줄어든다
   if (S.dryOff > now && b.k === 'dam') prod = Math.max(0, Math.round(prod * .4));
+  // 하드모드 — 건물 사용 전기 2배 · 발전소(풍력·수력·조력) 생산 1.5배 · 오버클럭 중이면 1.5배 더
+  if (S.mode === 'hard') {
+    use = Math.round(use * 2);
+    if (s.prod > 0) {
+      prod = Math.round(prod * 1.5);
+      if (b.ocUntil > now) prod = Math.round(prod * 1.5);
+    }
+  }
   return { use: Math.max(0, use), prod, res: s.res || 0, jobs: s.jobs || 0, bonus: s.bonus || 0, save: s.save || 0 };
 }
 function town() {
@@ -1436,6 +1457,7 @@ function renderTop() {
   if (S.smogOff > nw) on.push(['😷 미세먼지', S.smogOff]);
   if (S.dryOff > nw) on.push(['🏜️ 가뭄', S.dryOff]);
   const nowEl = $('nowDis');
+  if (S.mode === 'hard') { const ocEnd = S.map.reduce((a, b) => Math.max(a, (b && b.ocUntil) || 0), 0); if (ocEnd > nw) on.push(['⚡ 오버클럭', ocEnd]); }
   nowEl.hidden = !on.length;
   if (on.length) nowEl.innerHTML = on.map(([t, e]) => `${t} <b>${mmss((e - nw) / 1000)}</b>`).join(' · ');
   const n = S.events.length, c = $('todoCnt');
@@ -1564,8 +1586,9 @@ function renderPanel() {
     const lackK = town().lack.map(n => n.k);
     for (const k of ORDER) {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = S.mapId === 'city' ? polBadge(k) : '';
-      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}</div><div class="cc">🔒 ${lock}</div></div>`;
-      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
+      const hpd = S.mode === 'hard' ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '') : '';
+      if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🔒 ${lock}</div></div>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${pd}${hpd}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(s.time)}</small></div></button>`;
     }
   } else if (tab === 'todo') {
     if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
@@ -1615,7 +1638,7 @@ function renderPanel() {
     h += `<div class="rule" style="border:none;color:var(--muted)">세 가지를 <b>처음부터 모두</b> 심사해요. 하나라도 어긋나면 허가가 나지 않아요. 단계가 올라가며 기준이 늘어나지는 않아요.</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
   }
-  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 오염된 도시 오염도 <b>1000</b>에서 시작</div>`;
+  if (S.mode === 'hard') h += `<div class="rule" style="border-color:#f3b9b0;background:#fff4f1"><b style="color:#b23b2e">🔥 하드모드 기준</b><br>마을 등급에 필요한 주민·구조물 수가 일반 모드의 <b>2배</b>예요.<br>계절: 🌸 봄 1분 · ☀️ 여름 10분 · 🍂 가을 1분 · ❄️ 겨울 12분<br>자연재해 · 건물 파괴 · 주민 이탈 <b>2배</b> · 오염된 도시 오염도 <b>1000</b>에서 시작<br>건물 사용 전기 <b>2배</b> · 발전소(풍력·수력·조력) 생산 <b>1.5배</b> · ⚡ 오버클럭 성공 시 60초 <b>1.5배</b>, 과부하면 <b>파괴</b></div>`;
   $('pbody').innerHTML = h;
   renderTop();
 }
@@ -1626,7 +1649,10 @@ function renderAll() { renderMap(); renderPanel(); renderGoal(); renderTop(); }
    ===================================================================== */
 let M = null;   // 지금 열린 창의 상태
 function openModal(state) { M = state; $('modal').hidden = false; drawModal(); }
-function closeModal() { M = null; $('modal').hidden = true; $('mbox').innerHTML = ''; }
+function closeModal() {
+  if (M && M.view === 'overclock') { ocStopTimer(); if (M.running) M.running = false; }
+  M = null; $('modal').hidden = true; $('mbox').innerHTML = '';
+}
 function drawModal() { if (M) $('mbox').innerHTML = VIEWS[M.view](M); }
 
 const esc = t => String(t || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
@@ -1733,7 +1759,7 @@ const VIEWS = {
       return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}</div>`;
     };
     const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
-    const energy = bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : '');
+    const energy = (bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : '')) + (S.mode === 'hard' && (bld || s.prod || s.save) ? ' · 🔥 하드모드 기준(씀 2배 · 발전소 만듦 1.5배)' : '');
     /* 오염된 도시 — 지금 고른 설계로 완공하면 오염도가 얼마나 내려가는지 실시간으로 */
     let polLine = '';
     if (S.mapId === 'city') {
@@ -1762,28 +1788,61 @@ const VIEWS = {
   /* ---- 구조물 정보 ---- */
   info(m) {
     const b = S.map[m.i], s = ST[b.k], e = effOf(b, m.i);
+    const plant = (s.prod || 0) > 0, ocOn = b.ocUntil && b.ocUntil > Date.now();
     const parts = b.d ? [['🔨 지을 때', b.d.build], ['💡 이용할 때', (b.d.use || []).join(',')], ['🧹 허물 때', b.d.end]] : [];
     const rows = parts.map(([t, v]) => {
       if (!v) return '';
       const names = v.split(',').filter(Boolean).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '없음';
       return `<div><b style="color:var(--ink);flex-basis:130px">${t}</b><span>${names}</span></div>`;
     }).join('');
-    const status = b.done ? [e.res && `👥 주민 ${e.res}명`, e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
+    const status = b.done ? [e.res && `👥 주민 ${e.res}명`, e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, ocOn && `⚡ 오버클럭 ${mmss((b.ocUntil - Date.now()) / 1000)} 남음`, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
                         : b.re ? `🧱 고친 자리가 굳는 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`
                         : `🏗️ 공사 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`;
     const refund = b.done ? (b.d && b.d.end === 'prefab' ? Math.round(b.paid / 2) : 0) : b.paid;
+    const canOC = S.mode === 'hard' && plant && b.done && !b.hurt && !b.re;
     return `<h2>${icon(b.k, true)} ${s.n}</h2><div class="sub">${status}</div>
       ${rows ? `<div class="rej">${rows}</div>` : ''}
       ${S.mapId === 'city' ? `<div class="msg good">🌿 ${b.done ? `이 건물을 완공할 때 오염도가 <b>-${polDropOf(b.d)}</b> 내려갔어요.` : `완공하면 오염도가 <b>-${polDropOf(b.d)}</b> 내려가요.`}</div>` : ''}
       ${m.msg ? `<div class="msg ${m.msgc || 'info'}">${m.msg}</div>` : ''}
       ${b.done && !b.hurt && s.emptySay && town().empty.includes(m.i) ? `<div class="msg bad">${s.emptySay}</div>` : ''}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요.</div>` : ''}
+      ${canOC ? `<div class="msg info">⚡ <b>하드모드 오버클럭</b> — 미니게임에 성공하면 60초 동안 이 발전소 생산이 <b>1.5배</b>로 늘어요. 게이지가 <b style="color:var(--red)">과부하 구간</b>에 닿으면 발전소가 <b>파괴</b>돼요!</div>` : ''}
       ${b.re ? '<div class="msg info">굳는 동안은 손댈 수 없어요. 그동안 다른 일을 하고 있으면 저절로 끝나요.</div>' : ''}
       <div class="foot"><div class="grow"></div>
+        ${canOC ? `<button class="gbtn red" data-act="overclock" data-i="${m.i}">⚡ 오버클럭</button>` : ''}
         ${b.re ? ''
           : m.armed ? `<button class="gbtn red" data-act="demolish">${b.done ? `정말 허물기 (🪙${refund} 돌려받기)` : `공사 취소 (🪙${refund} 돌려받기)`}</button>`
                     : `<button class="gbtn ghost" data-act="arm">${b.done ? '🧹 허물기' : '공사 취소'}</button>`}
         <button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 하드모드: 발전소 오버클럭 미니게임 — 게이지를 초록 구간에서 멈추면 성공, 과부하 구간이면 파괴 ---- */
+  overclock(m) {
+    const b = S.map[m.i]; if (!b) return '<h2>발전소가 없어요</h2><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>';
+    const s = ST[b.k], v = Math.min(100, Math.max(0, Math.round(m.v || 0)));
+    return `<h2>⚡ ${s.e || '🌀'} ${s.n} 오버클럭</h2>
+      <div class="sub">버튼을 <b>누르고 있으면</b> 출력 게이지가 올라가요. <b style="color:var(--green-d)">초록 구간(62~86)</b>에서 손을 떼면 성공! <b style="color:var(--red)">과부하 구간(87~100)</b>까지 올라가면 발전소가 <b>파괴</b>돼요.</div>
+      <div class="ocwrap">
+        <div class="ocbar">
+          <div class="oczone low" style="left:0; width:62%"></div>
+          <div class="oczone ok" style="left:62%; width:25%"></div>
+          <div class="oczone danger" style="left:87%; width:13%"></div>
+          <div id="ocfill" class="ocfill" style="width:${v}%"></div>
+          <div class="ocmark" style="left:62%"></div><div class="ocmark" style="left:87%"></div>
+        </div>
+        <div class="ocv" id="ocv">${v}%</div>
+        <button class="ocbtn" id="ocbtn">⚡ 누르고 있으면 출력 상승</button>
+      </div>
+      <div class="msg ${m.msgc || 'info'}" id="ocmsg">${m.msg || `성공하면 60초 동안 이 발전소 생산이 1.5배로 늘어요. 과부하 구간에 닿으면 파괴!`}</div>
+      <div class="worknote">💡 하드모드 — 건물 사용 전력은 2배, 발전소 생산은 1.5배. 그 부담을 견뎌 낼 때만 오버클럭 보너스를 받아요.</div>
+      <div class="foot"><button class="gbtn ghost" data-act="close">나중에</button></div>`;
+  },
+  /* ---- 오버클럭 과부하 — 발전소 파괴 ---- */
+  ocboom(m) {
+    const s = ST[m.k];
+    return `<div class="dishd"><div class="dise">💥</div><div><h2>오버클럭 과부하 — 발전소 파괴</h2><div class="sub">출력이 한계를 넘어 ${s.e || '🌀'} ${s.n}${josa(s.n, '이', '가')} 타 버렸어요.</div></div></div>
+      <div class="msg bad">게이지가 <b>과부하 구간(87~100)</b>에 들어가 <b>${s.n}${josa(s.n, '이', '가')} 파괴</b>되었어요. 발전소를 하나 잃었어요 — 다시 지어야 해요.</div>
+      <div class="msg info">오버클럭은 성공하면 큰 보너스지만, 과부하는 곧 파괴예요. 손을 떼는 순간을 잘 노려 보세요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 친환경 행동: 분리배출 ---- */
   sort(m) {
@@ -2163,6 +2222,55 @@ function pumpDraw(m) {
   const pct = Math.min(100, Math.round(m.have / m.w.need * 100));
   const f = $('pumpfill'); if (f) f.style.width = pct + '%';
   const msg = $('workmsg'); if (msg && !m.finished) msg.textContent = `퍼낸 만큼 ${pct}%`;
+}
+/* =====================================================================
+   하드모드 — 발전소 오버클럭 미니게임
+   누르고 있으면 게이지가 차오른다. 초록 구간(62~86)에서 떼면 성공(60초 1.5배)
+   과부하 구간(87~100)에 닿거나 거기서 떼면 그 발전소는 파괴된다
+   ===================================================================== */
+const OC = { ok: 62, danger: 87, ms: 3600 };
+let ocT = null, ocV = 0;
+function ocStopTimer() { if (ocT) { clearInterval(ocT); ocT = null; } }
+function ocDraw() {
+  const f = $('ocfill'), v = $('ocv'), btn = $('ocbtn');
+  if (f) f.style.width = ocV + '%';
+  if (v) v.textContent = Math.round(ocV) + '%';
+  if (btn) btn.classList.toggle('danger', ocV >= OC.danger);
+}
+function ocStart(e) {
+  const m = M; if (!m || m.view !== 'overclock' || m.finished || m.running) return;
+  SND.init(); ocStopTimer(); m.running = true; ocV = +m.v || 0;
+  ocT = setInterval(() => {
+    if (!M || M !== m || M.view !== 'overclock' || !m.running) return ocStopTimer();
+    ocV = Math.min(100, ocV + 100 * 70 / OC.ms); m.v = ocV; ocDraw();
+    if (ocV >= 100) { m.running = false; ocStopTimer(); SND.bad(); ocFail(m); }
+  }, 70);
+}
+function ocFail(m) {
+  ocStopTimer(); m.running = false; m.finished = true;
+  const i = m.i, b = S.map[i]; if (!b) { closeModal(); return; }
+  const k = b.k;
+  S.map[i] = null;                                 // 과부하 — 그 발전소는 파괴된다
+  S.events = S.events.filter(e => e.at !== i);
+  S.ocBroken = (S.ocBroken || 0) + 1;
+  save(); SND.bad();
+  openModal({ view: 'ocboom', k });
+}
+function ocSuccess(m) {
+  ocStopTimer(); m.running = false; m.finished = true;
+  const b = S.map[m.i]; if (!b) { closeModal(); return; }
+  b.ocUntil = Date.now() + 60000;
+  save(); SND.get(); closeModal(); renderAll();
+  toast(`⚡ 오버클럭 성공! 60초 동안 ${ST[b.k].n} 생산이 1.5배로 늘었어요`, 4200);
+}
+function ocRelease() {
+  const m = M; if (!m || m.view !== 'overclock' || !m.running) return;
+  m.running = false; ocStopTimer();
+  if (ocV >= OC.danger) { SND.bad(); return ocFail(m); }
+  if (ocV >= OC.ok) return ocSuccess(m);
+  const got = Math.round(ocV); ocV = 0; m.v = 0; ocDraw();
+  m.msg = `출력이 아직 모자라요 (${got}%) — 초록 구간(${OC.ok}~${OC.danger - 1})까지 올렸다가 손을 떼요.`; m.msgc = 'bad';
+  SND.click(); drawModal();
 }
 
 function doneFix(i, evId, how, cure) {
@@ -2698,6 +2806,13 @@ function act(name, el) {
       if (m.have >= m.w.need) workDone(m);
       break;
     }
+    case 'overclock': {
+      const i = +el.dataset.i, b = S.map[i];
+      if (!b || !b.done || b.hurt || b.re || S.mode !== 'hard' || !(ST[b.k].prod > 0)) { SND.bad(); break; }
+      SND.click();
+      openModal({ view: 'overclock', i, v: 0, msg: '', msgc: 'info', running: false, finished: false });
+      break;
+    }
     case 'event': SND.click(); openEvent(+el.dataset.id); break;
     case 'snd': S.snd = !S.snd; save(); SND.init(); SND.click(); drawModal(); break;
     case 'armWipe': m.armed = true; drawModal(); break;
@@ -2713,9 +2828,10 @@ $('modal').addEventListener('pointerdown', e => {
   if (!M) return;
   if (M.view === 'scrub') { rubbing = true; lastCell = -1; rubAt(e); }
   else if (M.view === 'hold') holdStart(e);
+  else if (M.view === 'overclock') { const b = e.target.closest ? e.target.closest('#ocbtn') : null; if (b && !M.finished) ocStart(e); }
 });
 $('modal').addEventListener('pointermove', e => { if (rubbing) rubAt(e); });
-for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) addEventListener(ev, () => { rubbing = false; holdStop(); });
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) addEventListener(ev, () => { rubbing = false; holdStop(); if (M && M.view === 'overclock') ocRelease(); });
 
 /* =====================================================================
    화면 맞추기 · 시작
@@ -2741,7 +2857,7 @@ function updatePickUI() {
   if (note) note.textContent = sb
     ? '🧪 샌드박스 — 🌿 초록 마을 · 🏭 오염된 도시 중 골라 바로 시작할 수 있어요.'
     : hd
-      ? '🔥 하드모드 — 등급 기준 2배 · 계절 봄 1분/여름 10분/가을 1분/겨울 12분 · 자연재해·건물 파괴·주민 이탈 2배 · 오염된 도시 오염도 1000.'
+      ? '🔥 하드모드 — 등급 기준 2배 · 계절 봄 1분/여름 10분/가을 1분/겨울 12분 · 자연재해·건물 파괴·주민 이탈 2배 · 건물 전기 2배 · 발전소 전기 1.5배(오버클럭 실패 시 파괴) · 오염된 도시 오염도 1000.'
       : '🏭 오염된 도시는 일반 모드에서 바로 고를 수 없어요 — 🏆 친환경 으뜸 달성 뒤 🌿 초록 마을의 🚇 바닷가 터널로 가요.';
 }
 function startName() { return (($('nameIn').value || '').trim()).replace(/[<>&]/g, ''); }
@@ -2783,7 +2899,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18a';
+const BUILD = '2026-12-18b';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -2795,7 +2911,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, get M() { return M; } };
+window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, get M() { return M; } };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
