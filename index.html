@@ -632,6 +632,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .ctact{font-size:11.5px; font-weight:800; color:#255a8a; line-height:1.2; word-break:keep-all}
 .ctact.muted{color:var(--muted); font-weight:700}
 .ctact.warn{color:#b23b2e}
+.ctunlock{align-self:flex-start; font-size:11px; font-weight:900; color:#2e7a3b; background:#e6f4dc; border-radius:999px; padding:1px 7px; line-height:1.3; white-space:nowrap}
 .ctbar{height:8px; border-radius:4px; background:#dde6ef; overflow:hidden; margin-top:1px}
 .ctbar i{display:block; height:100%; background:#4a8fd0}
 .ctand{position:absolute; z-index:3; font-size:11px; font-weight:900; color:#255a8a; background:#eef5ff; border:1px solid #bcd3ee; border-radius:999px; padding:1px 7px; white-space:nowrap}
@@ -775,16 +776,16 @@ ST.lab = { e: '🔬', n: '연구소', cat: '건축', kind: 'bld', cost: 500, tim
 ST.reactor = { e: '☢️', n: '원자로', cat: '토목', kind: 'civ', cost: 1200, time: 240, prod: 28,
   desc: '발전 · 고출력 에너지 +28 · 오버클럭 1.5배(+42) · 연구로 안정성 강화 · 지진 폭발 위험',
   catWhy: '원자로는 사람이 사는 곳이 아니라 전기를 만들기 위한 발전 시설이에요. 자연환경을 바꿔 모두를 위해 쓰는 토목 구조물이에요.' };
-/* ⚔️ 군사 시설 — ⚔️ 전투 연구의 전제 조건.
-   💂 위병소 = 보병 1~3 · ⚓ 조선소 = 해군 계열 전체(🏖️ 3구역 · 바닷가에만) · 🛩️ 공군기지 = 공군 계열 전체(⛰️ 2구역 · 산 너머에만) */
+/* ⚔️ 군사 시설 — ⚔️ 전투 연구를 완료하면 건설이 열린다.
+   💂 위병소 = 보병 1 완료 · ⚓ 조선소 = 해군 1 완료(🏖️ 3구역 · 바닷가에만) · 🛩️ 공군기지 = 공군 1 완료(⛰️ 2구역 · 산 너머에만) */
 ST.guard = { e: '💂', n: '위병소', cat: '건축', kind: 'bld', cost: 350, time: 90, jobs: 2, use: 2, need: { house: 1 },
-  desc: '군사 시설 · ⚔️ 보병 1~3 연구에 필요 · 일자리 2 · 에너지 2',
+  desc: '군사 시설 · 🪖 보병 1 연구로 해금 · 일자리 2 · 에너지 2',
   catWhy: '위병소는 경비병이 그 안에서 지내며 마을을 지키는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
 ST.shipyard = { e: '⚓', n: '조선소', cat: '건축', kind: 'bld', cost: 800, time: 150, jobs: 3, use: 3, zone: 2, need: { seawall: 1 },
-  desc: '군사 시설 · ⚔️ 해군 계열 연구에 필요 · 🏖️ 3구역 · 바닷가에만 · 일자리 3 · 에너지 3',
+  desc: '군사 시설 · 🚢 해군 1 연구로 해금 · 🏖️ 3구역 · 바닷가에만 · 일자리 3 · 에너지 3',
   catWhy: '조선소는 배를 만드는 일꾼들이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
 ST.airbase = { e: '🛩️', n: '공군기지', cat: '건축', kind: 'bld', cost: 800, time: 150, jobs: 3, use: 3, zone: 1, need: { tunnel: 1 },
-  desc: '군사 시설 · ⚔️ 공군 계열 연구에 필요 · ⛰️ 2구역 · 산 너머에만 · 일자리 3 · 에너지 3',
+  desc: '군사 시설 · ✈️ 공군 1 연구로 해금 · ⛰️ 2구역 · 산 너머에만 · 일자리 3 · 에너지 3',
   catWhy: '공군기지는 조종사와 정비사가 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
 const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase'];
 
@@ -807,33 +808,38 @@ const RESEARCH = {
   stab2: { e: '🛡️', n: '원자로 안정성 2레벨', cost: 350, sec: 75, mode: 'normal', lv: 2, desc: '원자로 멜트다운 15분 · 지진 폭발 0.04%' },
   stab3: { e: '🛡️', n: '원자로 안정성 3레벨', cost: 500, sec: 75, mode: 'normal', lv: 3, desc: '원자로 멜트다운 20분 · 지진 폭발 0.01%' },
   /* ⚔️ 전투 연구 — 보병 → 해군/공군 두 갈래로 갈라지고, 핵 + 탄도미사일은 대륙간핵미사일로 합쳐진다.
-     req = 선행 연구(모두 완료해야 열림) · fac = 필요한 군사 시설(위병소/조선소/공군기지) · power = 완료 시 ⚔️ 전쟁 전투력 보너스 */
-  inf1:  { e: '🪖', n: '보병 1', combat: true, fac: 'guard', cost: 150, sec: 30, power: 10, req: [], mode: 'any', desc: '전투력 +10' },
-  inf2:  { e: '🪖', n: '보병 2', combat: true, fac: 'guard', cost: 300, sec: 45, power: 15, req: ['inf1'], mode: 'any', desc: '전투력 +15' },
-  inf3:  { e: '🪖', n: '보병 3', combat: true, fac: 'guard', cost: 500, sec: 60, power: 20, req: ['inf2'], mode: 'any', desc: '전투력 +20' },
-  navy1: { e: '🚢', n: '해군 1', combat: true, fac: 'shipyard', cost: 600, sec: 60, power: 20, req: ['inf3'], mode: 'any', desc: '전투력 +20' },
-  navy2: { e: '🚢', n: '해군 2', combat: true, fac: 'shipyard', cost: 800, sec: 75, power: 25, req: ['navy1'], mode: 'any', desc: '전투력 +25' },
-  navy3: { e: '🚢', n: '해군 3', combat: true, fac: 'shipyard', cost: 1000, sec: 90, power: 30, req: ['navy2'], mode: 'any', desc: '전투력 +30' },
-  sub1:  { e: '🤿', n: '잠수함 1', combat: true, fac: 'shipyard', cost: 1200, sec: 90, power: 30, req: ['navy3'], mode: 'any', desc: '전투력 +30' },
-  sub2:  { e: '🤿', n: '잠수함 2', combat: true, fac: 'shipyard', cost: 1500, sec: 105, power: 35, req: ['sub1'], mode: 'any', desc: '전투력 +35' },
-  sub3:  { e: '🤿', n: '잠수함 3', combat: true, fac: 'shipyard', cost: 1800, sec: 120, power: 40, req: ['sub2'], mode: 'any', desc: '전투력 +40' },
-  slcm:  { e: '🚀', n: '잠수함 발사 순항미사일', combat: true, fac: 'shipyard', cost: 2200, sec: 135, power: 80, req: ['sub3'], mode: 'any', desc: '전투력 +80' },
-  nucsub:{ e: '🛥️', n: '핵잠수함', combat: true, fac: 'shipyard', cost: 2500, sec: 150, power: 100, req: ['sub3'], mode: 'any', desc: '전투력 +100' },
-  air1:  { e: '✈️', n: '공군 1', combat: true, fac: 'airbase', cost: 600, sec: 60, power: 20, req: ['inf3'], mode: 'any', desc: '전투력 +20' },
-  air2:  { e: '✈️', n: '공군 2', combat: true, fac: 'airbase', cost: 800, sec: 75, power: 25, req: ['air1'], mode: 'any', desc: '전투력 +25' },
-  air3:  { e: '✈️', n: '공군 3', combat: true, fac: 'airbase', cost: 1000, sec: 90, power: 30, req: ['air2'], mode: 'any', desc: '전투력 +30' },
-  nuke:  { e: '☢️', n: '핵', combat: true, fac: 'airbase', cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
-  ballistic: { e: '☄️', n: '탄도미사일', combat: true, fac: 'airbase', cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
-  icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, fac: 'airbase', cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
+     req = 선행 연구(모두 완료해야 열림) · unlock = 완료하면 건설이 열리는 군사 시설 · power = 완료 시 ⚔️ 전쟁 전투력 보너스
+     군사 시설은 따로 필요 없고, 🔬 연구소만 정상 가동 중이면 연구할 수 있다 */
+  inf1:  { e: '🪖', n: '보병 1', combat: true, unlock: 'guard', cost: 150, sec: 30, power: 10, req: [], mode: 'any', desc: '전투력 +10 · 완료하면 💂 위병소 건설 해금' },
+  inf2:  { e: '🪖', n: '보병 2', combat: true, cost: 300, sec: 45, power: 15, req: ['inf1'], mode: 'any', desc: '전투력 +15' },
+  inf3:  { e: '🪖', n: '보병 3', combat: true, cost: 500, sec: 60, power: 20, req: ['inf2'], mode: 'any', desc: '전투력 +20' },
+  navy1: { e: '🚢', n: '해군 1', combat: true, unlock: 'shipyard', cost: 600, sec: 60, power: 20, req: ['inf3'], mode: 'any', desc: '전투력 +20 · 완료하면 ⚓ 조선소(바닷가) 건설 해금' },
+  navy2: { e: '🚢', n: '해군 2', combat: true, cost: 800, sec: 75, power: 25, req: ['navy1'], mode: 'any', desc: '전투력 +25' },
+  navy3: { e: '🚢', n: '해군 3', combat: true, cost: 1000, sec: 90, power: 30, req: ['navy2'], mode: 'any', desc: '전투력 +30' },
+  sub1:  { e: '🤿', n: '잠수함 1', combat: true, cost: 1200, sec: 90, power: 30, req: ['navy3'], mode: 'any', desc: '전투력 +30' },
+  sub2:  { e: '🤿', n: '잠수함 2', combat: true, cost: 1500, sec: 105, power: 35, req: ['sub1'], mode: 'any', desc: '전투력 +35' },
+  sub3:  { e: '🤿', n: '잠수함 3', combat: true, cost: 1800, sec: 120, power: 40, req: ['sub2'], mode: 'any', desc: '전투력 +40' },
+  slcm:  { e: '🚀', n: '잠수함 발사 순항미사일', combat: true, cost: 2200, sec: 135, power: 80, req: ['sub3'], mode: 'any', desc: '전투력 +80' },
+  nucsub:{ e: '🛥️', n: '핵잠수함', combat: true, cost: 2500, sec: 150, power: 100, req: ['sub3'], mode: 'any', desc: '전투력 +100' },
+  air1:  { e: '✈️', n: '공군 1', combat: true, unlock: 'airbase', cost: 600, sec: 60, power: 20, req: ['inf3'], mode: 'any', desc: '전투력 +20 · 완료하면 🛩️ 공군기지(산 너머) 건설 해금' },
+  air2:  { e: '✈️', n: '공군 2', combat: true, cost: 800, sec: 75, power: 25, req: ['air1'], mode: 'any', desc: '전투력 +25' },
+  air3:  { e: '✈️', n: '공군 3', combat: true, cost: 1000, sec: 90, power: 30, req: ['air2'], mode: 'any', desc: '전투력 +30' },
+  nuke:  { e: '☢️', n: '핵', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
+  ballistic: { e: '☄️', n: '탄도미사일', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
+  icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
 };
 /* ⚔️ 전투 연구 트리 순서(위→아래) — 17개 노드 */
 const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm'];
-/* 전투 연구에 필요한 군사 시설 — 완공·정상 가동 중이어야 한다 */
+/* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
+   💂 위병소 ← 🪖 보병 1 · ⚓ 조선소 ← 🚢 해군 1 · 🛩️ 공군기지 ← ✈️ 공군 1 */
 const COMBAT_FAC = {
-  guard:    { k: 'guard',    e: '💂', label: '위병소',             hint: '위병소 필요' },
-  shipyard: { k: 'shipyard', e: '⚓', label: '조선소(바닷가)',     hint: '조선소(바닷가) 필요' },
-  airbase:  { k: 'airbase',  e: '🛩️', label: '공군기지(산 너머)', hint: '공군기지(산 너머) 필요' },
+  guard:    { k: 'guard',    e: '💂', label: '위병소',             short: '위병소',   badge: '해금: 💂 위병소',             hint: '🔒 보병 1 연구 필요' },
+  shipyard: { k: 'shipyard', e: '⚓', label: '조선소(바닷가)',     short: '조선소',   badge: '해금: ⚓ 조선소(바닷가)',     hint: '🔒 해군 1 연구 필요' },
+  airbase:  { k: 'airbase',  e: '🛩️', label: '공군기지(산 너머)', short: '공군기지', badge: '해금: 🛩️ 공군기지(산 너머)', hint: '🔒 공군 1 연구 필요' },
 };
+/* 군사 시설 건설에 필요한 전투 연구 — 샌드박스는 researchDone 이 true 라 연구 없이도 열리고, 구역 제한은 그대로 지킨다 */
+const FAC_RESEARCH = { guard: 'inf1', shipyard: 'navy1', airbase: 'air1' };
+const facLockTxt = k => { const rq = FAC_RESEARCH[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
 /* ⚔️ 전투 연구 보너스 — 실제로 완료한 전투 연구의 전투력 합계 (샌드박스는 효과를 주지 않는다) */
 function combatBonus() {
   const r = S && S.research;
@@ -1894,13 +1900,13 @@ function researchDone(key) {
   return !!m && (r.stability || 0) >= +m[1];
 }
 /* 연구를 시작할 수 있는지 — 1→2→3레벨 순서. 원자력 발전은 하드모드 전용, 오염 정화 강화는 일반·하드 모두.
-   ⚔️ 전투 연구는 계열 군사 시설(위병소·조선소·공군기지)이 완공돼 있고, 선행 연구(req)를 모두 마쳐야 열린다 */
+   ⚔️ 전투 연구는 군사 시설 없이 🔬 연구소(정상 가동)만 있으면 되고, 선행 연구(req)를 모두 마쳐야 열린다.
+   대신 전투 연구(보병 1·해군 1·공군 1)를 완료하면 해당 군사 시설 건설이 열린다 */
 function researchOpen(key) {
   const def = RESEARCH[key];
   if (!def) return false;
   if (S.mode === 'sandbox') return true;
   if (def.combat) {
-    if (def.fac && !combatFacOk(def.fac)) return false;
     return (def.req || []).every(k => researchDone(k));
   }
   if (def.mode !== 'any' && def.mode !== S.mode) return false;
@@ -2000,7 +2006,8 @@ function priceOf(k, d) {
   return Math.round(p);
 }
 function lockReason(k) {
-  if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다
+  if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
+  const fl = facLockTxt(k); if (fl) return fl;  // 군사 시설 — 해당 전투 연구를 먼저 마쳐야 한다
   if (S.mode === 'hard' && k === 'reactor' && !R().nuclear) return '🔬 연구소에서 「☢️ 원자력 발전」 연구가 필요해요';
   const z = ST[k].zone; if (z && !S.zones[z]) return `${ZONES[z].e} ${ZONES[z].n.split(' · ')[0]} 땅을 사야 해요`;
   const need = ST[k].need;
@@ -2009,6 +2016,8 @@ function lockReason(k) {
 }
 function canBuildAt(k, i) {
   if (S.map[i]) return false;
+  const frq = FAC_RESEARCH[k];
+  if (frq && !researchDone(frq)) return false;                         // 군사 시설은 해당 전투 연구를 마쳐야 지을 수 있다 (샌드박스는 researchDone 이 true, 구역 제한은 그대로 지킨다)
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
   if (k === 'cityhall' && zoneHasCityHall(zoneOf(i))) return false;   // 구역마다 시청은 1개 (오염된 도시도 같다)
@@ -2343,9 +2352,11 @@ function renderPanel() {
       const firePd = k === 'fire' ? `<em class="pd" title="구역마다 1개 · 완공한 소방서가 있는 구역 ${fireCount()}/3곳 (재난 때 건물 피해 방어)">🚒 소방서 있는 구역 ${fireCount()}/3</em>` : '';
       const hospPd = k === 'clinic' ? `<em class="pd" title="재해 때 주민 피해를 줄여요 · 완공한 병원이 있는 구역 ${hospitalCount()}/3곳">🏥 재해 치료 · 병원 ${hospitalCount()}/3</em>` : '';
       const zonePd = s.zone != null ? `<em class="pd" style="background:#eaf1fb;color:#255a8a" title="${s.n}${josa(s.n, '은', '는')} ${ZONES[s.zone].e} ${ZONES[s.zone].n}에만 지을 수 있어요">${ZONES[s.zone].e} ${ZONES[s.zone].n.split(' · ')[1]} 전용</em>` : '';
-      const facPd = k === 'guard' ? `<em class="pd" style="background:#fdeeee;color:#b23b2e" title="완공하면 ⚔️ 전투 연구의 보병 1~3이 열려요">⚔️ 보병 연구 시설</em>`
-        : k === 'shipyard' ? `<em class="pd" style="background:#fdeeee;color:#b23b2e" title="완공하면 ⚔️ 전투 연구의 해군 계열이 열려요 (🏖️ 3구역 · 바닷가에만)">⚔️ 해군 연구 시설</em>`
-        : k === 'airbase' ? `<em class="pd" style="background:#fdeeee;color:#b23b2e" title="완공하면 ⚔️ 전투 연구의 공군 계열이 열려요 (⛰️ 2구역 · 산 너머에만)">⚔️ 공군 연구 시설</em>` : '';
+      const facPd = FAC_RESEARCH[k]
+        ? (researchDone(FAC_RESEARCH[k])
+            ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="${COMBAT_FAC[k].badge} — ⚔️ 전투 연구 ${RESEARCH[FAC_RESEARCH[k]].e} ${RESEARCH[FAC_RESEARCH[k]].n}을 완료해 건설이 열렸어요">✅ ${COMBAT_FAC[k].badge}</em>`
+            : `<em class="pd" style="background:#fde8e4;color:#b23b2e" title="🔬 연구소를 짓고 ⚔️ 전투 연구 탭에서 ${RESEARCH[FAC_RESEARCH[k]].e} ${RESEARCH[FAC_RESEARCH[k]].n}을 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요">${COMBAT_FAC[k].hint}</em>`)
+        : '';
       const meltPd = k === 'reactor'
         ? (S.mode === 'hard'
           ? (R().nuclear
@@ -2453,8 +2464,8 @@ function renderPanel() {
     · 🔥 하드모드: <b>☢️ 원자력 발전</b> 연구를 완료해야 ☢️ 원자로를 지을 수 있고, 하드모드 원자로는 <b>🛡️ 자동 멜트다운이 없어요</b>.<br>
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
-    · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 💂 <b>위병소</b>를 완공해야 보병 1→2→3, ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만)를 완공해야 해군 계열 전체, 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만)를 완공해야 공군 계열 전체를 연구할 수 있어요. 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
-    · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요.</div>`;
+    · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
+    · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -2596,12 +2607,11 @@ function combatTabHtml(m) {
   const bonus = combatBonus();
   const doneN = COMBAT_KEYS.filter(k => researchDone(k)).length;
   const intro = sandbox
-    ? `<div class="sub">⚔️ <b>전투 연구</b> — 🧪 샌드박스에서는 필요 시설 없이 모든 전투 연구가 열려 있어요.</div>`
-    : `<div class="sub">⚔️ <b>전투 연구</b> — 연구를 완료한 만큼 <b>⚔️ 전쟁</b>의 우리 마을 전투력이 올라가요. 지금 보너스 <b style="color:#b23b2e">⚔️ +${bonus}</b> · 완료 <b>${doneN} / ${COMBAT_KEYS.length}</b>${researchMul() === 2 ? ' · <span style="color:#b23b2e">🔥 하드모드는 연구비·추가금 2배</span>' : ''}</div>`;
-  const facTip = { guard: '💂 위병소를 완공하면 보병 1~3이 열려요', shipyard: '⚓ 조선소를 🏖️ 3구역 · 바닷가에 완공하면 해군 계열이 열려요', airbase: '🛩️ 공군기지를 ⛰️ 2구역 · 산 너머에 완공하면 공군 계열이 열려요' };
+    ? `<div class="sub">⚔️ <b>전투 연구</b> — 🧪 샌드박스에서는 모든 전투 연구가 열려 있고, 군사 시설도 연구 없이 지을 수 있어요 (구역 제한은 그대로).</div>`
+    : `<div class="sub">⚔️ <b>전투 연구</b> — 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 연구할 수 있어요. 연구를 완료한 만큼 <b>⚔️ 전쟁</b>의 우리 마을 전투력이 올라가요. 지금 보너스 <b style="color:#b23b2e">⚔️ +${bonus}</b> · 완료 <b>${doneN} / ${COMBAT_KEYS.length}</b>${researchMul() === 2 ? ' · <span style="color:#b23b2e">🔥 하드모드는 연구비·추가금 2배</span>' : ''}</div>`;
   const facHtml = sandbox
-    ? `<div class="ctfacs"><span class="ctfac ok">🧪 샌드박스 — 필요 시설 없이 열려요</span></div>`
-    : `<div class="ctfacs">${['guard', 'shipyard', 'airbase'].map(f => { const F = COMBAT_FAC[f], ok = combatFacOk(f); return `<span class="ctfac ${ok ? 'ok' : 'no'}" title="${facTip[f]}">${F.e} ${F.label} ${ok ? '✅' : '❌'}</span>`; }).join('')}</div>`;
+    ? `<div class="ctfacs"><span class="ctfac ok">🧪 샌드박스 — 모든 전투 연구 열림 · 군사 시설은 연구 없이 건설 가능 (구역 제한은 그대로)</span></div>`
+    : '';
   const showSpeed = !sandbox && !job && COMBAT_KEYS.some(k => !researchDone(k));
   const speedHtml = showSpeed ? `<div class="sub" style="margin-top:12px"><b>연구 속도</b>를 고른 뒤 연구를 시작해요${researchMul() === 2 ? ' — 🔥 하드모드는 추가금도 2배' : ''}</div>
     <div class="rspeed">${SPEED_ORDER.map(k => {
@@ -2611,6 +2621,7 @@ function combatTabHtml(m) {
     }).join('')}</div>` : '';
   const nodeHtml = (key) => {
     const def = RESEARCH[key], pos = COMBAT_POS[key];
+    const facU = def.unlock ? COMBAT_FAC[def.unlock] : null;
     const done = researchDone(key), active = !!(job && job.key === key), open = researchOpen(key);
     const c = researchCost(key, sp), sec = researchSec(key, sp);
     const cTxt = `🪙${fmt(c.total)} · ⏱${sec}초`;
@@ -2636,14 +2647,13 @@ function combatTabHtml(m) {
     } else {
       cls = 'locked'; stat = '🔒 잠김'; statCls = 's-lock';
       tag = 'button'; attr = ` type="button" data-act="researchStart" data-k="${key}"`;
-      let hint;
-      if (def.fac && !combatFacOk(def.fac)) hint = COMBAT_FAC[def.fac].hint;
-      else hint = '선행: ' + (def.req || []).filter(k => !researchDone(k)).map(k => RESEARCH[k].n).join(' + ');
+      const hint = '선행: ' + (def.req || []).filter(k => !researchDone(k)).map(k => RESEARCH[k].n).join(' + ');
       body = `<div class="ctmeta">${cTxt}</div><div class="ctact warn">🔒 ${hint}</div>`;
     }
     return `<${tag} class="ctnode ${cls}" style="left:${pos[0]}px;top:${pos[1]}px" title="${def.e} ${def.n} — ${def.desc}"${attr}>
       <div class="cthead"><span class="cte">${def.e}</span><b class="ctn">${def.n}</b></div>
       <div class="ctrow"><span class="ctstat ${statCls}">${stat}</span><span class="ctpw">⚔️ +${def.power}</span></div>
+      ${facU ? `<div class="ctunlock">${done ? '✅ ' : ''}${facU.badge}</div>` : ''}
       ${body}
     </${tag}>`;
   };
@@ -2694,7 +2704,7 @@ const VIEWS = {
     }
     if (rtab === 'combat') {
       return `${head}${tabs}${combatTabHtml(m)}
-        <div class="worknote">💡 연구는 한 번에 하나씩 진행해요. 앞 연구를 마치면 다음 연구가 열리고, 🌍 <b>대륙간핵미사일</b>은 ☢️ <b>핵</b>과 ☄️ <b>탄도미사일</b>을 <b>둘 다</b> 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.</div>
+        <div class="worknote">💡 연구는 한 번에 하나씩 진행해요. 앞 연구를 마치면 다음 연구가 열리고, 🌍 <b>대륙간핵미사일</b>은 ☢️ <b>핵</b>과 ☄️ <b>탄도미사일</b>을 <b>둘 다</b> 완료해야 열려요. 🪖 <b>보병 1</b> → 💂 위병소 · 🚢 <b>해군 1</b> → ⚓ 조선소(🏖️ 3구역 · 바닷가 전용) · ✈️ <b>공군 1</b> → 🛩️ 공군기지(⛰️ 2구역 · 산 너머 전용) 건설이 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.</div>
         <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
     }
     const r = R(), job = r.job;
@@ -2950,11 +2960,11 @@ const VIEWS = {
     const labInfo = b.k === 'lab' && labOk(b) ? `<div class="msg good">🔬 <b>연구소 정상 가동 중</b> — 상단 <b>🔬 연구</b> 버튼에서 연구할 수 있어요. (연구는 한 번에 하나씩)</div>` : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
-      ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — 완공하면 ⚔️ 전투 연구의 <b>보병 1 → 2 → 3</b>을 연구할 수 있어요.${guardOn ? ' <b>지금 보병 연구 열림!</b>' : ''}</div>`
+      ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
       : b.k === 'shipyard'
-        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). 완공하면 ⚔️ 전투 연구의 <b>해군 계열</b>(해군 1~3 · 잠수함 1~3 · 잠수함 발사 순항미사일 · 핵잠수함)을 연구할 수 있어요.${shipOn ? ` <b>${zoneFull(zh)}에 완공 — 해군 연구 열림!</b>` : ''}</div>`
+        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 🚢 <b>해군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${shipOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
         : b.k === 'airbase'
-          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). 완공하면 ⚔️ 전투 연구의 <b>공군 계열</b>(공군 1~3 · 핵 · 탄도미사일 · 대륙간핵미사일)을 연구할 수 있어요.${airOn ? ` <b>${zoneFull(zh)}에 완공 — 공군 연구 열림!</b>` : ''}</div>`
+          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 ✈️ <b>공군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${airOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
           : '';
     const hospInfo = b.k === 'clinic' && hospitalOk(b)
       ? `<div class="msg good">🏥 <b>${zoneFull(zh)} 병원 정상 가동 중</b> — 재해 때 주민 피해를 줄여요.<br>지금: ${hospitalStatsText()}<br>완공한 병원이 있는 구역은 재해 주민 이탈이 <b>병원 1곳당 35%</b>(최대 70%) 줄고, 그 구역 주택·아파트의 재해 피해를 <b>25%</b>(최대 75%) 막아요. ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.</div>`
@@ -3311,9 +3321,6 @@ function complete(b, i) {
       ? `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🧪 샌드박스: 폭발 없음`
       : `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ ${reactorStabDef(b).n}: ${reactorStabDef(b).desc}`;
   else if (b.k === 'lab') m = `🔬 연구소 완공! 상단 🔬 연구 버튼에서 연구할 수 있어요`;
-  else if (b.k === 'guard') m = `💂 위병소 완공! ⚔️ 전투 연구에서 보병 1~3을 연구할 수 있어요`;
-  else if (b.k === 'shipyard') m = `⚓ 조선소 완공! ⚔️ 전투 연구에서 해군 계열을 연구할 수 있어요`;
-  else if (b.k === 'airbase') m = `🛩️ 공군기지 완공! ⚔️ 전투 연구에서 공군 계열을 연구할 수 있어요`;
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
@@ -3858,11 +3865,12 @@ function completeResearch(key) {
   if (S.research.job && S.research.job.key === key) S.research.job = null;
   S.resDone = (S.resDone || 0) + 1;
   save(); SND.ok();
-  const msg = def.combat ? `⚔️ 전투력 +${def.power} — 전투 연구 보너스 합계 ⚔️ +${combatBonus()}`
+  const unlockMsg = def.unlock && COMBAT_FAC[def.unlock] ? ` · ${COMBAT_FAC[def.unlock].e} ${COMBAT_FAC[def.unlock].short} 건설이 열렸어요!${def.unlock === 'shipyard' ? ' (🏖️ 3구역 · 바닷가에만)' : def.unlock === 'airbase' ? ' (⛰️ 2구역 · 산 너머에만)' : ''}` : '';
+  const msg = def.combat ? `⚔️ 전투력 +${def.power} — 전투 연구 보너스 합계 ⚔️ +${combatBonus()}${unlockMsg}`
     : key === 'nuclear' ? '이제 ☢️ 원자로를 지을 수 있어요'
     : key === 'purify' ? '이제 건물 완공 시 오염 감소 +4 · 오염도가 10초마다 1씩 저절로 줄어요'
     : '원자로 설계 창 「💡 이용할 때」에서 고를 수 있어요';
-  toast(`🔬 연구 완료 — ${def.e} ${def.n}! ${msg}`, 4800);
+  toast(`🔬 연구 완료 — ${def.e} ${def.n}! ${msg}`, unlockMsg ? 5600 : 4800);
   if (M && M.view === 'research') drawModal();
   renderAll();
   checkAch();
@@ -3994,6 +4002,8 @@ function onTile(i) {
       if (placing === 'cityhall' && zoneHasCityHall(zoneOf(i))) { toast('🏛️ 이 구역엔 이미 시청이 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       if (placing === 'police' && zoneHasPolice(zoneOf(i))) { toast('🚓 이 구역엔 이미 경찰서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       if (placing === 'fire' && zoneHasFire(zoneOf(i))) { toast('🚒 이 구역엔 이미 소방서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
+      const frq = FAC_RESEARCH[placing];
+      if (frq && !researchDone(frq)) { toast(`🔒 ${ST[placing].e} ${ST[placing].n}${josa(ST[placing].n, '은', '는')} ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 완료해야 지을 수 있어요`, 3600); return; }
       const on = ST[placing].on, tr = terr(i);
       const zr = ST[placing].zone, zv = zoneOf(i);
       if (typeof zr === 'number' && zv !== zr && !on) toast(`${ST[placing].e} ${ST[placing].n}${josa(ST[placing].n, '은', '는')} ${ZONES[zr].e} ${ZONES[zr].n}에만 지을 수 있어요`, 3600);
@@ -4028,11 +4038,8 @@ function act(name, el) {
       if (!researchOpen(key)) {
         SND.bad();
         if (def.combat) {
-          const miss = [];
-          if (def.fac && !combatFacOk(def.fac)) miss.push(COMBAT_FAC[def.fac].label);
           const rq = (def.req || []).filter(k => !researchDone(k)).map(k => RESEARCH[k].n);
-          if (rq.length) miss.push(rq.join(' + '));
-          toast(`🔒 먼저 필요한 것: ${miss.join(' · ')}`, 3600);
+          toast(`🔒 먼저 필요한 것: ${rq.join(' + ') || '선행 연구'}`, 3600);
         } else toast(def.lv ? `🔒 ${def.lv - 1}레벨 연구를 먼저 완료해 주세요` : '지금은 연구할 수 없어요');
         break;
       }
@@ -4173,6 +4180,8 @@ function act(name, el) {
     case 'needs': SND.click(); openModal({ view: 'needs' }); break;
     case 'pick': {
       const k = el.dataset.k;
+      const frq = FAC_RESEARCH[k];
+      if (frq && !researchDone(frq)) { SND.bad(); toast(`🔒 ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
       if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
       if (k === 'cityhall' && [0, 1, 2].every(z => zoneHasCityHall(z))) { SND.bad(); toast('🏛️ 구역마다 시청은 1개씩 — 모든 구역에 이미 시청이 있어요'); return; }
       if (k === 'police' && [0, 1, 2].every(z => zoneHasPolice(z))) { SND.bad(); toast('🚓 구역마다 경찰서는 1개씩 — 모든 구역에 이미 경찰서가 있어요'); return; }
@@ -4484,7 +4493,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22b';
+const BUILD = '2026-12-22c';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -4496,7 +4505,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase };
+window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
