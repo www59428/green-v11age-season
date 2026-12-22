@@ -590,19 +590,28 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .wbox b{display:block; font-size:26px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; margin-top:2px}
 .wbox span{display:block; font-size:14px; color:var(--muted); line-height:1.45; margin-top:3px; word-break:keep-all}
 .wbox .wpw{color:#b23b2e}
-.rivals{margin-top:12px; display:flex; flex-direction:column; gap:10px}
-.rival{display:flex; align-items:center; gap:14px; background:#fff; border:2px solid var(--line); border-radius:18px; padding:12px 14px}
-.rival .rve{font-size:44px; flex:0 0 54px; text-align:center}
-.rival .rvt{flex:1; min-width:0}
-.rival .rvt b{display:block; font-size:21px}
-.rival .rvt b em{font-style:normal; font-size:15px; color:var(--gold); margin-left:6px; vertical-align:2px}
-.rival .rvt small{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all; margin-top:1px}
-.rival .rvmeta{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px; font-weight:700; color:var(--ink); margin-top:5px}
+.rivals{margin-top:12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.rival{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; min-width:0; background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 12px}
+.rival .rve{width:44px; font-size:38px; line-height:1.1; text-align:center}
+.rival .rvt{min-width:0}
+.rival .rvt b{display:flex; align-items:center; flex-wrap:wrap; gap:5px; font-size:20px; line-height:1.25}
+.rival .rvname{white-space:nowrap}
+.rival .rvt b em{font-style:normal; font-size:14px; color:var(--gold); vertical-align:0; white-space:nowrap}
+.rival .rvt b .rvtier{display:inline-block; padding:2px 7px; border-radius:999px; border:1.5px solid; font-size:12px; font-weight:900; line-height:1.25; white-space:nowrap}
+.rival .rvt b .rvtier.t1{color:#2e7a3b; background:#eaf6e4; border-color:#b9dcb0}
+.rival .rvt b .rvtier.t2{color:#255a8a; background:#e8f1fb; border-color:#bcd3ee}
+.rival .rvt b .rvtier.t3{color:#8a5a08; background:#fff4d8; border-color:#efcb7d}
+.rival .rvt b .rvtier.t4{color:#b23b2e; background:#fdeeee; border-color:#f3b9b0}
+.rival .rvt b .rvtier.t5{color:#fff; background:#7a4b12; border-color:#c99a2e}
+.rival .rvt small{display:block; font-size:13.5px; color:var(--muted); line-height:1.4; word-break:keep-all; margin-top:2px}
+.rival .rvmeta{display:flex; flex-wrap:wrap; gap:2px 9px; font-size:13.5px; font-weight:700; color:var(--ink); margin-top:4px; min-width:0}
+.rival .rvmeta span{overflow-wrap:anywhere}
 .rival .rvmeta .win{color:var(--green-d)}
 .rival .rvmeta .lose{color:#b23b2e}
-.rival .rvact{flex:0 0 auto; text-align:center}
-.rival .rvodds{display:block; font-size:17px; font-weight:900; color:#255a8a; margin-bottom:5px}
-.rival .rvact .gbtn{min-width:112px; white-space:nowrap; padding:0 14px}
+.rival .rvact{text-align:center}
+.rival .rvodds{display:block; font-size:16px; font-weight:900; color:#255a8a; margin-bottom:4px; white-space:nowrap}
+.rival .rvact .gbtn{min-width:98px; white-space:nowrap; padding:0 8px; font-size:16px}
+@media (max-width:760px){ .rivals{grid-template-columns:1fr} }
 .wardip{display:flex; align-items:center; gap:20px; margin-top:6px}
 .wardip .wde{font-size:80px; line-height:1; flex:0 0 auto; animation:wob 1.6s ease-in-out infinite}
 .wardip h2{margin:0}
@@ -1370,13 +1379,32 @@ const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * thiefHappyMul
    출전 간격은 60초. 샌드박스는 쿨다운·코인 변동·행복도 하락 없이 연습할 수 있다.
    ===================================================================== */
 const RIVALS = [
-  { id: 'leaf', e: '🌾', n: '풀잎 마을', stars: 1, power: 30, reward: 300, trophies: 1, loss: 120,
+  { id: 'leaf', e: '🌾', n: '풀잎 마을', tier: '초급', stars: 1, power: 30, reward: 300, trophies: 1, loss: 120,
     desc: '한적한 시골 마을 — 아직 성벽도 없어요.' },
-  { id: 'rock', e: '🪨', n: '돌산 마을', stars: 2, power: 90, reward: 800, trophies: 2, loss: 350,
+  { id: 'rock', e: '🪨', n: '돌산 마을', tier: '초급', stars: 2, power: 90, reward: 800, trophies: 2, loss: 350,
     desc: '바위로 둘러싸인 마을 — 경비가 꽤 삼엄해요.' },
-  { id: 'smoke', e: '🏭', n: '매연 도시', stars: 3, power: 180, reward: 1800, trophies: 3, loss: 700,
+  { id: 'smoke', e: '🏭', n: '매연 도시', tier: '중급', stars: 3, power: 180, reward: 1800, trophies: 3, loss: 700,
     desc: '굴뚝이 가득한 공업 도시 — 전투력이 아주 높아요.' },
+  { id: 'mist', e: '🌫️', n: '안개 항구', tier: '중급', stars: 3, power: 300, reward: 3000, trophies: 4, loss: 1200,
+    desc: '안개에 잠긴 항구 마을 — 함선과 감시탑이 길목을 지켜요.' },
+  { id: 'frost', e: '❄️', n: '서리 요새', tier: '상급', stars: 4, power: 450, reward: 4600, trophies: 5, loss: 1800,
+    desc: '얼음벽으로 둘러싸인 요새 — 성벽이 두꺼워 쉽게 뚫지 못해요.' },
+  { id: 'volcano', e: '🌋', n: '화산 공업구', tier: '상급', stars: 4, power: 620, reward: 6400, trophies: 7, loss: 2500,
+    desc: '용광로가 타오르는 공업 지대 — 화력과 방비가 모두 강해요.' },
+  { id: 'thunder', e: '⚡', n: '번개 기지', tier: '최상급', stars: 5, power: 820, reward: 8500, trophies: 9, loss: 3300,
+    desc: '번개가 내리꽂는 군사 기지 — 드론과 포대가 밤낮없이 깨어 있어요.' },
+  { id: 'orbit', e: '🛰️', n: '궤도 성채', tier: '최상급', stars: 5, power: 1050, reward: 11000, trophies: 11, loss: 4200,
+    desc: '궤도 위에 떠 있는 성채 — 전천후 방어막으로 하늘까지 감시해요.' },
+  { id: 'iron', e: '☢️', n: '철갑 제국', tier: '최상급', stars: 5, power: 1300, reward: 14000, trophies: 13, loss: 5300,
+    desc: '핵 동력으로 움직이는 철갑 제국 — 막강한 함대가 국경을 지켜요.' },
+  { id: 'capital', e: '👑', n: '최후의 수도', tier: '최종 보스', stars: 5, power: 1600, reward: 17500, trophies: 16, loss: 6500,
+    desc: '모든 전선이 모이는 최후의 수도 — 전설로 남을 최종 결전이 기다려요.' },
 ];
+const RIVAL_TIER_CLASS = { '초급': 't1', '중급': 't2', '상급': 't3', '최상급': 't4', '최종 보스': 't5' };
+function rivalStars(rv) {
+  const n = Math.max(1, Math.min(5, rv.stars || 1));
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
+}
 const WAR_CD = 60000, WAR_DIP = 5, WAR_DIP_MS = 90000, WAR_MIN_RES = 1;
 function warState() {
   if (!S.war || typeof S.war !== 'object') S.war = { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null };
@@ -2910,7 +2938,7 @@ const VIEWS = {
     const w = warState(), sandbox = S.mode === 'sandbox';
     if (m.result) {
       const res = m.result, rv = RIVALS.find(r => r.id === res.rival) || RIVALS[0];
-      const stars = '★'.repeat(rv.stars) + '☆'.repeat(3 - rv.stars);
+      const stars = rivalStars(rv);
       const title = res.win ? `⚔️ 승리! ${rv.e} ${rv.n}${josa(rv.n, '을', '를')} 이겼어요` : `💥 패배… ${rv.e} ${rv.n}에게 졌어요`;
       const cd = warCdLeft();
       const cdTxt = sandbox ? '🧪 샌드박스 — 쿨다운 없이 바로 다시 도전할 수 있어요.'
@@ -2927,20 +2955,20 @@ const VIEWS = {
     }
     const pw = warPower(), cd = warCdLeft(), dip = warDipLeft();
     const rivalCard = rv => {
-      const odds = warOdds(pw.total, rv.power), stars = '★'.repeat(rv.stars) + '☆'.repeat(3 - rv.stars);
+      const odds = warOdds(pw.total, rv.power), stars = rivalStars(rv), tc = RIVAL_TIER_CLASS[rv.tier] || 't1';
       const armed = pw.res >= WAR_MIN_RES, wait = cd > 0;
       const btn = !armed ? `<button class="gbtn" disabled>🏠 주민 필요</button>`
         : `<button class="gbtn" data-act="warFight" data-r="${rv.id}"${wait ? ' disabled' : ''} data-warcd="${rv.id}">${wait ? `🕒 ${mmss(cd / 1000)}` : '⚔️ 출전'}</button>`;
       return `<div class="rival">
         <div class="rve">${rv.e}</div>
-        <div class="rvt"><b>${rv.n}<em>${stars}</em></b><small>${rv.desc}</small>
+        <div class="rvt"><b><span class="rvname">${rv.n}</span><span class="rvtier ${tc}">${rv.tier}</span><em>${stars}</em></b><small>${rv.desc}</small>
           <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span></div>
         </div>
         <div class="rvact"><b class="rvodds">승률 ${odds}%</b>${btn}</div>
       </div>`;
     };
     return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
-      <div class="sub">우리 마을의 전투력으로 이웃 마을에 도전해요. 이기면 코인과 🏆 트로피를, 지면 코인과 잠시 😊 행복도를 잃어요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
+      <div class="sub">우리 마을의 전투력으로 이웃 마을 <b>${RIVALS.length}곳</b>에 도전해요. 이기면 코인과 🏆 트로피를, 지면 코인과 잠시 😊 행복도를 잃어요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
       <div class="warhead">
         <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load}</span></div>
         <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
@@ -4731,7 +4759,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22g';
+const BUILD = '2026-12-22h';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
