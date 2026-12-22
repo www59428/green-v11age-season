@@ -50,7 +50,6 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #sEnergy.bad b{color:var(--red)}
 .spacer{flex:1}
 .ibtn{width:52px; height:52px; border-radius:14px; background:var(--paper); border:1.5px solid var(--line); font-size:24px}
-#lvl{font-size:16px; padding:6px 12px; border-radius:999px; background:var(--leaf); color:var(--green-d); font-weight:700; white-space:nowrap}
 #modeTag{font-size:15px; padding:6px 11px; border-radius:999px; background:#fde8e4; color:#b23b2e; font-weight:900; white-space:nowrap; border:1.5px solid #f3b9b0}
 
 /* ---------- 지도 ---------- */
@@ -486,6 +485,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 
 /* ---------- 🔬 연구소 · 연구 창 ---------- */
 .ibtn.rbtn{width:auto; min-width:72px; padding:0 8px; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; background:#eef5ff; border-color:#bcd3ee; color:#255a8a}
+.ibtn.wbtn{width:auto; min-width:72px; padding:0 8px; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; background:#fdecea; border-color:#f3b9b0; color:#b23b2e}
 .reslist{margin-top:14px; display:flex; flex-direction:column; gap:10px}
 .resitem{display:flex; align-items:center; gap:14px; background:var(--paper); border:2px solid var(--line); border-radius:16px; padding:12px 14px}
 .resitem.done{border-color:#b9dcb0; background:#f2f9ee}
@@ -516,7 +516,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #top .stat{padding:5px 8px; font-size:17px; gap:4px}
 #top .stat small{font-size:13px}
 #top .ibtn{width:46px; height:46px; font-size:22px}
-#top .ibtn.rbtn, #top .ibtn.abtn{width:auto; min-width:66px; padding:0 7px; font-size:14px}
+#top .ibtn.rbtn, #top .ibtn.abtn, #top .ibtn.wbtn{width:auto; min-width:66px; padding:0 7px; font-size:14px}
 #top #seasonBadge{font-size:14px; padding:5px 9px}
 #top #vname{font-size:27px}
 #sHappy b{color:#2e7a3b}
@@ -551,16 +551,51 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 #top > *{flex-shrink:0}
 #top #vname{flex:0 1 auto}
 #top .spacer{flex:1 1 0}
-/* 🔥 하드모드 — 상단 칸이 한 줄에 꽉 차도록 조금 더 좁게 */
-#top.hard{gap:4px}
+/* 🔥 하드모드 — 상단 칸이 한 줄에 꽉 차도록 조금 더 좁게 (⚔️ 전쟁 버튼 포함) */
+#top.hard{gap:3px}
 #top.hard .stat{padding:4px 7px; font-size:16px; gap:3px}
 #top.hard .stat small{font-size:12px}
 #top.hard #modeTag{font-size:13px; padding:4px 8px}
-#top.hard #seasonBadge{font-size:13px; padding:4px 8px}
+#top.hard #seasonBadge{font-size:12px; padding:4px 7px}
 #top.hard .ibtn{width:42px; height:42px; font-size:20px}
-#top.hard .ibtn.rbtn, #top.hard .ibtn.abtn{width:auto; min-width:60px; font-size:13px; padding:0 6px}
+#top.hard .ibtn.rbtn, #top.hard .ibtn.abtn{width:auto; min-width:56px; font-size:13px; padding:0 5px}
+#top.hard .ibtn.wbtn{width:auto; min-width:54px; font-size:13px; padding:0 4px}
 #top.hard #sPoll{padding:4px 7px; font-size:13px}
 #top.hard #sPoll b{font-size:17px}
+
+/* ---------- ⚔️ 전쟁 · 🔬 연구 탭(⚡ 전기 / 🧪 과학) ---------- */
+.rtabs{display:flex; gap:8px; margin-top:14px; background:#f1f5ee; border:2px solid var(--line); border-radius:16px; padding:6px}
+.rtabs button{flex:1; min-height:48px; border-radius:12px; border:2px solid transparent; background:transparent; font-size:19px; font-weight:800; color:var(--muted); display:flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap}
+.rtabs button.on{background:#fff; border-color:#bcd3ee; color:#255a8a; box-shadow:0 2px 6px rgba(40,60,30,.10)}
+.rtabs button.on.sci{border-color:#d8c4ea; color:#6a3d99}
+.ressoon{margin-top:18px; border:3px dashed #cfc2e0; border-radius:20px; background:linear-gradient(#faf6ff,#f4f8ff); padding:38px 24px; text-align:center}
+.ressoon .rse{font-size:72px; line-height:1}
+.ressoon h3{font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; font-size:34px; color:#6a3d99; margin-top:8px}
+.ressoon .rsbadge{display:inline-block; margin-top:10px; font-size:18px; font-weight:900; color:#fff; background:#8a63b8; border-radius:999px; padding:6px 20px}
+.ressoon p{margin-top:14px; font-size:18px; color:var(--muted); line-height:1.55; word-break:keep-all}
+.warhead{display:flex; gap:12px; margin-top:14px}
+.wbox{flex:1; min-width:0; background:var(--paper); border:2px solid var(--line); border-radius:16px; padding:12px 14px}
+.wbox small{display:block; font-size:14px; font-weight:700; color:var(--muted)}
+.wbox b{display:block; font-size:26px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; margin-top:2px}
+.wbox span{display:block; font-size:14px; color:var(--muted); line-height:1.45; margin-top:3px; word-break:keep-all}
+.wbox .wpw{color:#b23b2e}
+.rivals{margin-top:12px; display:flex; flex-direction:column; gap:10px}
+.rival{display:flex; align-items:center; gap:14px; background:#fff; border:2px solid var(--line); border-radius:18px; padding:12px 14px}
+.rival .rve{font-size:44px; flex:0 0 54px; text-align:center}
+.rival .rvt{flex:1; min-width:0}
+.rival .rvt b{display:block; font-size:21px}
+.rival .rvt b em{font-style:normal; font-size:15px; color:var(--gold); margin-left:6px; vertical-align:2px}
+.rival .rvt small{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all; margin-top:1px}
+.rival .rvmeta{display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px; font-weight:700; color:var(--ink); margin-top:5px}
+.rival .rvmeta .win{color:var(--green-d)}
+.rival .rvmeta .lose{color:#b23b2e}
+.rival .rvact{flex:0 0 auto; text-align:center}
+.rival .rvodds{display:block; font-size:17px; font-weight:900; color:#255a8a; margin-bottom:5px}
+.rival .rvact .gbtn{min-width:112px; white-space:nowrap; padding:0 14px}
+.wardip{display:flex; align-items:center; gap:20px; margin-top:6px}
+.wardip .wde{font-size:80px; line-height:1; flex:0 0 auto; animation:wob 1.6s ease-in-out infinite}
+.wardip h2{margin:0}
+.wardip .wds{font-size:19px; color:var(--muted); margin-top:2px; line-height:1.5}
 </style>
 </head>
 <body>
@@ -577,7 +612,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
     <div id="nowDis" hidden></div>
     <div id="modeTag" hidden>🔥 하드모드</div>
     <div id="seasonBadge" class="spring">🌸 봄 1:30</div>
-    <div id="lvl"></div>
+    <button class="ibtn wbtn" id="bWar" title="다른 마을과 전쟁하기">⚔️ 전쟁</button>
     <button class="ibtn rbtn" id="bResearch" title="연구소에서 연구하기">🔬 연구</button>
     <button class="ibtn abtn" id="bAch" title="업적 도감">🏅 업적</button>
     <button class="ibtn" id="bSet">⚙️</button>
@@ -1165,11 +1200,93 @@ const DIS_FIRST = 150000, DIS_EVERY = 200000;
 const disMul = () => hardMul();
 const disFirstWait = () => Math.round(DIS_FIRST / disMul());
 const disEveryWait = () => Math.round(DIS_EVERY / disMul());
-/* 도둑 — 일반·하드모드에서 가끔 들어요. 하드모드는 2배 자주 (첫 도둑 90초 → 45초, 간격 120초 → 60초 안팎) */
-const THIEF_FIRST = 90000, THIEF_EVERY = 120000;
+/* 도둑 — 일반·하드모드에서 가끔 들어요. 하드모드는 2배 자주 (첫 도둑 180초 → 90초, 간격 240초 → 120초 안팎)
+   2026-12-22: 도둑이 너무 자주 와서 간격을 절반으로 줄였다 (첫 90초→180초 · 간격 120초→240초) */
+const THIEF_FIRST = 180000, THIEF_EVERY = 240000;
 const thiefMul = () => (S && S.mode === 'hard') ? 0.5 : 1;
 const thiefFirstWait = () => Math.round(THIEF_FIRST * thiefMul());
 const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * thiefHappyMul() * (0.8 + Math.random() * 0.4));
+
+/* =====================================================================
+   ⚔️ 전쟁 — 이웃 마을에 도전한다.
+   전투력 = 주민 + 완공 건물×2 + 시청×10 + 경찰서×12 + 소방서×8
+   승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력), 최소 10% · 최대 90%
+   이기면 코인 + 🏆 트로피, 지면 코인 손실 + 90초 동안 행복도 -5 (WAR_DIP)
+   출전 간격은 60초. 샌드박스는 쿨다운·코인 변동·행복도 하락 없이 연습할 수 있다.
+   ===================================================================== */
+const RIVALS = [
+  { id: 'leaf', e: '🌾', n: '풀잎 마을', stars: 1, power: 30, reward: 300, trophies: 1, loss: 120,
+    desc: '한적한 시골 마을 — 아직 성벽도 없어요.' },
+  { id: 'rock', e: '🪨', n: '돌산 마을', stars: 2, power: 90, reward: 800, trophies: 2, loss: 350,
+    desc: '바위로 둘러싸인 마을 — 경비가 꽤 삼엄해요.' },
+  { id: 'smoke', e: '🏭', n: '매연 도시', stars: 3, power: 180, reward: 1800, trophies: 3, loss: 700,
+    desc: '굴뚝이 가득한 공업 도시 — 전투력이 아주 높아요.' },
+];
+const WAR_CD = 60000, WAR_DIP = 5, WAR_DIP_MS = 90000, WAR_MIN_RES = 1;
+function warState() {
+  if (!S.war || typeof S.war !== 'object') S.war = { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null };
+  return S.war;
+}
+function warPower() {
+  const t = town();
+  const res = Math.max(0, Math.round(t.res || 0));
+  let bld = 0, pol = 0, hall = 0, fire = 0;
+  S.map.forEach(b => {
+    if (!b || !b.done || b.re || (b.hurt && !b.hurt.soft)) return;
+    bld++;
+    if (b.k === 'police') pol++; else if (b.k === 'cityhall') hall++; else if (b.k === 'fire') fire++;
+  });
+  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8, res, bld, pol, hall, fire };
+}
+function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
+function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
+function warDipLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().dipUntil || 0) - Date.now()); }
+function resolveWar(rival) {
+  const now = Date.now(), w = warState(), pw = warPower(), odds = warOdds(pw.total, rival.power);
+  const win = Math.random() * 100 < odds;
+  const sandbox = S.mode === 'sandbox', before = Math.floor(S.coins);
+  let coins = 0, trophies = 0, dip = 0;
+  if (win) {
+    w.wins = (w.wins || 0) + 1;
+    trophies = rival.trophies; w.trophies = (w.trophies || 0) + trophies;
+    if (!sandbox) { const b0 = S.coins; S.coins = Math.min(999999, S.coins + rival.reward); coins = Math.floor(S.coins - b0); }
+  } else {
+    w.losses = (w.losses || 0) + 1;
+    if (!sandbox) {
+      coins = Math.min(before, rival.loss);
+      S.coins = Math.max(0, S.coins - coins);
+      w.dipUntil = now + WAR_DIP_MS; dip = WAR_DIP;
+    }
+  }
+  w.nextAt = sandbox ? 0 : now + WAR_CD;
+  w.last = { rival: rival.id, win, odds, at: now, coins, trophies };
+  save();
+  return { rival: rival.id, win, odds, power: pw.total, before, after: Math.floor(S.coins), coins, trophies, dip, at: now };
+}
+function syncWarCd() {
+  if (!M || M.view !== 'war') return;
+  const cd = warCdLeft();
+  document.querySelectorAll('#mbox [data-warcd]').forEach(b => {
+    if (cd > 0) { b.disabled = true; b.textContent = `🕒 ${mmss(cd / 1000)}`; }
+    else if (b.disabled) { b.disabled = false; b.textContent = '⚔️ 출전'; }
+  });
+  document.querySelectorAll('#mbox [data-warrescd]').forEach(el => {
+    el.textContent = cd > 0 ? `🕒 다음 출전까지 ${mmss(cd / 1000)}` : '⚔️ 바로 다시 출전할 수 있어요';
+  });
+}
+function fixWar(w) {
+  const o = { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null };
+  if (w && typeof w === 'object') {
+    ['wins', 'losses', 'trophies'].forEach(k => { if (typeof w[k] === 'number' && isFinite(w[k]) && w[k] >= 0) o[k] = Math.floor(w[k]); });
+    if (typeof w.nextAt === 'number' && isFinite(w.nextAt) && w.nextAt > 0) o.nextAt = w.nextAt;
+    if (typeof w.dipUntil === 'number' && isFinite(w.dipUntil) && w.dipUntil > 0) o.dipUntil = w.dipUntil;
+    if (w.last && typeof w.last === 'object' && RIVALS.some(r => r.id === w.last.rival)) {
+      o.last = { rival: w.last.rival, win: !!w.last.win, odds: Math.round(Number(w.last.odds) || 0), at: Math.round(Number(w.last.at) || 0),
+                 coins: Math.round(Number(w.last.coins) || 0), trophies: Math.round(Number(w.last.trophies) || 0) };
+    }
+  }
+  return o;
+}
 
 /* =====================================================================
    노동 — 손으로 하는 일
@@ -1301,6 +1418,7 @@ function freshWorld(mapId) {
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, job: null },
+    war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
     ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
@@ -1326,6 +1444,7 @@ function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
   ['catchCount', 'fireSaves', 'resDone', 'maxHappy'].forEach(k => { if (typeof s[k] !== 'number' || !isFinite(s[k]) || s[k] < 0) s[k] = 0; });
   if (typeof s.cleanReached !== 'boolean') s.cleanReached = false;
+  s.war = fixWar(s.war);            // ⚔️ 전쟁 기록 — 예전 세이브에도 기본값을 채운다
 }
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
 function normalize(s) {
@@ -1570,10 +1689,11 @@ function happiness() {
   const pct = Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100));
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + pollMinus + boomMinus;
+  const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
-  return { h, c, plus, tax, pct: Math.round(pct), pollMinus, boomMinus };
+  return { h, c, plus, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
 }
 function happyReason() {
   const x = happiness();
@@ -1586,6 +1706,7 @@ function happyReason() {
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
   if (x.boomMinus) bits.push(`☢️ 원자로 폭발 ${x.boomMinus}`);
+  if (x.warDip) bits.push(`⚔️ 전쟁 패배 ${x.warDip}`);
   return `😊 행복도 ${x.h}% (기본 60${bits.length ? ' · ' + bits.join(' · ') : ''})`;
 }
 const HAPPY_THIEF_LOW = 40, HAPPY_THIEF_HIGH = 75;
@@ -1922,7 +2043,6 @@ function renderTop() {
   const showPoll = city || (S.pollution || 0) > 0;
   $('sPoll').hidden = !showPoll;
   $('top').classList.toggle('hard', S.mode === 'hard');
-  $('lvl').hidden = showPoll || S.mode === 'hard';      // 오염도 칸이 보일 땐 정적 허가 기준 표시를 잠시 숨겨 상단 바가 넘치지 않게 한다 (하드모드도 숨깜)
   if (showPoll) {
     $('vPoll').textContent = Math.round(S.pollution);
     const cg = cityGrade(S.pollution), pg = $('vPollGrade');
@@ -1930,7 +2050,6 @@ function renderTop() {
     $('vTrophy').hidden = !S.cityTrophy;
     $('sPoll').title = `${city ? '' : '☢️ 원자로 폭발 오염 — '}오염도 ${Math.round(S.pollution)} · ${cg.n}${S.cityTrophy ? ' · 🏆 맑은 도시 트로피' : ''}`;
   }
-  $('lvl').textContent = '🌿 친환경 허가 기준';
   $('modeTag').hidden = S.mode !== 'hard';
   updateSmog(); renderSB();
   const cs = curSeason();
@@ -2031,7 +2150,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -2190,7 +2309,7 @@ function renderPanel() {
       · 🏛️ 시청과 🚓 경찰서는 각각 <b>구역마다 1개씩</b>만 지을 수 있어요 (오염된 도시도 구역마다 1개).<br>
       · 완공한 시청이 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어 확률 +20%</b> · 뺏기는 <b>피해 -15%</b>예요 (시청 최대 3곳).<br>
       · 완공·정상 가동 중인 🚓 경찰서가 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요 (최대 95%). 도둑을 체포하면 <b>🚓 경찰 출동! 도둑을 잡았어요</b> 알림과 함께 <b>피해 0 · 소액 포상금 🪙30</b>을 받아요.<br>
-      · 도둑은 일반·하드모드에서 가끔 들어요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스는 코인이 999,999로 고정되어 도둑이 들지 않아요.<br>
+      · 도둑은 일반·하드모드에서 가끔 들어요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''} — 일반 모드는 첫 도둑 <b>3분</b> 뒤, 이후 <b>4분</b> 기준 간격이에요 (행복도에 따라 달라져요). 샌드박스는 코인이 999,999로 고정되어 도둑이 들지 않아요.<br>
       · 😊 <b>행복도</b>가 <b>${HAPPY_THIEF_LOW}% 이하</b>면 도둑이 <b>더 자주(간격 ×0.65)</b>, <b>${HAPPY_THIEF_HIGH}% 이상</b>이면 <b>덜 오게(간격 ×1.5)</b> 돼요. 지금 행복도 <b>${happiness().h}%</b> · 도둑 간격 ×${thiefHappyMul().toFixed(2)}.<br>
       · 지금: ${hallStatsText()}<br>
       <small style="color:var(--muted)">🦹 최근 도둑 기록: ${tlog.length ? tlog.map(e => `${fmtT(e.at)} ${e.caught ? '🚓 체포' : e.blocked ? '🏛️ 막음' : `-🪙${fmt(e.lost)}`}${(e.halls || e.police) ? ` (시청 ${e.halls || 0}곳·경찰 ${e.police || 0}곳)` : ''}`).join(' · ') : '아직 없어요'}</small></div>`;
@@ -2199,7 +2318,7 @@ function renderPanel() {
     h += `<div class="rule" style="border-color:#ecd28f;background:#fffdf3"><b style="border-color:#e6c56a">📊 세금 · 😊 시민 행복도</b><br>
       · <b>시청 정보 창</b>에서 그 구역의 세율을 <b>🌿 낮음 · ⚖️ 보통 · 💰 높음</b> 중에 골라요 (시청이 없는 구역은 기본 「보통」).<br>
       · 💰 <b>높음</b>: 그 구역 코인 수입 <b>+40%</b> · 행복도 <b>-7</b> / 🌿 <b>낮음</b>: 수입 <b>-25%</b> · 행복도 <b>+4</b> / ⚖️ 보통: 기본.<br>
-      · 행복도 = 기본 60 + 🏛️ 시청 +5 + 🏥 병원 +4 + 🚓 경찰 +4 + 🚒 소방 +4 + 🌿 공원(옥상 정원) +2 (각 최대치 있음) − 🏭 오염도(오염 %×0.3) − ☢️ 원자로 폭발 10 + 📊 세율.<br>
+      · 행복도 = 기본 60 + 🏛️ 시청 +5 + 🏥 병원 +4 + 🚓 경찰 +4 + 🚒 소방 +4 + 🌿 공원(옥상 정원) +2 (각 최대치 있음) − 🏭 오염도(오염 %×0.3) − ☢️ 원자로 폭발 10 − ⚔️ 전쟁 패배 5(90초) + 📊 세율.<br>
       · 😊 지금 행복도 <b>${hx.h}%</b>${happyReason().replace(/^😊 행복도 \d+% /, '')}<br>
       <small style="color:var(--muted)">구역 세율: 1구역 ${TAX[taxOf(0)].e} ${TAX[taxOf(0)].n} · 2구역 ${TAX[taxOf(1)].e} ${TAX[taxOf(1)].n} · 3구역 ${TAX[taxOf(2)].e} ${TAX[taxOf(2)].n} (땅을 산 구역만 반영)</small></div>`;
     h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">🏥 병원 · 🚒 소방서 재난 방어</b><br>
@@ -2349,8 +2468,20 @@ const VIEWS = {
   /* ---- 🔬 연구 — 연구소가 있어야 열린다. 하드: 원자력 발전 / 일반: 원자로 안정성 1→2→3레벨 / 샌드박스: 전부 열림 ---- */
   research(m) {
     const head = `<h2>🔬 연구</h2>`;
+    const rtab = m.rtab === 'sci' ? 'sci' : 'elec';
+    const tabs = `<div class="rtabs">
+      <button class="${rtab === 'elec' ? 'on' : ''}" data-act="rtab" data-t="elec">⚡ 전기</button>
+      <button class="${rtab === 'sci' ? 'on sci' : 'sci'}" data-act="rtab" data-t="sci">🧪 과학</button>
+    </div>`;
+    /* 🧪 과학 탭 — 출시 예정 */
+    if (rtab === 'sci') {
+      return `${head}${tabs}
+        <div class="ressoon"><div class="rse">🧪</div><h3>과학 연구 — 출시 예정</h3><div class="rsbadge">출시 예정</div>
+          <p>🧪 과학 탭은 다음 업데이트에서 열려요.<br>지금은 <b>⚡ 전기</b> 탭에서 연구를 진행할 수 있어요.</p></div>
+        <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    }
     if (!hasLab()) {
-      return `${head}
+      return `${head}${tabs}
         <div class="sub">연구는 완공·정상 가동 중인 🔬 연구소에서 할 수 있어요.</div>
         <div class="msg bad">🔬 연구소를 먼저 지어야 연구할 수 있어요</div>
         <div class="rule" style="border:none;color:var(--muted)">🏗️ <b>짓기</b>에서 🔬 연구소를 지어 보세요. 친환경 기준 세 가지를 모두 심사해요.</div>
@@ -2415,9 +2546,55 @@ const VIEWS = {
         const factorTxt = k === 'slow' ? '시간 ×1' : k === 'mid' ? '시간 절반' : '시간 1/5';
         return `<button class="spbtn${sp === k ? ' on' : ''}" data-act="rspeed" data-sp="${k}"><b>${s.e} ${s.n}</b><small>추가금 ${add ? '+' : ''}🪙${fmt(add)} · ${factorTxt}</small></button>`;
       }).join('')}</div>` : '';
-    return `${head}${intro}${speedHtml}<div class="reslist">${items}</div>
+    return `${head}${tabs}${intro}${speedHtml}<div class="reslist">${items}</div>
       <div class="worknote">💡 연구는 한 번에 하나씩 진행해요. 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- ⚔️ 전쟁 — 다른 마을과 겨루기 ---- */
+  war(m) {
+    const w = warState(), sandbox = S.mode === 'sandbox';
+    if (m.result) {
+      const res = m.result, rv = RIVALS.find(r => r.id === res.rival) || RIVALS[0];
+      const stars = '★'.repeat(rv.stars) + '☆'.repeat(3 - rv.stars);
+      const title = res.win ? `⚔️ 승리! ${rv.e} ${rv.n}${josa(rv.n, '을', '를')} 이겼어요` : `💥 패배… ${rv.e} ${rv.n}에게 졌어요`;
+      const cd = warCdLeft();
+      const cdTxt = sandbox ? '🧪 샌드박스 — 쿨다운 없이 바로 다시 도전할 수 있어요.'
+        : `<span data-warrescd="1">${cd > 0 ? `🕒 다음 출전까지 ${mmss(cd / 1000)}` : '⚔️ 바로 다시 출전할 수 있어요'}</span>`;
+      const lines = res.win
+        ? [sandbox ? `🧪 샌드박스 — 코인 변동은 없어요 · 🏆 트로피 <b>+${res.trophies}</b> · 전적 ${w.wins}승 ${w.losses}패`
+                   : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (+🪙${fmt(res.coins)}) · 🏆 트로피 <b>+${res.trophies}</b> · 전적 ${w.wins}승 ${w.losses}패`]
+        : [sandbox ? `🧪 샌드박스 — 코인·행복도 변동은 없어요 · 전적 ${w.wins}승 ${w.losses}패`
+                   : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (-🪙${fmt(res.coins)}) · 😊 행복도 <b>-${res.dip}</b> (1분 30초) · 전적 ${w.wins}승 ${w.losses}패`];
+      return `<div class="wardip"><div class="wde">${res.win ? '🏆' : '💥'}</div><div><h2>${title}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 전투력 ${rv.power} · ${stars}</div></div></div>
+        <div class="msg ${res.win ? 'good' : 'bad'}">⚔️ 우리 전투력 <b>${res.power}</b> · 승률 <b>${res.odds}%</b> — ${res.win ? '승리했어요!' : '아쉽게 졌어요.'}<br>${lines.join('')}</div>
+        <div class="worknote">${res.win ? '🏆 트로피는 전쟁 기록에 쌓여요.' : '💡 전투력을 높이면 승률이 올라가요 — 🏠 주택·🏢 아파트(주민), 🏛️ 시청·🚓 경찰서·🚒 소방서, 완공된 건물이 전투력이 돼요.'} ${cdTxt}</div>
+        <div class="foot"><button class="gbtn ghost" data-act="warBack">⚔️ 다른 마을 보기</button><button class="gbtn" data-act="close">닫기</button></div>`;
+    }
+    const pw = warPower(), cd = warCdLeft(), dip = warDipLeft();
+    const rivalCard = rv => {
+      const odds = warOdds(pw.total, rv.power), stars = '★'.repeat(rv.stars) + '☆'.repeat(3 - rv.stars);
+      const armed = pw.res >= WAR_MIN_RES, wait = cd > 0;
+      const btn = !armed ? `<button class="gbtn" disabled>🏠 주민 필요</button>`
+        : `<button class="gbtn" data-act="warFight" data-r="${rv.id}"${wait ? ' disabled' : ''} data-warcd="${rv.id}">${wait ? `🕒 ${mmss(cd / 1000)}` : '⚔️ 출전'}</button>`;
+      return `<div class="rival">
+        <div class="rve">${rv.e}</div>
+        <div class="rvt"><b>${rv.n}<em>${stars}</em></b><small>${rv.desc}</small>
+          <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span></div>
+        </div>
+        <div class="rvact"><b class="rvodds">승률 ${odds}%</b>${btn}</div>
+      </div>`;
+    };
+    return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
+      <div class="sub">우리 마을의 전투력으로 이웃 마을에 도전해요. 이기면 코인과 🏆 트로피를, 지면 코인과 잠시 😊 행복도를 잃어요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
+      <div class="warhead">
+        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8</span></div>
+        <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
+      </div>
+      ${dip > 0 ? `<div class="msg bad">😊 패배의 여파 — 행복도 -${WAR_DIP} (${mmss(dip / 1000)} 남음)</div>` : ''}
+      ${pw.res < WAR_MIN_RES ? `<div class="msg bad">🏠 주민이 한 명도 없어 출전할 수 없어요 — 주택을 지어 주민이 살면 전투할 수 있어요.</div>` : ''}
+      <div class="rivals">${RIVALS.map(rivalCard).join('')}</div>
+      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8. 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">전쟁 기록은 세이브 슬롯에 저장돼요.</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🏅 업적 — 트로피 도감 ---- */
   ach() {
@@ -2717,7 +2894,7 @@ const VIEWS = {
           : `<div class="msg info">🏛️ 시청을 지으면 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>, 🚓 경찰서를 지으면 <b>방어 +35%</b> · <b>피해 -10%</b>씩 도와줘요. (지금 시청 0곳 · 경찰 0곳)</div>`}`;
     return `${head}
       ${(e.halls || e.police) ? `<div class="msg info">🏛️ 지금 시청 ${td.halls}곳 · 🚓 경찰 ${td.police}곳 — 방어 확률 ${blockPct}% · 피해 ${cutPct}% 감소</div>` : ''}
-      <div class="worknote">💡 도둑은 일반·하드모드에서 가끔 찾아와요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''}. 샌드박스에서는 들지 않아요. 😊 행복도 <b>${happiness().h}%</b> — 도둑 간격 ×${thiefHappyMul().toFixed(2)} (${happiness().h <= HAPPY_THIEF_LOW ? '40% 이하라 더 자주 와요' : happiness().h >= HAPPY_THIEF_HIGH ? '75% 이상이라 덜 와요' : '40~75% 사이'}).</div>
+      <div class="worknote">💡 도둑은 일반·하드모드에서 가끔 찾아와요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''} — 일반 모드 첫 도둑 3분 · 이후 4분 기준 간격. 샌드박스에서는 들지 않아요. 😊 행복도 <b>${happiness().h}%</b> — 도둑 간격 ×${thiefHappyMul().toFixed(2)} (${happiness().h <= HAPPY_THIEF_LOW ? '40% 이하라 더 자주 와요' : happiness().h >= HAPPY_THIEF_HIGH ? '75% 이상이라 덜 와요' : '40~75% 사이'}).</div>
       <div class="foot"><button class="gbtn" data-act="close">알겠어요</button></div>`;
   },
   /* ---- 재난 경보 — 닫을 수 없다. 대응을 골라야 넘어간다 ---- */
@@ -3554,6 +3731,8 @@ function tick() {
     const b = S.map[M.i];
     // 공사 중 진행 막대 · 일반 모드 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
     if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal'))) drawModal();
+  } else if (M.view === 'war') {
+    syncWarCd();                       // ⚔️ 전쟁 창의 출전 쿨다운 표시 갱신
   } else if (M.view === 'research') {
     if (R().job) drawModal();          // 진행 중인 연구의 남은 시간 갱신
   }
@@ -3623,6 +3802,21 @@ function act(name, el) {
       renderTop();
       break;
     }
+    case 'rtab': if (M && M.view === 'research') { SND.click(); M.rtab = el.dataset.t === 'sci' ? 'sci' : 'elec'; drawModal(); } break;
+    /* ---- ⚔️ 전쟁 ---- */
+    case 'warFight': {
+      if (!m || m.view !== 'war' || m.result) break;
+      const rv = RIVALS.find(r => r.id === el.dataset.r);
+      if (!rv) break;
+      if (warPower().res < WAR_MIN_RES) { SND.bad(); toast('🏠 주민이 한 명도 없어 출전할 수 없어요 — 주택을 지어 주세요'); break; }
+      if (warCdLeft() > 0) { SND.bad(); break; }
+      const res = resolveWar(rv);
+      if (res.win) SND.ok(); else SND.bad();
+      m.result = res; drawModal();
+      renderAll();
+      break;
+    }
+    case 'warBack': if (M && M.view === 'war') { SND.click(); M.result = null; drawModal(); } break;
     /* ☢️ 원자로 설계 — 안정성 레벨 선택 */
     case 'stab': {
       if (!m || m.view !== 'design' || S.mode === 'hard') break;
@@ -3924,6 +4118,7 @@ function act(name, el) {
   }
 }
 $('bSet').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'settings' }); });
+$('bWar').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'war' }); });
 $('bResearch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'research', sp: 'slow' }); });
 $('bAch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'ach' }); });
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'cert', 'dis', 'meltdown'].includes(M.view)) { closeModal(); renderAll(); } });
@@ -4041,7 +4236,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-18n';
+const BUILD = '2026-12-22a';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -4053,7 +4248,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, checkBuild };
+window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, checkBuild };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
