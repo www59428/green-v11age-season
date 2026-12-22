@@ -1508,7 +1508,7 @@ function freshWorld(mapId) {
            tax: ['normal', 'normal', 'normal'], purifyT: 0 };
 }
 function fresh(opts) {
-  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, job: null },
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
     ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
