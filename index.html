@@ -1598,6 +1598,17 @@ function fixBld(b) {
     }
   }
 }
+/* 예전 세이브에 남은 이용 항목 할 일 정리 — 친환경 이용 항목이 빠진 건물(⚓ 조선소·🛩️ 공군기지)에 붙어 있던
+   태양광 판 닦기·옥상 정원 잡초 뽑기 같은 할 일은 건물이 더 이상 그 항목을 갖지 않으면 지운다 */
+function fixEvents(w) {
+  if (!w || !Array.isArray(w.events) || !Array.isArray(w.map)) return;
+  w.events = w.events.filter(ev => {
+    if (!ev || ev.type === 'repair') return true;      // 수리 할 일은 그대로
+    const d = EV[ev.type]; if (!d || !d.okAt) return true;
+    const b = w.map[ev.at];
+    return !!(b && b.done && d.okAt(b, ev.at));
+  });
+}
 /* 새 업데이트 필드 보정 — 예전 세이브에 세율·정화·업적 칸이 없어도 기본값으로 채운다 */
 function fixWorldFields(w) {
   if (!w || typeof w !== 'object') return;
@@ -1625,7 +1636,7 @@ function normalize(s) {
   if (!Array.isArray(o.events)) o.events = [];
   if (typeof o.nextOC !== 'number' || !isFinite(o.nextOC)) o.nextOC = 0;
   // 예전 하드모드의 60초 오버클럭 흔적(ocUntil)은 새 상시/스위치 방식으로 옮긴다
-  o.map.forEach(fixBld);
+  o.map.forEach(fixBld); fixEvents(o);
   if (!o.park || typeof o.park !== 'object') o.park = {};
   // 도둑 이벤트 — 예전 저장에도 기본값을 채운다 (초록 마을·오염된 도시 두 판 모두)
   if (typeof o.nextThief !== 'number' || !isFinite(o.nextThief)) o.nextThief = 0;
@@ -1643,6 +1654,7 @@ function normalize(s) {
     if (!Array.isArray(w.explodeQueue)) w.explodeQueue = [];
     if (typeof w.explodeCount !== 'number' || !isFinite(w.explodeCount)) w.explodeCount = 0;
     if (Array.isArray(w.map)) w.map.forEach(fixBld);
+    fixEvents(w);
   });
   if (typeof o.pollution !== 'number') o.pollution = o.mapId === 'city' ? cityMax(o.mode) : 0;
   if (!o.cityTrophy && (o.cleanDue || (o.mapId === 'city' && Math.round(o.pollution) <= 0))) o.cityTrophyDue = true;
