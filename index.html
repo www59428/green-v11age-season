@@ -869,6 +869,8 @@ const LOADOUT = {
 const LOADOUTM = {}; for (const fac in LOADOUT) for (const o of LOADOUT[fac]) LOADOUTM[o.k] = o;
 const isMilFac = k => k === 'guard' || k === 'shipyard' || k === 'airbase';
 const noUse = k => k === 'guard';     // 💂 위병소 — 「💡 이용할 때」 단계가 없는 군사 시설
+const loadoutOnly = k => !!LOADOUT[k]; // ⚓ 조선소 · 🛩️ 공군기지 — 「💡 이용할 때」에는 탑재 장비(무장)만 두고 친환경 장치(태양광·옥상 정원·단열)는 고르지 않는다
+const ecoUse = k => !noUse(k) && !loadoutOnly(k);   // 💡 이용할 때에서 친환경 장치를 고르는 건물 (주택·학교 등 일반 건물)
 /* 이 건물에 실제로 탑재된 장비 목록 — 예전 세이브(loadout 없음)나 잘못된 값은 빈 목록으로 */
 function loadoutList(b) {
   if (!b || !b.d || !LOADOUT[b.k] || !Array.isArray(b.d.loadout)) return [];
@@ -1590,7 +1592,10 @@ function fixBld(b) {
   // 설계 칸 보정 — 예전 세이브에는 loadout 이 없다(빈 목록). use 도 배열로 보정한다
   if (b && b.d && typeof b.d === 'object') {
     if (!Array.isArray(b.d.use)) b.d.use = [];
-    if (LOADOUT[b.k]) b.d.loadout = Array.isArray(b.d.loadout) ? b.d.loadout.filter(k => LOADOUTM[k] && LOADOUT[b.k].some(o => o.k === k)) : [];
+    if (LOADOUT[b.k]) {   // ⚓ 조선소 · 🛩️ 공군기지 — 「💡 이용할 때」는 탑재 장비만. 예전 세이브의 친환경 이용 항목은 버린다
+      b.d.use = [];
+      b.d.loadout = Array.isArray(b.d.loadout) ? b.d.loadout.filter(k => LOADOUTM[k] && LOADOUT[b.k].some(o => o.k === k)) : [];
+    }
   }
 }
 /* 새 업데이트 필드 보정 — 예전 세이브에 세율·정화·업적 칸이 없어도 기본값으로 채운다 */
@@ -2312,7 +2317,7 @@ function polDropOf(d) {
 function polDropRange(k) {
   const s = ST[k], base = 8 + 1 + (purifyActive() ? PURIFY_BONUS : 0);
   if (s.kind !== 'bld') return [base, base];                 // 토목·발전은 지을 때만 봐요
-  if (noUse(k)) return [base + 1, base + 1];                 // 💂 위병소는 이용할 때 없이 지을 때·허물 때만
+  if (!ecoUse(k)) return [base + 1, base + 1];               // 💂 위병소·⚓ 조선소·🛩️ 공군기지 — 이용할 때 친환경 장치 없이 지을 때·허물 때만
   return [base + 2, base + 1 + OPT.use.length];              // 이용 1~3개 + 허물 때(조립식)
 }
 function polBadge(k) {
@@ -2503,6 +2508,7 @@ function renderPanel() {
     h += `<div class="rule"><b class="ok">② 🔨 지을 때 ✅ 심사해요</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
     h += `<div class="rule"><b class="ok">③ 🧹 허물 때 ✅ 심사해요</b><br>나중에 풀어서 다시 쓸 수 있게 (조립식)</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">세 가지를 <b>처음부터 모두</b> 심사해요. 하나라도 어긋나면 허가가 나지 않아요. 단계가 올라가며 기준이 늘어나지는 않아요.</div>`;
+    h += `<div class="rule" style="border:none;color:var(--muted)">⚓ 조선소 · 🛩️ 공군기지의 💡 이용할 때는 친환경 장치 대신 <b>탑재 장비(무장)</b>만 골라요 — 두 시설은 🔨 지을 때 · 🧹 허물 때 <b>두 가지</b>를 심사해요. 💂 위병소는 💡 이용할 때 단계가 없어요.</div>`;
     h += `<div class="rule" style="border:none;color:var(--muted)">🌉 다리 · 🚲 자전거 도로 같은 토목 구조물과 발전 시설은 <b>지을 때</b>만 봐요.</div>`;
   }
   /* 시청과 도둑 이벤트 규칙 — 두 지도 모두에 보여 준다 */
@@ -2682,11 +2688,15 @@ function bldOptCol(m, key, title, sub, multi, extra) {
   return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}${extra || ''}</div>`;
 }
 function bldColsHtml(m) {
-  const reactor = m.k === 'reactor', guard = noUse(m.k);
+  const reactor = m.k === 'reactor', guard = noUse(m.k), loadOnly = loadoutOnly(m.k);
+  /* ⚓ 조선소 · 🛩️ 공군기지 — 「💡 이용할 때」에는 친환경 장치 없이 탑재 장비(무장)만 보여 준다 */
+  const useCol = loadOnly
+    ? `<div class="col"><h3>💡 이용할 때<small>탑재 장비(무장)</small></h3>${loadoutColHtml(m)}</div>`
+    : bldOptCol(m, 'use', '💡 이용할 때', '여러 개 골라도 돼요', true, loadoutColHtml(m));
   const inner = `${bldOptCol(m, 'build', '🔨 지을 때', '재료')}${
     reactor ? reactorStabCol(m)
     : guard ? ''   // 💂 위병소 — 「💡 이용할 때」 단계가 없다
-    : bldOptCol(m, 'use', '💡 이용할 때', '여러 개 골라도 돼요', true, loadoutColHtml(m))
+    : useCol
   }${bldOptCol(m, 'end', '🧹 허물 때', '나중에')}`;
   return `<div class="cols${guard ? ' two' : ''}">${inner}</div>`;
 }
@@ -2996,7 +3006,7 @@ const VIEWS = {
     }
     const sub = reactor ? `🔨 지을 때 재료를 고르고, <b>💡 이용할 때</b>에서 원자로 안정성 레벨을 골라요. 연구한 레벨만 고를 수 있고, 연구 전 기본 원자로도 지을 수 있어요.`
       : guard ? `🔨 지을 때와 🧹 허물 때 <b>두 단계</b>만 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 두 가지를 모두 심사해요.`
-      : hasLoad ? `세 단계마다 어떻게 할지 골라요. <b>💡 이용할 때</b>에서 탑재 장비(무장)도 고를 수 있고, 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.`
+      : hasLoad ? `🔨 지을 때 · 🧹 허물 때 <b>두 단계</b>를 골라요. <b>💡 이용할 때</b>에서는 <b>탑재 장비(무장)</b>를 골라요 (친환경 장치 항목은 없어요). 친환경 허가 기준은 📋 기준 칸에 있어요 — 지을 때와 허물 때 두 가지를 심사해요.`
       : '세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.';
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
       <div class="sub">${sub}</div>
@@ -3019,7 +3029,7 @@ const VIEWS = {
     const canPay = S.mode === 'sandbox' || diff <= 0 || S.coins >= diff;
     const sub = reactor ? '🔨 지을 때 재료와 💡 이용할 때의 원자로 안정성 레벨을 바꿀 수 있어요.'
       : guard ? `🔨 지을 때와 🧹 허물 때 두 단계를 다시 고를 수 있어요. 💂 위병소는 💡 이용할 때 단계가 없어요.`
-      : hasLoad ? `🔨 지을 때 · 💡 이용할 때 · 🧹 허물 때를 다시 고르고, 💡 이용할 때에서 <b>탑재 장비(무장)</b>를 붙이거나 뗄 수 있어요. 탑재한 장비만큼 ⚔️ 전투력이 올라가요.`
+      : hasLoad ? `🔨 지을 때 · 🧹 허물 때를 다시 고르고, 💡 이용할 때에서 <b>탑재 장비(무장)</b>를 붙이거나 뗄 수 있어요. 탑재한 장비만큼 ⚔️ 전투력이 올라가요.`
       : '🔨 지을 때 · 💡 이용할 때 · 🧹 허물 때를 다시 고를 수 있어요.';
     return `<h2>🛠️ 건물 수정 — ${icon(m.k)} ${s.n}</h2>
       <div class="sub">${sub} 바꾼 내용은 <b>💾 수정 저장</b>을 누르면 바로 반영돼요.</div>
@@ -3055,7 +3065,7 @@ const VIEWS = {
         + (reactor && S.mode === 'normal' && reactorOverclocked(b) ? ` · ☢️ 멜트다운까지 ${mmss(mLeft)}` : '')
         + (reactor && S.mode === 'hard' ? ' · 🛡️ 자동 멜트다운 없음' : '')
       : '';
-    const parts = b.d ? [['🔨 지을 때', b.d.build], ['💡 이용할 때', (b.d.use || []).join(',')], ['🧹 허물 때', b.d.end]] : [];
+    const parts = b.d ? [['🔨 지을 때', b.d.build], ['💡 이용할 때', LOADOUT[b.k] ? '' : (b.d.use || []).join(',')], ['🧹 허물 때', b.d.end]] : [];
     let rows = parts.map(([t, v]) => {
       if (!v) return '';
       const names = v.split(',').filter(Boolean).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '없음';
@@ -3444,7 +3454,7 @@ const VIEWS = {
 function review(k, d) {
   const s = ST[k], r = [];
   /* 일반 모드 · 샌드박스 모두 같은 심사를 받는다. 단계 구분 없이 세 기준을 처음부터 다 본다. */
-  if (s.kind === 'bld' && !noUse(k) && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
+  if (s.kind === 'bld' && ecoUse(k) && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
   if (!OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
   if (s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
   return r;
@@ -4359,9 +4369,11 @@ function act(name, el) {
       drawModal(); break;
     }
     case 'opt': {
+      const col0 = el.dataset.col;
+      if (!m || !m.d) break;
+      if (col0 === 'use' && !ecoUse(m.k)) break;   // ⚓ 조선소 · 🛩️ 공군기지 — 이용할 때엔 친환경 장치를 고르지 않는다
       SND.click();
       const col = el.dataset.col, k = el.dataset.k;
-      if (!m || !m.d) break;
       if (col === 'use') m.d.use = (m.d.use || []).includes(k) ? m.d.use.filter(x => x !== k) : [...(m.d.use || []), k];
       else m.d[col] = k;
       if (m.view === 'edit') { m.rej = []; m.msg = ''; }
@@ -4389,7 +4401,7 @@ function act(name, el) {
         : { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null, ...(b.k === 'reactor' ? { stab: 0 } : {}) };
       if (!Array.isArray(d.use)) d.use = [];
       if (b.k === 'reactor' && (typeof d.stab !== 'number' || !isFinite(d.stab))) d.stab = 0;
-      if (LOADOUT[b.k]) d.loadout = loadoutList(b).slice();
+      if (LOADOUT[b.k]) { d.use = []; d.loadout = loadoutList(b).slice(); }   // ⚓ 조선소 · 🛩️ 공군기지 — 예전 친환경 이용 항목은 버리고 탑재 장비만
       SND.click();
       openModal({ view: 'edit', k: b.k, i: m.i, d, rej: [], msg: '' });
       break;
@@ -4419,7 +4431,7 @@ function act(name, el) {
       if (S.mode !== 'sandbox' && diff !== 0) S.coins = Math.max(0, S.coins - diff);
       b.paid = Math.max(0, Math.round((b.paid || oldP) + diff));
       const nd = JSON.parse(JSON.stringify(m.d));
-      if (LOADOUT[b.k]) nd.loadout = loadoutList({ k: b.k, d: nd });
+      if (LOADOUT[b.k]) { nd.use = []; nd.loadout = loadoutList({ k: b.k, d: nd }); }
       b.d = nd;
       save(); SND.ok();
       toast(`🛠️ ${s.n} 설정을 수정했어요`, 4200);
@@ -4716,7 +4728,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22e';
+const BUILD = '2026-12-22f';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -4728,7 +4740,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutList, milLoadInfo, loadoutPower };
+window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutOnly, ecoUse, loadoutList, milLoadInfo, loadoutPower };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
