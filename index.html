@@ -156,6 +156,12 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .opt span{display:block; font-size:14px; color:var(--muted); line-height:1.4; word-break:keep-all}
 .opt.on{border-color:var(--green); background:var(--leaf)}
 .opt .pr{float:right; font-size:14px; color:var(--gold); font-weight:700}
+.cols.two{grid-template-columns:repeat(2,1fr)}
+.milbox{margin-top:10px; border-top:2px dashed var(--line); padding-top:8px}
+.milhd{font-size:17px; font-weight:900; color:var(--ink); display:flex; align-items:baseline; gap:6px}
+.milhd small{font-size:13px; color:var(--gold); font-weight:800}
+.opt.mil{min-height:56px; background:#fbfaf4}
+.opt.mil.on{border-color:var(--gold); background:#fff6dc}
 .msg{margin-top:14px; border-radius:14px; padding:12px 16px; font-size:18px; line-height:1.55}
 .msg.bad{background:#fdeeee; color:#9b2c29}
 .msg.good{background:var(--leaf); color:var(--green-d)}
@@ -324,7 +330,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .ocswitch:active .knob{transform:scale(.94)}
 .worknote{margin-top:12px; font-size:18px; color:var(--muted); line-height:1.5; word-break:keep-all}
 
-#toast{position:absolute; left:50%; top:84px; transform:translate(-50%,-10px); z-index:200; background:var(--ink); color:#fff; font-size:20px; padding:12px 24px; border-radius:999px; opacity:0; transition:all .25s; pointer-events:none; white-space:nowrap}
+#toast{position:absolute; left:50%; top:84px; transform:translate(-50%,-10px); z-index:200; background:var(--ink); color:#fff; font-size:20px; padding:12px 24px; border-radius:24px; opacity:0; transition:all .25s; pointer-events:none; white-space:normal; width:max-content; max-width:1180px; text-align:center; line-height:1.3}
 #toast.on{opacity:1; transform:translate(-50%,0)}
 
 /* 시작 화면 */
@@ -548,6 +554,11 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .achcard.done .achbar i{background:#5fae4c}
 .achp{font-size:13px; color:var(--muted); font-weight:700; margin-top:3px}
 #toast{z-index:450}
+/* 💡 군사 시설 안내 — 오른쪽 칸 맨 위에 붙는 좁은 안내 띠 (닫을 수 있음) */
+#milHint{display:flex; align-items:center; gap:8px; flex:0 0 auto; background:#fff7df; border:2px solid #ecc46a; border-radius:14px; padding:7px 8px 7px 12px; font-size:14px; line-height:1.4; font-weight:700; color:#6b4e12; word-break:keep-all}
+#milHint[hidden]{display:none}
+#milHint .mht{flex:1; min-width:0}
+#milHint .mhx{flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:rgba(107,78,18,.1); color:#6b4e12; font-size:14px; font-weight:900; line-height:30px; padding:0}
 #top > *{flex-shrink:0}
 #top #vname{flex:0 1 auto}
 #top .spacer{flex:1 1 0}
@@ -665,6 +676,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
   <div id="crisis" hidden><div data-act="needs"></div></div>
   <div id="placing" hidden><div><span id="placeTxt"></span><button data-act="cancelPlace">그만</button></div></div>
   <div id="panel">
+    <div id="milHint" hidden></div>
     <div id="sbBar" hidden></div>
     <div id="zones"></div>
     <div id="goal"></div>
@@ -840,6 +852,51 @@ const COMBAT_FAC = {
 /* 군사 시설 건설에 필요한 전투 연구 — 샌드박스는 researchDone 이 true 라 연구 없이도 열리고, 구역 제한은 그대로 지킨다 */
 const FAC_RESEARCH = { guard: 'inf1', shipyard: 'navy1', airbase: 'air1' };
 const facLockTxt = k => { const rq = FAC_RESEARCH[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
+/* ⚔️ 군사 시설 탑재 장비 — ⚓ 조선소 · 🛩️ 공군기지의 「💡 이용할 때」에서 고른다.
+   해당 전투 연구를 마치면 열리고(샌드박스는 researchDone 이 true 라 모두 열림), 완공 시설에 탑재하면 그 연구의 전투력만큼 ⚔️ 전투력이 오른다. */
+const LOADOUT = {
+  shipyard: [
+    { k: 'sub1',   e: '🤿', n: '잠수함',            req: 'sub1',   say: `잠수함을 건조해요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.sub1.power}` },
+    { k: 'slcm',   e: '🚀', n: '잠수함 순항미사일', req: 'slcm',   say: `잠수함 발사 순항미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.slcm.power}` },
+    { k: 'nucsub', e: '🛥️', n: '핵잠수함',         req: 'nucsub', say: `핵추진 잠수함이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.nucsub.power}` },
+  ],
+  airbase: [
+    { k: 'nuke',      e: '☢️', n: '핵',                req: 'nuke',      say: `핵 무장이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.nuke.power}` },
+    { k: 'ballistic', e: '☄️', n: '탄도미사일',          req: 'ballistic', say: `탄도미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.ballistic.power}` },
+    { k: 'icbm',      e: '🌍', n: '핵탄도미사일 (ICBM)', req: 'icbm',      say: `대륙간핵미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.icbm.power}` },
+  ],
+};
+const LOADOUTM = {}; for (const fac in LOADOUT) for (const o of LOADOUT[fac]) LOADOUTM[o.k] = o;
+const isMilFac = k => k === 'guard' || k === 'shipyard' || k === 'airbase';
+const noUse = k => k === 'guard';     // 💂 위병소 — 「💡 이용할 때」 단계가 없는 군사 시설
+/* 이 건물에 실제로 탑재된 장비 목록 — 예전 세이브(loadout 없음)나 잘못된 값은 빈 목록으로 */
+function loadoutList(b) {
+  if (!b || !b.d || !LOADOUT[b.k] || !Array.isArray(b.d.loadout)) return [];
+  return b.d.loadout.filter(key => LOADOUTM[key] && LOADOUT[b.k].some(o => o.k === key) && researchDone(key));
+}
+/* 군사 시설 현황 — placed: 지은(짓는 중 포함) 수 · done: 완공·정상 수 · editable: 무장을 바꿀 수 있는 시설(조선소·공군기지) 수 · equipped: 탑재한 무장 수 */
+function milLoadInfo() {
+  let placed = 0, done = 0, editable = 0, equipped = 0;
+  S.map.forEach(b => {
+    if (!b || !isMilFac(b.k)) return;
+    placed++;
+    if (LOADOUT[b.k]) editable++;
+    if (!b.done || b.re || (b.hurt && !b.hurt.soft)) return;
+    done++;
+    equipped += loadoutList(b).length;
+  });
+  return { placed, done, editable, equipped };
+}
+/* 🛠️ 탑재 장비 전투력 — 완공·정상 가동 중인 조선소·공군기지에 실제로 탑재한 무장의 전투력 합계 */
+function loadoutPower() {
+  let n = 0;
+  S.map.forEach(b => {
+    if (!b || !b.done || b.re || (b.hurt && !b.hurt.soft)) return;
+    if (!LOADOUT[b.k]) return;
+    for (const key of loadoutList(b)) { const o = LOADOUTM[key]; if (o) n += RESEARCH[o.req].power || 0; }
+  });
+  return n;
+}
 /* ⚔️ 전투 연구 보너스 — 실제로 완료한 전투 연구의 전투력 합계 (샌드박스는 효과를 주지 않는다) */
 function combatBonus() {
   const r = S && S.research;
@@ -1333,7 +1390,8 @@ function warPower() {
     if (b.k === 'police') pol++; else if (b.k === 'cityhall') hall++; else if (b.k === 'fire') fire++;
   });
   const combat = combatBonus();          // ⚔️ 전투 연구 보너스 (완료한 전투 연구 합계)
-  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat, res, bld, pol, hall, fire, combat };
+  const load = loadoutPower();            // 🛠️ 탑재 장비 (완공한 조선소·공군기지에 탑재한 무장)
+  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load, res, bld, pol, hall, fire, combat, load };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
@@ -1511,7 +1569,7 @@ function freshWorld(mapId) {
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
            sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0,
-           tax: ['normal', 'normal', 'normal'], purifyT: 0 };
+           tax: ['normal', 'normal', 'normal'], purifyT: 0, milHintOff: false };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, job: null },
@@ -1529,6 +1587,11 @@ function fixBld(b) {
   if ('ocUntil' in b) delete b.ocUntil;
   if (b.k === 'reactor' && b.d && typeof b.d === 'object' && (typeof b.d.stab !== 'number' || !isFinite(b.d.stab))) b.d.stab = 0;
   if (b.k === 'reactor' && (typeof b.ocElapsed !== 'number' || !isFinite(b.ocElapsed) || b.ocElapsed < 0)) b.ocElapsed = 0;
+  // 설계 칸 보정 — 예전 세이브에는 loadout 이 없다(빈 목록). use 도 배열로 보정한다
+  if (b && b.d && typeof b.d === 'object') {
+    if (!Array.isArray(b.d.use)) b.d.use = [];
+    if (LOADOUT[b.k]) b.d.loadout = Array.isArray(b.d.loadout) ? b.d.loadout.filter(k => LOADOUTM[k] && LOADOUT[b.k].some(o => o.k === k)) : [];
+  }
 }
 /* 새 업데이트 필드 보정 — 예전 세이브에 세율·정화·업적 칸이 없어도 기본값으로 채운다 */
 function fixWorldFields(w) {
@@ -2249,6 +2312,7 @@ function polDropOf(d) {
 function polDropRange(k) {
   const s = ST[k], base = 8 + 1 + (purifyActive() ? PURIFY_BONUS : 0);
   if (s.kind !== 'bld') return [base, base];                 // 토목·발전은 지을 때만 봐요
+  if (noUse(k)) return [base + 1, base + 1];                 // 💂 위병소는 이용할 때 없이 지을 때·허물 때만
   return [base + 2, base + 1 + OPT.use.length];              // 이용 1~3개 + 허물 때(조립식)
 }
 function polBadge(k) {
@@ -2340,7 +2404,21 @@ function renderGoal() {
   }
   $('goal').innerHTML = `<div class="gh">목표 ${S.goal + 1} / ${GOALS.length}${g.pay ? ` · 보상 🪙${g.pay}` : ''}</div><div class="gt">${g.t}</div><div class="gp">${g.hint}</div>`;
 }
+/* 💡 군사 시설 안내 — 군사 시설을 지었는데 아직 탑재 장비(무장)가 없으면 오른쪽 칸 맨 위에 안내 띠를 띄운다.
+   조선소·공군기지에 무장을 하나라도 탑재하면 사라진다 (✕ 버튼으로 닫아도 다시 안 뜬다) */
+function renderMilHint() {
+  const el = $('milHint'); if (!el) return;
+  const mi = milLoadInfo();
+  const show = mi.placed > 0 && mi.equipped === 0 && !S.milHintOff;
+  el.hidden = !show;
+  if (!show) { el.innerHTML = ''; return; }
+  const txt = mi.editable > 0
+    ? `💡 군사 시설을 지었어요! 나중에 '🛠️ 건물 수정'에서 '이용할 때' 항목(무장)을 추가해야 전투력이 올라가요.`
+    : `💡 군사 시설 건설됨! 나중에 '🛠️ 건물 수정'에서 '이용할 때' 항목을 추가해야 전투력이 올라가요 (조선소·공군기지)`;
+  el.innerHTML = `<span class="mht">${txt}</span><button class="mhx" data-act="milHintClose" aria-label="안내 닫기">✕</button>`;
+}
 function renderPanel() {
+  renderMilHint();
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   let h = '';
   if (tab === 'build') {
@@ -2465,6 +2543,7 @@ function renderPanel() {
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
+    · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후)을 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
@@ -2573,6 +2652,43 @@ function reactorStabCol(m) {
   return `<div class="col"><h3>💡 이용할 때<small>안정성 하나를 골라요</small></h3>
     ${[0, 1, 2, 3].map(opt).join('')}
     <div class="sub" style="font-size:13px;margin-top:6px">${S.mode === 'sandbox' ? '🧪 샌드박스 — 모든 레벨을 고를 수 있어요.' : maxLv === 0 ? '🔬 연구소에서 안정성 1레벨을 연구하면 고를 수 있어요.' : `🔬 연구한 안정성 ${maxLv}레벨까지 고를 수 있어요.`}</div></div>`;
+}
+
+/* ⚔️ 군사 시설 「💡 이용할 때」 안에 붙는 탑재 장비 칸 — 조선소(잠수함·순항미사일·핵잠수함) · 공군기지(핵·탄도미사일·ICBM) */
+function loadoutColHtml(m) {
+  const list = LOADOUT[m.k]; if (!list) return '';
+  const chosen = Array.isArray(m.d.loadout) ? m.d.loadout : [];
+  const opts = list.map(o => {
+    const ok = researchDone(o.req), on = ok && chosen.includes(o.k);
+    return `<button class="opt mil${on ? ' on' : ''}" data-act="mil" data-k="${o.k}" aria-pressed="${on}"${ok ? '' : ' disabled'} style="${ok ? '' : 'opacity:.55'}"><span class="pr">${ok ? (on ? '✅ 탑재' : '탑재') : '🔒 잠김'}</span><b>${o.e} ${o.n}</b><span>${ok ? o.say : `🔒 ${RESEARCH[o.req].n} 연구 필요`}</span></button>`;
+  }).join('');
+  const cur = list.filter(o => chosen.includes(o.k) && researchDone(o.k));
+  const add = cur.reduce((s, o) => s + (RESEARCH[o.k].power || 0), 0);
+  return `<div class="milbox">
+    <div class="milhd">🛠️ 탑재 장비 <small>${cur.length ? `탑재 시 ⚔️ 전투력 +${add}` : '여러 개 골라도 돼요'}</small></div>
+    ${opts}
+    <div class="sub" style="font-size:13px;margin-top:6px">${S.mode === 'sandbox' ? '🧪 샌드박스 — 모든 장비를 고를 수 있어요.' : '⚔️ 전투 연구를 마치면 장비가 열려요. 완공한 시설에 탑재한 장비만큼 ⚔️ 전투력이 올라가요.'}</div>
+  </div>`;
+}
+/* 허가 신청(design)·건물 수정(edit)이 함께 쓰는 설계 칸 — 🔨 지을 때 / 💡 이용할 때 / 🧹 허물 때 */
+function bldOptCol(m, key, title, sub, multi, extra) {
+  const s = ST[m.k], d = m.d, bld = s.kind === 'bld';
+  if (!bld && key !== 'build') return `<div class="col na"><h3>${title}</h3><div class="sub" style="font-size:15px">${s.n}에는 해당하지 않아요</div></div>`;
+  const opts = OPT[key].filter(o => bld || !o.bldOnly).map(o => {
+    const on = multi ? (d.use || []).includes(o.k) : d[key] === o.k;
+    const pr = o.add ? `+🪙${o.add}` : o.rate ? `+🪙${Math.round(s.cost * o.rate)}` : '';
+    return `<button class="opt${on ? ' on' : ''}" data-act="opt" data-col="${key}" data-k="${o.k}"><span class="pr">${pr}</span><b>${o.e} ${o.n}</b><span>${o.say}</span></button>`;
+  }).join('');
+  return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}${extra || ''}</div>`;
+}
+function bldColsHtml(m) {
+  const reactor = m.k === 'reactor', guard = noUse(m.k);
+  const inner = `${bldOptCol(m, 'build', '🔨 지을 때', '재료')}${
+    reactor ? reactorStabCol(m)
+    : guard ? ''   // 💂 위병소 — 「💡 이용할 때」 단계가 없다
+    : bldOptCol(m, 'use', '💡 이용할 때', '여러 개 골라도 돼요', true, loadoutColHtml(m))
+  }${bldOptCol(m, 'end', '🧹 허물 때', '나중에')}`;
+  return `<div class="cols${guard ? ' two' : ''}">${inner}</div>`;
 }
 
 /* =====================================================================
@@ -2807,7 +2923,7 @@ const VIEWS = {
     return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
       <div class="sub">우리 마을의 전투력으로 이웃 마을에 도전해요. 이기면 코인과 🏆 트로피를, 지면 코인과 잠시 😊 행복도를 잃어요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
       <div class="warhead">
-        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat}</span></div>
+        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load}</span></div>
         <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
       </div>
       ${(() => {
@@ -2818,10 +2934,17 @@ const VIEWS = {
         else { const top = RESEARCH[doneList[doneList.length - 1]]; sum = `완료 ${doneList.length}/${COMBAT_KEYS.length} · 최고 기술 ${top.e} ${top.n} · 보너스 ⚔️ +${pw.combat}`; }
         return `<div class="warcombat"><div class="wct">⚔️ <b>전투 연구</b> — ${sum}</div><button class="gbtn wcbtn" data-act="openCombat">🔬 ⚔️ 전투 연구 열기</button></div>`;
       })()}
+      ${(() => {
+        const mi = milLoadInfo();
+        if (mi.placed <= 0) return '';
+        if (mi.equipped > 0) return `<div class="msg good">🛠️ <b>탑재 장비</b> — ⚓ 조선소·🛩️ 공군기지에 무장 <b>${mi.equipped}개</b> 탑재 · ⚔️ 전투력 <b>+${pw.load}</b></div>`;
+        const onlyGuard = mi.editable <= 0;
+        return `<div class="msg info">💡 <b>군사 시설을 지었어요!</b> ${onlyGuard ? '⚓ 조선소·🛩️ 공군기지를 지어 ' : ''}정보 창의 <b>🛠️ 건물 수정 → 💡 이용할 때</b>에서 무장(잠수함·순항미사일·핵잠수함 / 핵·탄도미사일·핵탄도미사일)을 추가하면 ⚔️ 전투력이 올라가요.</div>`;
+      })()}
       ${dip > 0 ? `<div class="msg bad">😊 패배의 여파 — 행복도 -${WAR_DIP} (${mmss(dip / 1000)} 남음)</div>` : ''}
       ${pw.res < WAR_MIN_RES ? `<div class="msg bad">🏠 주민이 한 명도 없어 출전할 수 없어요 — 주택을 지어 주민이 살면 전투할 수 있어요.</div>` : ''}
       <div class="rivals">${RIVALS.map(rivalCard).join('')}</div>
-      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스. 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
+      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스 + 🛠️ 탑재 장비(조선소·공군기지에 탑재한 무장). 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">전쟁 기록은 세이브 슬롯에 저장돼요.</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🏅 업적 — 트로피 도감 ---- */
@@ -2859,17 +2982,8 @@ const VIEWS = {
   /* ---- 허가 신청 ② 설계 ---- */
   design(m) {
     const s = ST[m.k], d = m.d, bld = s.kind === 'bld';
-    const col = (key, title, sub, multi) => {
-      if (!bld && key !== 'build') return `<div class="col na"><h3>${title}</h3><div class="sub" style="font-size:15px">${s.n}에는 해당하지 않아요</div></div>`;
-      const opts = OPT[key].filter(o => bld || !o.bldOnly).map(o => {
-        const on = multi ? d.use.includes(o.k) : d[key] === o.k;
-        const pr = o.add ? `+🪙${o.add}` : o.rate ? `+🪙${Math.round(s.cost * o.rate)}` : '';
-        return `<button class="opt${on ? ' on' : ''}" data-act="opt" data-col="${key}" data-k="${o.k}"><span class="pr">${pr}</span><b>${o.e} ${o.n}</b><span>${o.say}</span></button>`;
-      }).join('');
-      return `<div class="col"><h3>${title}<small>${sub}</small></h3>${opts}</div>`;
-    };
     const p = priceOf(m.k, d), e = effOf({ k: m.k, d }, m.i);
-    const reactor = m.k === 'reactor';
+    const reactor = m.k === 'reactor', guard = noUse(m.k), hasLoad = !!LOADOUT[m.k];
     const energy = (bld || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : ''))
       + (S.mode === 'hard' && (bld || s.prod || s.save) ? ' · 🔥 하드모드 기준(씀 2배 · 발전소 상시 오버클럭 1.5배)' : '')
       + (S.mode === 'normal' && s.prod ? ` · 🔌 오버클럭 스위치 ON 시 만듦 ${Math.round(e.prod * 1.5)} (1.5배)` : '')
@@ -2880,12 +2994,41 @@ const VIEWS = {
       const drop = polDropOf(d), now = Math.round(S.pollution), after = Math.max(0, now - drop);
       polLine = `<br><span class="pdline">🌿 완공하면 오염도 ${now} → ${after} (${cityGrade(after).n}) · -${drop}</span>`;
     }
+    const sub = reactor ? `🔨 지을 때 재료를 고르고, <b>💡 이용할 때</b>에서 원자로 안정성 레벨을 골라요. 연구한 레벨만 고를 수 있고, 연구 전 기본 원자로도 지을 수 있어요.`
+      : guard ? `🔨 지을 때와 🧹 허물 때 <b>두 단계</b>만 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 두 가지를 모두 심사해요.`
+      : hasLoad ? `세 단계마다 어떻게 할지 골라요. <b>💡 이용할 때</b>에서 탑재 장비(무장)도 고를 수 있고, 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.`
+      : '세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.';
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
-      <div class="sub">${reactor ? `🔨 지을 때 재료를 고르고, <b>💡 이용할 때</b>에서 원자로 안정성 레벨을 골라요. 연구한 레벨만 고를 수 있고, 연구 전 기본 원자로도 지을 수 있어요.` : '세 단계마다 어떻게 할지 골라요. 친환경 허가 기준은 📋 기준 칸에 있어요 — 세 가지를 모두 심사해요.'}</div>
-      <div class="cols">${col('build', '🔨 지을 때', '재료')}${reactor ? reactorStabCol(m) : col('use', '💡 이용할 때', '여러 개 골라도 돼요', true)}${col('end', '🧹 허물 때', '나중에')}</div>
+      <div class="sub">${sub}</div>
+      ${bldColsHtml(m)}
       <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(s.time)}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
         <button class="gbtn ghost" data-act="close">취소</button>
         <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
+  },
+  /* ---- 🛠️ 건물 수정 — 완공한 건물의 설계를 허물지 않고 다시 바꾼다 ---- */
+  edit(m) {
+    const s = ST[m.k], d = m.d, b = S.map[m.i];
+    if (!b) return `<h2>건물이 없어요</h2><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const reactor = m.k === 'reactor', guard = noUse(m.k), hasLoad = !!LOADOUT[m.k];
+    const p = priceOf(m.k, d), oldP = priceOf(m.k, b.d || d), diff = p - oldP;
+    const e = effOf({ k: m.k, d }, m.i);
+    const energy = (s.kind === 'bld' || s.prod ? `이 구조물: 에너지 만듦 ${e.prod} · 씀 ${e.use}` : (s.save ? `마을 에너지 사용 -${s.save}` : ''))
+      + (S.mode === 'hard' && (s.kind === 'bld' || s.prod || s.save) ? ' · 🔥 하드모드 기준' : '')
+      + (reactor ? (S.mode === 'hard' ? ' · 🛡️ 하드모드: 자동 멜트다운 없음 · 지진 0.1% 폭발' : S.mode === 'sandbox' ? ` · 🧪 ${(d.stab || 0) ? STAB[d.stab].n + ' (' + STAB[d.stab].desc + ')' : '기본 (폭발 없음)'}` : ` · 🛡️ ${(d.stab || 0) ? STAB[d.stab].n + ' (' + STAB[d.stab].desc + ')' : STAB[0].desc}`) : '');
+    const polLine = (S.mapId === 'city' || (S.pollution || 0) > 0) ? `<br><span class="pdline">🌿 오염 감소량 -${polDropOf(d)} (완공 기준)</span>` : '';
+    const canPay = S.mode === 'sandbox' || diff <= 0 || S.coins >= diff;
+    const sub = reactor ? '🔨 지을 때 재료와 💡 이용할 때의 원자로 안정성 레벨을 바꿀 수 있어요.'
+      : guard ? `🔨 지을 때와 🧹 허물 때 두 단계를 다시 고를 수 있어요. 💂 위병소는 💡 이용할 때 단계가 없어요.`
+      : hasLoad ? `🔨 지을 때 · 💡 이용할 때 · 🧹 허물 때를 다시 고르고, 💡 이용할 때에서 <b>탑재 장비(무장)</b>를 붙이거나 뗄 수 있어요. 탑재한 장비만큼 ⚔️ 전투력이 올라가요.`
+      : '🔨 지을 때 · 💡 이용할 때 · 🧹 허물 때를 다시 고를 수 있어요.';
+    return `<h2>🛠️ 건물 수정 — ${icon(m.k)} ${s.n}</h2>
+      <div class="sub">${sub} 바꾼 내용은 <b>💾 수정 저장</b>을 누르면 바로 반영돼요.</div>
+      ${bldColsHtml(m)}
+      ${m.rej && m.rej.length ? `<div class="rej">${m.rej.map(([a, b2]) => `<div><b>${a}</b><span>${b2}</span></div>`).join('')}</div>` : ''}
+      ${m.msg ? `<div class="msg ${m.msgc || 'bad'}">${m.msg}</div>` : ''}
+      <div class="foot"><div class="grow">💰 원래 공사비 🪙${fmt(oldP)} → <b style="color:var(--gold)">🪙${fmt(p)}</b>${diff > 0 ? ` · 추가 🪙${fmt(diff)}` : diff < 0 ? ` · 돌려받기 🪙${fmt(-diff)}` : ''} (가진 돈 🪙${fmt(S.coins)})<br><span style="color:var(--muted)">${energy}${polLine}</span></div>
+        <button class="gbtn ghost" data-act="editCancel">취소</button>
+        <button class="gbtn" data-act="editSave"${canPay ? '' : ' disabled'}>${canPay ? '💾 수정 저장' : `🪙${fmt(diff - S.coins)} 모자라요`}</button></div>`;
   },
   /* ---- 허가 신청 ③ 심사 결과 ---- */
   result(m) {
@@ -2928,6 +3071,13 @@ const VIEWS = {
         : `${sdef.desc}${stab === 0 ? ' — 🔬 연구소에서 1~3레벨을 연구하면 더 안전해져요' : ''}`;
       rows += `<div><b style="color:var(--ink);flex-basis:130px">🛡️ 안정성</b><span><b>${stabName}</b> · ${stabEffect}</span></div>`;
     }
+    /* ⚓ 조선소 · 🛩️ 공군기지 — 탑재한 장비(무장)와 전투력 */
+    if (LOADOUT[b.k]) {
+      const keys = loadoutList(b);
+      const names = keys.length ? keys.map(k => `${LOADOUTM[k].e} ${LOADOUTM[k].n}`).join(' · ') : '없음';
+      const lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
+      rows += `<div><b style="color:var(--ink);flex-basis:130px">🛠️ 탑재 장비</b><span>${names}${lpw ? ` · ⚔️ 전투력 +${lpw}` : ''}</span></div>`;
+    }
     const status = b.done ? [e.res && `👥 주민 ${e.res}명`, b.dead && '☢️ 주민 0명 (방사능 피해)', e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, ocStatus, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
                         : b.re ? `🧱 고친 자리가 굳는 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`
                         : `🏗️ 공사 중 — ${mmss((b.endAt - Date.now()) / 1000)} 남았어요`;
@@ -2960,11 +3110,11 @@ const VIEWS = {
     const labInfo = b.k === 'lab' && labOk(b) ? `<div class="msg good">🔬 <b>연구소 정상 가동 중</b> — 상단 <b>🔬 연구</b> 버튼에서 연구할 수 있어요. (연구는 한 번에 하나씩)</div>` : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
-      ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
+      ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
       : b.k === 'shipyard'
-        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 🚢 <b>해군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${shipOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
+        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 🚢 <b>해군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${shipOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 🤿 잠수함·🚀 잠수함 순항미사일·🛥️ 핵잠수함을 탑재하면 ⚔️ 전투력이 올라가요.</div>`
         : b.k === 'airbase'
-          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 ✈️ <b>공군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${airOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
+          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 ✈️ <b>공군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${airOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 ☢️ 핵·☄️ 탄도미사일·🌍 핵탄도미사일(ICBM)을 탑재하면 ⚔️ 전투력이 올라가요.</div>`
           : '';
     const hospInfo = b.k === 'clinic' && hospitalOk(b)
       ? `<div class="msg good">🏥 <b>${zoneFull(zh)} 병원 정상 가동 중</b> — 재해 때 주민 피해를 줄여요.<br>지금: ${hospitalStatsText()}<br>완공한 병원이 있는 구역은 재해 주민 이탈이 <b>병원 1곳당 35%</b>(최대 70%) 줄고, 그 구역 주택·아파트의 재해 피해를 <b>25%</b>(최대 75%) 막아요. ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.</div>`
@@ -2996,6 +3146,7 @@ const VIEWS = {
       ${ocSwitch}
       ${b.re ? '<div class="msg info">굳는 동안은 손댈 수 없어요. 그동안 다른 일을 하고 있으면 저절로 끝나요.</div>' : ''}
       <div class="foot"><div class="grow"></div>
+        ${b.done && !b.re && !(b.hurt && !b.hurt.soft) && b.d ? `<button class="gbtn ghost" data-act="editBld">🛠️ 건물 수정</button>` : ''}
         ${b.re ? ''
           : m.armed ? `<button class="gbtn red" data-act="demolish">${b.done ? `정말 허물기 (🪙${refund} 돌려받기)` : `공사 취소 (🪙${refund} 돌려받기)`}</button>`
                     : `<button class="gbtn ghost" data-act="arm">${b.done ? '🧹 허물기' : '공사 취소'}</button>`}
@@ -3293,7 +3444,7 @@ const VIEWS = {
 function review(k, d) {
   const s = ST[k], r = [];
   /* 일반 모드 · 샌드박스 모두 같은 심사를 받는다. 단계 구분 없이 세 기준을 처음부터 다 본다. */
-  if (s.kind === 'bld' && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
+  if (s.kind === 'bld' && !noUse(k) && !(d.use || []).length) r.push(['💡 이용할 때', '에너지를 만들거나 아끼는 장치가 하나도 없어요. 쓰는 동안 에너지를 많이 쓰게 돼요.']);
   if (!OPTM[d.build].eco) r.push(['🔨 지을 때', '새 콘크리트는 만드는 과정에서 이산화 탄소가 많이 나와요. 다시 쓰는 재료를 찾아봐요.']);
   if (s.kind === 'bld' && !OPTM[d.end].eco) r.push(['🧹 허물 때', '나중에 허물 때 쓰레기가 한꺼번에 나와요. 다시 쓸 수 있게 짓는 방법이 있어요.']);
   return r;
@@ -3302,6 +3453,7 @@ function startPermit(k, i) {
   const s = ST[k];
   const d = { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null };
   if (k === 'reactor') d.stab = 0;      // 원자로 안정성 — 기본(0)은 연구 전에도 고를 수 있다
+  if (LOADOUT[k]) d.loadout = [];      // ⚓ 조선소 · 🛩️ 공군기지 — 탑재 장비(연구 완료/샌드박스만)
   openModal({ view: s.cat && !S.catKnown[k] && S.mode !== 'sandbox' ? 'cat' : 'design', k, i, d, rej: [] });
 }
 function complete(b, i) {
@@ -3312,7 +3464,7 @@ function complete(b, i) {
     toast(`${s.e || '🌀'} ${s.n} 수리 완료! 굳었어요 — 다시 돌아가요${s.res ? ` · 주민 ${s.res}명이 돌아왔어요` : ''}`, 4200);
     return;
   }
-  let m = `${s.e || '🌀'} ${s.n} 완공!`;
+  let m = `${s.e || '🌀'} ${s.n} 완공!`, milDone = false;
   if (b.k === 'cityhall') { const td = thiefDefense(); m = `🏛️ ${zoneFull(zoneOf(i))} 시청 완공! 시청 ${td.halls}곳 · 경찰 ${td.police}곳 — 도둑 방어 확률 ${Math.round(td.block * 100)}% · 피해 ${Math.round(td.cut * 100)}% 감소`; }
   else if (b.k === 'police') { const td = thiefDefense(); m = `🚓 ${zoneFull(zoneOf(i))} 경찰서 완공! 경찰 ${td.police}곳 — 도둑 체포 확률 ${Math.round(td.block * 100)}% · 체포 시 포상금 🪙30`; }
   else if (b.k === 'reactor') m = S.mode === 'hard'
@@ -3321,10 +3473,13 @@ function complete(b, i) {
       ? `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🧪 샌드박스: 폭발 없음`
       : `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ ${reactorStabDef(b).n}: ${reactorStabDef(b).desc}`;
   else if (b.k === 'lab') m = `🔬 연구소 완공! 상단 🔬 연구 버튼에서 연구할 수 있어요`;
+  else if (b.k === 'guard') { m = `💂 위병소 완공! 🛠️ 건물 수정에서 설정을 바꿀 수 있어요 — ⚔️ 무장은 ⚓ 조선소·🛩️ 공군기지의 '이용할 때'에서 추가해요`; milDone = true; }
+  else if (b.k === 'shipyard') { m = `⚓ 조선소 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`; milDone = true; }
+  else if (b.k === 'airbase') { m = `🛩️ 공군기지 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`; milDone = true; }
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
-  toast(m, 3500);
+  toast(m, milDone ? 5600 : 3500);
   // 오염된 도시 · 원자로 폭발로 오염된 초록 마을 — 맑게 짓는 만큼 공기가 나아진다
   if (S.mapId === 'city' || (S.pollution || 0) > 0) polDown(polDropOf(b.d));
 }
@@ -4074,7 +4229,7 @@ function act(name, el) {
     case 'warBack': if (M && M.view === 'war') { SND.click(); M.result = null; drawModal(); } break;
     /* ☢️ 원자로 설계 — 안정성 레벨 선택 */
     case 'stab': {
-      if (!m || m.view !== 'design' || S.mode === 'hard') break;
+      if (!m || (m.view !== 'design' && m.view !== 'edit') || S.mode === 'hard') break;
       const lv = +el.dataset.lv;
       if (!(lv >= 0 && lv <= 3)) break;
       if (lv > 0 && S.mode !== 'sandbox' && (R().stability || 0) < lv) { SND.bad(); toast(`🔒 연구소에서 안정성 ${lv}레벨을 먼저 연구해 주세요`); break; }
@@ -4201,10 +4356,73 @@ function act(name, el) {
     case 'opt': {
       SND.click();
       const col = el.dataset.col, k = el.dataset.k;
-      if (col === 'use') m.d.use = m.d.use.includes(k) ? m.d.use.filter(x => x !== k) : [...m.d.use, k];
+      if (!m || !m.d) break;
+      if (col === 'use') m.d.use = (m.d.use || []).includes(k) ? m.d.use.filter(x => x !== k) : [...(m.d.use || []), k];
       else m.d[col] = k;
+      if (m.view === 'edit') { m.rej = []; m.msg = ''; }
       drawModal(); break;
     }
+    /* ⚔️ 군사 시설 탑재 장비 — 조선소·공군기지의 「💡 이용할 때」에서 고른다 (연구 완료 / 샌드박스만) */
+    case 'mil': {
+      if (!m || (m.view !== 'design' && m.view !== 'edit')) break;
+      const k = el.dataset.k, o = LOADOUTM[k], list = LOADOUT[m.k] || [];
+      if (!o || !list.some(x => x.k === k)) break;
+      if (!researchDone(o.req)) { SND.bad(); toast(`🔒 ${RESEARCH[o.req].e} ${RESEARCH[o.req].n} 연구를 먼저 완료해 주세요`, 3200); break; }
+      SND.click();
+      const cur = Array.isArray(m.d.loadout) ? m.d.loadout : [];
+      m.d.loadout = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
+      if (m.view === 'edit') { m.rej = []; m.msg = ''; }
+      drawModal(); break;
+    }
+    /* 🛠️ 건물 수정 — 완공한 건물의 설계를 허물지 않고 다시 바꾼다 */
+    case 'editBld': {
+      if (!m || m.view !== 'info') break;
+      const b = S.map[m.i];
+      if (!b || !b.done || b.re || (b.hurt && !b.hurt.soft)) break;
+      const s = ST[b.k];
+      const d = b.d && typeof b.d === 'object' ? JSON.parse(JSON.stringify(b.d))
+        : { build: 'concrete', use: [], end: s.kind === 'bld' ? 'smash' : null, ...(b.k === 'reactor' ? { stab: 0 } : {}) };
+      if (!Array.isArray(d.use)) d.use = [];
+      if (b.k === 'reactor' && (typeof d.stab !== 'number' || !isFinite(d.stab))) d.stab = 0;
+      if (LOADOUT[b.k]) d.loadout = loadoutList(b).slice();
+      SND.click();
+      openModal({ view: 'edit', k: b.k, i: m.i, d, rej: [], msg: '' });
+      break;
+    }
+    case 'editCancel': {
+      if (!m || m.view !== 'edit') break;
+      SND.click();
+      openModal({ view: 'info', i: m.i });
+      break;
+    }
+    case 'editSave': {
+      if (!m || m.view !== 'edit') break;
+      const b = S.map[m.i]; if (!b || !b.done) { closeModal(); break; }
+      const s = ST[b.k];
+      const rej = review(b.k, m.d);
+      if (rej.length) {
+        SND.bad(); m.rej = rej;
+        m.msg = '❌ 친환경 허가 기준에 맞지 않아 저장할 수 없어요 — 다시 조정해 주세요.';
+        m.msgc = 'bad'; drawModal(); break;
+      }
+      const oldP = priceOf(b.k, b.d || m.d), newP = priceOf(b.k, m.d), diff = newP - oldP;
+      if (S.mode !== 'sandbox' && diff > 0 && S.coins < diff) {
+        SND.bad();
+        m.msg = `🪙${fmt(diff - S.coins)} 모자라요 — 추가 공사비는 🪙${fmt(diff)}이에요.`;
+        m.msgc = 'bad'; drawModal(); break;
+      }
+      if (S.mode !== 'sandbox' && diff !== 0) S.coins = Math.max(0, S.coins - diff);
+      b.paid = Math.max(0, Math.round((b.paid || oldP) + diff));
+      const nd = JSON.parse(JSON.stringify(m.d));
+      if (LOADOUT[b.k]) nd.loadout = loadoutList({ k: b.k, d: nd });
+      b.d = nd;
+      save(); SND.ok();
+      toast(`🛠️ ${s.n} 설정을 수정했어요`, 3200);
+      openModal({ view: 'info', i: m.i });
+      renderAll();
+      break;
+    }
+    case 'milHintClose': SND.click(); S.milHintOff = true; save(); renderMilHint(); break;
     case 'submit': {
       const p = priceOf(m.k, m.d);
       if (S.coins < p) return;
@@ -4493,7 +4711,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22c';
+const BUILD = '2026-12-22d';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
@@ -4505,7 +4723,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
-window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase };
+window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutList, milLoadInfo, loadoutPower };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
