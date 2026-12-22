@@ -747,7 +747,7 @@ const ST = {
   clinic:  { e: '🏥', n: '병원', cat: '건축', kind: 'bld', cost: 350, time: 120, jobs: 3, use: 3, need: { house: 2 },
              desc: '필수 · 아픈 주민 진료 · 재해 치료 · 일자리 3 · 에너지 3', catWhy: '병원은 의사·간호사가 그 안에서 일하고 주민이 들어와 진료를 받는 공간이에요.' },
   fire:    { e: '🚒', n: '소방서', cat: '건축', kind: 'bld', cost: 300, time: 90, jobs: 2, use: 2, need: { house: 2 },
-             desc: '구역마다 1개 · 재난 방어 · 화재 진압 · 일자리 2 · 에너지 2', catWhy: '소방서는 소방관이 그 안에서 지내며 일하는 공간이에요.' },
+             desc: '재난 방어 · 화재 진압 · 일자리 2 · 에너지 2', catWhy: '소방서는 소방관이 그 안에서 지내며 일하는 공간이에요.' },
   school:  { e: '🏫', n: '학교', cat: '건축', kind: 'bld', cost: 550, time: 180, jobs: 3, use: 4, bonus: .3, need: { house: 2 }, serve: 16,
              emptySay: '💤 다닐 학생이 없는 빈 학교예요. 학교 하나가 <b>주민 16명</b>까지 맡아요 — 남는 학교는 수입도 일자리도 없이 <b>에너지만 써요.</b>',
              desc: '마을 수입 +30% · 일자리 3 · 에너지 4 · 주민 16명마다 하나', catWhy: '학교는 학생과 선생님이 그 안에서 배우고 생활하는 공간이에요.' },
@@ -765,9 +765,9 @@ const ST = {
   apt:     { e: '🏢', n: '아파트', cat: '건축', kind: 'bld', cost: 750, time: 240, res: 12, use: 8, need: { school: 1 },
              desc: '주민 12명이 살아요 · 에너지 8', catWhy: '아파트는 여러 가족이 그 안에서 사는 곳이에요.' },
 };
-/* 시청 — 구역(지역)마다 1개씩. 친환경·자연 친화 행정 건물로 세 기준을 모두 심사한다 */
+/* 시청 — 한 구역에 여러 개 지을 수 있다. 친환경·자연 친화 행정 건물로 세 기준을 모두 심사한다 */
 ST.cityhall = { e: '🏛️', n: '시청', cat: '건축', kind: 'bld', cost: 400, time: 120, jobs: 2, use: 2,
-  desc: '구역마다 1개 · 그 구역 관리 · 도둑 방어 · 일자리 2 · 에너지 2',
+  desc: '그 구역 관리 · 도둑 방어 · 일자리 2 · 에너지 2',
   catWhy: '시청은 공무원이 그 안에서 일하고 주민이 일을 보러 오는 건물이에요. 사람이 생활하는 공간을 갖춘 건축 구조물이에요.' };
 ST.tunnel = { e: '🚇', n: '터널', cat: '토목', kind: 'civ', cost: 600, time: 150, on: 'mount', zone: 1,
   desc: '2구역 산에만 · 산 너머 땅이 열려요', catWhy: '터널 안에서 사는 사람은 없어요. 산(자연환경)을 뚫어 모두가 지나다니게 만든 길이에요.' };
@@ -775,9 +775,9 @@ ST.seawall = { e: '🪨', n: '방파제', cat: '토목', kind: 'civ', cost: 500,
   desc: '3구역 바다에만 · 바닷가 땅이 열려요', catWhy: '방파제 안에서 사는 사람은 없어요. 바다의 거친 파도(자연환경)를 막아 마을 모두를 지키려고 쌓은 구조물이에요.' };
 ST.tidal = { e: '🌊', n: '조력 발전소', cat: null, kind: 'civ', cost: 700, time: 150, prod: 8, on: 'sea', zone: 2, need: { seawall: 1 },
   desc: '3구역 바다에만 · 밀물과 썰물로 에너지 +8' };
-/* 경찰서 — 구역마다 1개. 완공·정상 가동 중이면 그 구역 치안을 맡아 도둑 방어(체포) 확률을 크게 올린다 */
+/* 경찰서 — 한 구역에 여러 개 지을 수 있다. 완공·정상 가동 중이면 그 구역 치안을 맡아 도둑 방어(체포) 확률을 크게 올린다 */
 ST.police = { e: '🚓', n: '경찰서', cat: '건축', kind: 'bld', cost: 380, time: 120, jobs: 3, use: 2, need: { house: 2 },
-  desc: '구역마다 1개 · 치안 관리 · 도둑 체포 · 일자리 3 · 에너지 2',
+  desc: '치안 관리 · 도둑 체포 · 일자리 3 · 에너지 2',
   catWhy: '경찰서는 경찰관이 그 안에서 일하고 주민이 사건을 신고하러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
 /* 연구소 — 완공·정상 가동 중이면 상단 🔬 연구 버튼으로 연구를 할 수 있다 */
 ST.lab = { e: '🔬', n: '연구소', cat: '건축', kind: 'bld', cost: 500, time: 120, jobs: 3, use: 3, need: { school: 1 },
@@ -1768,18 +1768,18 @@ const shufQ = qs => qs.map(q => Object.assign({}, q, { opts: shuffle(q.opts.slic
 const countDone = k => S.map.filter(b => b && b.k === k && b.done).length;
 const countAll = k => S.map.filter(b => b && b.k === k).length;
 const bridgeDone = () => countDone('bridge') > 0;
-/* 시청 — 구역마다 1개. 완공해서 정상인 시청이 있는 구역 수만큼 도둑을 막아 준다 */
+/* 시청 — 한 구역에 여러 개 가능. 완공·정상 가동 중인 시청 1곳당 도둑 방어 확률 +20% · 피해 -15% (최대 95% · 60%) */
 const isCityHall = b => !!(b && b.k === 'cityhall');
 const cityHallOk = b => !!(b && b.k === 'cityhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
 const zoneHasCityHall = z => S.map.some((b, i) => isCityHall(b) && zoneOf(i) === z);
 function cityHallZones() { const zs = new Set(); S.map.forEach((b, i) => { if (cityHallOk(b)) zs.add(zoneOf(i)); }); return zs; }
-const cityHallCount = () => cityHallZones().size;
-/* 경찰서 — 구역마다 1개. 완공·정상 가동 중인 경찰서가 있는 구역 수만큼 도둑 방어(체포)율을 크게 올린다 */
+const cityHallCount = () => S.map.filter(b => cityHallOk(b)).length;
+/* 경찰서 — 한 구역에 여러 개 가능. 완공·정상 가동 중인 경찰서 1곳당 도둑 방어(체포) 확률 +35% · 피해 -10% (최대 95% · 60%) */
 const isPolice = b => !!(b && b.k === 'police');
 const policeOk = b => !!(b && b.k === 'police' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
 const zoneHasPolice = z => S.map.some((b, i) => isPolice(b) && zoneOf(i) === z);
 function policeZones() { const zs = new Set(); S.map.forEach((b, i) => { if (policeOk(b)) zs.add(zoneOf(i)); }); return zs; }
-const policeCount = () => policeZones().size;
+const policeCount = () => S.map.filter(b => policeOk(b)).length;
 function thiefDefense() {
   const halls = cityHallCount(), police = policeCount();
   return {
@@ -1799,7 +1799,7 @@ function hallStatsText() {
   return `시청 ${d.halls}곳 · 경찰 ${d.police}곳 · 도둑 방어 확률 ${Math.round(d.block * 100)}% · 도둑 피해 ${Math.round(d.cut * 100)}% 감소`;
 }
 /* 🏥 병원 — 재해 치료. 완공·정상 가동 중이면 재난 때 주민 피해(이탈·사망)를 줄인다.
-   🚒 소방서 — 구역마다 1개. 완공·정상 가동 중이면 재난 때 건물 피해를 막는다 */
+   🚒 소방서 — 한 구역에 여러 개 가능. 완공·정상 가동 중이면 재난 때 건물 피해를 막는다 */
 const isHospital = b => !!(b && b.k === 'clinic');
 const hospitalOk = b => !!(b && b.k === 'clinic' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
 const zoneHasHospital = z => S.map.some((b, i) => isHospital(b) && zoneOf(i) === z);
@@ -1817,9 +1817,9 @@ const isFire = b => !!(b && b.k === 'fire');
 const fireOk = b => !!(b && b.k === 'fire' && b.done && !b.re && !(b.hurt && !b.hurt.soft));
 const zoneHasFire = z => S.map.some((b, i) => isFire(b) && zoneOf(i) === z);
 function fireZones() { const zs = new Set(); S.map.forEach((b, i) => { if (fireOk(b)) zs.add(zoneOf(i)); }); return zs; }
-const fireCount = () => fireZones().size;
+const fireCount = () => S.map.filter(b => fireOk(b)).length;
 function fireDefense() {
-  const zones = fireZones(), count = zones.size;
+  const zones = fireZones(), count = fireCount();
   return {
     count, zones,
     zoneBlock: count ? Math.min(0.85, 0.35 + 0.15 * (count - 1)) : 0,
@@ -2055,7 +2055,7 @@ function town() {
   // 필수 시설 — 필요한 수는 집에 들어올 수 있는 주민(raw)으로 센다. 떠난 만큼 줄면 위기가 저절로 풀려 버린다
   t.needs = NEEDS.map(n => {
     let want = t.raw > n.free ? Math.ceil((t.raw - n.free) / n.per) : 0;
-    if (n.cap) want = Math.min(n.cap, want);         // 구역마다 1개짜리 시설(소방서)은 최대 3곳까지만 요구한다
+    if (n.cap) want = Math.min(n.cap, want);         // 소방서는 주민이 많아도 필요 수를 최대 3곳까지만 센다
     let have = 0, coming = 0;
     S.map.forEach(b => { if (!b || b.k !== n.k) return; if (!b.done) coming++; else if (!(b.hurt && !b.hurt.soft)) have++; });
     return Object.assign({}, n, { want, have, coming });
@@ -2100,9 +2100,6 @@ function canBuildAt(k, i) {
   if (frq && !researchDone(frq)) return false;                         // 군사 시설은 해당 전투 연구를 마쳐야 지을 수 있다 (샌드박스는 researchDone 이 true, 구역 제한은 그대로 지킨다)
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
-  if (k === 'cityhall' && zoneHasCityHall(zoneOf(i))) return false;   // 구역마다 시청은 1개 (오염된 도시도 같다)
-  if (k === 'police' && zoneHasPolice(zoneOf(i))) return false;       // 구역마다 경찰서는 1개
-  if (k === 'fire' && zoneHasFire(zoneOf(i))) return false;           // 구역마다 소방서는 1개
   if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
   if (S.mode === 'sandbox') {                   // 샌드박스 — 땅·안개 상관없이 놓을 수 있다
     if (ST[k].on) return terr(i) === ST[k].on;
@@ -2442,9 +2439,9 @@ function renderPanel() {
     const lackK = town().lack.map(n => n.k);
     for (const k of ORDER) {
       const s = ST[k], lock = lockReason(k), hot = lackK.includes(k) ? ' must' : '', pd = (S.mapId === 'city' || (S.pollution || 0) > 0) ? polBadge(k) : '';
-      const hallPd = k === 'cityhall' ? `<em class="pd" title="구역마다 1개씩 지을 수 있어요 · 시청이 있는 구역 ${[0, 1, 2].filter(zoneHasCityHall).length}곳 (완공 ${cityHallCount()}곳)">🏛️ 시청 있는 구역 ${cityHallCount()}/3</em>` : '';
-      const polPd = k === 'police' ? `<em class="pd" title="구역마다 1개 · 완공한 경찰서가 있는 구역 ${policeCount()}/3곳 (구역당 도둑 방어 +35% · 체포 시 포상금)">🚓 경찰서 있는 구역 ${policeCount()}/3</em>` : '';
-      const firePd = k === 'fire' ? `<em class="pd" title="구역마다 1개 · 완공한 소방서가 있는 구역 ${fireCount()}/3곳 (재난 때 건물 피해 방어)">🚒 소방서 있는 구역 ${fireCount()}/3</em>` : '';
+      const hallPd = k === 'cityhall' ? `<em class="pd" title="한 구역에 여러 개 지을 수 있어요 · 완공한 시청 1곳당 도둑 방어 +20% · 피해 -15% (최대 95% · 60%)">🏛️ 완공한 시청 ${cityHallCount()}곳</em>` : '';
+      const polPd = k === 'police' ? `<em class="pd" title="한 구역에 여러 개 지을 수 있어요 · 완공한 경찰서 1곳당 도둑 방어(체포) +35% · 피해 -10% (최대 95% · 60% · 체포 시 포상금 🪙30)">🚓 완공한 경찰서 ${policeCount()}곳</em>` : '';
+      const firePd = k === 'fire' ? `<em class="pd" title="한 구역에 여러 개 지을 수 있어요 · 완공한 소방서가 늘수록 재난 건물 피해 방어 (관할 35~85% · 다른 구역 15~45% · 다치는 건물 수 최대 -2)">🚒 완공한 소방서 ${fireCount()}곳</em>` : '';
       const hospPd = k === 'clinic' ? `<em class="pd" title="재해 때 주민 피해를 줄여요 · 완공한 병원이 있는 구역 ${hospitalCount()}/3곳">🏥 재해 치료 · 병원 ${hospitalCount()}/3</em>` : '';
       const zonePd = s.zone != null ? `<em class="pd" style="background:#eaf1fb;color:#255a8a" title="${s.n}${josa(s.n, '은', '는')} ${ZONES[s.zone].e} ${ZONES[s.zone].n}에만 지을 수 있어요">${ZONES[s.zone].e} ${ZONES[s.zone].n.split(' · ')[1]} 전용</em>` : '';
       const facPd = FAC_RESEARCH[k]
@@ -2514,7 +2511,7 @@ function renderPanel() {
       const st = !x ? `<span style="color:var(--muted)">아직 괜찮아요 (주민 ${n.free}명까지)</span>`
         : x.have >= x.want ? `<b class="ok">${x.have} / ${x.want} ✅</b>` : `<b style="color:var(--red)">${x.have} / ${x.want} ❌</b>`;
       return `${n.e} ${n.n} — ${ST[n.k].e} ${ST[n.k].n} ${st}`;
-    }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.${NEEDM.fire ? ' 🚒 소방서는 구역마다 1곳(최대 3곳)이라 하나가 주민 60명까지 맡아요.' : ''}</small></div>`;
+    }).join('<br>')}<br><small style="color:var(--muted)">주민이 늘면 필요한 수도 늘어요. 모자라면 주민이 떠나요.${NEEDM.fire ? ' 🚒 소방서 하나가 주민 60명까지 맡아요 (필요한 소방서는 최대 3곳까지 세요).' : ''}</small></div>`;
     h += `<div class="rule"><b>친환경 건설 구조물이란?</b><br>지을 때, 이용할 때, 허물 때 <b>모든 과정에서</b> 환경에 주는 피해를 줄이도록 만든 구조물이에요.</div>`;
     h += `<div class="rule"><b class="ok">① 💡 이용할 때 ✅ 심사해요</b><br>에너지를 만들거나 아끼는 장치가 하나 이상 (태양광 · 옥상 정원 · 단열)</div>`;
     h += `<div class="rule"><b class="ok">② 🔨 지을 때 ✅ 심사해요</b><br>환경 피해가 적은 재료 (재활용 재료 · 친환경 목재)</div>`;
@@ -2529,9 +2526,9 @@ function renderPanel() {
     const tlog = (S.thiefLog || []).slice(0, 5);
     const fmtT = at => { const d = new Date(at); return `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
     h += `<div class="rule"><b>🏛️ 시청 · 🚓 경찰서와 도둑 이벤트</b><br>
-      · 🏛️ 시청과 🚓 경찰서는 각각 <b>구역마다 1개씩</b>만 지을 수 있어요 (오염된 도시도 구역마다 1개).<br>
-      · 완공한 시청이 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어 확률 +20%</b> · 뺏기는 <b>피해 -15%</b>예요 (시청 최대 3곳).<br>
-      · 완공·정상 가동 중인 🚓 경찰서가 있는 구역이 <b>1곳 늘 때마다</b> 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요 (최대 95%). 도둑을 체포하면 <b>🚓 경찰 출동! 도둑을 잡았어요</b> 알림과 함께 <b>피해 0 · 소액 포상금 🪙30</b>을 받아요.<br>
+      · 🏛️ 시청 · 🚓 경찰서 · 🚒 소방서는 <b>한 구역에 여러 개</b> 지을 수 있어요 (오염된 도시도 같아요).<br>
+      · 완공한 시청이 <b>1곳 늘 때마다</b> 도둑 <b>방어 확률 +20%</b> · 뺏기는 <b>피해 -15%</b>예요 (방어 최대 95% · 피해 감소 최대 60%).<br>
+      · 완공·정상 가동 중인 🚓 경찰서가 <b>1곳 늘 때마다</b> 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요 (방어 최대 95% · 피해 감소 최대 60%). 도둑을 체포하면 <b>🚓 경찰 출동! 도둑을 잡았어요</b> 알림과 함께 <b>피해 0 · 소액 포상금 🪙30</b>을 받아요.<br>
       · 도둑은 일반·하드모드에서 가끔 들어요${S.mode === 'hard' ? ' (하드모드는 2배 자주)' : ''} — 일반 모드는 첫 도둑 <b>3분</b> 뒤, 이후 <b>4분</b> 기준 간격이에요 (행복도에 따라 달라져요). 샌드박스는 코인이 999,999로 고정되어 도둑이 들지 않아요.<br>
       · 😊 <b>행복도</b>가 <b>${HAPPY_THIEF_LOW}% 이하</b>면 도둑이 <b>더 자주(간격 ×0.65)</b>, <b>${HAPPY_THIEF_HIGH}% 이상</b>이면 <b>덜 오게(간격 ×1.5)</b> 돼요. 지금 행복도 <b>${happiness().h}%</b> · 도둑 간격 ×${thiefHappyMul().toFixed(2)}.<br>
       · 지금: ${hallStatsText()}<br>
@@ -2546,7 +2543,7 @@ function renderPanel() {
       <small style="color:var(--muted)">구역 세율: 1구역 ${TAX[taxOf(0)].e} ${TAX[taxOf(0)].n} · 2구역 ${TAX[taxOf(1)].e} ${TAX[taxOf(1)].n} · 3구역 ${TAX[taxOf(2)].e} ${TAX[taxOf(2)].n} (땅을 산 구역만 반영)</small></div>`;
     h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">🏥 병원 · 🚒 소방서 재난 방어</b><br>
       · 🏥 <b>병원</b>(필수 시설 · 구역 제한 없음): 완공·정상 가동 중이면 재해 때 주민 피해를 줄여요. 병원 1곳당 떠나는 주민 <b>35% 감소</b>(최대 70%), 관할 구역 주택·아파트 피해 <b>25% 방어</b>(최대 75%), ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.<br>
-      · 🚒 <b>소방서</b>(구역마다 1개 · 최대 3곳): 완공·정상 가동 중이면 폭풍·지진·재난 때 건물 피해를 막아요. 관할 구역 건물 방어율 <b>${Math.round(fd.zoneBlock * 100)}%</b> · 다른 구역 <b>${Math.round(fd.anywhereBlock * 100)}%</b> · 한 번에 다치는 건물 수 <b>-${fd.cut}</b>. 방어에 성공하면 <b>🚒 소방서 출동! 건물 피해를 막았어요</b> 알림이 떠요.<br>
+      · 🚒 <b>소방서</b>(한 구역에 여러 개 가능): 완공·정상 가동 중이면 폭풍·지진·재난 때 건물 피해를 막아요. 소방서가 1곳 늘 때마다 관할 구역 방어율 +15%(첫 소방서 35%, 최대 85%) · 다른 구역 방어율 15%씩(최대 45%) · 한 번에 다치는 건물 수 최대 -2. 관할 구역 건물 방어율 <b>${Math.round(fd.zoneBlock * 100)}%</b> · 다른 구역 <b>${Math.round(fd.anywhereBlock * 100)}%</b> · 한 번에 다치는 건물 수 <b>-${fd.cut}</b>. 방어에 성공하면 <b>🚒 소방서 출동! 건물 피해를 막았어요</b> 알림이 떠요.<br>
       · 지금: 🏥 ${hospitalStatsText()} / 🚒 ${fireStatsText()}</div>`;
     h += `<div class="rule" style="border-color:#ecd28f;background:#fffaf0"><b style="border-color:#e6c56a">🏅 업적 (트로피 도감) — ${achCount()}/${ACH.length} 달성</b><br>
       ${ACH.map(a => `${S.ach && S.ach[a.id] ? '✅' : '🔒'} ${a.e} ${a.n} — ${a.d}`).join('<br>')}<br>
@@ -3106,11 +3103,11 @@ const VIEWS = {
     const refund = b.done ? (b.d && b.d.end === 'prefab' ? Math.round(b.paid / 2) : 0) : b.paid;
     const zh = zoneOf(m.i);
     const hallInfo = b.k === 'cityhall' && b.done && !b.hurt
-      ? `<div class="msg good">🏛️ <b>${zoneFull(zh)} 시청</b> — 이 구역을 관리해요. 완공한 시청이 있는 구역이 1곳 늘 때마다 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>씩 도와줘요.<br>지금: ${hallStatsText()}</div>`
-      : b.k === 'cityhall' ? `<div class="msg info">🏛️ <b>${zoneFull(zh)} 시청</b> — 완공하면 이 구역을 관리하고 도둑을 막아 줘요 (구역마다 1개).</div>` : '';
+      ? `<div class="msg good">🏛️ <b>${zoneFull(zh)} 시청</b> — 이 구역을 관리해요. 완공한 시청이 1곳 늘 때마다 도둑 <b>방어 확률 +20%</b> · <b>피해 -15%</b>씩 도와줘요 (방어 최대 95% · 피해 감소 최대 60%).<br>지금: ${hallStatsText()}</div>`
+      : b.k === 'cityhall' ? `<div class="msg info">🏛️ <b>${zoneFull(zh)} 시청</b> — 완공하면 이 구역을 관리하고 도둑을 막아 줘요.</div>` : '';
     const polInfo = b.k === 'police' && b.done && !b.hurt && !b.re
-      ? `<div class="msg good">🚓 <b>${zoneFull(zh)} 경찰서</b> — 이 구역 치안을 맡아요. 완공한 경찰서가 있는 구역이 1곳 늘 때마다 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요. 체포하면 포상금 🪙30!<br>지금: ${hallStatsText()}</div>`
-      : b.k === 'police' ? `<div class="msg info">🚓 <b>${zoneFull(zh)} 경찰서</b> — 완공하면 이 구역 치안을 맡고 도둑을 체포해요 (구역마다 1개).</div>` : '';
+      ? `<div class="msg good">🚓 <b>${zoneFull(zh)} 경찰서</b> — 이 구역 치안을 맡아요. 완공한 경찰서가 1곳 늘 때마다 도둑 <b>방어(체포) 확률 +35%</b> · <b>피해 -10%</b>예요 (방어 최대 95% · 피해 감소 최대 60%). 체포하면 포상금 🪙30!<br>지금: ${hallStatsText()}</div>`
+      : b.k === 'police' ? `<div class="msg info">🚓 <b>${zoneFull(zh)} 경찰서</b> — 완공하면 이 구역 치안을 맡고 도둑을 체포해요.</div>` : '';
     const deadInfo = b.dead ? `<div class="msg bad">☢️ 원자로 폭발로 <b>${zoneFull(zh)}</b> 주민이 모두 사망했어요 — 이 집에는 이제 사는 사람이 없어요 (주민 0명).</div>` : '';
     const ocInfo = ocReady && S.mode === 'hard'
       ? `<div class="msg info">⚡ <b>하드모드 상시 오버클럭</b> — 이 발전소는 버튼 없이 항상 <b>1.5배</b>(만듦 ${e.prod})로 생산해요. 오버클럭 중인 발전소가 있으면 가끔 <b>과부하 미니게임</b>이 자동으로 떠요. <b style="color:var(--red)">과부하 구간(87~100)</b>에 닿으면 이 발전소가 <b>파괴</b>돼요!${reactor ? '<br>🛡️ <b>하드모드: 자동 멜트다운 없음</b> — 원자로가 상시 오버클럭 상태여도 저절로 멜트다운되지 않아요. 🌏 지진이 오면 <b>0.1% 확률</b>로만 폭발해요.' : ''}</div>`
@@ -3143,7 +3140,7 @@ const VIEWS = {
       : b.k === 'clinic' ? `<div class="msg info">🏥 <b>병원</b> — 완공하면 재해 때 주민 피해를 줄여요 (떠나는 주민 감소 · 주거 피해 방어 · 원자로 폭발 사망 방어).</div>` : '';
     const firInfo = b.k === 'fire' && fireOk(b)
       ? `<div class="msg good">🚒 <b>${zoneFull(zh)} 소방서 정상 가동 중</b> — 재난 때 건물 피해를 막아요.<br>지금: ${fireStatsText()}<br>관할 구역 건물 방어율 <b>${Math.round(fireDefense().zoneBlock * 100)}%</b> · 다른 구역 <b>${Math.round(fireDefense().anywhereBlock * 100)}%</b> · 한 번에 다치는 건물 수 <b>-${fireDefense().cut}</b>. 방어에 성공하면 <b>🚒 소방서 출동! 건물 피해를 막았어요</b> 알림이 떠요.</div>`
-      : b.k === 'fire' ? `<div class="msg info">🚒 <b>${zoneFull(zh)} 소방서</b> — 완공하면 폭풍·지진·재난 때 건물 피해를 막아요 (구역마다 1개 · 최대 3곳).</div>` : '';
+      : b.k === 'fire' ? `<div class="msg info">🚒 <b>${zoneFull(zh)} 소방서</b> — 완공하면 폭풍·지진·재난 때 건물 피해를 막아요.</div>` : '';
     const taxHtml = b.k === 'cityhall' && b.done && !b.hurt && !b.re ? (() => {
       const cur = taxOf(zh), tx = TAX[cur];
       return `<div class="taxbox"><div class="taxhead"><b>📊 ${zoneFull(zh)} 세율</b><span>지금: ${tx.e} ${tx.n} — ${tx.desc}</span></div>
@@ -3163,7 +3160,7 @@ const VIEWS = {
       ${firInfo}
       ${labInfo}
       ${milInfo}
-      ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (구역마다 1곳 · 최대 ${NEEDM[b.k].cap}곳)` : ''}.</div>` : ''}
+      ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (필요한 수는 최대 ${NEEDM[b.k].cap}곳까지 세요)` : ''}.</div>` : ''}
       ${ocInfo}
       ${ocSwitch}
       ${b.re ? '<div class="msg info">굳는 동안은 손댈 수 없어요. 그동안 다른 일을 하고 있으면 저절로 끝나요.</div>' : ''}
@@ -3293,11 +3290,11 @@ const VIEWS = {
     const head = e.caught
       ? `<div class="dishd"><div class="dise">🚓</div><div><h2>경찰 출동! 도둑을 잡았어요</h2><div class="sub">경찰서가 지켜 줘서 코인을 잃지 않았어요.</div></div></div>
         <div class="msg good">🚓 <b>경찰 ${e.police || td.police}곳</b>이 도둑을 체포했어요 — 도난 <b>🪙0</b> · 포상금 <b>+🪙${fmt(e.reward || 0)}</b> · 보유 코인 🪙${fmt(e.after)}</div>
-        <div class="msg info">경찰서가 있는 구역이 1곳 늘 때마다 도둑 방어(체포) 확률이 <b>35%</b>씩 올라요 (지금 ${blockPct}%). 체포하면 소액 포상금도 받아요.</div>`
+        <div class="msg info">경찰서가 1곳 늘 때마다 도둑 방어(체포) 확률이 <b>35%</b>씩 올라요 (지금 ${blockPct}%). 체포하면 소액 포상금도 받아요.</div>`
       : e.blocked
       ? `<div class="dishd"><div class="dise">🏛️</div><div><h2>도둑을 막았어요!</h2><div class="sub">시청이 지켜 줘서 코인을 잃지 않았어요.</div></div></div>
         <div class="msg good">🏛️ <b>시청 ${e.halls}곳</b>이 도둑을 막았어요 — 도난 <b>🪙0</b> · 보유 코인 🪙${fmt(e.after)} 그대로</div>
-        <div class="msg info">시청이 있는 구역이 1곳 늘 때마다 방어 확률이 20%씩 올라요 (지금 ${blockPct}%). 시청·경찰서가 있어도 가끔은 도둑이 들 수 있어요.</div>`
+        <div class="msg info">시청이 1곳 늘 때마다 방어 확률이 20%씩 올라요 (지금 ${blockPct}%). 시청·경찰서가 있어도 가끔은 도둑이 들 수 있어요.</div>`
       : `<div class="dishd"><div class="dise">🦹</div><div><h2>도둑이 들었어요</h2><div class="sub">보유 코인에서 🪙${fmt(e.lost)}을 훔쳐 갔어요.</div></div></div>
         <div class="msg bad">🪙${fmt(e.before)} → <b>🪙${fmt(e.after)}</b> · 도둑에게 <b>🪙${fmt(e.lost)}</b>을 잃었어요.</div>
         ${(e.halls || e.police) ? `<div class="msg info">🏛️ 시청 ${e.halls || 0}곳 · 🚓 경찰서 ${e.police || 0}곳이 피해를 <b>${cutPct}%</b> 줄여 줬어요. 없었다면 더 많이 뺏겼을 거예요.</div>`
@@ -3753,7 +3750,7 @@ function disPool() {
     return true;
   });
 }
-/* 도둑 — 코인이 있을 때만. 시청이 있는 구역 수만큼 막거나 덜 뺏긴다. 샌드박스는 코인 고정이라 들지 않는다 */
+/* 도둑 — 코인이 있을 때만. 완공한 시청·경찰서 수만큼 막거나 덜 뺏긴다. 샌드박스는 코인 고정이라 들지 않는다 */
 function startThief(now) {
   if (S.mode !== 'normal' && S.mode !== 'hard') return false;
   const before = Math.floor(S.coins);
@@ -4181,9 +4178,6 @@ function onTile(i) {
   if (placing) {
     if (!canBuildAt(placing, i)) {
       SND.bad();
-      if (placing === 'cityhall' && zoneHasCityHall(zoneOf(i))) { toast('🏛️ 이 구역엔 이미 시청이 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
-      if (placing === 'police' && zoneHasPolice(zoneOf(i))) { toast('🚓 이 구역엔 이미 경찰서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
-      if (placing === 'fire' && zoneHasFire(zoneOf(i))) { toast('🚒 이 구역엔 이미 소방서가 있어요 — 구역마다 1개씩 지을 수 있어요', 3400); return; }
       const frq = FAC_RESEARCH[placing];
       if (frq && !researchDone(frq)) { toast(`🔒 ${ST[placing].e} ${ST[placing].n}${josa(ST[placing].n, '은', '는')} ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 완료해야 지을 수 있어요`, 3600); return; }
       const on = ST[placing].on, tr = terr(i);
@@ -4365,10 +4359,7 @@ function act(name, el) {
       const frq = FAC_RESEARCH[k];
       if (frq && !researchDone(frq)) { SND.bad(); toast(`🔒 ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
       if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
-      if (k === 'cityhall' && [0, 1, 2].every(z => zoneHasCityHall(z))) { SND.bad(); toast('🏛️ 구역마다 시청은 1개씩 — 모든 구역에 이미 시청이 있어요'); return; }
-      if (k === 'police' && [0, 1, 2].every(z => zoneHasPolice(z))) { SND.bad(); toast('🚓 구역마다 경찰서는 1개씩 — 모든 구역에 이미 경찰서가 있어요'); return; }
-      if (k === 'fire' && [0, 1, 2].every(z => zoneHasFire(z))) { SND.bad(); toast('🚒 구역마다 소방서는 1개씩 — 모든 구역에 이미 소방서가 있어요'); return; }
-      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요 — 시청이 없는 구역에 빈 땅이 있어야 해요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요 — 경찰서가 없는 구역에 빈 땅이 있어야 해요' : k === 'fire' ? '🚒 소방서를 지을 빈 땅이 없어요 — 소방서가 없는 구역에 빈 땅이 있어야 해요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : ST[k].zone != null ? `${ST[k].e} ${ST[k].n}${josa(ST[k].n, '은', '는')} ${ZONES[ST[k].zone].e} ${ZONES[ST[k].zone].n}에 지을 빈 땅이 없어요` : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
+      if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요' : k === 'fire' ? '🚒 소방서를 지을 빈 땅이 없어요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : ST[k].zone != null ? `${ST[k].e} ${ST[k].n}${josa(ST[k].n, '은', '는')} ${ZONES[ST[k].zone].e} ${ZONES[ST[k].zone].n}에 지을 빈 땅이 없어요` : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
       // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
       if (!S.map.some((_, i) => zoneOf(i) === zone && canBuildAt(k, i))) zone = zoneOf(S.map.findIndex((_, i) => canBuildAt(k, i)));
       SND.click(); placing = k; $('placeTxt').textContent = `${ST[k].e || '🌀'} ${ST[k].n} — 지을 자리를 눌러요`; $('placing').hidden = false; renderMap();
@@ -4740,7 +4731,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22f';
+const BUILD = '2026-12-22g';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
