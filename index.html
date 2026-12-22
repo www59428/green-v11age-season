@@ -3474,8 +3474,13 @@ function complete(b, i) {
       : `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ ${reactorStabDef(b).n}: ${reactorStabDef(b).desc}`;
   else if (b.k === 'lab') m = `🔬 연구소 완공! 상단 🔬 연구 버튼에서 연구할 수 있어요`;
   else if (b.k === 'guard') { m = `💂 위병소 완공! 🛠️ 건물 수정에서 설정을 바꿀 수 있어요 — ⚔️ 무장은 ⚓ 조선소·🛩️ 공군기지의 '이용할 때'에서 추가해요`; milDone = true; }
-  else if (b.k === 'shipyard') { m = `⚓ 조선소 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`; milDone = true; }
-  else if (b.k === 'airbase') { m = `🛩️ 공군기지 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`; milDone = true; }
+  else if (b.k === 'shipyard' || b.k === 'airbase') {
+    const keys = loadoutList(b), lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
+    m = keys.length
+      ? `${s.e} ${s.n} 완공! 🛠️ 탑재 장비 ${keys.length}개 탑재(⚔️ 전투력 +${lpw}) — 🛠️ 건물 수정에서 더 바꿀 수 있어요`
+      : `${s.e} ${s.n} 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`;
+    milDone = true;
+  }
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
@@ -4417,7 +4422,7 @@ function act(name, el) {
       if (LOADOUT[b.k]) nd.loadout = loadoutList({ k: b.k, d: nd });
       b.d = nd;
       save(); SND.ok();
-      toast(`🛠️ ${s.n} 설정을 수정했어요`, 3200);
+      toast(`🛠️ ${s.n} 설정을 수정했어요`, 4200);
       openModal({ view: 'info', i: m.i });
       renderAll();
       break;
@@ -4711,7 +4716,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-22d';
+const BUILD = '2026-12-22e';
 let newBuild = false;
 function checkBuild() { }
 setInterval(() => {
