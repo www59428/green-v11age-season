@@ -719,8 +719,8 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 /* 샌드박스 툴바 — 버튼이 늘어나면 줄바꿈 */
 #sbBar .sbrow{flex-wrap:wrap}
 /* ---------- 2026-12-23d — ☀️ 태양광 세척기 · 🤝 무역/동맹 · 🛰️ 기상 제어소 · 🎖️ 마을 승급 ---------- */
-#top .rkbtn{flex:0 1 auto; min-width:0; height:42px; max-width:172px; display:flex; align-items:center; gap:4px; padding:0 10px; border-radius:999px; background:#eef8e8; border:1.5px solid #b9dcb0; color:#2e7a3b; font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-#top.hard .rkbtn{max-width:78px; height:38px; padding:0 6px; font-size:12px; gap:2px}
+#top .rkbtn{flex:0 0 auto; width:46px; height:46px; border-radius:14px; padding:0; display:flex; align-items:center; justify-content:center; font-size:22px; background:#eef8e8; border:1.5px solid #b9dcb0; color:#2e7a3b; line-height:1}
+#top.hard .rkbtn{width:38px; height:38px; border-radius:12px; font-size:18px}
 #top .rkbtn.rk0{background:#eef8e8; border-color:#b9dcb0; color:#2e7a3b}
 #top .rkbtn.rk1{background:#e8f1fb; border-color:#bcd3ee; color:#255a8a}
 #top .rkbtn.rk2{background:#f4ecff; border-color:#d8c4ea; color:#6a3d99}
@@ -782,7 +782,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 <div id="wrap"><div id="stage">
   <div id="top">
     <div id="vname" class="jua">초록 마을</div>
-    <button id="bRank" class="rkbtn" data-act="openRank" title="마을 승급 등급 — 눌러서 진행도를 보세요">🌱 초록 마을</button>
+    <button id="bRank" class="rkbtn" data-act="openRank" title="마을 승급 등급 — 눌러서 진행도를 보세요">🌱</button>
     <div class="stat" id="sCoin">🪙 <b id="vCoin">0</b><small id="vRate"></small></div>
     <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
     <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
@@ -2716,7 +2716,7 @@ function renderTop() {
   const city = S.mapId === 'city';
   $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
   $('vname').style.maxWidth = city ? '190px' : '220px';
-  { const rkb = $('bRank'); if (rkb) { const rk = rankCur(), rn = rankNow(); rkb.textContent = `${rk.e} ${rk.n}`; rkb.className = 'rkbtn rk' + rn; rkb.title = `🎖️ 마을 승급 등급 ${rn + 1}/${RANKS.length} — ${rk.e} ${rk.n} · 눌러서 진행도를 보세요`; } }
+  { const rkb = $('bRank'); if (rkb) { const rk = rankCur(), rn = rankNow(); rkb.textContent = rk.e; rkb.className = 'rkbtn rk' + rn; rkb.title = `🎖️ 마을 승급 등급 ${rn + 1}/${RANKS.length} — ${rk.e} ${rk.n} · 눌러서 진행도를 보세요`; rkb.setAttribute('aria-label', `마을 승급 ${rk.n} — 진행도 보기`); } }
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
