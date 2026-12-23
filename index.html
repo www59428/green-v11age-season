@@ -4196,7 +4196,7 @@ function startDis(now, forceKey) {
    📡 재난 조기 경보(과학 연구)가 있으면 시간 ×1.5 · 필요 횟수 -20% 로 쉬워진다 */
 function disGameCfg() {
   const hard = S.mode === 'hard', radar = sciActive('sci_radar');
-  let need = hard ? 15 : 12, ms = hard ? 8500 : 9500;
+  let need = hard ? 10 : 8, ms = hard ? 11000 : 13000;
   if (radar) { need = Math.round(need * 0.8); ms = Math.round(ms * 1.5); }
   return { need: Math.max(6, need), ms };
 }
