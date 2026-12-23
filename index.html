@@ -776,6 +776,43 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .rkreq .rkbar i{display:block; height:100%; background:#c98a12}
 .rkreq.ok .rkbar i{background:#5fae4c}
 .rkprog{margin-top:5px; font-size:12.5px; font-weight:800; color:var(--muted); text-align:right}
+/* ---------- 2026-12-23e — 🏦 중앙 은행 · ⚡ 비상 발전기/전력망 · ☢️ 방사능 정화기 · 🚀 우주 기지/달 탐사 ---------- */
+.bkbox{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+.bkcard{min-width:0; background:#fff; border:2px solid var(--line); border-radius:16px; padding:10px 12px}
+.bkcard small{display:block; font-size:12.5px; font-weight:800; color:var(--muted)}
+.bkcard b.big{display:block; font-size:24px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; margin-top:2px; overflow-wrap:anywhere}
+.bkcard span{display:block; font-size:12.5px; color:var(--muted); line-height:1.45; margin-top:2px; word-break:keep-all}
+.bkbtns{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.bkbtns .gbtn{min-height:42px; height:42px; font-size:14.5px; padding:0 12px; white-space:nowrap}
+.rpbtn{min-height:44px; height:44px; padding:0 14px; font-size:15px; white-space:nowrap}
+.gridbox{margin-top:12px; background:#f4f8ff; border:2px solid #bcd3ee; border-radius:16px; padding:10px 12px}
+.gridbox .gbh{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.gridbox .gbh b{font-size:17px; color:#255a8a}
+.gridbox .gbt{flex:1; min-width:150px; font-size:13px; color:var(--muted); line-height:1.45; text-align:right; word-break:keep-all}
+.gzrow{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
+.gzrow > div{min-width:0; background:#fff; border:1.5px solid #bcd3ee; border-radius:12px; padding:6px 9px}
+.gzrow small{display:block; font-size:12px; font-weight:800; color:#255a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.gzrow b{display:block; font-size:17px; white-space:nowrap}
+.gzrow span{display:block; font-size:11.5px; color:var(--muted); line-height:1.35; word-break:keep-all}
+.gzrow .ok b{color:#2e7a3b}
+.gzrow .bad b{color:#b23b2e}
+.gbfoot{margin-top:8px; font-size:13.5px; color:#255a8a; font-weight:800; line-height:1.45; word-break:keep-all; overflow-wrap:anywhere}
+.spacebox{margin-top:12px; background:#f4ecff; border:2px solid #d8c4ea; border-radius:16px; padding:10px 12px}
+.spacebox .sbh{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.spacebox .sbh b{font-size:17px; color:#6a3d99}
+.spacebox .sbs{flex:1; min-width:150px; font-size:13px; color:var(--muted); line-height:1.4; text-align:right}
+.spld{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; margin-top:10px}
+.spld b{font-size:15px; padding:4px 10px; border-radius:999px; border:2px solid var(--line); background:#f7f4fb; color:var(--muted); white-space:nowrap}
+.spld b.done{background:#eef8e8; border-color:#b9dcb0; color:#2e7a3b}
+.spld b.on{background:#fff4d8; border-color:#efcb7d; color:#8a5a08}
+.spld span{color:var(--muted); font-weight:900}
+.spnext{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:10px; background:#fff; border:2px solid #e2d3f1; border-radius:14px; padding:10px 12px}
+.spnext > div{flex:1; min-width:170px; font-size:13.5px; color:var(--ink); line-height:1.45; word-break:keep-all}
+.spnext .gbtn{flex:0 0 auto; min-height:44px; height:44px; font-size:15px; padding:0 14px; white-space:nowrap}
+.spbar{height:16px; border-radius:8px; background:#e6ddf2; overflow:hidden; margin-top:10px}
+.spbar i{display:block; height:100%; background:linear-gradient(90deg,#b58be0,#6a3d99)}
+.spbarT{font-size:13px; font-weight:800; color:#6a3d99; margin-top:4px}
+.endbadge{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:900; border-radius:999px; padding:2px 9px; background:#f4ecff; border:1.5px solid #c9b0e6; color:#6a3d99; white-space:nowrap; vertical-align:middle}
 </style>
 </head>
 <body>
@@ -949,7 +986,21 @@ ST.solarcare = { e: '☀️', n: '태양광 세척기', cat: '건축', kind: 'bl
 ST.weatherctl = { e: '🛰️', n: '위성 기상 제어소', cat: '건축', kind: 'bld', cost: 900, time: 120, jobs: 2, use: 3,
   desc: '과학 시설 · 🛰️ 위성 기상 제어소 연구로 해금 · 다음 재난 예보 · 재난 미루기 (🪙300) · 일자리 2 · 에너지 3',
   catWhy: '위성 기상 제어소는 기상 관제사가 그 안에서 일하며 위성으로 날씨와 재난을 살피는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl'];
+/* 🏦 중앙 은행 · ⚡ 비상 발전기 — 연구 잠금 없이 초반부터 지을 수 있는 도시 시설. 세 단계 친환경 심사를 그대로 받는다 */
+ST.bank = { e: '🏦', n: '중앙 은행', cat: '건축', kind: 'bld', cost: 800, time: 100, jobs: 2, use: 2,
+  desc: '적금 이자 · 대출 · 일자리 2 · 에너지 2',
+  catWhy: '은행은 은행원이 그 안에서 일하고 주민이 저축과 대출을 하러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+ST.backupgen = { e: '⚡', n: '비상 발전기', cat: '건축', kind: 'bld', cost: 750, time: 90, jobs: 1, use: 0,
+  desc: '비상 예비 전력 +15 (최대 3곳) · 전력 부족·정전 때 자동 가동 · 일자리 1 · 에너지 0',
+  catWhy: '비상 발전기는 정전을 대비해 전기를 준비해 두는 설비를 직원이 관리하는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* ☢️ 방사능 정화기 ← ☢️ 방사능 비상 정화기 연구 · 🚀 우주 기지 ← 🚀 우주 기지 & 달 탐사 연구 */
+ST.radclean = { e: '☢️', n: '방사능 정화기', cat: '건축', kind: 'bld', cost: 1000, time: 120, jobs: 3, use: 3,
+  desc: '과학 시설 · ☢️ 방사능 비상 정화기 연구로 해금 · 5초마다 오염도 -5 (오염도 20 이상) · -2 (그 미만) · 최대 3곳 합산 · 일자리 3 · 에너지 3',
+  catWhy: '방사능 정화기는 정화 장비를 다루는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+ST.spacebase = { e: '🚀', n: '우주 기지', cat: '건축', kind: 'bld', cost: 1500, time: 140, jobs: 4, use: 4,
+  desc: '과학 시설 · 🚀 우주 기지 & 달 탐사 연구로 해금 · 달 탐사 로켓 발사 (4단계 · 코인 보상 · ⚔️ 전투력) · 일자리 4 · 에너지 4',
+  catWhy: '우주 기지는 로켓을 조립하고 발사하는 기술자들이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -989,7 +1040,7 @@ const RESEARCH = {
   nuke:  { e: '☢️', n: '핵', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   ballistic: { e: '☄️', n: '탄도미사일', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
-  /* 🧪 과학 연구 7종 — 일반·하드 모두 가능. 완료하면 과학 시설 건설이 열린다 (샌드박스는 효과 없음) */
+  /* 🧪 과학 연구 9종 — 일반·하드 모두 가능. 완료하면 과학 시설 건설이 열린다 (샌드박스는 효과 없음) */
   sci_drone: { e: '🤖', n: '자동 정화 드론', sci: true, unlock: 'drone', cost: 1000, sec: 120, mode: 'any',
     desc: '완료하면 🤖 드론 정화소 건설 해금 — 지으면 6초마다 오염도 -1 (최대 3곳 합산 · 초록 마을·오염된 도시 공통).' },
   sci_radar: { e: '📡', n: '재난 조기 경보', sci: true, unlock: 'radar', cost: 1200, sec: 150, mode: 'any',
@@ -1004,8 +1055,12 @@ const RESEARCH = {
     desc: '완료하면 ☀️ 태양광 세척기 건설 해금 — 완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요.' },
   sci_weather: { e: '🛰️', n: '위성 기상 제어소', sci: true, unlock: 'weatherctl', cost: 2000, sec: 180, mode: 'any',
     desc: '완료하면 🛰️ 위성 기상 제어소 건설 해금 — 지으면 다음 재난 예보와 재난 미루기(🪙300 · 120초 지연)를 쓸 수 있어요.' },
+  sci_radclean: { e: '☢️', n: '방사능 비상 정화기', sci: true, unlock: 'radclean', cost: 2200, sec: 180, mode: 'any',
+    desc: '완료하면 ☢️ 방사능 정화기 건설 해금 — 지으면 5초마다 오염도 -5 (오염도 20 이상) · -2 (그 미만), 최대 3곳 합산. 원자로 폭발 오염도 줄여 줘요.' },
+  sci_space: { e: '🚀', n: '우주 기지 & 달 탐사', sci: true, unlock: 'spacebase', cost: 3000, sec: 210, mode: 'any',
+    desc: '완료하면 🚀 우주 기지 건설 해금 — 지으면 달 탐사 로켓을 4단계(달 착륙 → 달 전초기지 → 달 도시 → 달 제국)까지 발사해 큰 코인 보상과 ⚔️ 전투력 보너스를 받아요.' },
 };
-const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather'];
+const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space'];
 /* ⚔️ 전투 연구 트리 순서(위→아래) — 17개 노드 */
 const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm'];
 /* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
@@ -1029,6 +1084,8 @@ const SCI_FAC = {
   sci_roof:  { k: 'roofcare',      e: '🌿', label: '옥상 정원 수리기', short: '옥상 정원 수리기', badge: '해금: 🌿 옥상 정원 수리기', hint: '🔒 옥상 정원 수리기 연구 필요' },
   sci_solar: { k: 'solarcare',     e: '☀️', label: '태양광 세척기', short: '태양광 세척기', badge: '해금: ☀️ 태양광 세척기', hint: '🔒 태양광 자동 세척기 연구 필요' },
   sci_weather: { k: 'weatherctl',  e: '🛰️', label: '위성 기상 제어소', short: '위성 기상 제어소', badge: '해금: 🛰️ 위성 기상 제어소', hint: '🔒 위성 기상 제어소 연구 필요' },
+  sci_radclean: { k: 'radclean', e: '☢️', label: '방사능 정화기', short: '방사능 정화기', badge: '해금: ☢️ 방사능 정화기', hint: '🔒 방사능 비상 정화기 연구 필요' },
+  sci_space: { k: 'spacebase', e: '🚀', label: '우주 기지', short: '우주 기지', badge: '해금: 🚀 우주 기지', hint: '🔒 우주 기지 & 달 탐사 연구 필요' },
 };
 const FAC_SCI = {}; for (const rq of SCIENCE_KEYS) FAC_SCI[SCI_FAC[rq].k] = rq;
 const sciFacLockTxt = k => { const rq = FAC_SCI[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
@@ -1167,6 +1224,143 @@ function wxStatusHtml(ok) {
     <div class="wxdelay">
       <button class="gbtn" data-act="wxDelay"${can ? '' : ' disabled'}>🛰️ 재난 미루기 · 🪙${fmt(cost)} (+${WX_DELAY_SEC}초)</button>
       <div class="wxnote">${why || `누르면 다음 재난 시각이 <b>${WX_DELAY_SEC}초</b> 뒤로 밀려요 · 쿨다운 ${WX_DELAY_CD}초 · 남은 시간이 바로 줄어든 만큼 늘어나요`}</div>
+    </div>`;
+}
+/* =====================================================================
+   🏦 중앙 은행 · ⚡ 비상 발전기/구역 송전망 · ☢️ 방사능 정화기 · 🚀 우주 기지/달 탐사 (2026-12-23e)
+   ===================================================================== */
+/* 🏦 중앙 은행 — 적금: 60초마다 +2% (한 번에 최대 🪙200) · 대출: 60초마다 +1% (한 번에 최대 🪙100)
+   대출 한도는 일반 🪙5,000 · 하드 🪙10,000. 적금·대출은 세이브 전체(초록 마을·오염된 도시 공유) 값이다 */
+const BANK_SAVINGS_RATE = 0.02, BANK_LOAN_RATE = 0.01, BANK_INT_CAP = 200, BANK_LOAN_CAP = 100, BANK_EVERY = 60;
+const BANK_LOAN_MAX = () => (S && S.mode === 'hard') ? 10000 : 5000;
+const bankState = () => (S.bank && typeof S.bank === 'object') ? S.bank : (S.bank = { deposit: 0, loan: 0, depT: 0, loanT: 0, earned: 0 });
+const bankOk = () => sciFacCount('bank') > 0;
+const bankLoanLeft = () => Math.max(0, BANK_LOAN_MAX() - bankState().loan);
+const bankDepLeft = () => { const bk = bankState(); return bk.deposit > 0 ? Math.max(0, BANK_EVERY - (bk.depT || 0)) : BANK_EVERY; };
+const bankLoanLeftT = () => { const bk = bankState(); return bk.loan > 0 ? Math.max(0, BANK_EVERY - (bk.loanT || 0)) : BANK_EVERY; };
+function bankDeposit(v) {
+  if (!bankOk()) return { ok: false, why: '완공·정상 가동 중인 🏦 중앙 은행이 있어야 이용할 수 있어요' };
+  const bk = bankState();
+  let amt = v === 'all' ? Math.floor(S.coins) : Math.floor(Number(v) || 0);
+  if (!(amt > 0)) return { ok: false, why: '입금할 금액이 없어요' };
+  if (S.mode !== 'sandbox') { amt = Math.min(amt, Math.floor(S.coins)); if (S.coins < amt) return { ok: false, why: `🪙${fmt(amt - S.coins)} 모자라요` }; S.coins -= amt; }
+  if (amt <= 0) return { ok: false, why: '🪙 코인이 모자라요' };
+  bk.deposit += amt; save();
+  return { ok: true, amt, deposit: bk.deposit };
+}
+function bankWithdraw(v) {
+  if (!bankOk()) return { ok: false, why: '완공·정상 가동 중인 🏦 중앙 은행이 있어야 이용할 수 있어요' };
+  const bk = bankState();
+  let amt = v === 'all' ? Math.floor(bk.deposit) : Math.min(Math.floor(bk.deposit), Math.floor(Number(v) || 0));
+  if (!(amt > 0)) return { ok: false, why: '출금할 적금이 없어요' };
+  bk.deposit -= amt; S.coins = Math.min(999999, S.coins + amt); save();
+  return { ok: true, amt, deposit: bk.deposit };
+}
+function bankBorrow(v) {
+  if (!bankOk()) return { ok: false, why: '완공·정상 가동 중인 🏦 중앙 은행이 있어야 이용할 수 있어요' };
+  const bk = bankState(), left = bankLoanLeft();
+  if (left <= 0) return { ok: false, why: `대출 한도 🪙${fmt(BANK_LOAN_MAX())}를 다 썼어요` };
+  let amt = v === 'all' ? left : Math.min(left, Math.floor(Number(v) || 0));
+  if (!(amt > 0)) return { ok: false, why: '빌릴 금액이 없어요' };
+  bk.loan += amt; S.coins = Math.min(999999, S.coins + amt); save();
+  return { ok: true, amt, loan: bk.loan, left: left - amt };
+}
+function bankRepay(v) {
+  if (!bankOk()) return { ok: false, why: '완공·정상 가동 중인 🏦 중앙 은행이 있어야 이용할 수 있어요' };
+  const bk = bankState();
+  if (bk.loan <= 0) return { ok: false, why: '갚을 대출이 없어요' };
+  let amt = v === 'all' ? Math.min(Math.floor(bk.loan), Math.floor(S.coins)) : Math.min(Math.floor(bk.loan), Math.floor(Number(v) || 0));
+  if (amt <= 0) return { ok: false, why: '🪙 코인이 모자라요' };
+  if (S.mode !== 'sandbox') { if (S.coins < amt) amt = Math.floor(S.coins); if (amt <= 0) return { ok: false, why: '🪙 코인이 모자라요' }; S.coins -= amt; }
+  bk.loan = Math.max(0, bk.loan - amt); save();
+  return { ok: true, amt, loan: bk.loan };
+}
+/* ⚡ 비상 발전기 — 완공·정상 가동 중인 곳 1곳당 비상 예비 전력 +15 (최대 3곳 = +45) */
+const BACKUP_CAP = 3, BACKUP_EACH = 15;
+const backupN = () => Math.min(BACKUP_CAP, sciFacCount('backupgen'));
+const backupCap = () => backupN() * BACKUP_EACH;
+/* ☢️ 방사능 정화기 — 5초마다 오염도 -5 (오염도 20 이상) · -2 (그 미만), 최대 3곳 합산. 원자로 폭발 오염은 곳당 -20% (최대 -60% → 40%) */
+const RADCLEAN_EVERY = 5, RADCLEAN_HI = 20, RADCLEAN_HI_DROP = 5, RADCLEAN_LO_DROP = 2, RADCLEAN_BOOM_CUT = 0.2;
+const radcleanN = () => Math.min(SCI_CAP, sciFacCount('radclean'));
+const radCleanOn = () => radcleanN() > 0;
+const radDropOf = () => (S && S.pollution >= RADCLEAN_HI ? RADCLEAN_HI_DROP : RADCLEAN_LO_DROP) * radcleanN();
+const radBoomMul = () => Math.pow(1 - RADCLEAN_BOOM_CUT, radcleanN());   // 원자로 폭발 오염 배수 — 1곳 0.8 · 2곳 0.64 · 3곳 0.512
+/* 🚀 우주 기지 & 달 탐사 — 4단계. power 는 그 단계에 올랐을 때의 누적 전투력 보너스 */
+const SPACE_LEVELS = [
+  { lv: 0, e: '🏠', n: '지구 기지', desc: '아직 달에 가기 전이에요', cost: 0, sec: 0, reward: 0, power: 0 },
+  { lv: 1, e: '🌙', n: '달 착륙', desc: '인류의 첫 발자국을 달에 남겼어요', cost: 1500, sec: 20, reward: 5000, power: 50 },
+  { lv: 2, e: '🏗️', n: '달 전초기지', desc: '달에 사람이 머물 기지를 세웠어요', cost: 3000, sec: 24, reward: 12000, power: 150 },
+  { lv: 3, e: '🏙️', n: '달 도시', desc: '달에 도시가 생겼어요', cost: 5000, sec: 28, reward: 25000, power: 350 },
+  { lv: 4, e: '👑', n: '달 제국', desc: '달을 아우르는 최후의 단계예요', cost: 8000, sec: 30, reward: 50000, power: 750 },
+];
+const SPACE_MAX = SPACE_LEVELS.length - 1;
+const spaceState = () => (S.space && typeof S.space === 'object') ? S.space : (S.space = { level: 0, launch: null });
+const spaceLv = () => Math.max(0, Math.min(SPACE_MAX, Math.floor(Number(spaceState().level) || 0)));
+const spaceCur = () => SPACE_LEVELS[spaceLv()];
+const spaceNext = () => SPACE_LEVELS[spaceLv() + 1] || null;
+const spacePower = () => spaceCur().power;
+const spaceN = () => Math.min(SCI_CAP, sciFacCount('spacebase'));
+const spaceOn = () => spaceN() > 0;
+function spaceLaunch() {
+  if (!spaceOn()) return { ok: false, why: '완공·정상 가동 중인 🚀 우주 기지가 있어야 발사할 수 있어요' };
+  const st = spaceState();
+  if (st.launch) return { ok: false, why: '이미 로켓을 발사하고 있어요 — 카운트다운이 끝나기를 기다려요' };
+  const nx = spaceNext();
+  if (!nx) return { ok: false, why: '🚀 달 제국까지 모두 달성했어요!' };
+  if (S.mode !== 'sandbox') {
+    if (S.coins < nx.cost) return { ok: false, why: `🪙${fmt(nx.cost - S.coins)} 모자라요 — ${nx.n} 발사에는 🪙${fmt(nx.cost)}이 들어요` };
+    S.coins -= nx.cost;
+  }
+  const now = Date.now(), ms = nx.sec * 1000;
+  st.launch = { to: nx.lv, cost: nx.cost, reward: nx.reward, power: nx.power, startAt: now, endAt: now + ms, total: ms };
+  save();
+  return { ok: true, nx, cost: nx.cost, ms };
+}
+/* 🚀 달 탐사 진행/발사 칸 — 정보 창·달 탐사 창에서 함께 쓴다 */
+function spaceMissionHtml() {
+  const st = spaceState(), nx = spaceNext(), l = st.launch, now = Date.now();
+  if (l && l.endAt > now) {
+    const ml = SPACE_LEVELS[l.to] || nx, left = Math.max(0, (l.endAt - now) / 1000);
+    const pct = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / Math.max(1, l.total)) * 100)));
+    return `<div class="spnext"><div>🚀 <b>로켓 발사 중</b> — ${ml ? `${ml.e} ${ml.n}` : ''} · 남은 시간 <b>${mmss(left)}</b></div></div>
+      <div class="spbar"><i id="spfill" style="width:${pct}%"></i></div><div class="spbarT" id="spbarT">발사 진행 ${pct}% · 완료되면 🪙${fmt(l.reward)} 보상 · ⚔️ 전투력 +${ml ? ml.power : l.power}</div>`;
+  }
+  if (!nx) return `<div class="msg good">👑 <b>달 제국 달성!</b> 4단계 달 탐사를 모두 마쳤어요 — ⚔️ 전투력 보너스 합계 +${spacePower()}</div>`;
+  const cur = spaceCur(), inc = nx.power - cur.power, lack = S.coins < nx.cost && S.mode !== 'sandbox', ok = spaceOn();
+  return `<div class="spnext">
+      <div>다음 발사 — <b>${nx.e} ${nx.n}</b> (${nx.lv}/${SPACE_MAX}단계)<br>발사 비용 <b>🪙${fmt(nx.cost)}</b>${S.mode === 'sandbox' ? ' (🧪 샌드박스 무료)' : ''} · ⏱ ${nx.sec}초 · 보상 <b>🪙${fmt(nx.reward)}</b> · ⚔️ 전투력 <b>+${inc}</b> (합계 +${nx.power})<br>${nx.desc}</div>
+      <button class="gbtn" data-act="spaceLaunch"${(!ok || lack) ? ' disabled' : ''}>${!ok ? '🚀 우주 기지 필요' : lack ? `🪙${fmt(nx.cost - S.coins)} 모자라요` : '🚀 로켓 발사'}</button>
+    </div>`;
+}
+/* ⚡ 구역별 전력 — 완공된 건물을 구역별로 합산 (만듦 · 씀 · 절약) */
+function zonePower() {
+  const out = [0, 1, 2].map(z => ({ z, prod: 0, use: 0, save: 0, net: 0 }));
+  S.map.forEach((b, i) => { if (!b || !b.done) return; const e = effOf(b, i), o = out[zoneOf(i)]; o.prod += e.prod; o.use += e.use; o.save += e.save || 0; });
+  out.forEach(o => { o.use = Math.max(0, o.use - o.save); o.net = o.prod - o.use; });
+  return out;
+}
+/* ⚡ 전력망 · 구역 송전 · 비상 예비 전력 칸 — 📊 리포트와 ⚡ 비상 발전기 정보 창에서 함께 쓴다 */
+function gridStatusHtml() {
+  const t = town(), zp = zonePower(), bn = backupN(), bc = backupCap();
+  const surplus = zp.reduce((n, o) => n + Math.max(0, o.net), 0), need = zp.reduce((n, o) => n + Math.max(0, -o.net), 0);
+  const shared = Math.min(surplus, need);
+  const rows = zp.map((o, z) => {
+    const cls = o.net >= 0 ? 'ok' : 'bad';
+    const shareTxt = o.net > 0 ? (shared > 0 ? `여유 +${o.net} · 다른 구역에 ${Math.min(o.net, shared)} 공유` : `여유 +${o.net}`)
+      : o.net < 0 ? (shared > 0 ? `부족 ${o.net} · 구역 간 송전으로 ${Math.min(-o.net, shared)} 받음` : `부족 ${o.net}`) : '균형';
+    return `<div class="${cls}"><small>${ZONES[z].e} ${zoneName(z)}${S.zones[z] ? '' : ' 🔒'}</small><b>${o.net >= 0 ? '+' : ''}${o.net}</b><span>만듦 ${o.prod} · 씀 ${o.use}${o.save ? ` · 절약 -${o.save}` : ''}<br>${shareTxt}</span></div>`;
+  }).join('');
+  const deficit = Math.max(0, t.use - t.prod), used = Math.min(deficit, bc), after = Math.max(0, deficit - used);
+  const state = t.prod >= t.use
+    ? `✅ 합산 균형 — 남는 전력 <b>+${t.prod - t.use}</b>${shared ? ` (구역 간 송전으로 여유 ${shared}를 부족한 구역에 공급)` : ''}`
+    : bc > 0 ? (used >= deficit
+      ? `⚡ <b>비상 발전기 자동 가동 중!</b> 부족분 ${deficit}을 비상 예비 전력 ${used}이 모두 메워요`
+      : `⚡ <b>비상 발전기 가동</b> — 부족분 ${deficit} 중 ${used}을 메우고, 남은 ${after}은 전력 구입`)
+    : `⚠️ 전력 부족 ${deficit} — ⚡ 비상 발전기를 지으면 부족분을 자동으로 메워요`;
+  return `<div class="gridbox">
+      <div class="gbh"><b>⚡ 전력망 · 구역 송전 · 비상 예비 전력</b><span class="gbt">만듦 ${t.prod} · 씀 ${t.use} · 구역 간 여유 공유 +${shared} · 비상 예비 전력 <b>+${bc}</b> (비상 발전기 ${bn}곳${bn >= BACKUP_CAP ? ' · 최대' : `/${BACKUP_CAP}곳`})</span></div>
+      <div class="gzrow">${rows}</div>
+      <div class="gbfoot">${state}</div>
     </div>`;
 }
 const radarBlock = () => radarN() * 0.10;          // 📡 경보 레이더 — 곳당 재난 방어 +10% (최대 30%)
@@ -1745,7 +1939,8 @@ function warPower() {
   });
   const combat = combatBonus();          // ⚔️ 전투 연구 보너스 (완료한 전투 연구 합계)
   const load = loadoutPower();            // 🛠️ 탑재 장비 (완공한 조선소·공군기지에 탑재한 무장)
-  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load, res, bld, pol, hall, fire, combat, load };
+  const space = spacePower();             // 🚀 달 탐사 단계 보너스 (달 착륙 +50 → 달 제국 +750)
+  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space, res, bld, pol, hall, fire, combat, load, space };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
@@ -1982,11 +2177,12 @@ function freshWorld(mapId) {
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
            sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0,
-           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, wxDelayAt: 0, milHintOff: false };
+           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, radT: 0, wxDelayAt: 0, milHintOff: false };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
+    bank: { deposit: 0, loan: 0, depT: 0, loanT: 0, earned: 0 }, space: { level: 0, launch: null },
     ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {} };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
@@ -2034,6 +2230,7 @@ function fixWorldFields(w) {
   if (typeof w.purifyT !== 'number' || !isFinite(w.purifyT) || w.purifyT < 0) w.purifyT = 0;
   if (typeof w.droneT !== 'number' || !isFinite(w.droneT) || w.droneT < 0) w.droneT = 0;
   if (typeof w.wxDelayAt !== 'number' || !isFinite(w.wxDelayAt) || w.wxDelayAt < 0) w.wxDelayAt = 0;   // 🛰️ 재난 미루기 마지막 사용 시각
+  if (typeof w.radT !== 'number' || !isFinite(w.radT) || w.radT < 0) w.radT = 0;   // ☢️ 방사능 정화기 정화 타이머
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -2046,6 +2243,17 @@ function fixSaveFields(s) {
   if (!s.rankClaimed || typeof s.rankClaimed !== 'object' || Array.isArray(s.rankClaimed)) s.rankClaimed = {};
   const rc = {}; for (let i = 1; i < RANKS.length; i++) if (s.rankClaimed[i]) rc[i] = true;
   s.rankClaimed = rc;
+  // 🏦 중앙 은행 · 🚀 우주 기지 & 달 탐사 — 예전 세이브에 없어도 기본값을 채운다 (적금·대출·달 탐사 단계·발사 중인 로켓)
+  const num0 = v => (typeof v === 'number' && isFinite(v) && v > 0) ? v : 0;
+  if (!s.bank || typeof s.bank !== 'object' || Array.isArray(s.bank)) s.bank = {};
+  const bk = s.bank;
+  s.bank = { deposit: Math.floor(num0(bk.deposit)), loan: Math.floor(num0(bk.loan)), depT: Math.min(BANK_EVERY, num0(bk.depT)), loanT: Math.min(BANK_EVERY, num0(bk.loanT)), earned: Math.floor(num0(bk.earned)) };
+  if (!s.space || typeof s.space !== 'object' || Array.isArray(s.space)) s.space = { level: 0, launch: null };
+  const sl = Math.max(0, Math.min(SPACE_MAX, Math.floor(Number(s.space.level) || 0)));
+  const ll = s.space.launch;
+  s.space = { level: sl, launch: (ll && typeof ll === 'object' && typeof ll.endAt === 'number' && isFinite(ll.endAt) && ll.endAt > 0)
+    ? { to: Math.max(1, Math.min(SPACE_MAX, Math.floor(Number(ll.to) || sl + 1))), cost: num0(ll.cost), reward: num0(ll.reward), power: num0(ll.power), startAt: num0(ll.startAt), endAt: ll.endAt, total: Math.max(1000, num0(ll.total) || 20000) }
+    : null };
 }
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
 function normalize(s) {
@@ -2553,14 +2761,19 @@ function town() {
   t.use = Math.max(0, t.use - t.save);
   t.workers = Math.min(t.res, t.jobs);
   t.deficit = Math.max(0, t.use - t.prod);
+  // ⚡ 비상 발전기 — 전력이 모자라면 자동으로 가동해 부족분을 비상 예비 전력으로 메운다 (최대 3곳 × 15)
+  t.backupCap = backupCap();
+  t.backupUse = Math.min(t.deficit, t.backupCap);
+  t.deficitAfter = Math.max(0, t.deficit - t.backupUse);
+  t.backupOn = t.backupUse > 0;
   t.baseIncome = 10 + t.workers * 5 * (1 + t.bonus);
   let taxSum = 0, taxN = 0;                         // 📊 구역별 세율 — 땅을 산 구역의 세율을 평균 내 수입에 반영한다
   for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) { taxN++; taxSum += TAX[taxOf(z)].income; }
   t.taxMul = taxN ? 1 + taxSum / taxN : 1;
   t.tradePct = tradeIncomePct();                    // 🤝 점령지 무역 — 점령지 1곳당 +3% (최대 +30%)
   t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100);
-  if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, t.prod / t.use) : 1)); }
-  t.buy = t.deficit * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다
+  if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
+  t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
   t.happy = happiness().h;
   return t;
@@ -2722,9 +2935,10 @@ function renderTop() {
   $('vRes').textContent = t.res;
   $('vJobs').innerHTML = `일자리 ${t.jobs}${t.left ? ` <b style="color:var(--red)">🧳−${t.left}</b>` : ''}`;
   renderCrisis(t);
-  $('vEnergy').textContent = t.prod - t.use >= 0 ? '+' + (t.prod - t.use) : (t.prod - t.use);
-  $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
-  $('sEnergy').classList.toggle('bad', t.deficit > 0);
+  const tE = t.prod + t.backupUse - t.use;
+  $('vEnergy').textContent = tE >= 0 ? '+' + tE : tE;
+  $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}` + (t.backupUse ? ` · ⚡비상 +${t.backupUse}` : '');
+  $('sEnergy').classList.toggle('bad', t.deficitAfter > 0);
   $('vActs').textContent = S.acts;
   // 😊 시민 행복도 — 상단 배지 + 마우스를 올리면 이유를 보여 준다
   const hap = happiness();
@@ -2846,7 +3060,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -3066,9 +3280,16 @@ function renderPanel() {
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
-    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
+    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초), ☢️ <b>방사능 비상 정화기</b> → ☢️ <b>방사능 정화기</b>(5초마다 오염도 -5 · 오염도 20 미만이면 -2 · 최대 3곳 합산 · 원자로 폭발 오염 완화), 🚀 <b>우주 기지 & 달 탐사</b> → 🚀 <b>우주 기지</b>(달 탐사 4단계 · 코인 보상 · ⚔️ 전투력 보너스). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
     · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후)을 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설·과학 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
+  h += `<div class="rule" style="border-color:#d8c4ea;background:#fbf7ff"><b style="border-color:#c9b0e6">☢️ 방사능 정화기 · 🚀 우주 기지 & 달 탐사</b><br>
+    · ☢️ <b>방사능 정화기</b>(🧪 과학 연구 <b>방사능 비상 정화기</b>로 해금 · 기본 연구비 🪙2,200 · 느리게 180초 · 하드 🔥 2배): 완공·정상 가동 중이면 <b>5초마다 오염도 -5</b> (오염도 20 미만이면 -2) — 최대 3곳까지 합산해 5초마다 최대 -15. ☢️ 원자로가 폭발할 때도 정화기가 있으면 폭발 오염을 <b>곳당 -20%</b>(1곳 80 · 2곳 64 · 3곳 51%)로 줄이고 즉시 정화를 시작해요. 지금: ${radCleanOn() ? `✅ ${radcleanN()}곳 가동 중 · 5초마다 -${radDropOf()}` : '없음'}<br>
+    · 🚀 <b>우주 기지</b>(🧪 과학 연구 <b>우주 기지 & 달 탐사</b>로 해금 · 기본 연구비 🪙3,000 · 느리게 210초 · 하드 🔥 2배): 완공·정상 가동 중이면 <b>달 탐사</b> 로켓을 발사해요 — 🌙 달 착륙(🪙1,500 · 20초 · 보상 🪙5,000 · ⚔️ +50) → 🏗️ 달 전초기지(🪙3,000 · 24초 · 🪙12,000 · ⚔️ +100) → 🏙️ 달 도시(🪙5,000 · 28초 · 🪙25,000 · ⚔️ +200) → 👑 달 제국(🪙8,000 · 30초 · 🪙50,000 · ⚔️ +400). ⚔️ 보너스는 단계별 합계로 ⚔️ 전쟁 전투력에 반영돼요 (최대 +750). 지금: ${spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX}) · ⚔️ +${spacePower()}` : '없음'}</div>`;
+  h += `<div class="rule" style="border-color:#ecd28f;background:#fffaf0"><b style="border-color:#e6c56a">🏦 중앙 은행 · ⚡ 비상 발전기 · 구역 송전망</b><br>
+    · 🏦 <b>중앙 은행</b>(🪙800 · 일자리 2 · 에너지 2): 완공·정상 가동 중이면 정보 창이나 📊 리포트의 <b>🏦 은행 열기</b>에서 <b>적금</b>(60초마다 +2% · 한 번에 최대 🪙200, 언제든 출금)과 <b>대출</b>(60초마다 +1% · 한 번에 최대 🪙100, 한도 일반 🪙5,000 · 하드 🪙10,000, 부분·전액 상환)을 이용해요. 지금: ${bankOk() ? `적금 🪙${fmt(bankState().deposit)} · 대출 🪙${fmt(bankState().loan)}` : '없음'}<br>
+    · ⚡ <b>비상 발전기</b>(🪙750 · 일자리 1 · 에너지 0): 완공·정상 가동 중인 곳 1곳당 <b>비상 예비 전력 +15</b> (최대 3곳 = +45). 전력이 모자라면 부족분을 자동으로 메우고(전력 구입비도 그만큼 줄어요), ⚡ 정전 재난 때 비상 예비 전력이 부족분을 모두 덮으면 <b>정전을 막고</b>, 모자라면 덮은 비율만큼 정전 시간을 줄여요. <b>⚡ 비상 발전기 자동 가동!</b> 알림이 떠요.<br>
+    · ⚡ <b>구역 송전망</b>: 1·2·3구역의 전력은 <b>하나로 이어져</b> 한 구역의 남는 전력이 다른 구역의 부족분을 채워요. 지금: 만듦 ${t.prod} · 씀 ${t.use} · 비상 예비 전력 +${t.backupCap} (${backupN()}곳)${t.deficit ? ` · 부족 ${t.deficit}${t.backupUse ? ` → 비상 ${t.backupUse} 공급` : ''}` : ' · 자립 ✅'}</div>`;
   h += `<div class="rule" style="border-color:#d8c4ea;background:#fbf7ff"><b style="border-color:#c9b0e6">☀️ 태양광 세척기 · 🛰️ 위성 기상 제어소</b><br>
     · ☀️ <b>태양광 세척기</b>(🧪 과학 연구 <b>태양광 자동 세척기</b>로 해금): 완공·정상 가동 중이면 태양광 판에 먼지가 앉아도 <b>태양광 판 닦기 미니게임·할 일이 뜨지 않아요</b>. 멈추거나 부서지면 다시 뜨고, 없는 마을은 예전처럼 태양광 판 닦기가 생겨요. 지금: ${solarCareOn() ? `✅ 자동 세척 ${solarN()}곳 가동 중` : '없음 — 태양광 판 닦기가 생길 수 있어요'}<br>
     · 🛰️ <b>위성 기상 제어소</b>(🧪 과학 연구 <b>위성 기상 제어소</b>로 해금): 완공·정상 가동 중이면 <b>다음 재난까지 남은 시간·계절 예보</b>를 볼 수 있고, <b>재난 미루기</b>(일반 🪙${WX_DELAY_COST} · 하드 🪙${WX_DELAY_COST * 2})로 다음 재난 시각을 <b>${WX_DELAY_SEC}초</b> 뒤로 미뤄요 (쿨다운 ${WX_DELAY_CD}초). 지금: ${weatherOn() ? `✅ 관측 ${weatherN()}곳 가동 중 · 다음 재난까지 ${wxForecast().nextAt ? mmss(wxForecast().left) : '예정 없음'}` : '없음'}</div>`;
@@ -3348,7 +3569,7 @@ const VIEWS = {
         <div class="sub">연구는 완공·정상 가동 중인 🔬 연구소에서 할 수 있어요.</div>
         <div class="msg bad">🔬 연구소를 먼저 지어야 연구할 수 있어요</div>
         <div class="rule" style="border:none;color:var(--muted)">🏗️ <b>짓기</b>에서 🔬 연구소를 지어 보세요. 친환경 기준 세 가지를 모두 심사해요.</div>` : '';
-    /* 🧪 과학 탭 — 과학 연구 7종 (완료하면 과학 시설 건설 해금) */
+    /* 🧪 과학 탭 — 과학 연구 9종 (완료하면 과학 시설 건설 해금) */
     if (rtab === 'sci') {
       const r = R(), job = r.job;
       const sp = SPEED[m.sp] ? m.sp : 'slow';
@@ -3362,7 +3583,7 @@ const VIEWS = {
       };
       if (S.mode === 'sandbox') {
         return `${head}${tabs}${labWarn}
-          <div class="sub">🧪 <b>샌드박스</b> — 🧪 과학 연구 7종이 모두 열려 있고, 🧪 과학 시설도 연구 없이 지을 수 있어요. 과학 시설을 완공·가동하면 효과가 바로 켜져요.</div>
+          <div class="sub">🧪 <b>샌드박스</b> — 🧪 과학 연구 9종이 모두 열려 있고, 🧪 과학 시설도 연구 없이 지을 수 있어요. 과학 시설을 완공·가동하면 효과가 바로 켜져요.</div>
           <div class="reslist">${SCIENCE_KEYS.map(k => { const def = RESEARCH[k], f = SCI_FAC[k]; return `<div class="resitem sci done"><div class="rese">${def.e}</div><div class="rest"><b>${def.n}</b><small>${def.desc}</small><span class="sci-tag" style="margin-top:5px">${f.badge}</span><em class="resok">✅ 샌드박스 — 열려 있어요</em></div></div>`; }).join('')}</div>
           <div class="worknote">💡 과학 연구는 🔬 연구소가 완공·정상 가동 중이어야 시작할 수 있어요. 연구는 한 번에 하나씩 진행해요.</div>
           <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -3373,6 +3594,8 @@ const VIEWS = {
         : key === 'sci_grid' ? '✅ 연구 완료 — 🧠 스마트 제어실 건설 해금 (전력 -20% · 최대 3곳 -30% · 정전 방어)'
         : key === 'sci_solar' ? '✅ 연구 완료 — ☀️ 태양광 세척기 건설 해금 (완공·정상 가동 중이면 태양광 판 닦기 미니게임 안 뜸)'
         : key === 'sci_weather' ? '✅ 연구 완료 — 🛰️ 위성 기상 제어소 건설 해금 (다음 재난 예보 · 재난 미루기 🪙300 · 120초 지연)'
+        : key === 'sci_radclean' ? '✅ 연구 완료 — ☢️ 방사능 정화기 건설 해금 (5초마다 오염도 -5 · 최대 3곳 합산 · 원자로 폭발 오염 완화)'
+        : key === 'sci_space' ? '✅ 연구 완료 — 🚀 우주 기지 건설 해금 (달 탐사 4단계 · 코인 보상 · ⚔️ 전투력 보너스)'
         : '✅ 연구 완료 — 🌿 옥상 정원 수리기 건설 해금 (완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임 안 뜸)';
       const costTxt = key => {
         const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
@@ -3399,7 +3622,7 @@ const VIEWS = {
         }).join('')}</div>` : '';
       return `${head}${tabs}${labWarn}
         <div class="sub">🧪 <b>과학 연구</b> — 연구를 완료하면 <b>과학 시설 건설이 해금</b>되고, 그 시설을 완공·정상 가동하면 효과가 켜져요. 연구는 한 번에 하나씩 진행해요.</div>
-        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span></div>
+        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span><span class="sci-tag">☢️ 방사능 정화기 — 5초마다 강력 정화 · 원자로 폭발 오염 완화</span><span class="sci-tag">🚀 우주 기지 — 달 탐사 4단계 · 전투력 보너스</span></div>
         ${speedHtml}<div class="reslist">${SCIENCE_KEYS.map(sciItem).join('')}</div>
         <div class="worknote">💡 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요. 완료한 과학 연구는 🏗️ <b>짓기</b> 칸에 과학 시설을 열어 줘요 — 시설을 완공·정상 가동하면 효과가 켜져요 (여러 곳은 최대 3곳까지 합산).</div>
         <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -3493,7 +3716,7 @@ const VIEWS = {
         : '';
       return `<div class="wardip"><div class="wde">${res.win ? '🏆' : '💥'}</div><div><h2>${title}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 전투력 ${rv.power} · ${stars}</div></div></div>
         <div class="msg ${res.win ? 'good' : 'bad'}">⚔️ 우리 전투력 <b>${res.power}</b> · 승률 <b>${res.odds}%</b> — ${res.win ? '승리했어요!' : '아쉽게 졌어요.'}<br>${lines.join('')}${conq}</div>
-        <div class="worknote">${res.win ? '🏆 트로피는 전쟁 기록에 쌓여요.' : '💡 전투력을 높이면 승률이 올라가요 — 🏠 주택·🏢 아파트(주민), 🏛️ 시청·🚓 경찰서·🚒 소방서, 완공된 건물, ⚔️ 전투 연구가 전투력이 돼요.'} ${cdTxt}</div>
+        <div class="worknote">${res.win ? '🏆 트로피는 전쟁 기록에 쌓여요.' : '💡 전투력을 높이면 승률이 올라가요 — 🏠 주택·🏢 아파트(주민), 🏛️ 시청·🚓 경찰서·🚒 소방서, 완공된 건물, ⚔️ 전투 연구, 🚀 달 탐사가 전투력이 돼요.'} ${cdTxt}</div>
         <div class="foot"><button class="gbtn ghost" data-act="warBack">⚔️ 다른 마을 보기</button><button class="gbtn" data-act="close">닫기</button></div>`;
     }
     const pw = warPower(), cd = warCdLeft(), dip = warDipLeft();
@@ -3514,7 +3737,7 @@ const VIEWS = {
     return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
       <div class="sub">우리 마을의 전투력으로 이웃 마을 <b>${RIVALS.length}곳</b>에 도전해요. 이기면 코인과 🏆 트로피를 주고, 그 마을을 <b>🏳️ 점령</b>해 <b>60초마다 조공</b>을 받아요. 지면 코인과 잠시 😊 행복도를 잃어요. 가끔 점령지가 <b>🚨 역습</b>을 걸어와요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
       <div class="warhead">
-        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load}</span></div>
+        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}${spaceLv() ? ` <span class="endbadge" title="🚀 달 탐사 ${spaceLv()}/${SPACE_MAX}단계 — 전투력 보너스 +${pw.space}">🚀 ${spaceCur().e} ${spaceCur().n}</span>` : ''}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load} + 🚀 달 탐사 ${pw.space}</span></div>
         <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
       </div>
       ${(() => {
@@ -3551,7 +3774,7 @@ const VIEWS = {
       ${dip > 0 ? `<div class="msg bad">😊 패배의 여파 — 행복도 -${WAR_DIP} (${mmss(dip / 1000)} 남음)</div>` : ''}
       ${pw.res < WAR_MIN_RES ? `<div class="msg bad">🏠 주민이 한 명도 없어 출전할 수 없어요 — 주택을 지어 주민이 살면 전투할 수 있어요.</div>` : ''}
       <div class="rivals">${RIVALS.map(rivalCard).join('')}</div>
-      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스 + 🛠️ 탑재 장비(조선소·공군기지에 탑재한 무장). 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
+      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스 + 🛠️ 탑재 장비(조선소·공군기지에 탑재한 무장) + 🚀 달 탐사 보너스. 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">전쟁 기록은 세이브 슬롯에 저장돼요.</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🚨 역습 — 점령지가 반격을 걸어온다 ---- */
@@ -3594,11 +3817,12 @@ const VIEWS = {
     const t = town(), hap = happiness(), pw = warPower(), w = warState();
     const cIds = conqueredIds(), per = tributePerMin();
     const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
-    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl'].reduce((n, k) => n + sciFacCount(k), 0);
-    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
+    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase'].reduce((n, k) => n + sciFacCount(k), 0);
+    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')} · ☢️ ${sciFacCount('radclean')} · 🚀 ${sciFacCount('spacebase')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'} · 방사능 정화 ${radcleanN() ? `5초마다 -${radDropOf()}` : 'OFF'} · 달 탐사 ${spaceLv() ? `${spaceCur().e} ${spaceCur().n}` : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
     const wxf = wxForecast();
     const wxNames = wxf.pool.length ? wxf.pool.map(k => `${DIS[k].e} ${DIS[k].n}`).join(' · ') : '없음';
     const rk = rankCur(), rkn = rankNow(), nrk = RANKS[rkn + 1], rst = rankStats();
+    const stSpace = spaceState(), spCur = spaceCur();
     const rkNxtTxt = nrk ? (() => { const qs = nrk.reqs(rst); return `${nrk.e} ${nrk.n}까지 ${qs.filter(q => q.ok).length}/${qs.length} 조건 충족`; })() : '최고 등급을 달성했어요!';
     const allyMax = allianceMaxBonus();
     const gPol = Math.round(S.pollution || 0), cg = cityGrade(gPol), pct = Math.min(100, Math.max(0, Math.round(gPol / cityMax() * 100)));
@@ -3648,22 +3872,28 @@ const VIEWS = {
         <div class="rztips">${tips.map(x => `<span class="rztip${x.k ? ' ' + x.k : ''}">${x.s}</span>`).join('')}</div>
       </div>`;
     };
-    return `<h2>📊 마을 종합 리포트 — ${esc(S.name || MAPTAG[S.mapId] || '우리 마을')}</h2>
+    return `<h2>📊 마을 종합 리포트 — ${esc(S.name || MAPTAG[S.mapId] || '우리 마을')}${spaceLv() ? ` <span class="endbadge">🚀 ${spCur.e} ${spCur.n}</span>` : ''}</h2>
       <div class="sub">지금 마을의 모든 상태를 한눈에 정리했어요.${S.mode === 'hard' ? ' 🔥 하드모드 기준이에요.' : S.mode === 'sandbox' ? ' 🧪 샌드박스 기준이에요.' : ''}</div>
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       <div class="rptiles">
         ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
-        ${T('⚡ 전력', `${t.prod - t.use >= 0 ? '+' : ''}${t.prod - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.deficit ? ` · 모자람 ${t.deficit}` : ' · 자립 ✅'}`)}
+        ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}`)}
         ${sciTile}
         ${T('🛰️ 기상 예보', weatherOn() ? (wxf.nextAt ? `재난까지 ${mmss(wxf.left)}` : '예정 없음') : '없음', weatherOn()
           ? `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`
           : '🛰️ 위성 기상 제어소를 완공·가동하면 다음 재난 예보와 재난 미루기를 쓸 수 있어요')}
-        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load}`)}
+        ${T('🚀 달 탐사', spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})` : (spaceOn() ? '발사 대기' : '없음'), spaceLv() || spaceOn()
+          ? `⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ` · 🚀 발사 중 (${mmss(Math.max(0, (stSpace.launch.endAt - Date.now()) / 1000))} 남음)` : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} 🪙${fmt(spaceNext().cost)} → 보상 🪙${fmt(spaceNext().reward)} · ⚔️ +${spaceNext().power - spaceCur().power}` : ' · 👑 달 제국 달성!'}`
+          : '🔬 🧪 과학 연구 <b>🚀 우주 기지 & 달 탐사</b> → 🚀 우주 기지를 완공·가동하면 달 탐사를 시작해요')}
+        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}`)}
         ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
       </div>
       ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
+      ${gridStatusHtml()}
+      <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏦 중앙 은행${bankOk() ? '' : ' · 미가동'}</b><span>${bankOk() ? `적금 🪙${fmt(bankState().deposit)} (분당 +${Math.round(BANK_SAVINGS_RATE * 100)}%) · 대출 🪙${fmt(bankState().loan)} / 한도 🪙${fmt(BANK_LOAN_MAX())} (분당 +${Math.round(BANK_LOAN_RATE * 100)}%)` : '🏦 중앙 은행을 완공·정상 가동하면 적금과 대출을 이용할 수 있어요'}</span><button class="gbtn" data-act="openBank">🏦 은행 열기</button></div>
+      ${(spaceOn() || spaceLv() > 0) ? `<div class="wxstrip" style="background:#f4ecff;border-color:#d8c4ea"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n}</b><span>⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ' · 🚀 로켓 발사 중' : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} (🪙${fmt(spaceNext().cost)} · ⚔️ +${spaceNext().power - spaceCur().power})` : ' · 👑 달 제국 달성!'}</span><button class="gbtn" data-act="openSpace">🚀 달 탐사</button></div>` : ''}
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -3694,6 +3924,50 @@ const VIEWS = {
       ${wxStatusHtml(true)}
       <div class="worknote">💡 다음 재난은 마을 건물이 3곳 이상일 때 찾아와요. 계절 특수 재난(☀️ 폭염 · 🌀 태풍 · 🌨️ 폭설 · 🧊 대형 동파)은 해당 계절에만 나와요. 재난 미루기는 다음 재난 시각 자체를 뒤로 밀어서, 예고를 보고 남은 시간이 늘어난 걸 바로 확인할 수 있어요.</div>
       <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🏦 중앙 은행 — 적금 · 대출 ---- */
+  bank(m) {
+    if (!bankOk()) return `<h2>🏦 중앙 은행</h2><div class="sub">완공·정상 가동 중인 🏦 중앙 은행이 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🏦 중앙 은행을 지어 완공하면 적금과 대출을 이용할 수 있어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const bk = bankState(), dep = bk.deposit, loan = bk.loan, left = bankLoanLeft(), maxL = BANK_LOAN_MAX();
+    const nxDep = Math.min(BANK_INT_CAP, Math.floor(dep * BANK_SAVINGS_RATE)), nxLoan = Math.min(BANK_LOAN_CAP, Math.ceil(loan * BANK_LOAN_RATE));
+    const sandbox = S.mode === 'sandbox', co = Math.floor(S.coins);
+    return `<h2>🏦 중앙 은행 — 적금 · 대출</h2>
+      <div class="sub">가동 중인 은행 <b>${sciFacCount('bank')}곳</b> · 보유 코인 <b>🪙${fmt(S.coins)}</b>${sandbox ? ' · 🧪 샌드박스 — 코인이 고정이라 체험용이에요.' : ''}</div>
+      <div class="bkbox">
+        <div class="bkcard"><small>💰 적금 잔액</small><b class="big">🪙${fmt(dep)}</b>
+          <span>분당 <b>+${Math.round(BANK_SAVINGS_RATE * 100)}%</b> 이자 (한 번에 최대 +🪙${fmt(BANK_INT_CAP)})<br>${dep > 0 ? `다음 이자까지 <b id="bkDepT">${mmss(bankDepLeft())}</b> · 이번 이자 <b>+🪙${fmt(nxDep)}</b>` : '적금을 넣으면 60초마다 이자가 붙어요'}<br>누적 이자 <b>🪙${fmt(bk.earned || 0)}</b></span>
+          <div class="bkbtns">
+            <button class="gbtn" data-act="bankDep" data-v="100"${co < 100 ? ' disabled' : ''}>＋🪙100</button>
+            <button class="gbtn" data-act="bankDep" data-v="500"${co < 500 ? ' disabled' : ''}>＋🪙500</button>
+            <button class="gbtn" data-act="bankDep" data-v="1000"${co < 1000 ? ' disabled' : ''}>＋🪙1,000</button>
+            <button class="gbtn ghost" data-act="bankWd" data-v="500"${dep < 500 ? ' disabled' : ''}>−🪙500 출금</button>
+            <button class="gbtn ghost" data-act="bankWd" data-v="all"${dep <= 0 ? ' disabled' : ''}>전액 출금</button>
+          </div></div>
+        <div class="bkcard"><small>💳 대출 잔액</small><b class="big">🪙${fmt(loan)}</b>
+          <span>대출 한도 <b>🪙${fmt(maxL)}</b>${S.mode === 'hard' ? ' (🔥 하드모드)' : ''} · 남은 한도 <b>🪙${fmt(left)}</b><br>분당 <b>+${Math.round(BANK_LOAN_RATE * 100)}%</b> 이자 (한 번에 최대 +🪙${fmt(BANK_LOAN_CAP)})<br>${loan > 0 ? `다음 이자까지 <b id="bkLoanT">${mmss(bankLoanLeftT())}</b> · 이번 이자 <b>+🪙${fmt(nxLoan)}</b>` : '대출이 없어요'}</span>
+          <div class="bkbtns">
+            <button class="gbtn" data-act="bankBorrow" data-v="500"${left < 500 ? ' disabled' : ''}>🪙500 빌리기</button>
+            <button class="gbtn" data-act="bankBorrow" data-v="1000"${left < 1000 ? ' disabled' : ''}>🪙1,000 빌리기</button>
+            <button class="gbtn" data-act="bankBorrow" data-v="all"${left <= 0 ? ' disabled' : ''}>최대 빌리기</button>
+            <button class="gbtn ghost" data-act="bankRepay" data-v="500"${loan < 500 || co < 500 ? ' disabled' : ''}>상환 🪙500</button>
+            <button class="gbtn ghost" data-act="bankRepay" data-v="all"${loan <= 0 || co <= 0 ? ' disabled' : ''}>전액 상환</button>
+          </div></div>
+      </div>
+      <div class="worknote">💡 적금은 60초마다 이자가 붙어 잔액이 늘어나고, 언제든 출금할 수 있어요. 대출은 60초마다 이자가 빚에 더해지고, 코인이 생길 때마다 500 · 전액 상환으로 갚을 수 있어요. 대출 한도는 일반 🪙5,000 · 하드 🪙10,000이고, 이자를 내지 않으면 빚이 계속 늘어요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🚀 우주 기지 — 달 탐사 ---- */
+  space(m) {
+    const on = spaceOn(), lv = spaceLv(), cur = spaceCur(), st = spaceState();
+    if (!on) return `<h2>🚀 우주 기지 — 달 탐사</h2><div class="sub">완공·정상 가동 중인 🚀 우주 기지가 없어요.</div><div class="msg info">🔬 🧪 과학 연구 <b>🚀 우주 기지 & 달 탐사</b>를 완료해 건설을 열고, 🚀 우주 기지를 완공·정상 가동하면 달 탐사 로켓을 발사할 수 있어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const launching = st.launch && st.launch.endAt > Date.now() ? st.launch : null;
+    const ladder = SPACE_LEVELS.slice(1).map(l => `<b class="${lv >= l.lv ? 'done' : ''}${launching && launching.to === l.lv ? ' on' : ''}">${l.e} ${l.n}</b>`).join('<span>→</span>');
+    return `<h2>🚀 우주 기지 — 달 탐사</h2>
+      <div class="sub">가동 중인 우주 기지 <b>${spaceN()}곳</b> · 지금 단계 <b>${cur.e} ${cur.n}</b> (${lv}/${SPACE_MAX}) · 🚀 달 탐사 전투력 보너스 <b>⚔️ +${spacePower()}</b>${S.mode === 'sandbox' ? ' · 🧪 샌드박스 — 발사 비용 없이 체험해요.' : ` · 보유 코인 🪙${fmt(S.coins)}`}</div>
+      <div class="spld">${ladder}</div>
+      ${spaceMissionHtml()}
+      <div class="worknote">💡 로켓 발사는 20~30초 카운트다운 뒤 완료돼요. 단계마다 큰 코인 보상과 ⚔️ 전투력 보너스가 주어지고, 그 보너스는 ⚔️ 전쟁 전투력에 합산돼요. 👑 달 제국은 마지막 4단계예요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🏅 달 탐사 등급: ${cur.e} ${cur.n}</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🏅 업적 — 트로피 도감 ---- */
   ach() {
@@ -3874,9 +4148,35 @@ const VIEWS = {
                 : b.k === 'weatherctl'
                   ? (ok ? `✅ 위성 기상 관측 중 — 아래에서 다음 재난까지 남은 시간과 계절 예보를 보고 <b>재난 미루기</b>(🪙${wxDelayCost()}, +${WX_DELAY_SEC}초)를 쓸 수 있어요 (지금 ${weatherN()}곳 가동)`
                         : '완공·정상 가동 중이면 다음 재난 예보와 재난 미루기를 쓸 수 있어요')
-                  : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
+                  : b.k === 'radclean'
+                    ? (ok ? `✅ 강력 정화 가동 중 — 5초마다 오염도 <b>-${radDropOf()}</b> (${S.pollution >= RADCLEAN_HI ? '오염도 20 이상 → 곳당 -5' : '오염도 20 미만 → 곳당 -2'} · 지금 ${radcleanN()}곳 합산)${S.pollution > 0 ? ` · 이 속도면 0까지 약 ${mmss(Math.ceil(S.pollution / Math.max(1, radDropOf())) * RADCLEAN_EVERY)}` : ''} · ☢️ 원자로 폭발 오염 <b>-${Math.round((1 - radBoomMul()) * 100)}%</b>`
+                          : '완공·정상 가동 중이면 5초마다 오염도 -5 (오염도 20 미만이면 -2) · 최대 3곳 합산 · 원자로 폭발 오염 완화')
+                    : b.k === 'spacebase'
+                      ? (ok ? `✅ 달 탐사 준비 완료 — 지금 ${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX}) · ⚔️ 전투력 보너스 <b>+${spacePower()}</b> · ${spaceNext() ? `다음 ${spaceNext().e} ${spaceNext().n} 발사 비용 🪙${fmt(spaceNext().cost)}` : '👑 달 제국 달성!'}`
+                            : '완공·정상 가동 중이면 달 탐사 로켓을 발사할 수 있어요')
+                  : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상(또는 발전 + 비상 예비 전력이 사용량 이상)이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
       return `<div class="msg ${ok ? 'good' : 'info'}">${f.e} <b>${s.n}</b> — 🧪 <b>${RESEARCH[rq].e} ${RESEARCH[rq].n}</b> 연구를 완료해 건설이 열린 과학 시설이에요. ${ok ? '<b>정상 가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>${eff}</div>`;
     })();
+    const bankInfo = b.k === 'bank' && b.done && bldWorks(b)
+      ? `<div class="msg good">🏦 <b>중앙 은행 정상 가동 중</b> — 적금(분당 +2% · 한 번에 최대 🪙${BANK_INT_CAP})과 대출(분당 +1% · 한도 일반 🪙5,000 · 하드 🪙10,000)을 이용할 수 있어요.<br>지금 적금 <b>🪙${fmt(bankState().deposit)}</b> · 대출 <b>🪙${fmt(bankState().loan)}</b></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openBank">🏦 은행 열기 — 적금 · 대출</button></div>`
+      : b.k === 'bank' ? `<div class="msg info">🏦 <b>중앙 은행</b> — 완공·정상 가동 중이면 적금 이자와 대출을 이용할 수 있어요.</div>` : '';
+    const backupInfo = (() => {
+      if (b.k !== 'backupgen') return '';
+      const okB = bldWorks(b), tt = town();
+      const nowTxt = tt.prod >= tt.use ? `전력 여유 ✅ (남음 +${tt.prod - tt.use})`
+        : tt.backupUse ? `⚡ <b>자동 가동 중</b> — 부족분 ${tt.deficit} 중 <b>${tt.backupUse}</b> 공급${tt.deficitAfter ? ` · 남은 부족 ${tt.deficitAfter}` : ' · 부족분 해결 ✅'}`
+        : `전력 부족 ${tt.deficit} — 가동 중인 비상 발전기가 없어요`;
+      return `<div class="msg ${okB ? 'good' : 'info'}">⚡ <b>비상 발전기</b> — 완공·정상 가동 중이면 <b>비상 예비 전력 +${BACKUP_EACH}</b>가 생겨요 (최대 ${BACKUP_CAP}곳 합산 · 지금 ${backupN()}곳 = +${backupCap()}). 전력이 부족해지거나 ⚡ 정전 재난이 오면 <b>자동으로 가동</b>해 부족분을 메워요.${okB ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}<br>지금: ${nowTxt}</div>
+        ${gridStatusHtml()}`;
+    })();
+    const spaceInfo = b.k === 'spacebase'
+      ? (bldWorks(b)
+        ? `<div class="spacebox"><div class="sbh"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})</b><span class="sbs">⚔️ 전투력 보너스 +${spacePower()}</span></div>
+            <div class="spld">${SPACE_LEVELS.slice(1).map(l => `<b class="${spaceLv() >= l.lv ? 'done' : ''}${S.space && S.space.launch && S.space.launch.to === l.lv ? ' on' : ''}">${l.e} ${l.n}</b>`).join('<span>→</span>')}</div>
+            ${spaceMissionHtml()}
+            <div class="bkbtns"><button class="gbtn rpbtn" data-act="openSpace">🚀 달 탐사 전체 보기</button></div></div>`
+        : `<div class="msg info">🚀 <b>우주 기지</b> — 완공·정상 가동 중이면 달 탐사 로켓을 발사할 수 있어요.</div>`) : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
       ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
@@ -3910,6 +4210,9 @@ const VIEWS = {
       ${firInfo}
       ${labInfo}
       ${sciInfo}
+      ${bankInfo}
+      ${backupInfo}
+      ${spaceInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
       ${milInfo}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (필요한 수는 최대 ${NEEDM[b.k].cap}곳까지 세요)` : ''}.</div>` : ''}
@@ -4267,6 +4570,10 @@ function complete(b, i) {
   else if (b.k === 'roofcare') m = `🌿 옥상 정원 수리기 완공! 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요`;
   else if (b.k === 'solarcare') m = `☀️ 태양광 세척기 완공! 태양광 판 닦기 미니게임이 뜨지 않아요`;
   else if (b.k === 'weatherctl') m = `🛰️ 위성 기상 제어소 완공! 다음 재난 예보와 재난 미루기(🪙${wxDelayCost()} · +${WX_DELAY_SEC}초)를 쓸 수 있어요`;
+  else if (b.k === 'bank') m = `🏦 중앙 은행 완공! 은행 정보 창이나 📊 마을 종합 리포트에서 적금·대출을 이용할 수 있어요`;
+  else if (b.k === 'backupgen') m = `⚡ 비상 발전기 완공! 비상 예비 전력 +${BACKUP_EACH} — 전력이 부족하거나 ⚡ 정전 재난이 오면 자동으로 가동해요 (최대 ${BACKUP_CAP}곳 합산)`;
+  else if (b.k === 'radclean') m = `☢️ 방사능 정화기 완공! 5초마다 오염도 -5 (오염도 20 미만이면 -2) 정화를 시작해요 (최대 3곳 합산)`;
+  else if (b.k === 'spacebase') m = `🚀 우주 기지 완공! 정보 창이나 📊 마을 종합 리포트에서 🚀 달 탐사 로켓을 발사할 수 있어요`;
   else if (b.k === 'guard') { m = `💂 위병소 완공! 🛠️ 건물 수정에서 설정을 바꿀 수 있어요 — ⚔️ 무장은 ⚓ 조선소·🛩️ 공군기지의 '이용할 때'에서 추가해요`; milDone = true; }
   else if (b.k === 'shipyard' || b.k === 'airbase') {
     const keys = loadoutList(b), lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
@@ -4672,12 +4979,16 @@ function applyDis(good, rescue) {
   } else if (d.kind === 'power') {
     const t = town();
     const durBase = (good ? d.mins - 1 : d.mins) * dm * 60000;
+    const bkCap = backupCap(), bkNeed = Math.max(0, t.use - t.prod), bkCover = Math.min(bkCap, bkNeed);
     if (t.prod >= t.use) rp.notes.push('⚡ 우리가 만든 에너지가 쓰는 만큼 되어서 <b>마을이 그대로 돌아갔어요!</b> 스스로 전기를 만드는 마을은 정전에도 버텨요.');
-    else if (gridOn && t.prod >= t.use * 0.75) rp.notes.push('🧠 <b>스마트 제어실</b>이 부하를 나눠 <b>정전을 막았어요!</b> 발전이 사용량의 75% 이상이라 마을이 그대로 돌아갔어요.');
+    else if (bkCap > 0 && bkCover >= bkNeed) { rp.notes.push(`⚡ <b>비상 발전기 자동 가동!</b> 부족한 전력 ${bkNeed}을 비상 예비 전력 ${bkCap}에서 공급해 <b>정전을 막았어요!</b>`); toast('⚡ 비상 발전기 자동 가동! 정전을 막았어요', 4400); }
+    else if (gridOn && t.prod + bkCap >= t.use * 0.75) rp.notes.push('🧠 <b>스마트 제어실</b>이 부하를 나눠 <b>정전을 막았어요!</b> 발전이 사용량의 75% 이상이라 마을이 그대로 돌아갔어요.');
     else {
-      S.powerOff = now + Math.round(durBase * (gridOn ? 0.5 : 1) * radarDur);
-      const pct = t.use ? Math.round(t.prod / t.use * 100) : 100;
-      rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지가 쓰는 양의 <b>' + pct + '%</b> 라, 그만큼만 돌아가요.');
+      const bkShare = bkNeed > 0 ? Math.min(0.75, bkCover / bkNeed) : 0;
+      S.powerOff = now + Math.round(durBase * (gridOn ? 0.5 : 1) * radarDur * (1 - bkShare));
+      const pct = t.use ? Math.round((t.prod + bkCover) / t.use * 100) : 100;
+      rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지' + (bkCover ? ` + ⚡ 비상 발전기 ${bkCover}` : '') + `가 쓰는 양의 <b>${pct}%</b> 라, 그만큼만 돌아가요.`);
+      if (bkCover > 0) { rp.notes.push(`⚡ <b>비상 발전기 자동 가동!</b> 비상 예비 전력 ${bkCover}이 부족분의 <b>${Math.round(bkCover / bkNeed * 100)}%</b>를 메워 정전 시간을 크게 줄였어요.`); toast(`⚡ 비상 발전기 자동 가동! 정전 시간 -${Math.round(bkShare * 100)}%`, 4400); }
       if (gridOn) rp.notes.push('🧠 <b>스마트 제어실</b> — 정전 시간이 절반으로 줄었어요.');
       if (radarOn) rp.notes.push('📡 <b>경보 레이더</b> — 정전 시간이 ' + Math.round((1 - radarDur) * 100) + '% 줄었어요.');
       rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
@@ -4816,7 +5127,10 @@ function explodeReactor(i, cause) {
   S.map[i] = null;                                   // 폭발한 원자로 타일은 파괴
   S.events = S.events.filter(e => e.at !== i);
   const pol = S.mode === 'hard' ? 1000 : 100;        // 일반 100 · 하드 1000
-  S.pollution = pol;
+  // ☢️ 방사능 정화기 — 정상 가동 중이면 폭발 오염을 곳당 -20% 줄이고 즉시 정화를 시작한다 (1곳 0.8 · 2곳 0.64 · 3곳 0.512)
+  const rcn = radcleanN(), polRaw = pol, polNow = rcn > 0 ? Math.max(1, Math.round(pol * radBoomMul())) : pol;
+  S.pollution = polNow;
+  if (rcn > 0) { S.radT = RADCLEAN_EVERY; setTimeout(() => toast(`☢️ 방사능 정화기 자동 가동! 폭발 오염 ${polRaw} → ${polNow} (정화기 ${rcn}곳) · 즉시 정화를 시작해요`, 5200), 1400); }
   // 원자로가 있던 구역의 주택 — 🏥 병원이 있으면 그 구역 주민의 절반을 살려낸다
   const housesIn = [];
   S.map.forEach((x, j) => {
@@ -4837,13 +5151,13 @@ function explodeReactor(i, cause) {
   if (!Array.isArray(S.zoneDead) || S.zoneDead.length !== 3) S.zoneDead = [0, 0, 0];
   S.zoneDead[z] = (S.zoneDead[z] || 0) + dead;
   S.explodeCount = (S.explodeCount || 0) + 1;
-  const info = { cause: cause || '멜트다운', zone: z, zname: zoneFull(z), zoneShort: zoneName(z), dead, houses, saved, hospital: hospIn, pollution: pol, mode: S.mode, at: Date.now() };
+  const info = { cause: cause || '멜트다운', zone: z, zname: zoneFull(z), zoneShort: zoneName(z), dead, houses, saved, hospital: hospIn, pollution: polNow, pollutionRaw: polRaw, cleaned: polRaw - polNow, mode: S.mode, at: Date.now() };
   if (!Array.isArray(S.explodeQueue)) S.explodeQueue = [];
   S.explodeQueue.push(info);
   updateSmog();
   renderTop();
   SND.alarm();
-  toast(`☢️ 원자로 ${info.cause}! ${info.zname} 주민 ${dead}명 사망${saved ? ` · 🏥 병원이 ${saved}명 구조` : ''} · 오염도 ${pol}`, 6500);
+  toast(`☢️ 원자로 ${info.cause}! ${info.zname} 주민 ${dead}명 사망${saved ? ` · 🏥 병원이 ${saved}명 구조` : ''} · 오염도 ${polNow}${rcn ? ` (정화기로 -${polRaw - polNow})` : ''}`, 6500);
   return info;
 }
 /* 매 틱: 일반 모드에서만 오버클럭 중인 원자로의 타이머를 dt초만큼 늘리고, 선택한 안정성 레벨의 시간에 닿으면 멜트다운.
@@ -4889,6 +5203,8 @@ function completeResearch(key) {
     : key === 'sci_grid' ? '지으면 모든 건물 전력 사용 -20% (최대 3곳 -30%) · 정전 방어'
     : key === 'sci_solar' ? '완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요'
     : key === 'sci_weather' ? '지으면 다음 재난 예보와 재난 미루기(🪙300 · 120초 지연)를 쓸 수 있어요'
+    : key === 'sci_radclean' ? '지으면 5초마다 오염도 -5 (오염도 20 미만이면 -2 · 최대 3곳 합산) · 원자로 폭발 오염도 줄여 줘요'
+    : key === 'sci_space' ? '지으면 달 탐사 로켓을 4단계까지 발사해 코인 보상과 ⚔️ 전투력 보너스를 받아요'
     : '완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요';
   const msg = def.combat ? `⚔️ 전투력 +${def.power} — 전투 연구 보너스 합계 ⚔️ +${combatBonus()}${unlockMsg}`
     : facS ? `이제 ${facS.e} ${facS.short}${josa(facS.short, '을', '를')} 지을 수 있어요 — ${sciMsg}`
@@ -4900,6 +5216,7 @@ function completeResearch(key) {
   renderAll();
   checkAch();
 }
+let backupWasOn = false;   // ⚡ 비상 발전기 자동 가동 알림은 가동이 시작되는 순간에만 띄운다
 function tick() {
   const now = Date.now();
   let changed = false;
@@ -4930,6 +5247,38 @@ function tick() {
       }
     } else if (w.tributeT) w.tributeT = 0;
   }
+  // 🏦 중앙 은행 — 적금 이자(60초마다 +2% · 한 번에 최대 🪙200) · 대출 이자(60초마다 +1% · 한 번에 최대 🪙100)
+  if (S.bank) {
+    const bk = S.bank;
+    if (bk.deposit > 0) {
+      bk.depT = (typeof bk.depT === 'number' ? bk.depT : 0) + dt;
+      const dn = Math.floor(bk.depT / BANK_EVERY);
+      if (dn > 0) {
+        bk.depT -= dn * BANK_EVERY;
+        let add = 0;
+        for (let q = 0; q < Math.min(dn, 60); q++) {
+          const int = Math.min(BANK_INT_CAP, Math.floor(bk.deposit * BANK_SAVINGS_RATE));
+          if (int <= 0) break;
+          bk.deposit += int; bk.earned = (bk.earned || 0) + int; add += int;
+        }
+        if (add > 0) { changed = true; SND.ding(); toast(`🏦 적금 이자 +🪙${fmt(add)} (적금 잔액 🪙${fmt(bk.deposit)})`, 2800); }
+      }
+    } else if (bk.depT) bk.depT = 0;
+    if (bk.loan > 0) {
+      bk.loanT = (typeof bk.loanT === 'number' ? bk.loanT : 0) + dt;
+      const ln = Math.floor(bk.loanT / BANK_EVERY);
+      if (ln > 0) {
+        bk.loanT -= ln * BANK_EVERY;
+        let add = 0;
+        for (let q = 0; q < Math.min(ln, 60); q++) {
+          const int = Math.min(BANK_LOAN_CAP, Math.ceil(bk.loan * BANK_LOAN_RATE));
+          if (int <= 0) break;
+          bk.loan += int; add += int;
+        }
+        if (add > 0) { changed = true; toast(`🏦 대출 이자 +🪙${fmt(add)} (남은 빚 🪙${fmt(bk.loan)})`, 2800); }
+      }
+    } else if (bk.loanT) bk.loanT = 0;
+  }
   S.last = now;
   if (needsTick(t, adt)) changed = true;
   // ☢️ 원자로 — 일반 모드에서만 오버클럭 유지 시간이 차면 멜트다운 (하드모드·샌드박스는 자동 멜트다운 없음)
@@ -4954,6 +5303,42 @@ function tick() {
         updateSmog(); changed = true;
       }
     }
+  }
+  // ☢️ 방사능 정화기 — 완공·정상 가동 중이면 5초마다 오염도 -5 (오염도 20 이상) · -2 (그 미만), 최대 3곳 합산
+  {
+    const rn = radcleanN();
+    if (rn > 0 && S.pollution > 0) {
+      S.radT = (typeof S.radT === 'number' && isFinite(S.radT) && S.radT >= 0 ? S.radT : 0) + dt;
+      let steps = Math.floor(S.radT / RADCLEAN_EVERY);
+      if (steps > 0) {
+        S.radT -= steps * RADCLEAN_EVERY;
+        if (steps > 600) steps = 600;
+        for (let q = 0; q < steps && S.pollution > 0; q++) {
+          const drop = (S.pollution >= RADCLEAN_HI ? RADCLEAN_HI_DROP : RADCLEAN_LO_DROP) * rn;
+          S.pollution = Math.max(0, S.pollution - drop);
+        }
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    }
+  }
+  // ⚡ 비상 발전기 — 전력이 모자라면 자동 가동 (부족분을 비상 예비 전력으로 메운다)
+  {
+    const bkOn = t.deficit > 0 && t.backupCap > 0;
+    if (bkOn && !backupWasOn) { SND.ding(); toast(`⚡ 비상 발전기 자동 가동! 부족한 전력 ${t.backupUse}을 메워요 (비상 예비 전력 ${t.backupCap})`, 3800); }
+    backupWasOn = bkOn;
+  }
+  // 🚀 우주 기지 — 달 탐사 로켓 카운트다운이 끝나면 다음 단계로 (큰 코인 보상 · ⚔️ 전투력 보너스)
+  if (S.space && S.space.launch && now >= S.space.launch.endAt) {
+    const l = S.space.launch, prevPw = spacePower();
+    const to = Math.max(1, Math.min(SPACE_MAX, l.to || spaceLv() + 1)), lv = SPACE_LEVELS[to];
+    S.space.level = Math.max(spaceLv(), to);
+    S.space.launch = null;
+    const rw = l.reward || lv.reward;
+    if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + rw);
+    changed = true; SND.ok();
+    toast(`🚀 달 탐사 성공! ${lv.e} ${lv.n} 달성 · 🪙${fmt(rw)} 보상 · ⚔️ 전투력 +${lv.power - prevPw} (합계 +${lv.power})`, 6000);
+    if (M && (M.view === 'space' || M.view === 'info' || M.view === 'report' || M.view === 'war')) drawModal();
   }
   // 🔬 연구 — 연구소가 정상 가동 중이면 시간이 다 된 연구를 완료한다. 연구소가 멈춰 있으면 기다린다
   if (S.research && S.research.job) {
@@ -5042,7 +5427,11 @@ function tick() {
   } else if (M.view === 'info') {
     const b = S.map[M.i];
     // 공사 중 진행 막대 · 일반 모드 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
-    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal') || (b.k === 'weatherctl' && bldWorks(b)))) drawModal();
+    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal') || (b.k === 'weatherctl' && bldWorks(b)) || (b.k === 'spacebase' && S.space && S.space.launch))) drawModal();
+  } else if (M.view === 'bank') {
+    drawModal();                       // 🏦 은행 — 다음 이자까지 남은 시간 · 잔액을 1초마다 갱신
+  } else if (M.view === 'space') {
+    drawModal();                       // 🚀 달 탐사 — 로켓 발사 카운트다운 진행 막대를 1초마다 갱신
   } else if (M.view === 'weather') {
     drawModal();                     // 🛰️ 기상 예보 — 다음 재난 남은 시간 · 재난 미루기 쿨다운을 1초마다 갱신
   } else if (M.view === 'war') {
@@ -5174,6 +5563,45 @@ function act(name, el) {
       SND.ok(); renderAll();
       toast(`🛰️ 재난 미루기 완료! 다음 재난까지 ${mmss(r.before / 1000)} → ${mmss(r.after / 1000)}${r.cost ? ` · 🪙${fmt(r.cost)} 차감` : ' · 🧪 샌드박스'}`, 4400);
       if (M && (M.view === 'weather' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    /* 🏦 중앙 은행 — 적금 · 대출 */
+    case 'openBank': SND.click(); openModal({ view: 'bank' }); break;
+    case 'bankDep': {
+      const r = bankDeposit(el.dataset.v);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.ok(); toast(`🏦 적금 입금 +🪙${fmt(r.amt)} — 잔액 🪙${fmt(r.deposit)}`, 2800);
+      renderAll(); if (M && (M.view === 'bank' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'bankWd': {
+      const r = bankWithdraw(el.dataset.v);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.ok(); toast(`🏦 적금 출금 +🪙${fmt(r.amt)} — 잔액 🪙${fmt(r.deposit)}`, 2800);
+      renderAll(); if (M && (M.view === 'bank' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'bankBorrow': {
+      const r = bankBorrow(el.dataset.v);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.ok(); toast(`💳 대출 실행 +🪙${fmt(r.amt)} — 남은 빚 🪙${fmt(r.loan)} · 남은 한도 🪙${fmt(r.left)}`, 3200);
+      renderAll(); if (M && (M.view === 'bank' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'bankRepay': {
+      const r = bankRepay(el.dataset.v);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.ok(); toast(`💳 대출 상환 -🪙${fmt(r.amt)} — 남은 빚 🪙${fmt(r.loan)}`, 3200);
+      renderAll(); if (M && (M.view === 'bank' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    /* 🚀 우주 기지 — 달 탐사 */
+    case 'openSpace': SND.click(); openModal({ view: 'space' }); break;
+    case 'spaceLaunch': {
+      const r = spaceLaunch();
+      if (!r.ok) { SND.bad(); toast(r.why, 3600); break; }
+      SND.ok(); toast(`🚀 로켓 발사! ${r.nx.e} ${r.nx.n} — ${r.nx.sec}초 뒤 도착해요 (보상 🪙${fmt(r.nx.reward)} · ⚔️ +${r.nx.power - spacePower()})`, 4200);
+      renderAll(); if (M && (M.view === 'space' || M.view === 'info' || M.view === 'report' || M.view === 'war')) drawModal();
       break;
     }
     case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
@@ -5685,7 +6113,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-23d';
+const BUILD = '2026-12-23e';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -5708,7 +6136,8 @@ setInterval(() => {
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
 window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutOnly, ecoUse, loadoutList, milLoadInfo, loadoutPower,
-  SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, solarN, weatherN, roofCareOn, solarCareOn, weatherOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, TRADE_INCOME_PER, TRADE_INCOME_CAP, TRADE_BUILD_PER, TRADE_BUILD_CAP, ALLY_POWER_RATE, tradeIncomePct, tradeBuildPct, tradeBuildMul, allyBonusOf, allianceBackup, allianceMaxBonus, startRaid, resolveRaid, RAID_PAUSE_SEC, WX_DELAY_SEC, WX_DELAY_CD, WX_DELAY_COST, wxDelayCost, wxDelayCdLeft, wxForecast, wxDelayDisaster, wxStatusHtml, RANKS, rqNum, rqOr, rankStats, rankNow, rankCur, checkRank, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop };
+  SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, solarN, weatherN, roofCareOn, solarCareOn, weatherOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, TRADE_INCOME_PER, TRADE_INCOME_CAP, TRADE_BUILD_PER, TRADE_BUILD_CAP, ALLY_POWER_RATE, tradeIncomePct, tradeBuildPct, tradeBuildMul, allyBonusOf, allianceBackup, allianceMaxBonus, startRaid, resolveRaid, RAID_PAUSE_SEC, WX_DELAY_SEC, WX_DELAY_CD, WX_DELAY_COST, wxDelayCost, wxDelayCdLeft, wxForecast, wxDelayDisaster, wxStatusHtml, RANKS, rqNum, rqOr, rankStats, rankNow, rankCur, checkRank, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop,
+  BANK_SAVINGS_RATE, BANK_LOAN_RATE, BANK_INT_CAP, BANK_LOAN_CAP, BANK_EVERY, BANK_LOAN_MAX, bankState, bankOk, bankLoanLeft, bankDeposit, bankWithdraw, bankBorrow, bankRepay, BACKUP_CAP, BACKUP_EACH, backupN, backupCap, RADCLEAN_EVERY, RADCLEAN_HI, RADCLEAN_HI_DROP, RADCLEAN_LO_DROP, RADCLEAN_BOOM_CUT, radcleanN, radCleanOn, radDropOf, radBoomMul, SPACE_LEVELS, SPACE_MAX, spaceState, spaceLv, spaceCur, spaceNext, spacePower, spaceN, spaceOn, spaceLaunch, spaceMissionHtml, zonePower, gridStatusHtml };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -5730,7 +6159,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=31', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=32', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
