@@ -3352,10 +3352,10 @@ const VIEWS = {
   report() {
     const t = town(), hap = happiness(), pw = warPower(), w = warState();
     const cIds = conqueredIds(), per = tributePerMin();
+    const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
     const sciTot = sciFacCount('drone') + sciFacCount('radar') + sciFacCount('buildcenter') + sciFacCount('grid') + sciFacCount('roofcare');
     const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
     const gPol = Math.round(S.pollution || 0), cg = cityGrade(gPol), pct = Math.min(100, Math.max(0, Math.round(gPol / cityMax() * 100)));
-    const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
     const zoneCard = z => {
       const owned = !!S.zones[z];
       let done = 0, under = 0, hurt = 0, hallN = 0, polN = 0, fireN = 0, milN = 0, sciN = 0, emptyN = 0, shipN = 0, airN = 0;
