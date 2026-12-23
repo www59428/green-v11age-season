@@ -1346,8 +1346,8 @@ function gridStatusHtml() {
   const shared = Math.min(surplus, need);
   const rows = zp.map((o, z) => {
     const cls = o.net >= 0 ? 'ok' : 'bad';
-    const shareTxt = o.net > 0 ? (shared > 0 ? `여유 +${o.net} · 다른 구역에 ${Math.min(o.net, shared)} 공유` : `여유 +${o.net}`)
-      : o.net < 0 ? (shared > 0 ? `부족 ${o.net} · 구역 간 송전으로 ${Math.min(-o.net, shared)} 받음` : `부족 ${o.net}`) : '균형';
+    const shareTxt = o.net > 0 ? (shared > 0 ? `여유 +${o.net} · 다른 구역에 공유` : `여유 +${o.net}`)
+      : o.net < 0 ? (shared > 0 ? `부족 ${o.net} · 구역 간 송전으로 보충` : `부족 ${o.net}`) : '균형';
     return `<div class="${cls}"><small>${ZONES[z].e} ${zoneName(z)}${S.zones[z] ? '' : ' 🔒'}</small><b>${o.net >= 0 ? '+' : ''}${o.net}</b><span>만듦 ${o.prod} · 씀 ${o.use}${o.save ? ` · 절약 -${o.save}` : ''}<br>${shareTxt}</span></div>`;
   }).join('');
   const deficit = Math.max(0, t.use - t.prod), used = Math.min(deficit, bc), after = Math.max(0, deficit - used);
@@ -3864,7 +3864,8 @@ const VIEWS = {
         if (!hallN) tips.push({ k: 'bad', s: '🏛️ 시청 없음' });
         if (!polN) tips.push({ k: 'bad', s: '🚓 경찰서 없음' });
         if (!fireN) tips.push({ k: 'bad', s: '🔥 소방서 없음' });
-        if (t.deficit > 0) tips.push({ k: 'bad', s: `⚡ 전력 여유 부족 (-${t.deficit})` });
+        if (t.deficitAfter > 0) tips.push({ k: 'bad', s: `⚡ 전력 여유 부족 (-${t.deficitAfter})` });
+        else if (t.deficit > 0) tips.push({ k: 'ok', s: `⚡ 비상 발전기 ${t.backupUse} 공급 중 (부족 ${t.deficit} 해결)` });
         if (z === 1 && researchDone('air1') && !airN) tips.push({ k: '', s: '🛩️ 공군기지 건설 가능 (산 너머 전용)' });
         if (z === 2 && researchDone('navy1') && !shipN) tips.push({ k: '', s: '🌊 바닷가 조선소 가능' });
         if (shipN) tips.push({ k: 'ok', s: '⚓ 조선소 운용 중' });
