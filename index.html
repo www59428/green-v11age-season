@@ -4052,13 +4052,13 @@ const VIEWS = {
       <div class="raidwrap">
         <div class="rside atk"><small>⚔️ 적 전투력</small><b>${r.power}</b><span>${rv.e} ${rv.n} · ${rv.tier} · ${rivalStars(rv)}</span></div>
         <div class="rvs">VS</div>
-        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 <b style="color:#7a4b12">+${ab.total}</b>` : ''}${dBonus ? ` + 🛡️ 방어 <b style="color:#2e7a3b">+${dBonus}</b>` : ''} · 승률 <b>${odds}%</b> · 포상금 🪙${fmt(bonus)}</span></div>
+        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 <b style="color:#7a4b12">+${ab.total}</b>` : ''}${dBonus ? ` + 🛡️ 방어 <b style="color:#2e7a3b">+${dBonus}</b>` : ''}<br>방어 승률 <b>${odds}%</b> · 포상금 🪙${fmt(bonus)}</span></div>
       </div>
       <div class="msg ${dN ? 'good' : 'info'}">🛡️ <b>미사일 방어 기지 지원 +${dBonus}</b> (${dN}/${DEFENSE_CAP}곳 · 곳당 +${DEFENSE_EACH}) · <b>자동 요격 확률 ${Math.round(iChance * 100)}%</b>${dN ? ` (곳당 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% · 최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%) — 요격에 성공하면 코인 피해와 조공 중단이 <b>완전히 막혀요!</b>` : ` — ⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b> → 🛡️ 미사일 방어 기지를 지으면 방어 +${DEFENSE_EACH}·자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%가 생겨요`}</div>
       ${allyLine}
       <div class="raidbar"><i style="width:${odds}%"></i></div>
       <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🛡️ <b>방어 승률 ${odds}%</b> = 우리 전투력 ${defTotal} ÷ (우리 전투력 ${defTotal} + 적 전투력 ${r.power}) (최소 10% · 최대 90%)</div>
-      <div class="worknote">💡 방어 성공: ${rv.n}을 지키고 방어 포상금을 받아요. 방어 실패: 코인을 조금 잃고 ${rv.n}의 조공이 ${RAID_PAUSE_SEC}초 동안 멈춰요 — 마을을 영영 잃지는 않아요.</div>
+      <div class="worknote">💡 방어 성공: ${rv.n}${josa(rv.n, '을', '를')} 지키고 방어 포상금을 받아요. 방어 실패: 코인을 조금 잃고 ${rv.n}의 조공이 ${RAID_PAUSE_SEC}초 동안 멈춰요 — 마을을 영영 잃지는 않아요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">점령지 조공은 60초마다 자동으로 들어와요.</div><button class="gbtn red" data-act="raidDefend">🛡️ 방어하기</button></div>`;
   },
   /* ---- 📊 마을 종합 리포트 ---- */
