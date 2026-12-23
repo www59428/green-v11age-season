@@ -718,12 +718,71 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .rztip.ok{background:#eaf6e4; border-color:#b9dcb0; color:#2e7a3b}
 /* 샌드박스 툴바 — 버튼이 늘어나면 줄바꿈 */
 #sbBar .sbrow{flex-wrap:wrap}
+/* ---------- 2026-12-23d — ☀️ 태양광 세척기 · 🤝 무역/동맹 · 🛰️ 기상 제어소 · 🎖️ 마을 승급 ---------- */
+#top .rkbtn{flex:0 1 auto; min-width:0; height:42px; max-width:172px; display:flex; align-items:center; gap:4px; padding:0 10px; border-radius:999px; background:#eef8e8; border:1.5px solid #b9dcb0; color:#2e7a3b; font-size:14px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#top.hard .rkbtn{max-width:78px; height:38px; padding:0 6px; font-size:12px; gap:2px}
+#top .rkbtn.rk0{background:#eef8e8; border-color:#b9dcb0; color:#2e7a3b}
+#top .rkbtn.rk1{background:#e8f1fb; border-color:#bcd3ee; color:#255a8a}
+#top .rkbtn.rk2{background:#f4ecff; border-color:#d8c4ea; color:#6a3d99}
+#top .rkbtn.rk3{background:#fff4d8; border-color:#efcb7d; color:#8a5a08}
+.wartrade{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
+.wartrade > div{min-width:0; background:#fff8e8; border:2px solid #ecd28f; border-radius:14px; padding:7px 10px}
+.wartrade small{display:block; font-size:12px; font-weight:800; color:#8a6a12}
+.wartrade b{display:block; font-size:19px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#7a4b12; white-space:nowrap}
+.wartrade span{display:block; font-size:11.5px; color:var(--muted); line-height:1.35; word-break:keep-all}
+.rvtrade{color:#7a4b12; font-weight:900}
+.wxbox{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+.wxbox > div{min-width:0; background:#f4f8ff; border:2px solid #bcd3ee; border-radius:16px; padding:10px 12px}
+.wxbox small{display:block; font-size:12.5px; font-weight:800; color:#255a8a}
+.wxbox b{display:block; font-size:20px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#255a8a; margin-top:2px}
+.wxbox .wxbig{font-size:26px}
+.wxbox span{display:block; font-size:12.5px; color:var(--muted); line-height:1.4; margin-top:2px; word-break:keep-all}
+.wxdelay{display:flex; align-items:center; gap:12px; margin-top:10px; flex-wrap:wrap}
+.wxnote{flex:1; min-width:160px; font-size:13.5px; color:var(--muted); line-height:1.4}
+.wxstrip{display:flex; align-items:center; gap:12px; margin-top:10px; background:#f4f8ff; border:2px solid #bcd3ee; border-radius:14px; padding:8px 12px; flex-wrap:wrap}
+.wxstrip b{font-size:17px; color:#255a8a; white-space:nowrap}
+.wxstrip span{flex:1; min-width:180px; font-size:13px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.wxstrip .gbtn{min-height:42px; height:42px; font-size:15px; padding:0 14px; white-space:nowrap}
+.rkbanner{display:flex; align-items:center; gap:14px; margin-top:12px; background:linear-gradient(#f3faf0,#eef8e8); border:2px solid #b9dcb0; border-radius:18px; padding:12px 16px}
+.rkbanner .rkbige{font-size:52px; line-height:1}
+.rkbanner > div{flex:1; min-width:0}
+.rkbanner small{display:block; font-size:13px; font-weight:800; color:#2e7a3b}
+.rkbanner b{display:block; font-size:26px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#2e7a3b}
+.rkbanner span{display:block; font-size:13.5px; color:var(--muted); line-height:1.4}
+.rkbanner .gbtn{flex:0 0 auto; min-height:44px; height:44px; font-size:15px; padding:0 14px; white-space:nowrap}
+.rkladder{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:14px}
+.rkladder b{font-size:16px; padding:5px 12px; border-radius:999px; border:2px solid var(--line); background:#f7f7f3; color:var(--muted); white-space:nowrap}
+.rkladder b.done{background:#eef8e8; border-color:#b9dcb0; color:#2e7a3b}
+.rkladder b.on{background:#fff4d8; border-color:#efcb7d; color:#8a5a08}
+.rkladder span{color:var(--muted); font-weight:900}
+.rklist{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+.rkcard{min-width:0; border:2px solid var(--line); border-radius:16px; background:#fff; padding:12px 14px}
+.rkcard.done{border-color:#b9dcb0; background:#f6fbf3}
+.rkcard.next{border-color:#efcb7d; background:#fffaf0}
+.rkcard .rkh{display:flex; align-items:center; gap:10px}
+.rkcard .rke{font-size:40px; line-height:1; flex:0 0 auto}
+.rkcard .rkh > div{flex:1; min-width:0}
+.rkcard .rkh b{display:block; font-size:21px}
+.rkcard .rkh small{display:block; font-size:12.5px; color:var(--muted); line-height:1.35}
+.rkcard .rkcur{display:inline-block; font-style:normal; font-size:11.5px; font-weight:900; border-radius:999px; padding:1px 7px; margin-left:5px; background:#eaf6e4; color:#2e7a3b; white-space:nowrap}
+.rkcard .rkcur.next{background:#fff0c8; color:#8a5a08}
+.rkcard .rkcur.lock{background:#ecece6; color:#7b7b72}
+.rkcard .rkrw{font-size:13px; font-weight:900; color:var(--gold); white-space:nowrap}
+.rkreql{margin-top:8px}
+.rkreq{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:4px 0; font-size:13.5px}
+.rkreq.ok .rklb{color:#2e7a3b; font-weight:800}
+.rkreq .rkval{color:var(--muted); font-weight:800; white-space:nowrap}
+.rkreq .rkbar{grid-column:1 / -1; height:8px; border-radius:4px; background:#e4e8d8; overflow:hidden}
+.rkreq .rkbar i{display:block; height:100%; background:#c98a12}
+.rkreq.ok .rkbar i{background:#5fae4c}
+.rkprog{margin-top:5px; font-size:12.5px; font-weight:800; color:var(--muted); text-align:right}
 </style>
 </head>
 <body>
 <div id="wrap"><div id="stage">
   <div id="top">
     <div id="vname" class="jua">초록 마을</div>
+    <button id="bRank" class="rkbtn" data-act="openRank" title="마을 승급 등급 — 눌러서 진행도를 보세요">🌱 초록 마을</button>
     <div class="stat" id="sCoin">🪙 <b id="vCoin">0</b><small id="vRate"></small></div>
     <div class="stat">👥 <b id="vRes">0</b><small id="vJobs"></small></div>
     <div class="stat" id="sEnergy">⚡ <b id="vEnergy">0</b><small id="vEnergySub"></small></div>
@@ -884,7 +943,13 @@ ST.grid = { e: '🧠', n: '스마트 제어실', cat: '건축', kind: 'bld', cos
 ST.roofcare = { e: '🌿', n: '옥상 정원 수리기', cat: '건축', kind: 'bld', cost: 700, time: 100, jobs: 2, use: 2,
   desc: '과학 시설 · 🌿 옥상 정원 수리기 연구로 해금 · 완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요 · 일자리 2 · 에너지 2',
   catWhy: '옥상 정원 수리기는 정원을 돌보는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare'];
+ST.solarcare = { e: '☀️', n: '태양광 세척기', cat: '건축', kind: 'bld', cost: 700, time: 100, jobs: 2, use: 2,
+  desc: '과학 시설 · ☀️ 태양광 자동 세척기 연구로 해금 · 완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요 · 일자리 2 · 에너지 2',
+  catWhy: '태양광 세척기는 태양광 판을 닦아 주는 설비를 관리하는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+ST.weatherctl = { e: '🛰️', n: '위성 기상 제어소', cat: '건축', kind: 'bld', cost: 900, time: 120, jobs: 2, use: 3,
+  desc: '과학 시설 · 🛰️ 위성 기상 제어소 연구로 해금 · 다음 재난 예보 · 재난 미루기 (🪙300) · 일자리 2 · 에너지 3',
+  catWhy: '위성 기상 제어소는 기상 관제사가 그 안에서 일하며 위성으로 날씨와 재난을 살피는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -924,7 +989,7 @@ const RESEARCH = {
   nuke:  { e: '☢️', n: '핵', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   ballistic: { e: '☄️', n: '탄도미사일', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
-  /* 🧪 과학 연구 5종 — 일반·하드 모두 가능. 완료하면 마을 시스템에 바로 적용된다 (샌드박스는 효과 없음) */
+  /* 🧪 과학 연구 7종 — 일반·하드 모두 가능. 완료하면 과학 시설 건설이 열린다 (샌드박스는 효과 없음) */
   sci_drone: { e: '🤖', n: '자동 정화 드론', sci: true, unlock: 'drone', cost: 1000, sec: 120, mode: 'any',
     desc: '완료하면 🤖 드론 정화소 건설 해금 — 지으면 6초마다 오염도 -1 (최대 3곳 합산 · 초록 마을·오염된 도시 공통).' },
   sci_radar: { e: '📡', n: '재난 조기 경보', sci: true, unlock: 'radar', cost: 1200, sec: 150, mode: 'any',
@@ -935,8 +1000,12 @@ const RESEARCH = {
     desc: '완료하면 🧠 스마트 제어실 건설 해금 — 지으면 건물 전력 사용 -20% (추가 1곳마다 -5% · 최대 3곳 -30%) · 정전 방어.' },
   sci_roof: { e: '🌿', n: '옥상 정원 수리기', sci: true, unlock: 'roofcare', cost: 1500, sec: 150, mode: 'any',
     desc: '완료하면 🌿 옥상 정원 수리기 건설 해금 — 완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요.' },
+  sci_solar: { e: '☀️', n: '태양광 자동 세척기', sci: true, unlock: 'solarcare', cost: 1500, sec: 150, mode: 'any',
+    desc: '완료하면 ☀️ 태양광 세척기 건설 해금 — 완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요.' },
+  sci_weather: { e: '🛰️', n: '위성 기상 제어소', sci: true, unlock: 'weatherctl', cost: 2000, sec: 180, mode: 'any',
+    desc: '완료하면 🛰️ 위성 기상 제어소 건설 해금 — 지으면 다음 재난 예보와 재난 미루기(🪙300 · 120초 지연)를 쓸 수 있어요.' },
 };
-const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof'];
+const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather'];
 /* ⚔️ 전투 연구 트리 순서(위→아래) — 17개 노드 */
 const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm'];
 /* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
@@ -950,13 +1019,16 @@ const COMBAT_FAC = {
 const FAC_RESEARCH = { guard: 'inf1', shipyard: 'navy1', airbase: 'air1' };
 const facLockTxt = k => { const rq = FAC_RESEARCH[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
 /* 🧪 과학 시설 ↔ 과학 연구 해금 짝 — 🧪 과학 연구를 완료해야 과학 시설 건설이 열린다.
-   🤖 드론 정화소 ← 자동 정화 드론 · 📡 경보 레이더 ← 재난 조기 경보 · 🏗️ 고속 건설소 ← 초고속 건설 · 🧠 스마트 제어실 ← 스마트 전력망 · 🌿 옥상 정원 수리기 ← 옥상 정원 수리기 */
+   🤖 드론 정화소 ← 자동 정화 드론 · 📡 경보 레이더 ← 재난 조기 경보 · 🏗️ 고속 건설소 ← 초고속 건설 · 🧠 스마트 제어실 ← 스마트 전력망 · 🌿 옥상 정원 수리기 ← 옥상 정원 수리기
+   ☀️ 태양광 세척기 ← 태양광 자동 세척기 · 🛰️ 위성 기상 제어소 ← 위성 기상 제어소 */
 const SCI_FAC = {
   sci_drone: { k: 'drone',         e: '🤖', label: '드론 정화소',   short: '드론 정화소',   badge: '해금: 🤖 드론 정화소',   hint: '🔒 자동 정화 드론 연구 필요' },
   sci_radar: { k: 'radar',         e: '📡', label: '경보 레이더',   short: '경보 레이더',   badge: '해금: 📡 경보 레이더',   hint: '🔒 재난 조기 경보 연구 필요' },
   sci_build: { k: 'buildcenter',   e: '🏗️', label: '고속 건설소',   short: '고속 건설소',   badge: '해금: 🏗️ 고속 건설소',   hint: '🔒 초고속 건설 연구 필요' },
   sci_grid:  { k: 'grid',          e: '🧠', label: '스마트 제어실', short: '스마트 제어실', badge: '해금: 🧠 스마트 제어실', hint: '🔒 스마트 전력망 연구 필요' },
   sci_roof:  { k: 'roofcare',      e: '🌿', label: '옥상 정원 수리기', short: '옥상 정원 수리기', badge: '해금: 🌿 옥상 정원 수리기', hint: '🔒 옥상 정원 수리기 연구 필요' },
+  sci_solar: { k: 'solarcare',     e: '☀️', label: '태양광 세척기', short: '태양광 세척기', badge: '해금: ☀️ 태양광 세척기', hint: '🔒 태양광 자동 세척기 연구 필요' },
+  sci_weather: { k: 'weatherctl',  e: '🛰️', label: '위성 기상 제어소', short: '위성 기상 제어소', badge: '해금: 🛰️ 위성 기상 제어소', hint: '🔒 위성 기상 제어소 연구 필요' },
 };
 const FAC_SCI = {}; for (const rq of SCIENCE_KEYS) FAC_SCI[SCI_FAC[rq].k] = rq;
 const sciFacLockTxt = k => { const rq = FAC_SCI[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
@@ -1036,8 +1108,67 @@ const radarN = () => Math.min(SCI_CAP, sciFacCount('radar'));
 const buildN = () => Math.min(SCI_CAP, sciFacCount('buildcenter'));
 const gridN = () => Math.min(SCI_CAP, sciFacCount('grid'));
 const roofN = () => Math.min(SCI_CAP, sciFacCount('roofcare'));
+const solarN = () => Math.min(SCI_CAP, sciFacCount('solarcare'));
+const weatherN = () => Math.min(SCI_CAP, sciFacCount('weatherctl'));
 /* 🌿 옥상 정원 수리기 — 완공·정상 가동 중인 곳이 1곳 이상이면 옥상 정원 잡초 뽑기(할 일)가 뜨지 않는다 */
 const roofCareOn = () => roofN() > 0;
+/* ☀️ 태양광 세척기 — 완공·정상 가동 중인 곳이 1곳 이상이면 태양광 판 닦기(panelChk)가 뜨지 않는다 */
+const solarCareOn = () => solarN() > 0;
+/* 🛰️ 위성 기상 제어소 — 완공·정상 가동 중인 곳이 1곳 이상이면 다음 재난 예보와 재난 미루기를 쓸 수 있다 */
+const weatherOn = () => weatherN() > 0;
+/* 🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기 (다음 재난 시각을 120초 뒤로 미룸 · 60초 쿨다운) */
+const WX_DELAY_SEC = 120, WX_DELAY_CD = 60, WX_DELAY_COST = 300;
+const wxDelayCost = () => (S && S.mode === 'hard') ? WX_DELAY_COST * 2 : WX_DELAY_COST;
+const wxDelayCdLeft = () => {
+  if (!S) return 0;
+  const t = (typeof S.wxDelayAt === 'number' && isFinite(S.wxDelayAt)) ? S.wxDelayAt : 0;
+  return Math.max(0, t + WX_DELAY_CD * 1000 - Date.now());
+};
+function wxForecast() {
+  const now = Date.now(), t = town();
+  const pool = disPool();
+  const season = curSeason(now);
+  const sLeft = Math.max(0, (S.seasonAt + seasonMs() - now) / 1000);
+  const nextSeason = SEASONS[(S.seasonIdx + 1) % SEASONS.length];
+  const enabled = t.built >= 3 && (S.mode !== 'sandbox' || !!S.sbDis);
+  const nextAt = (typeof S.nextDis === 'number' && S.nextDis > 0) ? S.nextDis : 0;
+  return { now, pool, season, seasonLeft: sLeft, nextSeason, enabled, nextAt, left: nextAt ? Math.max(0, (nextAt - now) / 1000) : 0, built: t.built };
+}
+function wxDelayDisaster() {
+  if (!weatherOn()) return { ok: false, why: '위성 기상 제어소가 정상 가동 중이어야 해요' };
+  const cd = wxDelayCdLeft();
+  if (cd > 0) return { ok: false, why: `재난 미루기는 ${mmss(cd / 1000)} 뒤에 다시 쓸 수 있어요` };
+  if (!(typeof S.nextDis === 'number' && S.nextDis > 0)) return { ok: false, why: '지금은 예정된 재난이 없어요' };
+  const cost = S.mode === 'sandbox' ? 0 : wxDelayCost();
+  if (S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요` };
+  const before = Math.max(0, S.nextDis - Date.now());
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  S.nextDis += WX_DELAY_SEC * 1000;
+  S.wxDelayAt = Date.now();
+  save();
+  const after = Math.max(0, S.nextDis - Date.now());
+  return { ok: true, cost, before, after, at: S.nextDis };
+}
+/* 🛰️ 기상 예보 · 재난 미루기 칸 — 위성 기상 제어소 정보 창·예보 창·리포트에서 같이 쓴다 */
+function wxStatusHtml(ok) {
+  const f = wxForecast(), cd = wxDelayCdLeft(), cost = S.mode === 'sandbox' ? 0 : wxDelayCost();
+  const names = f.pool.length ? f.pool.map(k => `${DIS[k].e} ${DIS[k].n}`).join(' · ') : '지금은 일어날 수 있는 재난이 없어요';
+  const nextTxt = f.nextAt ? `${mmss(f.left)} 뒤 도착 예정` : (f.enabled ? '아직 예정된 재난이 없어요 — 곧 정해져요' : `건물 ${3}곳 이상부터 재난이 찾아와요`);
+  const can = ok && f.nextAt > 0 && cd <= 0 && S.coins >= cost;
+  const why = !ok ? '위성 기상 제어소가 정상 가동 중이어야 쓸 수 있어요'
+    : !f.nextAt ? '지금은 예정된 재난이 없어요'
+    : cd > 0 ? `재난 미루기는 ${mmss(cd / 1000)} 뒤에 다시 쓸 수 있어요`
+    : S.coins < cost ? `🪙${fmt(cost - S.coins)} 모자라요` : '';
+  return `<div class="wxbox">
+      <div><small>🌦️ 지금 계절</small><b>${f.season.e} ${f.season.n} · ${mmss(f.seasonLeft)}</b><span>다음 계절 ${f.nextSeason.e} ${f.nextSeason.n}</span></div>
+      <div><small>⏱ 다음 재난까지</small><b class="wxbig" id="wxLeft">${f.nextAt ? mmss(f.left) : '—'}</b><span>${nextTxt}</span></div>
+      <div><small>🌀 예상 재난</small><b>${f.pool.length}종</b><span>${names}</span></div>
+    </div>
+    <div class="wxdelay">
+      <button class="gbtn" data-act="wxDelay"${can ? '' : ' disabled'}>🛰️ 재난 미루기 · 🪙${fmt(cost)} (+${WX_DELAY_SEC}초)</button>
+      <div class="wxnote">${why || `누르면 다음 재난 시각이 <b>${WX_DELAY_SEC}초</b> 뒤로 밀려요 · 쿨다운 ${WX_DELAY_CD}초 · 남은 시간이 바로 줄어든 만큼 늘어나요`}</div>
+    </div>`;
+}
 const radarBlock = () => radarN() * 0.10;          // 📡 경보 레이더 — 곳당 재난 방어 +10% (최대 30%)
 const radarDurMul = () => 1 - radarN() * 0.25;     // 재난 지속 시간 — 곳당 -25% (최대 3곳 -75%)
 const gridCutPct = () => gridN() <= 0 ? 0 : 20 + 5 * (gridN() - 1);   // 🧠 스마트 제어실 — 1곳 -20% · 2곳 -25% · 3곳 -30%
@@ -1327,7 +1458,7 @@ const EV = {
       { e: '🧱', n: '자리를 아끼려고 벽에 딱 붙인다', ok: false, why: '열이 갇혀서 냉장고가 계속 더 돌아요.' } ] } ] },
 
   /* --- 손으로 하는 일 — 실제로 몸을 쓴다 --- */
-  panelChk: { e: '☀️', n: '태양광 판이 먼지투성이예요', sub: '문질러서 닦아요', work: 'panel', seasons: ['spring', 'summer', 'autumn'],
+  panelChk: { e: '☀️', n: '태양광 판이 먼지투성이예요', sub: '문질러서 닦아요', work: 'panel', seasons: ['spring', 'summer', 'autumn'], solarCare: true,
     okAt: b => !!(b.d && (b.d.use || []).includes('solar')) },
   gutter: { e: '🍂', n: '하수구가 낙엽으로 막혔어요', sub: '긁어내서 물길을 열어요', work: 'leaf', seasons: ['summer', 'autumn'],
     on: ['dam', 'school', 'apt', 'bike', 'bridge', 'library'] },
@@ -1589,6 +1720,20 @@ function tributePerMin(now = Date.now()) {
   for (const rv of RIVALS) if (w.conquered[rv.id] && !(w.pause[rv.id] && w.pause[rv.id] > now)) sum += rivalTribute(rv);
   return sum;
 }
+/* 🤝 점령지 무역 & 동맹 — 점령한 마을 수만큼 실제로 도와준다.
+   🪙 수입 보너스: 점령지 1곳당 +3% (최대 +30%) · 🏗️ 건설비 할인: 점령지 1곳당 -2% (최대 -20%)
+   🛡️ 역습 동맹 지원군: 공격해 온 마을을 뺀 점령지가 각자 전투력의 8%를 방어 전투력으로 보탠다 */
+const TRADE_INCOME_PER = 3, TRADE_INCOME_CAP = 30, TRADE_BUILD_PER = 2, TRADE_BUILD_CAP = 20, ALLY_POWER_RATE = 0.08;
+const tradeIncomePct = () => Math.min(TRADE_INCOME_CAP, conqueredIds().length * TRADE_INCOME_PER);
+const tradeBuildPct = () => Math.min(TRADE_BUILD_CAP, conqueredIds().length * TRADE_BUILD_PER);
+const tradeBuildMul = () => 1 - tradeBuildPct() / 100;
+const allyBonusOf = rv => Math.max(1, Math.round(rv.power * ALLY_POWER_RATE));
+function allianceBackup(attackerId) {
+  const w = warState(), list = [];
+  for (const rv of RIVALS) if (rv.id !== attackerId && w.conquered[rv.id]) list.push({ id: rv.id, e: rv.e, n: rv.n, power: rv.power, bonus: allyBonusOf(rv) });
+  return { total: list.reduce((n, x) => n + x.bonus, 0), list };
+}
+const allianceMaxBonus = () => allianceBackup('').total;     // 역습이 오면 최대로 받을 수 있는 동맹 지원 (표시용)
 function warPower() {
   const t = town();
   const res = Math.max(0, Math.round(t.res || 0));
@@ -1652,9 +1797,10 @@ function startRaid(now, forceId) {
 function resolveRaid() {
   const w = warState(); if (!w.raid) return null;
   const rv = RIVALS.find(r => r.id === w.raid.rival); if (!rv) { w.raid = null; return null; }
-  const pw = warPower(), odds = warOdds(pw.total, w.raid.power), win = Math.random() * 100 < odds;
+  const pw = warPower(), ab = allianceBackup(rv.id), defTotal = pw.total + ab.total;
+  const odds = warOdds(defTotal, w.raid.power), win = Math.random() * 100 < odds;
   const sandbox = S.mode === 'sandbox', now = Date.now();
-  const res = { rival: rv.id, attacker: w.raid.power, power: pw.total, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now };
+  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now };
   if (win) {
     res.bonus = sandbox ? 0 : Math.max(20, Math.round(rv.power * 0.3));
     if (!sandbox) S.coins = Math.min(999999, S.coins + res.bonus);
@@ -1699,6 +1845,7 @@ function fixWar(w) {
       o.raid = { rival: w.raid.rival, power: Math.round(w.raid.power), at: Math.round(Number(w.raid.at) || 0) };
     if (w.raidResult && typeof w.raidResult === 'object' && valid.includes(w.raidResult.rival))
       o.raidResult = { rival: w.raidResult.rival, attacker: Math.round(Number(w.raidResult.attacker) || 0), power: Math.round(Number(w.raidResult.power) || 0),
+        base: Math.max(0, Math.round(Number(w.raidResult.base) || 0)), alliance: Math.max(0, Math.round(Number(w.raidResult.alliance) || 0)),
         odds: Math.round(Number(w.raidResult.odds) || 0), win: !!w.raidResult.win, bonus: Math.max(0, Math.round(Number(w.raidResult.bonus) || 0)),
         loss: Math.max(0, Math.round(Number(w.raidResult.loss) || 0)), pause: Math.max(0, Math.round(Number(w.raidResult.pause) || 0)), at: Math.round(Number(w.raidResult.at) || 0) };
     if (w.last && typeof w.last === 'object' && valid.includes(w.last.rival)) {
@@ -1835,12 +1982,12 @@ function freshWorld(mapId) {
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
            sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0,
-           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, milHintOff: false };
+           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, wxDelayAt: 0, milHintOff: false };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
-    ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false };
+    ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {} };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
   if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
@@ -1868,10 +2015,12 @@ function fixBld(b) {
 function fixEvents(w) {
   if (!w || !Array.isArray(w.events) || !Array.isArray(w.map)) return;
   const roofOn = w.map.some(b => bldWorks(b) && b.k === 'roofcare');
+  const solarOn = w.map.some(b => bldWorks(b) && b.k === 'solarcare');
   w.events = w.events.filter(ev => {
     if (!ev || ev.type === 'repair') return true;      // 수리 할 일은 그대로
     const d = EV[ev.type]; if (!d) return true;
     if (roofOn && d.roofCare) return false;            // 🌿 옥상 정원 수리기 가동 중 — 옥상 정원 할 일은 지운다
+    if (solarOn && d.solarCare) return false;          // ☀️ 태양광 세척기 가동 중 — 태양광 판 닦기 할 일은 지운다
     if (!d.okAt) return true;
     const b = w.map[ev.at];
     return !!(b && b.done && d.okAt(b, ev.at));
@@ -1884,12 +2033,19 @@ function fixWorldFields(w) {
   w.tax = [0, 1, 2].map(z => (w.tax[z] === 'low' || w.tax[z] === 'high') ? w.tax[z] : 'normal');
   if (typeof w.purifyT !== 'number' || !isFinite(w.purifyT) || w.purifyT < 0) w.purifyT = 0;
   if (typeof w.droneT !== 'number' || !isFinite(w.droneT) || w.droneT < 0) w.droneT = 0;
+  if (typeof w.wxDelayAt !== 'number' || !isFinite(w.wxDelayAt) || w.wxDelayAt < 0) w.wxDelayAt = 0;   // 🛰️ 재난 미루기 마지막 사용 시각
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
   ['catchCount', 'fireSaves', 'resDone', 'maxHappy'].forEach(k => { if (typeof s[k] !== 'number' || !isFinite(s[k]) || s[k] < 0) s[k] = 0; });
   if (typeof s.cleanReached !== 'boolean') s.cleanReached = false;
   s.war = fixWar(s.war);            // ⚔️ 전쟁 기록 — 예전 세이브에도 기본값을 채운다
+  // 🎖️ 마을 승급 등급 — 예전 세이브에 없어도 기본값으로 채운다
+  if (typeof s.rank !== 'number' || !isFinite(s.rank) || s.rank < 0) s.rank = 0;
+  s.rank = Math.min(RANKS.length - 1, Math.floor(s.rank));
+  if (!s.rankClaimed || typeof s.rankClaimed !== 'object' || Array.isArray(s.rankClaimed)) s.rankClaimed = {};
+  const rc = {}; for (let i = 1; i < RANKS.length; i++) if (s.rankClaimed[i]) rc[i] = true;
+  s.rankClaimed = rc;
 }
 /* 예전 판 · 고친 판 모두 받아 준다 — 모자란 칸은 새 판 기본값으로 백운다 */
 function normalize(s) {
@@ -2198,6 +2354,65 @@ function hardConquered() {
   const cityOk = !!(c && Math.round(c.pollution || 0) <= 0);
   return greenOk || cityOk;
 }
+/* 🎖️ 마을 승급 등급 — 4단계. 조건을 모두 채우면 자동으로 승급하고 등급마다 보상 코인을 한 번만 지급한다 (샌드박스 제외) */
+const rqNum = (label, cur, goal, unit) => ({ label, cur, goal, unit: unit || '', pct: goal > 0 ? Math.min(100, Math.round(cur / goal * 100)) : 100, ok: cur >= goal });
+const rqOr = (label, ok, txt, pct) => ({ label, ok: !!ok, txt: txt || '', pct: Math.max(0, Math.min(100, Math.round(pct || 0))) });
+const RANKS = [
+  { e: '🌱', n: '초록 마을', desc: '새로 시작한 마을 — 승급을 향해 나아가요', reward: 0, reqs: () => [] },
+  { e: '🌳', n: '생태 도시', desc: '주민이 자리 잡고 건물이 어엿하게 갖춰진 마을이에요', reward: 500,
+    reqs: st => [
+      rqNum('👥 주민', st.res, 25, '명'),
+      rqNum('🏗️ 완공 건물', st.built, 8, '개'),
+      rqOr('⚔️ 전투력 100 이상 또는 🏳️ 점령 1곳 이상', st.pw >= 100 || st.cN >= 1,
+        `전투력 ${st.pw} · 점령 ${st.cN}곳`, Math.max(Math.min(100, st.pw / 100 * 100), Math.min(100, st.cN * 100))),
+    ] },
+  { e: '🏙️', n: '미래 수도', desc: '과학과 군사, 무역이 모두 자란 도시예요', reward: 1500,
+    reqs: st => [
+      rqNum('👥 주민', st.res, 60, '명'),
+      rqNum('🏳️ 점령한 마을', st.cN, 3, '곳'),
+      rqNum('🧪 완료한 과학 연구', st.sci, 3, '개'),
+      rqNum('⚔️ 전투력', st.pw, 350, ''),
+    ] },
+  { e: '👑', n: '초록 제국', desc: '이웃 마을까지 아우르는 초록 마을의 최고 등급이에요', reward: 5000,
+    reqs: st => [
+      rqNum('👥 주민', st.res, 100, '명'),
+      rqNum('🏳️ 점령한 마을', st.cN, 7, '곳'),
+      rqNum('🧪 완료한 과학 연구', st.sci, 6, '개'),
+      rqNum('⚔️ 전투력', st.pw, 1000, ''),
+    ] },
+];
+function rankStats() {
+  const t = town(), pw = warPower(), cN = conqueredIds().length;
+  const sci = SCIENCE_KEYS.filter(k => (S.mode === 'sandbox' ? !!(S.research && S.research.science && S.research.science[k]) : researchDone(k))).length;
+  return { t, res: t.res, built: t.built, pw: pw.total, cN, sci };
+}
+function rankNow() {
+  const r = (S && typeof S.rank === 'number' && isFinite(S.rank)) ? Math.floor(S.rank) : 0;
+  return Math.max(0, Math.min(RANKS.length - 1, r));
+}
+const rankCur = () => RANKS[rankNow()];
+function checkRank() {
+  if (S.mode === 'sandbox') return false;
+  if (!S.rankClaimed || typeof S.rankClaimed !== 'object' || Array.isArray(S.rankClaimed)) S.rankClaimed = {};
+  if (typeof S.rank !== 'number' || !isFinite(S.rank) || S.rank < 0) S.rank = 0;
+  S.rank = rankNow();
+  const got = []; let total = 0;
+  for (;;) {
+    const ni = rankNow() + 1, nx = RANKS[ni];
+    if (!nx) break;
+    if (!nx.reqs(rankStats()).every(r => r.ok)) break;
+    S.rank = ni;
+    if (!S.rankClaimed[ni]) {
+      S.rankClaimed[ni] = true; got.push(nx);
+      if (nx.reward) { total += nx.reward; S.coins = Math.min(999999, S.coins + nx.reward); }
+    }
+  }
+  if (!got.length) return false;
+  save(); SND.get();
+  toast(`🎖️ 마을 승급! ${got.map(r => `${r.e} ${r.n}`).join(' → ')}${total ? ` · 보상 🪙${fmt(total)}` : ''}`, 6200);
+  if (M && (M.view === 'rank' || M.view === 'report')) drawModal();
+  return true;
+}
 const achCount = () => ACH.filter(a => S.ach && S.ach[a.id]).length;
 function checkAch() {
   if (S.mode === 'sandbox') return false;
@@ -2342,7 +2557,8 @@ function town() {
   let taxSum = 0, taxN = 0;                         // 📊 구역별 세율 — 땅을 산 구역의 세율을 평균 내 수입에 반영한다
   for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) { taxN++; taxSum += TAX[taxOf(z)].income; }
   t.taxMul = taxN ? 1 + taxSum / taxN : 1;
-  t.income = t.baseIncome * t.taxMul;
+  t.tradePct = tradeIncomePct();                    // 🤝 점령지 무역 — 점령지 1곳당 +3% (최대 +30%)
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100);
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, t.prod / t.use) : 1)); }
   t.buy = t.deficit * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -2361,7 +2577,7 @@ function priceOf(k, d) {
     if (d.end) p += s.cost * OPTM[d.end].rate;
     for (const u of d.use || []) p += OPTM[u].add;
   }
-  return Math.round(p);
+  return Math.round(p * tradeBuildMul());       // 🤝 점령지 무역 — 건설비 할인 (점령지 1곳당 -2% · 최대 -20%)
 }
 function lockReason(k) {
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
@@ -2500,6 +2716,7 @@ function renderTop() {
   const city = S.mapId === 'city';
   $('vname').textContent = (city ? '🏭 ' : S.grade ? GRADES[S.grade].e + ' ' : '') + (S.name || (city ? '오염된 도시' : '초록 마을'));
   $('vname').style.maxWidth = city ? '190px' : '220px';
+  { const rkb = $('bRank'); if (rkb) { const rk = rankCur(), rn = rankNow(); rkb.textContent = `${rk.e} ${rk.n}`; rkb.className = 'rkbtn rk' + rn; rkb.title = `🎖️ 마을 승급 등급 ${rn + 1}/${RANKS.length} — ${rk.e} ${rk.n} · 눌러서 진행도를 보세요`; } }
   $('vCoin').textContent = fmt(S.coins);
   $('vRate').textContent = `분당 +${fmt(t.net)}`;
   $('vRes').textContent = t.res;
@@ -2752,9 +2969,11 @@ function renderPanel() {
       const hpd = S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
-      const badges = `${pd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}`;
+      const tradePd = tradeBuildPct() ? `<em class="pd" style="background:#fff4d8;color:#7a4b12" title="🤝 점령지 무역 — 점령지 1곳당 건설비 -${TRADE_BUILD_PER}% (최대 -${TRADE_BUILD_CAP}%) · 지금 -${tradeBuildPct()}%">🤝 건설비 -${tradeBuildPct()}%</em>` : '';
+      const badges = `${pd}${tradePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}`;
+      const ccCost = Math.round(s.cost * tradeBuildMul());
       if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🔒 ${lock}</div></div>`;
-      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${s.cost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🪙${s.cost}~<small>⏱ ${mmss(buildSec(k))}</small></div></button>`;
+      else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${ccCost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🪙${fmt(ccCost)}~<small>⏱ ${mmss(buildSec(k))}</small></div></button>`;
     }
   } else if (tab === 'todo') {
     if (!S.events.length) h = `<div class="empty">지금은 할 일이 없어요.<br>마을이 돌아가면 조금씩 생겨요.<br><small>(한 번에 ${EV_MAX}개까지 쌓여요 · 고칠 일은 따로 쌓여요)</small></div>`;
@@ -2847,9 +3066,19 @@ function renderPanel() {
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
-    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
+    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
     · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후)을 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설·과학 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
+  h += `<div class="rule" style="border-color:#d8c4ea;background:#fbf7ff"><b style="border-color:#c9b0e6">☀️ 태양광 세척기 · 🛰️ 위성 기상 제어소</b><br>
+    · ☀️ <b>태양광 세척기</b>(🧪 과학 연구 <b>태양광 자동 세척기</b>로 해금): 완공·정상 가동 중이면 태양광 판에 먼지가 앉아도 <b>태양광 판 닦기 미니게임·할 일이 뜨지 않아요</b>. 멈추거나 부서지면 다시 뜨고, 없는 마을은 예전처럼 태양광 판 닦기가 생겨요. 지금: ${solarCareOn() ? `✅ 자동 세척 ${solarN()}곳 가동 중` : '없음 — 태양광 판 닦기가 생길 수 있어요'}<br>
+    · 🛰️ <b>위성 기상 제어소</b>(🧪 과학 연구 <b>위성 기상 제어소</b>로 해금): 완공·정상 가동 중이면 <b>다음 재난까지 남은 시간·계절 예보</b>를 볼 수 있고, <b>재난 미루기</b>(일반 🪙${WX_DELAY_COST} · 하드 🪙${WX_DELAY_COST * 2})로 다음 재난 시각을 <b>${WX_DELAY_SEC}초</b> 뒤로 미뤄요 (쿨다운 ${WX_DELAY_CD}초). 지금: ${weatherOn() ? `✅ 관측 ${weatherN()}곳 가동 중 · 다음 재난까지 ${wxForecast().nextAt ? mmss(wxForecast().left) : '예정 없음'}` : '없음'}</div>`;
+  h += `<div class="rule" style="border-color:#ecd28f;background:#fff8e8"><b style="border-color:#e6c56a">🤝 점령지 무역 & 동맹</b><br>
+    · 🏳️ 점령한 마을 1곳당 <b>🪙 수입 보너스 +${TRADE_INCOME_PER}%</b> (최대 +${TRADE_INCOME_CAP}%) · <b>🏗️ 건설비 할인 -${TRADE_BUILD_PER}%</b> (최대 -${TRADE_BUILD_CAP}%) — 점령지가 늘면 실제 수입과 건설비에 바로 반영돼요.<br>
+    · 🛡️ <b>역습 동맹 지원</b>: 🚨 역습이 왔을 때, 공격해 온 마을을 뺀 나머지 점령지가 각자 전투력의 <b>${Math.round(ALLY_POWER_RATE * 100)}%</b>를 방어 전투력으로 보태요. 🚨 역습 창에 <b>동맹 지원 +N</b>이 따로 표시돼요.<br>
+    · 지금: 점령 ${conqueredIds().length}곳 · 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 지원 최대 +${fmt(allianceMaxBonus())}</div>`;
+  h += `<div class="rule" style="border-color:#b9dcb0;background:#f3faf0"><b style="border-color:#9dcc92">🎖️ 마을 승급 등급 — 지금 ${rankCur().e} ${rankCur().n} (${rankNow() + 1}/${RANKS.length})</b><br>
+    ${RANKS.map((r, i) => { const q = r.reqs(rankStats()); return `${i <= rankNow() ? '✅' : '🔒'} <b>${r.e} ${r.n}</b>${r.reward ? ` (보상 🪙${fmt(r.reward)})` : ' (시작 등급)'}${q.length ? ` — ${q.map(x => `${x.ok ? '✅' : '⬜'} ${x.label}${x.cur !== undefined ? ` ${Math.round(x.cur)}/${x.goal}${x.unit || ''}` : ''}`).join(' · ')}` : ''}`; }).join('<br>')}
+    <br><small style="color:var(--muted)">조건을 모두 채우면 자동으로 승급하고 보상은 등급마다 한 번만 지급돼요. 상단 승급 배지를 누르면 진행도를 볼 수 있어요.${S.mode === 'sandbox' ? ' 🧪 샌드박스에서는 승급이 열리지 않아요.' : ''}</small></div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -3119,7 +3348,7 @@ const VIEWS = {
         <div class="sub">연구는 완공·정상 가동 중인 🔬 연구소에서 할 수 있어요.</div>
         <div class="msg bad">🔬 연구소를 먼저 지어야 연구할 수 있어요</div>
         <div class="rule" style="border:none;color:var(--muted)">🏗️ <b>짓기</b>에서 🔬 연구소를 지어 보세요. 친환경 기준 세 가지를 모두 심사해요.</div>` : '';
-    /* 🧪 과학 탭 — 과학 연구 5종 (완료하면 과학 시설 건설 해금) */
+    /* 🧪 과학 탭 — 과학 연구 7종 (완료하면 과학 시설 건설 해금) */
     if (rtab === 'sci') {
       const r = R(), job = r.job;
       const sp = SPEED[m.sp] ? m.sp : 'slow';
@@ -3133,7 +3362,7 @@ const VIEWS = {
       };
       if (S.mode === 'sandbox') {
         return `${head}${tabs}${labWarn}
-          <div class="sub">🧪 <b>샌드박스</b> — 🧪 과학 연구 5종이 모두 열려 있고, 🧪 과학 시설도 연구 없이 지을 수 있어요. 과학 시설을 완공·가동하면 효과가 바로 켜져요.</div>
+          <div class="sub">🧪 <b>샌드박스</b> — 🧪 과학 연구 7종이 모두 열려 있고, 🧪 과학 시설도 연구 없이 지을 수 있어요. 과학 시설을 완공·가동하면 효과가 바로 켜져요.</div>
           <div class="reslist">${SCIENCE_KEYS.map(k => { const def = RESEARCH[k], f = SCI_FAC[k]; return `<div class="resitem sci done"><div class="rese">${def.e}</div><div class="rest"><b>${def.n}</b><small>${def.desc}</small><span class="sci-tag" style="margin-top:5px">${f.badge}</span><em class="resok">✅ 샌드박스 — 열려 있어요</em></div></div>`; }).join('')}</div>
           <div class="worknote">💡 과학 연구는 🔬 연구소가 완공·정상 가동 중이어야 시작할 수 있어요. 연구는 한 번에 하나씩 진행해요.</div>
           <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -3142,6 +3371,8 @@ const VIEWS = {
         : key === 'sci_radar' ? '✅ 연구 완료 — 📡 경보 레이더 건설 해금 (재난 방어 +10% · 최대 3곳 · 방어 작전 여유)'
         : key === 'sci_build' ? '✅ 연구 완료 — 🏗️ 고속 건설소 건설 해금 (공사 시간 -35% · 최대 3곳 -45%)'
         : key === 'sci_grid' ? '✅ 연구 완료 — 🧠 스마트 제어실 건설 해금 (전력 -20% · 최대 3곳 -30% · 정전 방어)'
+        : key === 'sci_solar' ? '✅ 연구 완료 — ☀️ 태양광 세척기 건설 해금 (완공·정상 가동 중이면 태양광 판 닦기 미니게임 안 뜸)'
+        : key === 'sci_weather' ? '✅ 연구 완료 — 🛰️ 위성 기상 제어소 건설 해금 (다음 재난 예보 · 재난 미루기 🪙300 · 120초 지연)'
         : '✅ 연구 완료 — 🌿 옥상 정원 수리기 건설 해금 (완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임 안 뜸)';
       const costTxt = key => {
         const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
@@ -3168,7 +3399,7 @@ const VIEWS = {
         }).join('')}</div>` : '';
       return `${head}${tabs}${labWarn}
         <div class="sub">🧪 <b>과학 연구</b> — 연구를 완료하면 <b>과학 시설 건설이 해금</b>되고, 그 시설을 완공·정상 가동하면 효과가 켜져요. 연구는 한 번에 하나씩 진행해요.</div>
-        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span></div>
+        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span></div>
         ${speedHtml}<div class="reslist">${SCIENCE_KEYS.map(sciItem).join('')}</div>
         <div class="worknote">💡 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요. 완료한 과학 연구는 🏗️ <b>짓기</b> 칸에 과학 시설을 열어 줘요 — 시설을 완공·정상 가동하면 효과가 켜져요 (여러 곳은 최대 3곳까지 합산).</div>
         <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -3275,7 +3506,7 @@ const VIEWS = {
       return `<div class="rival">
         <div class="rve">${rv.e}</div>
         <div class="rvt"><b><span class="rvname">${rv.n}</span><span class="rvtier ${tc}">${rv.tier}</span><em>${stars}</em>${isConq ? `<span class="rvconq${paused ? ' pause' : ''}">${paused ? `⏸️ 조공 중단 ${mmss((pzUntil - Date.now()) / 1000)}` : '🏳️ 점령'}</span>` : ''}</b><small>${rv.desc}</small>
-          <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span>${isConq ? `<span class="win">🏳️ 조공 🪙${fmt(rivalTribute(rv))}/분</span>` : ''}</div>
+          <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span>${isConq ? `<span class="win">🏳️ 조공 🪙${fmt(rivalTribute(rv))}/분</span><span class="rvtrade">🤝 무역 +${TRADE_INCOME_PER}% · 건설 -${TRADE_BUILD_PER}%</span>` : ''}</div>
         </div>
         <div class="rvact"><b class="rvodds">승률 ${odds}%</b>${btn}</div>
       </div>`;
@@ -3295,6 +3526,11 @@ const VIEWS = {
           <div><small>🏳️ 점령지</small><b>${cIds.length} / ${RIVALS.length}곳</b></div>
           <div><small>💰 분당 조공</small><b>+🪙${fmt(per)}</b></div>
           <div class="wclog">${cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')}<br>${pausedNow.length ? `⏸️ 조공 중단 중: ${pausedNow.map(r => r.n).join(' · ')}<br>` : ''}${logTxt} · 60초마다 자동으로 들어와요` : '이웃 마을을 이기면 🏳️ 점령돼 60초마다 조공을 보내요. 가끔 🚨 역습이 올 수 있어요!'}</div>
+        </div>
+        <div class="wartrade">
+          <div><small>🤝 🪙 수입 보너스</small><b>+${tradeIncomePct()}%</b><span>점령지 1곳당 +${TRADE_INCOME_PER}% · 최대 +${TRADE_INCOME_CAP}%</span></div>
+          <div><small>🤝 🏗️ 건설비 할인</small><b>-${tradeBuildPct()}%</b><span>점령지 1곳당 -${TRADE_BUILD_PER}% · 최대 -${TRADE_BUILD_CAP}%</span></div>
+          <div><small>🤝 🛡️ 역습 동맹 지원</small><b>+${fmt(allianceMaxBonus())}</b><span>역습 때 공격한 마을을 뺀 점령지 전투력의 ${Math.round(ALLY_POWER_RATE * 100)}%를 방어에 더해요</span></div>
         </div>`;
       })()}
       ${(() => {
@@ -3328,23 +3564,28 @@ const VIEWS = {
       const line = res.win
         ? (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (+🪙${fmt(res.bonus)}) · 방어 포상금`)
         : (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (-🪙${fmt(res.loss)}) · ${rv.e} ${rv.n} 조공 ${res.pause}초 중단`);
-      return `<div class="wardip"><div class="wde">${res.win ? '🛡️' : '💥'}</div><div><h2>${res.win ? `🛡️ 역습 방어 성공! ${rv.e} ${rv.n}의 반격을 물리쳤어요` : `💥 역습에 당했어요 — ${rv.e} ${rv.n}의 반격`}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 적 전투력 ${res.attacker} · 우리 전투력 ${res.power} · 승률 ${res.odds}%</div></div></div>
+      return `<div class="wardip"><div class="wde">${res.win ? '🛡️' : '💥'}</div><div><h2>${res.win ? `🛡️ 역습 방어 성공! ${rv.e} ${rv.n}의 반격을 물리쳤어요` : `💥 역습에 당했어요 — ${rv.e} ${rv.n}의 반격`}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 적 전투력 ${res.attacker} · 우리 전투력 ${res.power}${res.alliance ? ` (기본 ${res.base || (res.power - res.alliance)} + 🤝 동맹 지원 +${res.alliance})` : ''} · 승률 ${res.odds}%</div></div></div>
         <div class="msg ${res.win ? 'good' : 'bad'}">${res.win ? `🏳️ <b>${rv.n}${josa(rv.n, '을', '를')} 지켜 냈어요!</b><br>${line}` : `🏳️ 마을을 잃지는 않았지만 피해를 받았어요.<br>${line}`}</div>
+        ${res.alliance ? `<div class="msg info">🤝 <b>동맹 지원 +${res.alliance}</b> — 점령지 동맹이 방어 전투력에 보태 줬어요 (기본 ${res.base || (res.power - res.alliance)} + 동맹 ${res.alliance} = ${res.power})</div>` : ''}
         <div class="worknote">💡 ${res.win ? '전투력이 높을수록 역습을 막아 낼 확률이 올라가요 — 역습은 점령한 마을이 가끔 걸어와요.' : `조공이 ${res.pause}초 뒤에 다시 들어와요. 전투력을 높이면 다음 역습을 더 잘 막아요.`}</div>
         <div class="foot"><button class="gbtn" data-act="raidOk">알겠어요</button></div>`;
     }
     const r = w.raid;
     if (!r) return `<h2>🚨 역습</h2><div class="sub">지금 걸어온 역습이 없어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
-    const rv = RIVALS.find(x => x.id === r.rival) || RIVALS[0], pw = warPower(), odds = warOdds(pw.total, r.power);
+    const rv = RIVALS.find(x => x.id === r.rival) || RIVALS[0], pw = warPower(), ab = allianceBackup(rv.id), defTotal = pw.total + ab.total, odds = warOdds(defTotal, r.power);
     const bonus = S.mode === 'sandbox' ? 0 : Math.max(20, Math.round(rv.power * 0.3));
+    const allyLine = ab.total
+      ? `<div class="msg info">🤝 <b>역습 동맹 지원 +${ab.total}</b> — 공격한 ${rv.n}을 뺀 점령지 동맹이 방어 전투력에 보태 줬어요: ${ab.list.map(x => `${x.e} ${x.n} +${x.bonus}`).join(' · ')}</div>`
+      : `<div class="msg info">🤝 <b>동맹 지원 없음</b> — ${conqueredIds().length <= 1 ? '다른 마을을 더 점령하면 역습 때 동맹 지원군이 와요.' : '이번 적 말고 다른 점령지가 있으면 지원군이 와요.'}</div>`;
     return `<div class="dishd"><div class="dise">🚨</div><div><h2>🚨 역습! ${rv.e} ${rv.n}${josa(rv.n, '이', '가')} 반격을 걸어왔어요</h2><div class="sub">점령했던 ${rv.n}${josa(rv.n, '이', '가')} 마을을 되찾으려고 쳐들어와요. <b>🛡️ 방어하기</b>를 눌러 막아 내세요!</div></div></div>
       <div class="raidwrap">
         <div class="rside atk"><small>⚔️ 적 전투력</small><b>${r.power}</b><span>${rv.e} ${rv.n} · ${rv.tier} · ${rivalStars(rv)}</span></div>
         <div class="rvs">VS</div>
-        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${pw.total}</b><span>방어 승률 <b>${odds}%</b> · 승리 포상금 🪙${fmt(bonus)}</span></div>
+        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 동맹 지원 <b style="color:#7a4b12">+${ab.total}</b>` : ''} · 방어 승률 <b>${odds}%</b> · 승리 포상금 🪙${fmt(bonus)}</span></div>
       </div>
+      ${allyLine}
       <div class="raidbar"><i style="width:${odds}%"></i></div>
-      <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🛡️ <b>방어 승률 ${odds}%</b> = 우리 전투력 ${pw.total} ÷ (우리 전투력 ${pw.total} + 적 전투력 ${r.power}) (최소 10% · 최대 90%)</div>
+      <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🛡️ <b>방어 승률 ${odds}%</b> = 우리 전투력 ${defTotal} ÷ (우리 전투력 ${defTotal} + 적 전투력 ${r.power}) (최소 10% · 최대 90%)</div>
       <div class="worknote">💡 방어 성공: ${rv.n}을 지키고 방어 포상금을 받아요. 방어 실패: 코인을 조금 잃고 ${rv.n}의 조공이 ${RAID_PAUSE_SEC}초 동안 멈춰요 — 마을을 영영 잃지는 않아요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">점령지 조공은 60초마다 자동으로 들어와요.</div><button class="gbtn red" data-act="raidDefend">🛡️ 방어하기</button></div>`;
   },
@@ -3353,8 +3594,13 @@ const VIEWS = {
     const t = town(), hap = happiness(), pw = warPower(), w = warState();
     const cIds = conqueredIds(), per = tributePerMin();
     const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
-    const sciTot = sciFacCount('drone') + sciFacCount('radar') + sciFacCount('buildcenter') + sciFacCount('grid') + sciFacCount('roofcare');
-    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
+    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl'].reduce((n, k) => n + sciFacCount(k), 0);
+    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
+    const wxf = wxForecast();
+    const wxNames = wxf.pool.length ? wxf.pool.map(k => `${DIS[k].e} ${DIS[k].n}`).join(' · ') : '없음';
+    const rk = rankCur(), rkn = rankNow(), nrk = RANKS[rkn + 1], rst = rankStats();
+    const rkNxtTxt = nrk ? (() => { const qs = nrk.reqs(rst); return `${nrk.e} ${nrk.n}까지 ${qs.filter(q => q.ok).length}/${qs.length} 조건 충족`; })() : '최고 등급을 달성했어요!';
+    const allyMax = allianceMaxBonus();
     const gPol = Math.round(S.pollution || 0), cg = cityGrade(gPol), pct = Math.min(100, Math.max(0, Math.round(gPol / cityMax() * 100)));
     const zoneCard = z => {
       const owned = !!S.zones[z];
@@ -3404,18 +3650,50 @@ const VIEWS = {
     };
     return `<h2>📊 마을 종합 리포트 — ${esc(S.name || MAPTAG[S.mapId] || '우리 마을')}</h2>
       <div class="sub">지금 마을의 모든 상태를 한눈에 정리했어요.${S.mode === 'hard' ? ' 🔥 하드모드 기준이에요.' : S.mode === 'sandbox' ? ' 🧪 샌드박스 기준이에요.' : ''}</div>
+      <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       <div class="rptiles">
         ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod - t.use >= 0 ? '+' : ''}${t.prod - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.deficit ? ` · 모자람 ${t.deficit}` : ' · 자립 ✅'}`)}
         ${sciTile}
+        ${T('🛰️ 기상 예보', weatherOn() ? (wxf.nextAt ? `재난까지 ${mmss(wxf.left)}` : '예정 없음') : '없음', weatherOn()
+          ? `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`
+          : '🛰️ 위성 기상 제어소를 완공·가동하면 다음 재난 예보와 재난 미루기를 쓸 수 있어요')}
         ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load}`)}
-        ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? cIds.map(r => r.e + r.n).join(' · ') : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
+        ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
       </div>
+      ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🎖️ 마을 승급 등급 ---- */
+  rank(m) {
+    const st = rankStats(), cur = rankNow(), sandbox = S.mode === 'sandbox';
+    const card = (r, i) => {
+      const qs = r.reqs(st), done = i <= cur, isNext = i === cur + 1;
+      const rpct = qs.length ? Math.round(qs.reduce((a, x) => a + x.pct, 0) / qs.length) : 100;
+      return `<div class="rkcard${done ? ' done' : isNext ? ' next' : ''}">
+        <div class="rkh"><span class="rke">${r.e}</span><div><b>${r.n}${i === cur ? '<em class="rkcur">🎖️ 현재 등급</em>' : done ? '<em class="rkcur">✅ 승급 완료</em>' : isNext ? '<em class="rkcur next">🎯 다음 목표</em>' : '<em class="rkcur lock">🔒 잠김</em>'}</b><small>${r.desc}</small></div><span class="rkrw">${r.reward ? `보상 🪙${fmt(r.reward)}${done && S.rankClaimed && S.rankClaimed[i] ? ' ✅ 수령' : ''}` : '시작 등급'}</span></div>
+        ${qs.length ? `<div class="rkreql">${qs.map(q => `<div class="rkreq${q.ok ? ' ok' : ''}"><span class="rklb">${q.ok ? '✅' : '⬜'} ${q.label}</span><span class="rkval">${q.cur !== undefined ? `${Math.round(q.cur)} / ${q.goal}${q.unit || ''}` : q.txt}</span><div class="rkbar"><i style="width:${q.pct}%"></i></div></div>`).join('')}<div class="rkprog">진행도 ${done ? 100 : rpct}%</div></div>` : ''}
+      </div>`;
+    };
+    return `<h2>🎖️ 마을 승급 등급</h2>
+      <div class="sub">주민·건물·전투력·점령지·과학 연구를 키우면 <b>4단계 승급 등급</b>이 올라요. 조건을 모두 채우면 <b>자동으로 승급</b>하고 보상 코인은 <b>등급마다 한 번만</b> 지급돼요.${sandbox ? ' 🧪 샌드박스에서는 승급 보상이 열리지 않아요.' : ''}</div>
+      <div class="rkladder">${RANKS.map((r, i) => `${i ? '<span>→</span>' : ''}<b class="${i === cur ? 'on' : i < cur ? 'done' : ''}">${r.e} ${r.n}</b>`).join('')}</div>
+      <div class="rklist">${RANKS.map(card).join('')}</div>
+      <div class="worknote">💡 승급 보상: 🌳 생태 도시 🪙500 · 🏙️ 미래 수도 🪙1,500 · 👑 초록 제국 🪙5,000. 조건은 일반·하드모드 공통이에요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${RANKS[cur + 1] ? `다음 등급 ${RANKS[cur + 1].e} ${RANKS[cur + 1].n} — 조건을 다 채우면 자동으로 승급해요` : '🏆 최고 등급이에요!'}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🛰️ 위성 기상 제어소 — 재난 레이더 ---- */
+  weather(m) {
+    if (!weatherOn()) return `<h2>🛰️ 위성 기상 제어소</h2><div class="sub">완공·정상 가동 중인 🛰️ 위성 기상 제어소가 없어요.</div><div class="msg info">🧪 과학 연구 <b>🛰️ 위성 기상 제어소</b>를 완료해 건설을 열고, 완공·정상 가동하면 다음 재난 예보와 재난 미루기를 쓸 수 있어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    return `<h2>🛰️ 위성 기상 제어소 — 재난 레이더</h2>
+      <div class="sub">가동 중인 ${weatherN()}곳이 위성으로 날씨와 재난을 살펴요. <b>재난 미루기</b>로 다음 재난 시각을 <b>${WX_DELAY_SEC}초</b> 뒤로 늦출 수 있어요.${S.mode === 'sandbox' ? ' 🧪 샌드박스 — 코인 차감 없이 체험해요.' : ''}</div>
+      ${wxStatusHtml(true)}
+      <div class="worknote">💡 다음 재난은 마을 건물이 3곳 이상일 때 찾아와요. 계절 특수 재난(☀️ 폭염 · 🌀 태풍 · 🌨️ 폭설 · 🧊 대형 동파)은 해당 계절에만 나와요. 재난 미루기는 다음 재난 시각 자체를 뒤로 밀어서, 예고를 보고 남은 시간이 늘어난 걸 바로 확인할 수 있어요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🏅 업적 — 트로피 도감 ---- */
   ach() {
@@ -3471,7 +3749,7 @@ const VIEWS = {
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
       <div class="sub">${sub}</div>
       ${bldColsHtml(m)}
-      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">(🏗️ 고속 건설소 -' + buildCutPct() + '%)</span>' : ''}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
+      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">(🏗️ 고속 건설소 -' + buildCutPct() + '%)</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">(🤝 무역 동맹 건설비 -${tradeBuildPct()}%)</span>` : ''}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
         <button class="gbtn ghost" data-act="close">취소</button>
         <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
   },
@@ -3510,7 +3788,7 @@ const VIEWS = {
     return `<h2>허가 심사 결과 — ${icon(m.k)} ${s.n}</h2><div class="stamp ok">승인</div>
       <div class="sub">친환경 건축 기준을 통과했어요!</div>
       <div class="msg good">${[m.d.build, ...(m.d.use || []), m.d.end].filter(k => k && OPTM[k].eco).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '친환경 요소'}</div>
-      <div class="foot"><div class="grow">공사비 🪙${fmt(priceOf(m.k, m.d))} · 공사 기간 ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">🏗️ 고속 건설소 -' + buildCutPct() + '%</span>' : ''}<br><span style="color:var(--muted)">공사는 태블릿을 꺼 둬도 계속돼요.</span></div><button class="gbtn" data-act="startBuild">🏗️ 공사 시작</button></div>`;
+      <div class="foot"><div class="grow">공사비 🪙${fmt(priceOf(m.k, m.d))} · 공사 기간 ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">🏗️ 고속 건설소 -' + buildCutPct() + '%</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">🤝 무역 동맹 건설비 -${tradeBuildPct()}%</span>` : ''}<br><span style="color:var(--muted)">공사는 태블릿을 꺼 둬도 계속돼요.</span></div><button class="gbtn" data-act="startBuild">🏗️ 공사 시작</button></div>`;
   },
   /* ---- 구조물 정보 ---- */
   info(m) {
@@ -3590,7 +3868,13 @@ const VIEWS = {
             : b.k === 'roofcare'
               ? (ok ? `✅ 옥상 정원 자동 관리 중 — 잡초 뽑기·수리 미니게임 안 뜸 (지금 ${roofN()}곳 가동)`
                     : '완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요')
-              : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
+              : b.k === 'solarcare'
+                ? (ok ? `✅ 태양광 판 자동 세척 중 — 태양광 판 닦기 미니게임 안 뜸 (지금 ${solarN()}곳 가동)`
+                      : '완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요. 멈추거나 부서지면 태양광 판 닦기가 다시 생겨요')
+                : b.k === 'weatherctl'
+                  ? (ok ? `✅ 위성 기상 관측 중 — 아래에서 다음 재난까지 남은 시간과 계절 예보를 보고 <b>재난 미루기</b>(🪙${wxDelayCost()}, +${WX_DELAY_SEC}초)를 쓸 수 있어요 (지금 ${weatherN()}곳 가동)`
+                        : '완공·정상 가동 중이면 다음 재난 예보와 재난 미루기를 쓸 수 있어요')
+                  : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
       return `<div class="msg ${ok ? 'good' : 'info'}">${f.e} <b>${s.n}</b> — 🧪 <b>${RESEARCH[rq].e} ${RESEARCH[rq].n}</b> 연구를 완료해 건설이 열린 과학 시설이에요. ${ok ? '<b>정상 가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>${eff}</div>`;
     })();
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
@@ -3626,6 +3910,7 @@ const VIEWS = {
       ${firInfo}
       ${labInfo}
       ${sciInfo}
+      ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
       ${milInfo}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (필요한 수는 최대 ${NEEDM[b.k].cap}곳까지 세요)` : ''}.</div>` : ''}
       ${ocInfo}
@@ -3960,6 +4245,7 @@ function complete(b, i) {
   const s = ST[b.k];
   SND.ding();
   if (b.k === 'roofcare') S.events = S.events.filter(e => e.type !== 'weed');   // 🌿 옥상 정원 수리기 가동 시작 — 옥상 정원 잡초 뽑기 할 일 정리
+  if (b.k === 'solarcare' && bldWorks(b)) S.events = S.events.filter(e => e.type !== 'panelChk');   // ☀️ 태양광 세척기 가동 시작 — 태양광 판 닦기 할 일 정리
   if (b.re) {   // 수리한 뒤 굳기를 기다리던 것
     b.re = false; b.total = 0;
     toast(`${s.e || '🌀'} ${s.n} 수리 완료! 굳었어요 — 다시 돌아가요${s.res ? ` · 주민 ${s.res}명이 돌아왔어요` : ''}`, 4200);
@@ -3979,6 +4265,8 @@ function complete(b, i) {
   else if (b.k === 'buildcenter') m = `🏗️ 고속 건설소 완공! 모든 건물 공사 시간 -${buildCutPct()}%`;
   else if (b.k === 'grid') m = `🧠 스마트 제어실 완공! 모든 건물 전력 사용 -${gridCutPct()}% · 정전 방어`;
   else if (b.k === 'roofcare') m = `🌿 옥상 정원 수리기 완공! 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요`;
+  else if (b.k === 'solarcare') m = `☀️ 태양광 세척기 완공! 태양광 판 닦기 미니게임이 뜨지 않아요`;
+  else if (b.k === 'weatherctl') m = `🛰️ 위성 기상 제어소 완공! 다음 재난 예보와 재난 미루기(🪙${wxDelayCost()} · +${WX_DELAY_SEC}초)를 쓸 수 있어요`;
   else if (b.k === 'guard') { m = `💂 위병소 완공! 🛠️ 건물 수정에서 설정을 바꿀 수 있어요 — ⚔️ 무장은 ⚓ 조선소·🛩️ 공군기지의 '이용할 때'에서 추가해요`; milDone = true; }
   else if (b.k === 'shipyard' || b.k === 'airbase') {
     const keys = loadoutList(b), lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
@@ -4008,6 +4296,7 @@ function reward(type) {
 }
 const evFits = (d, b, i) => {
   if (d && d.roofCare && roofCareOn()) return false;   // 🌿 옥상 정원 수리기 가동 중 — 옥상 정원 잡초 뽑기 할 일은 뜨지 않는다
+  if (d && d.solarCare && solarCareOn()) return false; // ☀️ 태양광 세척기 가동 중 — 태양광 판 닦기 할 일은 뜨지 않는다
   return d.okAt ? d.okAt(b, i) : d.on.includes(b.k);
 };
 /* 저절로 생기는 할 일만 5개 한도에 센다 — 수리와 재난이 뿌린 것은 따로 쌓인다
@@ -4401,10 +4690,14 @@ function applyDis(good, rescue) {
     else rp.notes.push('🌿 단열창·옥상 정원·친환경 목재로 지은 건물은 이럴 때 냉방을 훨씬 덜 써요.');
   } else if (d.kind === 'smog') {
     S.smogOff = now + Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * radarDur);
-    rp.notes.push('☀️ 태양광 판에 먼지가 앉아 <b>전기가 줄었어요.</b> 할 일에 「판 닦기」가 생겼어요.');
-    const dirty = [];
-    S.map.forEach((b, i) => { if (b && b.done && !b.hurt && b.d && (b.d.use || []).includes('solar') && !S.events.some(e => e.at === i)) dirty.push(i); });
-    shuffle(dirty).slice(0, 2).forEach(i => S.events.push({ id: Date.now() + Math.random(), type: 'panelChk', at: i }));
+    if (solarCareOn()) {
+      rp.notes.push('☀️ 태양광 판에 먼지가 앉았지만 <b>태양광 세척기</b>가 자동으로 닦아요 — 판 닦기 할 일이 생기지 않아요.');
+    } else {
+      rp.notes.push('☀️ 태양광 판에 먼지가 앉아 <b>전기가 줄었어요.</b> 할 일에 「판 닦기」가 생겼어요.');
+      const dirty = [];
+      S.map.forEach((b, i) => { if (b && b.done && !b.hurt && b.d && (b.d.use || []).includes('solar') && !S.events.some(e => e.at === i)) dirty.push(i); });
+      shuffle(dirty).slice(0, 2).forEach(i => S.events.push({ id: Date.now() + Math.random(), type: 'panelChk', at: i }));
+    }
   }
 
   // 📡 경보 레이더 — 미리 지켜낸 건물
@@ -4594,6 +4887,8 @@ function completeResearch(key) {
     : key === 'sci_radar' ? '지으면 재난 방어 +10% (최대 30%) · 방어 작전 제한 시간↑ · 필요 횟수↓'
     : key === 'sci_build' ? '지으면 모든 건물 공사 시간 -35% (최대 3곳 -45%)'
     : key === 'sci_grid' ? '지으면 모든 건물 전력 사용 -20% (최대 3곳 -30%) · 정전 방어'
+    : key === 'sci_solar' ? '완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요'
+    : key === 'sci_weather' ? '지으면 다음 재난 예보와 재난 미루기(🪙300 · 120초 지연)를 쓸 수 있어요'
     : '완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요';
   const msg = def.combat ? `⚔️ 전투력 +${def.power} — 전투 연구 보너스 합계 ⚔️ +${combatBonus()}${unlockMsg}`
     : facS ? `이제 ${facS.e} ${facS.short}${josa(facS.short, '을', '를')} 지을 수 있어요 — ${sciMsg}`
@@ -4701,6 +4996,7 @@ function tick() {
   const hapNow = happiness().h;
   if (hapNow > (S.maxHappy || 0)) { S.maxHappy = hapNow; changed = true; }
   if (checkAch()) changed = true;
+  if (checkRank()) changed = true;
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   renderTop();
   if (!M) {
@@ -4746,7 +5042,9 @@ function tick() {
   } else if (M.view === 'info') {
     const b = S.map[M.i];
     // 공사 중 진행 막대 · 일반 모드 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
-    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal'))) drawModal();
+    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal') || (b.k === 'weatherctl' && bldWorks(b)))) drawModal();
+  } else if (M.view === 'weather') {
+    drawModal();                     // 🛰️ 기상 예보 — 다음 재난 남은 시간 · 재난 미루기 쿨다운을 1초마다 갱신
   } else if (M.view === 'war') {
     syncWarCd();                       // ⚔️ 전쟁 창의 출전 쿨다운 표시 갱신
   } else if (M.view === 'research') {
@@ -4867,6 +5165,17 @@ function act(name, el) {
       SND.click(); m.d.stab = lv; drawModal(); break;
     }
     case 'close': SND.click(); closeModal(); renderAll(); break;
+    /* 🎖️ 마을 승급 등급 · 🛰️ 위성 기상 제어소 예보/재난 미루기 */
+    case 'openRank': SND.click(); openModal({ view: 'rank' }); break;
+    case 'openWeather': SND.click(); openModal({ view: 'weather' }); break;
+    case 'wxDelay': {
+      const r = wxDelayDisaster();
+      if (!r.ok) { SND.bad(); toast(r.why, 3600); break; }
+      SND.ok(); renderAll();
+      toast(`🛰️ 재난 미루기 완료! 다음 재난까지 ${mmss(r.before / 1000)} → ${mmss(r.after / 1000)}${r.cost ? ` · 🪙${fmt(r.cost)} 차감` : ' · 🧪 샌드박스'}`, 4400);
+      if (M && (M.view === 'weather' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
     case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
     /* 📊 구역별 세율 — 시청 정보 창의 낮음/보통/높음 버튼 */
     case 'tax': {
@@ -4983,7 +5292,8 @@ function act(name, el) {
       const frq = FAC_RESEARCH[k], srq = FAC_SCI[k];
       if (frq && !researchDone(frq)) { SND.bad(); toast(`🔒 ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
       if (srq && !researchDone(srq)) { SND.bad(); toast(`🔒 ${RESEARCH[srq].e} ${RESEARCH[srq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
-      if (S.coins < ST[k].cost) { SND.bad(); toast(`🪙${fmt(ST[k].cost - S.coins)} 더 모이면 지을 수 있어요`); return; }
+      const baseCost = Math.round(ST[k].cost * tradeBuildMul());
+      if (S.coins < baseCost) { SND.bad(); toast(`🪙${fmt(baseCost - S.coins)} 더 모이면 지을 수 있어요`); return; }
       if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요' : k === 'fire' ? '🚒 소방서를 지을 빈 땅이 없어요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : ST[k].zone != null ? `${ST[k].e} ${ST[k].n}${josa(ST[k].n, '은', '는')} ${ZONES[ST[k].zone].e} ${ZONES[ST[k].zone].n}에 지을 빈 땅이 없어요` : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
       // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
       if (!S.map.some((_, i) => zoneOf(i) === zone && canBuildAt(k, i))) zone = zoneOf(S.map.findIndex((_, i) => canBuildAt(k, i)));
@@ -5375,7 +5685,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-23c';
+const BUILD = '2026-12-23d';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -5398,7 +5708,7 @@ setInterval(() => {
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
 window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutOnly, ecoUse, loadoutList, milLoadInfo, loadoutPower,
-  SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, roofCareOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, startRaid, resolveRaid, RAID_PAUSE_SEC, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop };
+  SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, solarN, weatherN, roofCareOn, solarCareOn, weatherOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, TRADE_INCOME_PER, TRADE_INCOME_CAP, TRADE_BUILD_PER, TRADE_BUILD_CAP, ALLY_POWER_RATE, tradeIncomePct, tradeBuildPct, tradeBuildMul, allyBonusOf, allianceBackup, allianceMaxBonus, startRaid, resolveRaid, RAID_PAUSE_SEC, WX_DELAY_SEC, WX_DELAY_CD, WX_DELAY_COST, wxDelayCost, wxDelayCdLeft, wxForecast, wxDelayDisaster, wxStatusHtml, RANKS, rqNum, rqOr, rankStats, rankNow, rankCur, checkRank, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -5420,7 +5730,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=30', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=31', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
