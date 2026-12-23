@@ -4052,7 +4052,7 @@ const VIEWS = {
       <div class="raidwrap">
         <div class="rside atk"><small>⚔️ 적 전투력</small><b>${r.power}</b><span>${rv.e} ${rv.n} · ${rv.tier} · ${rivalStars(rv)}</span></div>
         <div class="rvs">VS</div>
-        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 동맹 지원 <b style="color:#7a4b12">+${ab.total}</b>` : ''}${dBonus ? ` + 🛡️ 방어 기지 <b style="color:#2e7a3b">+${dBonus}</b>` : ''} · 방어 승률 <b>${odds}%</b> · 승리 포상금 🪙${fmt(bonus)}</span></div>
+        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 <b style="color:#7a4b12">+${ab.total}</b>` : ''}${dBonus ? ` + 🛡️ 방어 <b style="color:#2e7a3b">+${dBonus}</b>` : ''} · 승률 <b>${odds}%</b> · 포상금 🪙${fmt(bonus)}</span></div>
       </div>
       <div class="msg ${dN ? 'good' : 'info'}">🛡️ <b>미사일 방어 기지 지원 +${dBonus}</b> (${dN}/${DEFENSE_CAP}곳 · 곳당 +${DEFENSE_EACH}) · <b>자동 요격 확률 ${Math.round(iChance * 100)}%</b>${dN ? ` (곳당 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% · 최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%) — 요격에 성공하면 코인 피해와 조공 중단이 <b>완전히 막혀요!</b>` : ` — ⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b> → 🛡️ 미사일 방어 기지를 지으면 방어 +${DEFENSE_EACH}·자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%가 생겨요`}</div>
       ${allyLine}
