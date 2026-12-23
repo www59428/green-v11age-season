@@ -1363,6 +1363,18 @@ function gridStatusHtml() {
       <div class="gbfoot">${state}</div>
     </div>`;
 }
+/* 1초마다 창을 다시 그리면 누르는 중 버튼이 바뀌어 클릭이 씹힐 수 있다 — 은행 카운트다운과 달 탐사 진행 막대는 글자·막대만 갱신한다 */
+function updateBankCountdowns() {
+  const d = document.getElementById('bkDepT'); if (d) d.textContent = mmss(bankDepLeft());
+  const l = document.getElementById('bkLoanT'); if (l) l.textContent = mmss(bankLoanLeftT());
+}
+function updateSpaceBar() {
+  const l = (S.space && S.space.launch) || null; if (!l) return;
+  const left = Math.max(0, (l.endAt - Date.now()) / 1000);
+  const pct = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / Math.max(1, l.total)) * 100)));
+  const bar = document.getElementById('spfill'); if (bar) bar.style.width = pct + '%';
+  const t = document.getElementById('spbarT'); if (t) t.textContent = `발사 진행 ${pct}% · 완료되면 🪙${fmt(l.reward)} 보상 · ⚔️ 전투력 +${(SPACE_LEVELS[l.to] || {}).power || l.power}`;
+}
 const radarBlock = () => radarN() * 0.10;          // 📡 경보 레이더 — 곳당 재난 방어 +10% (최대 30%)
 const radarDurMul = () => 1 - radarN() * 0.25;     // 재난 지속 시간 — 곳당 -25% (최대 3곳 -75%)
 const gridCutPct = () => gridN() <= 0 ? 0 : 20 + 5 * (gridN() - 1);   // 🧠 스마트 제어실 — 1곳 -20% · 2곳 -25% · 3곳 -30%
@@ -5262,7 +5274,7 @@ function tick() {
           if (int <= 0) break;
           bk.deposit += int; bk.earned = (bk.earned || 0) + int; add += int;
         }
-        if (add > 0) { changed = true; SND.ding(); toast(`🏦 적금 이자 +🪙${fmt(add)} (적금 잔액 🪙${fmt(bk.deposit)})`, 2800); }
+        if (add > 0) { changed = true; SND.ding(); toast(`🏦 적금 이자 +🪙${fmt(add)} (적금 잔액 🪙${fmt(bk.deposit)})`, 2800); if (M && M.view === 'bank') drawModal(); }
       }
     } else if (bk.depT) bk.depT = 0;
     if (bk.loan > 0) {
@@ -5276,7 +5288,7 @@ function tick() {
           if (int <= 0) break;
           bk.loan += int; add += int;
         }
-        if (add > 0) { changed = true; toast(`🏦 대출 이자 +🪙${fmt(add)} (남은 빚 🪙${fmt(bk.loan)})`, 2800); }
+        if (add > 0) { changed = true; toast(`🏦 대출 이자 +🪙${fmt(add)} (남은 빚 🪙${fmt(bk.loan)})`, 2800); if (M && M.view === 'bank') drawModal(); }
       }
     } else if (bk.loanT) bk.loanT = 0;
   }
@@ -5428,11 +5440,12 @@ function tick() {
   } else if (M.view === 'info') {
     const b = S.map[M.i];
     // 공사 중 진행 막대 · 일반 모드 원자로는 정보 창의 멜트다운 남은 시간이 1초마다 갱신되게 다시 그린다
-    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal') || (b.k === 'weatherctl' && bldWorks(b)) || (b.k === 'spacebase' && S.space && S.space.launch))) drawModal();
+    if (b && ((!b.done && !M.armed) || (isReactor(b) && ocWorking(b) && S.mode === 'normal') || (b.k === 'weatherctl' && bldWorks(b)))) drawModal();
+    else updateSpaceBar();             // 🚀 우주 기지 정보 창의 발사 진행 막대 — 창을 다시 그리지 않고 막대만 갱신
   } else if (M.view === 'bank') {
-    drawModal();                       // 🏦 은행 — 다음 이자까지 남은 시간 · 잔액을 1초마다 갱신
+    updateBankCountdowns();            // 🏦 은행 — 다음 이자까지 남은 시간만 갱신 (누르는 중 버튼이 바뀌지 않게 창은 다시 그리지 않는다)
   } else if (M.view === 'space') {
-    drawModal();                       // 🚀 달 탐사 — 로켓 발사 카운트다운 진행 막대를 1초마다 갱신
+    updateSpaceBar();                  // 🚀 달 탐사 — 로켓 발사 카운트다운 진행 막대만 갱신
   } else if (M.view === 'weather') {
     drawModal();                     // 🛰️ 기상 예보 — 다음 재난 남은 시간 · 재난 미루기 쿨다운을 1초마다 갱신
   } else if (M.view === 'war') {
