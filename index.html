@@ -2949,7 +2949,8 @@ function renderTop() {
   renderCrisis(t);
   const tE = t.prod + t.backupUse - t.use;
   $('vEnergy').textContent = tE >= 0 ? '+' + tE : tE;
-  $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}` + (t.backupUse ? ` · ⚡비상 +${t.backupUse}` : '');
+  // 상단 전력 칸은 한 줄을 꽉 채우므로 글자를 늘리지 않는다 — 비상 발전기 공급은 툴팁·📊 리포트·정보 창에 보여 준다
+  $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
   $('sEnergy').classList.toggle('bad', t.deficitAfter > 0);
   $('vActs').textContent = S.acts;
   // 😊 시민 행복도 — 상단 배지 + 마우스를 올리면 이유를 보여 준다
@@ -3014,11 +3015,12 @@ function renderTop() {
   nowEl.hidden = !parts.length;
   if (parts.length) nowEl.innerHTML = parts.join(' · ');
   nowEl.classList.toggle('oc', !on.length && !meltL.length && !hardSafe && (resRun || (thiefFresh ? !!tl.blocked : !!ocTag)) && !(thiefFresh && tl.caught));
-  $('sEnergy').title = S.mode === 'hard'
+  $('sEnergy').title = (S.mode === 'hard'
     ? '하드모드 — 발전소가 항상 상시 오버클럭 1.5배로 생산해요'
     : S.mode === 'normal'
       ? (ocN ? `일반 모드 — 오버클럭 스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요` : '일반 모드 — 발전소 오버클럭 스위치는 꺼져 있어요 (기본 생산량)')
-      : '';
+      : '')
+    + (t.backupUse ? ` · ⚡ 비상 발전기 자동 가동 — 부족분 ${t.deficit} 중 ${t.backupUse} 공급 (비상 예비 전력 +${t.backupCap})` : (t.backupCap ? ` · ⚡ 비상 예비 전력 +${t.backupCap} 대기 중` : ''));
   const n = S.events.length, c = $('todoCnt');
   c.hidden = !n; c.textContent = n;
   document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
