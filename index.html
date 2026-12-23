@@ -623,7 +623,7 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .ctfac.ok{border-color:#b9dcb0; background:#f2f9ee; color:#2e7a3b}
 .ctfac.no{border-color:#f3b9b0; background:#fdf0ed; color:#b23b2e}
 .ctwrap{margin-top:14px; padding:14px 0 6px; background:#fbfcf7; border:2px solid var(--line); border-radius:18px}
-.cttree{position:relative; width:900px; height:1414px; margin:0 auto}
+.cttree{position:relative; width:900px; height:1570px; margin:0 auto}
 .ctsvg{position:absolute; left:0; top:0; pointer-events:none}
 .ctsvg line{stroke:#9fb3c6; stroke-width:3; stroke-linecap:round}
 .ctsvg circle{fill:#6f8aa3}
@@ -813,6 +813,86 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .spbar i{display:block; height:100%; background:linear-gradient(90deg,#b58be0,#6a3d99)}
 .spbarT{font-size:13px; font-weight:800; color:#6a3d99; margin-top:4px}
 .endbadge{display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:900; border-radius:999px; padding:2px 9px; background:#f4ecff; border:1.5px solid #c9b0e6; color:#6a3d99; white-space:nowrap; vertical-align:middle}
+/* ---------- 2026-12-23f — 📜 법안 · 🚄 고속철도 · 🛡️ 미사일 방어 · 🗼 랜드마크 · 🌙 야경 모드 ---------- */
+.lawstrip{background:#fff8e8; border-color:#ecd28f}
+.lawstrip b{color:#8a5a08}
+.lawtag{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:900; border-radius:999px; padding:2px 9px; margin:2px 4px 2px 0; background:#fff; border:1.5px solid #e6c56a; color:#7a4b12; white-space:nowrap}
+.lawtag.off{color:var(--muted); border-color:var(--line); font-weight:700}
+.lawsum{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px}
+.lawsum > div{min-width:0; background:#fffaf0; border:2px solid #ecd28f; border-radius:14px; padding:8px 10px}
+.lawsum small{display:block; font-size:12px; font-weight:800; color:#8a6a12}
+.lawsum b{display:block; font-size:20px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#7a4b12; white-space:nowrap}
+.lawsum span{display:block; font-size:11.5px; color:var(--muted); line-height:1.35; word-break:keep-all; overflow-wrap:anywhere}
+.lawcards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px}
+.lawcard{min-width:0; display:flex; flex-direction:column; gap:6px; background:#fff; border:2px solid var(--line); border-radius:16px; padding:12px 14px}
+.lawcard.on{border-color:#8fc27f; background:#f3faf0; box-shadow:0 0 0 3px rgba(63,155,79,.12)}
+.lawcard .lawh{display:flex; align-items:center; gap:8px}
+.lawcard .lawe{font-size:30px; line-height:1}
+.lawcard .lawh b{flex:1; min-width:0; font-size:20px}
+.lawcard .lawon{font-size:12px; font-weight:900; border-radius:999px; padding:2px 8px; background:#eaf6e4; border:1.5px solid #b9dcb0; color:#2e7a3b; white-space:nowrap}
+.lawcard .lawd{font-size:14px; color:var(--muted); line-height:1.45; word-break:keep-all}
+.lawcard .lawpl{display:flex; flex-direction:column; gap:3px; font-size:12.5px; line-height:1.35; word-break:keep-all}
+.lawcard .lawgood{color:#2e7a3b; font-weight:800}
+.lawcard .lawbad{color:#9b2c29; font-weight:800}
+.lawcard .lawbtn{min-height:44px; height:44px; font-size:15px; padding:0 12px; margin-top:auto; white-space:nowrap}
+.lawbox{margin-top:10px; background:#fff8e8; border:2px solid #ecd28f; border-radius:16px; padding:10px 12px}
+.lawbox .lawhd{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.lawbox .lawhd b{font-size:17px; color:#8a5a08}
+.lawbox .lawrow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px}
+.lawbox .lawrow small{font-size:12.5px; color:var(--muted); line-height:1.4}
+.ktxz{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
+.ktxz > div{min-width:0; background:var(--paper); border:2px solid var(--line); border-radius:12px; padding:6px 10px}
+.ktxz small{display:block; font-size:12px; font-weight:800; color:var(--muted)}
+.ktxz b{display:block; font-size:16px; white-space:nowrap}
+.ktxz > div.ok{border-color:#b9dcb0; background:#f3faf0}
+.ktxz > div.ok b{color:#2e7a3b}
+/* ---- 🌙 야경 모드: #stage.night ---- */
+#stage.night{background:radial-gradient(120% 90% at 50% 0%, #1c2656 0%, #111834 58%, #0b1026 100%)}
+#stage.night #top{background:#182046; border-bottom-color:#2f3a6e; color:#e9ecff}
+#stage.night #top .stat{background:#232c57; border-color:#3a467f; color:#e9ecff}
+#stage.night #top .stat small{color:#aab3dd}
+#stage.night #top .ibtn{background:#232c57; border-color:#3a467f; color:#e9ecff}
+#stage.night #top .ibtn.pbtn{background:#33275a; border-color:#5a4a8c; color:#d9c8ff}
+#stage.night #modeTag{background:#4a2636; border-color:#7a3b55; color:#ffd3dd}
+#stage.night #zones button{background:#1c2549; border-color:#33407a; color:#b9c2ea}
+#stage.night #zones button.on{background:#f0c96a; border-color:#f0c96a; color:#2a2210}
+#stage.night #zones button.locked:not(.on){background:#161d3a}
+#stage.night #goal{background:#1c2549; border-color:#33407a; color:#e6eaff}
+#stage.night #goal .gh{color:#aab3dd}
+#stage.night #goal .gp{color:#a9e6b5}
+#stage.night .tabs button{background:#1c2549; border-color:#33407a; color:#b9c2ea}
+#stage.night .tabs button.on{background:#3f7f4f; border-color:#6bc07a; color:#fff}
+#stage.night #pbody{background:#151d3d; border-color:#33407a; color:#e6eaff}
+#stage.night .card{border-bottom-color:#2b3566}
+#stage.night .card .ct b{color:#f2f5ff}
+#stage.night .card .ct small{color:#a8b1da}
+#stage.night .card .ce{background:#26325f}
+#stage.night .card .pd{background:#243a2c; color:#a9e6b5}
+#stage.night .card .cc{color:#ffd479}
+#stage.night .card .cc small{color:#a8b1da}
+#stage.night .rule{color:#dde3ff; border-bottom-color:#2b3566}
+#stage.night .todo{border-bottom-color:#2b3566}
+#stage.night .todo .tt small{color:#a8b1da}
+#stage.night .empty{color:#a8b1da}
+#stage.night #pbody .gbtn.ghost{background:#232c57; color:#e9ecff; border-color:#3a467f}
+#stage.night #map{box-shadow:0 0 0 4px #2c3868, 0 0 38px rgba(120,150,255,.42); filter:brightness(.9) saturate(.95)}
+#stage.night .tile{background:#2b4a45}
+#stage.night .tile.g2{background:#28443f}
+#stage.night .tile.river{background:#244a7c}
+#stage.night .tile.hill{background:#4a4763}
+#stage.night .tile.mount{background:#3d3a55}
+#stage.night .tile.sea{background:#16315f}
+#stage.night .tile.sand{background:#5b5546}
+#stage.night .tile.fog::after{background:rgba(14,20,44,.66)}
+#stage.night .bld{filter:drop-shadow(0 0 9px rgba(255,214,120,.95)) brightness(1.12); animation:nightGlow 2.8s ease-in-out infinite}
+@keyframes nightGlow{50%{filter:drop-shadow(0 0 17px rgba(255,228,152,1)) brightness(1.22)}}
+#stage.night #map::before{content:'🌙'; position:absolute; right:14px; top:10px; font-size:34px; z-index:6; pointer-events:none; filter:drop-shadow(0 0 12px rgba(255,240,180,.9))}
+#stage.night #map::after{content:''; position:absolute; inset:0; z-index:4; pointer-events:none; opacity:.9;
+  background-image:radial-gradient(1.6px 1.6px at 38px 26px,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 132px 68px,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 240px 30px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 330px 92px,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 430px 40px,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 520px 112px,#fff 50%,transparent 51%),radial-gradient(1.8px 1.8px at 610px 34px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 700px 86px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 760px 150px,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 90px 190px,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 470px 210px,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 280px 250px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 650px 280px,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 150px 330px,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 380px 360px,#fff 50%,transparent 51%)}
+#stage.night .bld.cons{filter:none; animation:none}
+#stage.night .flower{filter:brightness(1.1)}
+#stage.night #smog{mix-blend-mode:screen}
+#stage.night #placing div{background:#f0c96a; color:#2a2210}
 </style>
 </head>
 <body>
@@ -1000,7 +1080,20 @@ ST.radclean = { e: '☢️', n: '방사능 정화기', cat: '건축', kind: 'bld
 ST.spacebase = { e: '🚀', n: '우주 기지', cat: '건축', kind: 'bld', cost: 1500, time: 140, jobs: 4, use: 4,
   desc: '과학 시설 · 🚀 우주 기지 & 달 탐사 연구로 해금 · 달 탐사 로켓 발사 (4단계 · 코인 보상 · ⚔️ 전투력) · 일자리 4 · 에너지 4',
   catWhy: '우주 기지는 로켓을 조립하고 발사하는 기술자들이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase'];
+/* 🚄 고속철도역 · 🗼 전망 타워 · 🗽 평화 동상 · 🛡️ 미사일 방어 기지 (2026-12-23f — 일반 건물과 같은 세 단계 친환경 설계를 받는다) */
+ST.ktx = { e: '🚄', n: '고속철도역', cat: '건축', kind: 'bld', cost: 900, time: 110, jobs: 2, use: 3,
+  desc: '구역 연결 · 2구역 이상 연결하면 수입·행복·구역 지원 보너스 · 일자리 2 · 에너지 3',
+  catWhy: '고속철도역은 역무원이 그 안에서 일하고 주민이 기차를 타러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+ST.defense = { e: '🛡️', n: '미사일 방어 기지', cat: '건축', kind: 'bld', cost: 1100, time: 120, jobs: 3, use: 3,
+  desc: '군사 시설 · 🛡️ 미사일 방어 체계 연구로 해금 · 역습 방어 +80·자동 요격 30% (최대 3곳) · 일자리 3 · 에너지 3',
+  catWhy: '미사일 방어 기지는 레이더와 요격 장비를 다루는 병사가 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+ST.tower = { e: '🗼', n: '전망 타워', cat: '건축', kind: 'bld', cost: 1200, time: 110, jobs: 2, use: 2,
+  desc: '랜드마크 · 😊 행복도 +6 · 🪙 수입 +5% · 일자리 2 · 에너지 2',
+  catWhy: '전망 타워는 주민과 관광객이 올라가 마을을 내려다보는 공간이에요. 사람이 머무는 공간을 갖춘 건축 구조물이에요.' };
+ST.statue = { e: '🗽', n: '평화 동상', cat: '건축', kind: 'bld', cost: 1000, time: 100, jobs: 1, use: 1,
+  desc: '랜드마크 · 😊 행복도 +8 · 15초마다 오염도 -1 · 일자리 1 · 에너지 1',
+  catWhy: '평화 동상은 주민과 관광객이 모여 사진을 찍고 쉬어 가는 광장 구조물이에요. 사람이 머무는 공간이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'ktx', 'tower', 'statue', 'defense', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -1040,6 +1133,7 @@ const RESEARCH = {
   nuke:  { e: '☢️', n: '핵', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   ballistic: { e: '☄️', n: '탄도미사일', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
+  missile_def: { e: '🛡️', n: '미사일 방어 체계', combat: true, unlock: 'defense', cost: 1500, sec: 105, power: 40, req: ['air1'], mode: 'any', desc: '전투력 +40 · 공군 1 연구 후 열림 · 완료하면 🛡️ 미사일 방어 기지 건설 해금' },
   /* 🧪 과학 연구 9종 — 일반·하드 모두 가능. 완료하면 과학 시설 건설이 열린다 (샌드박스는 효과 없음) */
   sci_drone: { e: '🤖', n: '자동 정화 드론', sci: true, unlock: 'drone', cost: 1000, sec: 120, mode: 'any',
     desc: '완료하면 🤖 드론 정화소 건설 해금 — 지으면 6초마다 오염도 -1 (최대 3곳 합산 · 초록 마을·오염된 도시 공통).' },
@@ -1061,17 +1155,18 @@ const RESEARCH = {
     desc: '완료하면 🚀 우주 기지 건설 해금 — 지으면 달 탐사 로켓을 4단계(달 착륙 → 달 전초기지 → 달 도시 → 달 제국)까지 발사해 큰 코인 보상과 ⚔️ 전투력 보너스를 받아요.' },
 };
 const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space'];
-/* ⚔️ 전투 연구 트리 순서(위→아래) — 17개 노드 */
-const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm'];
+/* ⚔️ 전투 연구 트리 순서(위→아래) — 18개 노드 (2026-12-23f: 🛡️ 미사일 방어 체계 추가) */
+const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm', 'missile_def'];
 /* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
    💂 위병소 ← 🪖 보병 1 · ⚓ 조선소 ← 🚢 해군 1 · 🛩️ 공군기지 ← ✈️ 공군 1 */
 const COMBAT_FAC = {
   guard:    { k: 'guard',    e: '💂', label: '위병소',             short: '위병소',   badge: '해금: 💂 위병소',             hint: '🔒 보병 1 연구 필요' },
   shipyard: { k: 'shipyard', e: '⚓', label: '조선소(바닷가)',     short: '조선소',   badge: '해금: ⚓ 조선소(바닷가)',     hint: '🔒 해군 1 연구 필요' },
   airbase:  { k: 'airbase',  e: '🛩️', label: '공군기지(산 너머)', short: '공군기지', badge: '해금: 🛩️ 공군기지(산 너머)', hint: '🔒 공군 1 연구 필요' },
+  defense:  { k: 'defense',  e: '🛡️', label: '미사일 방어 기지', short: '미사일 방어 기지', badge: '해금: 🛡️ 미사일 방어 기지', hint: '🔒 미사일 방어 체계 연구 필요' },
 };
 /* 군사 시설 건설에 필요한 전투 연구 — 샌드박스는 researchDone 이 true 라 연구 없이도 열리고, 구역 제한은 그대로 지킨다 */
-const FAC_RESEARCH = { guard: 'inf1', shipyard: 'navy1', airbase: 'air1' };
+const FAC_RESEARCH = { guard: 'inf1', shipyard: 'navy1', airbase: 'air1', defense: 'missile_def' };
 const facLockTxt = k => { const rq = FAC_RESEARCH[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
 /* 🧪 과학 시설 ↔ 과학 연구 해금 짝 — 🧪 과학 연구를 완료해야 과학 시설 건설이 열린다.
    🤖 드론 정화소 ← 자동 정화 드론 · 📡 경보 레이더 ← 재난 조기 경보 · 🏗️ 고속 건설소 ← 초고속 건설 · 🧠 스마트 제어실 ← 스마트 전력망 · 🌿 옥상 정원 수리기 ← 옥상 정원 수리기
@@ -1153,8 +1248,9 @@ const SPEED = {
 };
 const SPEED_ORDER = ['slow', 'mid', 'fast'];
 const researchMul = () => (S && S.mode === 'hard') ? 2 : 1;
-const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(); const base = def.cost * m, add = s.add * m; return { base, add, total: base + add }; };
-const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor));
+/* 🔬 연구 보조금 법안 — 연구비 -15%(기본·추가금 모두) · 연구 시간 -25% */
+const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(), lc = lawResearchCostMul(); const base = Math.round(def.cost * m * lc), add = Math.round(s.add * m * lc); return { base, add, total: base + add }; };
+const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul()));
 /* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 (⚔️ 전투 연구 완료 기록 combat · 🧪 과학 연구 science 포함) */
 /* 🧪 과학 시설 가동 — 완공·정상 가동 중(수리·고장·굳는 중 아님)인 과학 시설만 효과가 켜진다. 여러 곳은 합산(최대 3곳) */
 const bldWorks = b => !!(b && b.done && !b.re && !(b.hurt && !b.hurt.soft));
@@ -1332,6 +1428,103 @@ function spaceMissionHtml() {
       <button class="gbtn" data-act="spaceLaunch"${(!ok || lack) ? ' disabled' : ''}>${!ok ? '🚀 우주 기지 필요' : lack ? `🪙${fmt(nx.cost - S.coins)} 모자라요` : '🚀 로켓 발사'}</button>
     </div>`;
 }
+/* =====================================================================
+   📜 법안 · 🚄 고속철도 · 🛡️ 미사일 방어 · 🗼 랜드마크 (2026-12-23f)
+   ===================================================================== */
+/* 📜 법안 — 최대 2개 동시 시행 · 바꿀 때마다 30초 쿨다운 · 시행비 🪙300 (샌드박스 무료) */
+const LAW_MAX = 2, LAW_CD = 30, LAW_COST = 300, LAW_POLL_EVERY = 15;
+const LAWS = {
+  eco_tax: { e: '🌿', n: '친환경 세금',
+    desc: '오염 정화가 빨라져요 — 15초마다 오염도 -1 · 건물 완공 오염 감소 +2 · 친환경 행동 보상 +20%',
+    pro: ['15초마다 오염도 -1', '건물 완공 오염 감소 +2', '친환경 행동 보상 +20%'], con: ['건설비 +10%'],
+    effect: '오염 정화↑ · 친환경 보상 +20% / 건설비 +10%' },
+  war_econ: { e: '⚔️', n: '전시 경제',
+    desc: '전쟁 준비 체제 — ⚔️ 총 전투력 +15% · 🏳️ 점령지 조공 +15%',
+    pro: ['⚔️ 전투력 +15%', '🏳️ 조공 +15%'], con: ['😊 행복도 -4'],
+    effect: '전투력 +15% · 조공 +15% / 행복도 -4' },
+  research_grant: { e: '🔬', n: '연구 보조금',
+    desc: '연구를 밀어 줘요 — 연구 시간 -25% · 연구비 -15%',
+    pro: ['연구 시간 -25%', '연구비 -15%'], con: ['🪙 수입 -8%'],
+    effect: '연구 시간 -25% · 연구비 -15% / 수입 -8%' },
+  welfare: { e: '🎉', n: '복지 확대',
+    desc: '주민이 더 행복해져요 — 😊 행복도 +10 · 도둑이 덜 자주 와요(간격 ×1.15)',
+    pro: ['😊 행복도 +10', '도둑 빈도 -15%'], con: ['🪙 수입 -10%'],
+    effect: '행복도 +10 · 도둑 빈도↓ / 수입 -10%' },
+};
+const LAW_KEYS = ['eco_tax', 'war_econ', 'research_grant', 'welfare'];
+function lawState() {
+  if (!Array.isArray(S.laws)) S.laws = [];
+  S.laws = S.laws.filter((k, i) => LAWS[k] && S.laws.indexOf(k) === i).slice(0, LAW_MAX);
+  if (typeof S.lawAt !== 'number' || !isFinite(S.lawAt) || S.lawAt < 0) S.lawAt = 0;
+  if (typeof S.lawPollT !== 'number' || !isFinite(S.lawPollT) || S.lawPollT < 0) S.lawPollT = 0;
+  return S.laws;
+}
+const lawOn = k => !!(S && Array.isArray(S.laws) && S.laws.includes(k) && LAWS[k]);
+const lawCdLeft = () => Math.max(0, ((S && S.lawAt) || 0) + LAW_CD * 1000 - Date.now());
+const lawCost = () => (S && S.mode === 'sandbox') ? 0 : LAW_COST;
+const lawCostMul = () => lawOn('eco_tax') ? 1.10 : 1;                       // 🌿 친환경 세금 — 건설비 +10%
+const lawIncomePct = () => (lawOn('research_grant') ? -8 : 0) + (lawOn('welfare') ? -10 : 0);
+const lawHappy = () => (lawOn('war_econ') ? -4 : 0) + (lawOn('welfare') ? 10 : 0);
+const lawWarMul = () => lawOn('war_econ') ? 1.15 : 1;                       // ⚔️ 전시 경제 — 전투력 +15%
+const lawTributeMul = () => lawOn('war_econ') ? 1.15 : 1;                   // ⚔️ 전시 경제 — 조공 +15%
+const lawResearchSecMul = () => lawOn('research_grant') ? 0.75 : 1;         // 🔬 연구 보조금 — 연구 시간 -25%
+const lawResearchCostMul = () => lawOn('research_grant') ? 0.85 : 1;        // 🔬 연구 보조금 — 연구비 -15%
+const lawThiefMul = () => lawOn('welfare') ? 1.15 : 1;                      // 🎉 복지 확대 — 도둑 간격 ×1.15
+const lawEcoActMul = () => lawOn('eco_tax') ? 1.20 : 1;                     // 🌿 친환경 세금 — 친환경 행동 보상 +20%
+const lawPollBonus = () => lawOn('eco_tax') ? 2 : 0;                        // 🌿 친환경 세금 — 완공 오염 감소 +2
+function lawToggle(k) {
+  if (!LAWS[k]) return { ok: false, why: '그런 법안이 없어요' };
+  lawState();
+  const cd = lawCdLeft();
+  if (cd > 0) return { ok: false, why: `법안은 ${mmss(cd / 1000)} 뒤에 다시 바꿀 수 있어요 (쿨다운 ${LAW_CD}초)` };
+  const on = S.laws.includes(k);
+  if (on) { S.laws = S.laws.filter(x => x !== k); S.lawAt = Date.now(); save(); return { ok: true, on: false, k, cost: 0 } }
+  if (S.laws.length >= LAW_MAX) return { ok: false, why: `법안은 최대 ${LAW_MAX}개까지 동시에 시행할 수 있어요 — 하나를 먼저 폐지해 주세요` };
+  const cost = lawCost();
+  if (S.coins < cost) return { ok: false, why: `법안 시행비 🪙${fmt(cost - S.coins)} 모자라요` };
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  S.laws = [...S.laws, k]; S.lawAt = Date.now(); save();
+  return { ok: true, on: true, k, cost };
+}
+/* 🚄 고속철도 — 완공·정상 가동 중인 🚄 고속철도역이 있는 구역 수 (1구역·2구역·3구역)
+   2개 구역 연결: 수입 +8% · 행복도 +4 · 소방·경찰 구역 지원 +15%
+   3개 구역 전구간 개통: 수입 +20% · 행복도 +10 · 소방·경찰 구역 지원 +35% */
+const KTX_ZONES = 3;
+const ktxOk = b => !!(b && b.k === 'ktx' && bldWorks(b));
+const ktxCount = () => (S && Array.isArray(S.map)) ? S.map.filter(ktxOk).length : 0;
+function ktxZoneSet() { const zs = new Set(); if (S && Array.isArray(S.map)) S.map.forEach((b, i) => { if (ktxOk(b)) zs.add(zoneOf(i)); }); return zs; }
+function ktxLink() {
+  const zones = ktxZoneSet(), n = zones.size;
+  return {
+    n, zones, zonesMax: KTX_ZONES, stations: ktxCount(),
+    pct: n >= 3 ? 20 : n >= 2 ? 8 : 0,
+    happy: n >= 3 ? 10 : n >= 2 ? 4 : 0,
+    support: n >= 3 ? 0.35 : n >= 2 ? 0.15 : 0,
+    label: n >= 3 ? '3/3 구역 완전 개통!' : `${n}/3 구역 연결`,
+  };
+}
+/* 🛡️ 미사일 방어 기지 — 완공·정상 가동 중인 곳이 1곳 이상이면 역습 때 방어 +80/곳 · 자동 요격 30%/곳 (최대 3곳 · 요격 최대 75%) */
+const DEFENSE_CAP = 3, DEFENSE_EACH = 80, DEFENSE_INTERCEPT_EACH = 0.30, DEFENSE_INTERCEPT_MAX = 0.75;
+const defenseN = () => Math.min(DEFENSE_CAP, sciFacCount('defense'));
+const defenseBonus = () => defenseN() * DEFENSE_EACH;
+const defenseIntercept = () => Math.min(DEFENSE_INTERCEPT_MAX, defenseN() * DEFENSE_INTERCEPT_EACH);
+/* 🗼 전망 타워 · 🗽 평화 동상 — 랜드마크 (최대 3곳까지 합산) */
+const LANDMARK_CAP = 3, TOWER_HAPPY = 6, TOWER_INCOME_PCT = 5, STATUE_HAPPY = 8, STATUE_EVERY = 15;
+const towerN = () => Math.min(LANDMARK_CAP, sciFacCount('tower'));
+const statueN = () => Math.min(LANDMARK_CAP, sciFacCount('statue'));
+const towerHappy = () => towerN() * TOWER_HAPPY;
+const towerIncomePct = () => towerN() * TOWER_INCOME_PCT;
+const statueHappy = () => statueN() * STATUE_HAPPY;
+/* 📜 법안 · 🚄 고속철도 · 🗼 랜드마크 · 🌙 야경 모드 현황 칸 — 정보 창·리포트·시청 정보 창에서 같이 쓴다 */
+function lawStripHtml(withBtn) {
+  const L = lawState();
+  return `<div class="wxstrip lawstrip"><b>📜 법안 ${L.length}/${LAW_MAX} 시행 중</b><span>${L.length ? L.map(k => `${LAWS[k].e} ${LAWS[k].n}`).join(' · ') : '시행 중인 법안이 없어요 — 시청 정보 창이나 여기서 법안을 제정해 마을에 특별한 효과를 줘요'}</span>${withBtn ? '<button class="gbtn" data-act="openLaws">📜 법안 열기</button>' : ''}</div>`;
+}
+function ktxZoneRowsHtml() {
+  const kl = ktxLink();
+  return `<div class="ktxz">${[0, 1, 2].map(z => `<div class="${kl.zones.has(z) ? 'ok' : ''}"><small>${ZONES[z].e} ${ZONES[z].n.split(' · ')[1]}</small><b>${kl.zones.has(z) ? '🚄 연결됨' : '— 미연결'}</b></div>`).join('')}</div>`;
+}
+function applyNight() { const st = $('stage'); if (st) st.classList.toggle('night', !!S.night); }
 /* ⚡ 구역별 전력 — 완공된 건물을 구역별로 합산 (만듦 · 씀 · 절약) */
 function zonePower() {
   const out = [0, 1, 2].map(z => ({ z, prod: 0, use: 0, save: 0, net: 0 }));
@@ -1864,7 +2057,7 @@ const disEveryWait = () => Math.round(DIS_EVERY / disMul());
 const THIEF_FIRST = 180000, THIEF_EVERY = 240000;
 const thiefMul = () => (S && S.mode === 'hard') ? 0.5 : 1;
 const thiefFirstWait = () => Math.round(THIEF_FIRST * thiefMul());
-const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * thiefHappyMul() * (0.8 + Math.random() * 0.4));
+const thiefEveryWait = () => Math.round(THIEF_EVERY * thiefMul() * thiefHappyMul() * lawThiefMul() * (0.8 + Math.random() * 0.4));
 
 /* =====================================================================
    ⚔️ 전쟁 — 이웃 마을에 도전한다.
@@ -1924,7 +2117,7 @@ function conqueredIds() {
 function tributePerMin(now = Date.now()) {
   const w = warState(); let sum = 0;
   for (const rv of RIVALS) if (w.conquered[rv.id] && !(w.pause[rv.id] && w.pause[rv.id] > now)) sum += rivalTribute(rv);
-  return sum;
+  return Math.round(sum * lawTributeMul());          // ⚔️ 전시 경제 법안 — 조공 +15%
 }
 /* 🤝 점령지 무역 & 동맹 — 점령한 마을 수만큼 실제로 도와준다.
    🪙 수입 보너스: 점령지 1곳당 +3% (최대 +30%) · 🏗️ 건설비 할인: 점령지 1곳당 -2% (최대 -20%)
@@ -1952,7 +2145,9 @@ function warPower() {
   const combat = combatBonus();          // ⚔️ 전투 연구 보너스 (완료한 전투 연구 합계)
   const load = loadoutPower();            // 🛠️ 탑재 장비 (완공한 조선소·공군기지에 탑재한 무장)
   const space = spacePower();             // 🚀 달 탐사 단계 보너스 (달 착륙 +50 → 달 제국 +750)
-  return { total: res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space, res, bld, pol, hall, fire, combat, load, space };
+  const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space;
+  const total = Math.round(raw * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
+  return { total, raw, law: total - raw, res, bld, pol, hall, fire, combat, load, space };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
@@ -2004,13 +2199,17 @@ function startRaid(now, forceId) {
 function resolveRaid() {
   const w = warState(); if (!w.raid) return null;
   const rv = RIVALS.find(r => r.id === w.raid.rival); if (!rv) { w.raid = null; return null; }
-  const pw = warPower(), ab = allianceBackup(rv.id), defTotal = pw.total + ab.total;
-  const odds = warOdds(defTotal, w.raid.power), win = Math.random() * 100 < odds;
+  const pw = warPower(), ab = allianceBackup(rv.id), dN = defenseN(), dBonus = defenseBonus(), iChance = defenseIntercept();
+  const defTotal = pw.total + ab.total + dBonus;            // 🛡️ 미사일 방어 기지 — 곳당 방어 +80
+  const odds = warOdds(defTotal, w.raid.power);
+  const intercepted = dN > 0 && Math.random() < iChance;      // 🛡️ 자동 요격 — 곳당 30% (최대 75%)
+  const win = intercepted || Math.random() * 100 < odds;
   const sandbox = S.mode === 'sandbox', now = Date.now();
-  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now };
+  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, defense: dBonus, defenseN: dN, intercept: iChance, intercepted, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now };
   if (win) {
     res.bonus = sandbox ? 0 : Math.max(20, Math.round(rv.power * 0.3));
     if (!sandbox) S.coins = Math.min(999999, S.coins + res.bonus);
+    if (intercepted) { SND.ding(); toast(`🛡️ 미사일 방어 기지 자동 요격 성공! ${rv.e} ${rv.n}의 미사일을 공중에서 막았어요 — 코인 피해 0 · 조공 중단 없음 (요격 확률 ${Math.round(iChance * 100)}% · 방어 기지 ${dN}곳)`, 6200); }
   } else if (!sandbox) {
     res.loss = Math.min(Math.floor(S.coins), Math.round(rv.loss * 0.4));
     S.coins = Math.max(0, S.coins - res.loss);
@@ -2053,6 +2252,8 @@ function fixWar(w) {
     if (w.raidResult && typeof w.raidResult === 'object' && valid.includes(w.raidResult.rival))
       o.raidResult = { rival: w.raidResult.rival, attacker: Math.round(Number(w.raidResult.attacker) || 0), power: Math.round(Number(w.raidResult.power) || 0),
         base: Math.max(0, Math.round(Number(w.raidResult.base) || 0)), alliance: Math.max(0, Math.round(Number(w.raidResult.alliance) || 0)),
+        defense: Math.max(0, Math.round(Number(w.raidResult.defense) || 0)), defenseN: Math.max(0, Math.round(Number(w.raidResult.defenseN) || 0)),
+        intercept: Math.max(0, Math.min(1, Number(w.raidResult.intercept) || 0)), intercepted: !!w.raidResult.intercepted,
         odds: Math.round(Number(w.raidResult.odds) || 0), win: !!w.raidResult.win, bonus: Math.max(0, Math.round(Number(w.raidResult.bonus) || 0)),
         loss: Math.max(0, Math.round(Number(w.raidResult.loss) || 0)), pause: Math.max(0, Math.round(Number(w.raidResult.pause) || 0)), at: Math.round(Number(w.raidResult.at) || 0) };
     if (w.last && typeof w.last === 'object' && valid.includes(w.last.rival)) {
@@ -2189,13 +2390,15 @@ function freshWorld(mapId) {
            seasonIdx: 0, seasonAt: 0, seenLv: 3, pollution: mapId === 'city' ? 100 : 0,
            awarded: false, cleanSeen: false, cleanDue: false, cityTrophy: false, cityTrophyDue: false,
            sbDis: true, sbFast: false, curZone: 0, zoneDead: [0, 0, 0], explodeQueue: [], explodeCount: 0,
-           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, radT: 0, wxDelayAt: 0, milHintOff: false };
+           tax: ['normal', 'normal', 'normal'], purifyT: 0, droneT: 0, radT: 0, wxDelayAt: 0, milHintOff: false,
+           laws: [], lawAt: 0, lawPollT: 0, statueT: 0 };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
     bank: { deposit: 0, loan: 0, depT: 0, loanT: 0, earned: 0 }, space: { level: 0, launch: null },
-    ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {} };
+    ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {},
+    night: false };
   Object.assign(o, freshWorld(opts && opts.mapId === 'city' ? 'city' : 'green'));
   if (opts) Object.assign(o, opts);
   if (o.mode === 'sandbox') { o.coins = 999999; o.zones = [true, true, true]; }
@@ -2243,11 +2446,17 @@ function fixWorldFields(w) {
   if (typeof w.droneT !== 'number' || !isFinite(w.droneT) || w.droneT < 0) w.droneT = 0;
   if (typeof w.wxDelayAt !== 'number' || !isFinite(w.wxDelayAt) || w.wxDelayAt < 0) w.wxDelayAt = 0;   // 🛰️ 재난 미루기 마지막 사용 시각
   if (typeof w.radT !== 'number' || !isFinite(w.radT) || w.radT < 0) w.radT = 0;   // ☢️ 방사능 정화기 정화 타이머
+  if (typeof w.statueT !== 'number' || !isFinite(w.statueT) || w.statueT < 0) w.statueT = 0;   // 🗽 평화 동상 정화 타이머
+  if (typeof w.lawPollT !== 'number' || !isFinite(w.lawPollT) || w.lawPollT < 0) w.lawPollT = 0;   // 📜 친환경 세금 정화 타이머
+  if (!Array.isArray(w.laws)) w.laws = [];
+  w.laws = w.laws.filter((k, i) => LAWS[k] && w.laws.indexOf(k) === i).slice(0, LAW_MAX);   // 📜 법안 — 최대 2개
+  if (typeof w.lawAt !== 'number' || !isFinite(w.lawAt) || w.lawAt < 0) w.lawAt = 0;
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
   ['catchCount', 'fireSaves', 'resDone', 'maxHappy'].forEach(k => { if (typeof s[k] !== 'number' || !isFinite(s[k]) || s[k] < 0) s[k] = 0; });
   if (typeof s.cleanReached !== 'boolean') s.cleanReached = false;
+  if (typeof s.night !== 'boolean') s.night = false;       // 🌙 야경 모드 (2026-12-23f)
   s.war = fixWar(s.war);            // ⚔️ 전쟁 기록 — 예전 세이브에도 기본값을 채운다
   // 🎖️ 마을 승급 등급 — 예전 세이브에 없어도 기본값으로 채운다
   if (typeof s.rank !== 'number' || !isFinite(s.rank) || s.rank < 0) s.rank = 0;
@@ -2426,10 +2635,10 @@ const zoneHasPolice = z => S.map.some((b, i) => isPolice(b) && zoneOf(i) === z);
 function policeZones() { const zs = new Set(); S.map.forEach((b, i) => { if (policeOk(b)) zs.add(zoneOf(i)); }); return zs; }
 const policeCount = () => S.map.filter(b => policeOk(b)).length;
 function thiefDefense() {
-  const halls = cityHallCount(), police = policeCount();
+  const halls = cityHallCount(), police = policeCount(), ks = ktxLink().support;   // 🚄 고속철도 구역 지원 — 경찰·시청 방어 확률 +15%/+35%
   return {
-    halls, police,
-    block: Math.min(0.95, halls * 0.20 + police * 0.35),
+    halls, police, ktx: ks,
+    block: Math.min(0.95, (halls * 0.20 + police * 0.35) * (1 + ks)),
     cut: Math.min(0.60, halls * 0.15 + police * 0.10),
     catchReward: police ? 30 : 0,
   };
@@ -2441,7 +2650,7 @@ function thiefStealAmount(coins, cut) {
 }
 function hallStatsText() {
   const d = thiefDefense();
-  return `시청 ${d.halls}곳 · 경찰 ${d.police}곳 · 도둑 방어 확률 ${Math.round(d.block * 100)}% · 도둑 피해 ${Math.round(d.cut * 100)}% 감소`;
+  return `시청 ${d.halls}곳 · 경찰 ${d.police}곳 · 도둑 방어 확률 ${Math.round(d.block * 100)}% · 도둑 피해 ${Math.round(d.cut * 100)}% 감소${d.ktx ? ` · 🚄 고속철도 구역 지원 +${Math.round(d.ktx * 100)}%` : ''}`;
 }
 /* 🏥 병원 — 재해 치료. 완공·정상 가동 중이면 재난 때 주민 피해(이탈·사망)를 줄인다.
    🚒 소방서 — 한 구역에 여러 개 가능. 완공·정상 가동 중이면 재난 때 건물 피해를 막는다 */
@@ -2465,16 +2674,17 @@ function fireZones() { const zs = new Set(); S.map.forEach((b, i) => { if (fireO
 const fireCount = () => S.map.filter(b => fireOk(b)).length;
 function fireDefense() {
   const zones = fireZones(), count = fireCount();
+  const ks = ktxLink().support;                    // 🚄 고속철도 — 2구역 연결 +15% · 3구역 완전 개통 +35% 구역 지원
   return {
-    count, zones,
-    zoneBlock: count ? Math.min(0.85, 0.35 + 0.15 * (count - 1)) : 0,
-    anywhereBlock: Math.min(0.45, 0.15 * count),
+    count, zones, ktx: ks,
+    zoneBlock: count ? Math.min(0.95, Math.min(0.85, 0.35 + 0.15 * (count - 1)) * (1 + ks)) : 0,
+    anywhereBlock: Math.min(0.95, Math.min(0.45, 0.15 * count) * (1 + ks)),
     cut: Math.min(2, Math.floor((count + 1) / 2)),
   };
 }
 function fireStatsText() {
   const d = fireDefense();
-  return `소방서 ${d.count}곳 · 관할 구역 방어율 ${Math.round(d.zoneBlock * 100)}% · 그 밖 ${Math.round(d.anywhereBlock * 100)}% · 피해 건물 수 -${d.cut}`;
+  return `소방서 ${d.count}곳 · 관할 구역 방어율 ${Math.round(d.zoneBlock * 100)}% · 그 밖 ${Math.round(d.anywhereBlock * 100)}% · 피해 건물 수 -${d.cut}${d.ktx ? ` · 🚄 고속철도 구역 지원 +${Math.round(d.ktx * 100)}%` : ''}`;
 }
 /* 📊 구역별 세금 — 시청이 있는 구역에서 고른다. 세율은 그 구역 수입과 마을 행복도에 영향을 준다 */
 const TAX = {
@@ -2505,17 +2715,21 @@ function happiness() {
     pol: Math.min(12, c.pol * 4),
     fire: Math.min(12, c.fire * 4),
     park: Math.min(8, c.park * 2),
+    tower: towerHappy(),                     // 🗼 전망 타워 — 1곳당 +6 (최대 3곳 = +18)
+    statue: statueHappy(),                   // 🗽 평화 동상 — 1곳당 +8 (최대 3곳 = +24)
+    ktx: ktxLink().happy,                    // 🚄 고속철도 — 2구역 연결 +4 · 3구역 완전 개통 +10
   };
+  const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
   for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) tax += TAX[taxOf(z)].happy;
   const pct = Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100));
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
-  return { h, c, plus, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
+  return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
 }
 function happyReason() {
   const x = happiness();
@@ -2525,6 +2739,10 @@ function happyReason() {
   if (x.plus.pol) bits.push(`🚓 경찰 +${x.plus.pol}`);
   if (x.plus.fire) bits.push(`🚒 소방 +${x.plus.fire}`);
   if (x.plus.park) bits.push(`🌿 공원·정원 +${x.plus.park}`);
+  if (x.plus.tower) bits.push(`🗼 전망 타워 +${x.plus.tower}`);
+  if (x.plus.statue) bits.push(`🗽 평화 동상 +${x.plus.statue}`);
+  if (x.plus.ktx) bits.push(`🚄 고속철도 +${x.plus.ktx}`);
+  if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
   if (x.boomMinus) bits.push(`☢️ 원자로 폭발 ${x.boomMinus}`);
@@ -2783,7 +3001,9 @@ function town() {
   for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) { taxN++; taxSum += TAX[taxOf(z)].income; }
   t.taxMul = taxN ? 1 + taxSum / taxN : 1;
   t.tradePct = tradeIncomePct();                    // 🤝 점령지 무역 — 점령지 1곳당 +3% (최대 +30%)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100);
+  t.ktxPct = ktxLink().pct;                         // 🚄 고속철도 — 2개 구역 연결 +8% · 3개 구역 완전 개통 +20%
+  t.lawPct = lawIncomePct();                        // 📜 법안 — 연구 보조금 -8% · 복지 확대 -10%
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100);
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -2802,7 +3022,7 @@ function priceOf(k, d) {
     if (d.end) p += s.cost * OPTM[d.end].rate;
     for (const u of d.use || []) p += OPTM[u].add;
   }
-  return Math.round(p * tradeBuildMul());       // 🤝 점령지 무역 — 건설비 할인 (점령지 1곳당 -2% · 최대 -20%)
+  return Math.round(p * tradeBuildMul() * lawCostMul());       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10%
 }
 function lockReason(k) {
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
@@ -2965,6 +3185,7 @@ function renderTop() {
   const showPoll = city || (S.pollution || 0) > 0;
   $('sPoll').hidden = !showPoll;
   $('top').classList.toggle('hard', S.mode === 'hard');
+  applyNight();                                     // 🌙 야경 모드 — #stage 에 night 클래스를 붙인다
   if (showPoll) {
     $('vPoll').textContent = Math.round(S.pollution);
     const cg = cityGrade(S.pollution), pg = $('vPollGrade');
@@ -3045,7 +3266,7 @@ function cityReachClean() {
 }
 /* 완공할 때 오염도가 얼마나 내려가는지 — complete()가 쓰는 계산식 그대로 */
 function polDropOf(d) {
-  return 8 + (d ? [d.build, ...(d.use || []), d.end].filter(k => k && OPTM[k] && OPTM[k].eco).length : 0) + (purifyActive() ? PURIFY_BONUS : 0);
+  return 8 + (d ? [d.build, ...(d.use || []), d.end].filter(k => k && OPTM[k] && OPTM[k].eco).length : 0) + (purifyActive() ? PURIFY_BONUS : 0) + lawPollBonus();   // 📜 친환경 세금 법안 — +2
 }
 /* 건설 목록 배지에 쓸 범위 — 허가를 받아 지을 수 있는 설계만 센다.
    재료(🔨 지을 때)는 반드시 친환경이어야 허가가 나므로 가장 적게 줄여도 8+1. */
@@ -3074,7 +3295,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space', 'night'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -3315,6 +3536,12 @@ function renderPanel() {
   h += `<div class="rule" style="border-color:#b9dcb0;background:#f3faf0"><b style="border-color:#9dcc92">🎖️ 마을 승급 등급 — 지금 ${rankCur().e} ${rankCur().n} (${rankNow() + 1}/${RANKS.length})</b><br>
     ${RANKS.map((r, i) => { const q = r.reqs(rankStats()); return `${i <= rankNow() ? '✅' : '🔒'} <b>${r.e} ${r.n}</b>${r.reward ? ` (보상 🪙${fmt(r.reward)})` : ' (시작 등급)'}${q.length ? ` — ${q.map(x => `${x.ok ? '✅' : '⬜'} ${x.label}${x.cur !== undefined ? ` ${Math.round(x.cur)}/${x.goal}${x.unit || ''}` : ''}`).join(' · ')}` : ''}`; }).join('<br>')}
     <br><small style="color:var(--muted)">조건을 모두 채우면 자동으로 승급하고 보상은 등급마다 한 번만 지급돼요. 상단 승급 배지를 누르면 진행도를 볼 수 있어요.${S.mode === 'sandbox' ? ' 🧪 샌드박스에서는 승급이 열리지 않아요.' : ''}</small></div>`;
+  h += `<div class="rule" style="border-color:#b9dcb0;background:#f3faf0"><b style="border-color:#9dcc92">📜 법안 · 🚄 고속철도 · 🛡️ 미사일 방어 · 🗼 랜드마크</b><br>
+    · 📜 <b>법안</b>(🏛️ 시청 정보 창·📊 리포트에서 열기): 최대 ${LAW_MAX}개 동시 시행 · 시행비 🪙${fmt(LAW_COST)} · 폐지 무료 · ${LAW_CD}초 쿨다운. 🌿 친환경 세금(15초마다 오염도 -1 · 완공 오염 감소 +2 · 친환경 행동 보상 +20% / 건설비 +10%) · ⚔️ 전시 경제(전투력 +15% · 조공 +15% / 행복도 -4) · 🔬 연구 보조금(연구 시간 -25% · 연구비 -15% / 수입 -8%) · 🎉 복지 확대(행복도 +10 · 도둑 빈도↓ / 수입 -10%). 지금: ${lawState().length ? lawState().map(k => `${LAWS[k].e} ${LAWS[k].n}`).join(' · ') : '없음'}<br>
+    · 🚄 <b>고속철도역</b>(🪙900 · 일자리 2 · 에너지 3): 완공·정상 가동 중인 역이 있는 <b>구역 수</b>로 효과가 켜져요 — 2개 구역 연결: 수입 +8% · 행복도 +4 · 소방·경찰 구역 지원 +15% / 3개 구역 완전 개통: 수입 +20% · 행복도 +10 · 구역 지원 +35%. 지금: ${ktxLink().label}<br>
+    · 🛡️ <b>미사일 방어 기지</b>(⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b>로 해금 · 공군 1 연구 후): 완공·정상 가동 중인 곳이 1곳 이상이면 🚨 역습 때 <b>방어 +${DEFENSE_EACH}/곳</b> (최대 ${DEFENSE_CAP}곳) · <b>자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%/곳</b> (최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%) — 요격 성공 시 코인 피해·조공 중단 완전 차단. 지금: 방어가 ${defenseN()}곳 · 방어 +${defenseBonus()} · 요격 ${Math.round(defenseIntercept() * 100)}%<br>
+    · 🗼 <b>전망 타워</b>(🪙1,200): 1곳당 행복도 +${TOWER_HAPPY} · 수입 +${TOWER_INCOME_PCT}% / 🗽 <b>평화 동상</b>(🪙1,000): 1곳당 행복도 +${STATUE_HAPPY} · ${STATUE_EVERY}초마다 오염도 -1 (각 최대 ${LANDMARK_CAP}곳 합산). 지금: 🗼 ${towerN()}곳 · 🗽 ${statueN()}곳<br>
+    · 🌙 <b>야경 모드</b> — ⚙️ 설정이나 📊 리포트의 <b>🌙 야경 모드</b> 버튼으로 낮/밤을 바꿔요 (세이브에 저장돼요).</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -3477,6 +3704,7 @@ const COMBAT_POS = {
   navy1: [120, 432], navy2: [120, 576], navy3: [120, 720], sub1: [120, 864], sub2: [120, 1008], sub3: [120, 1152],
   slcm: [8, 1296], nucsub: [232, 1296],
   air1: [570, 432], air2: [570, 576], air3: [570, 720], nuke: [460, 864], ballistic: [680, 864], icbm: [570, 1008],
+  missile_def: [345, 1440],
 };
 const CT_SEGS = [
   [450, 118, 450, 144], [450, 262, 450, 288],
@@ -3486,10 +3714,11 @@ const CT_SEGS = [
   [675, 550, 675, 576], [675, 694, 675, 720],
   [675, 838, 675, 851], [565, 851, 785, 851], [565, 851, 565, 864], [785, 851, 785, 864],
   [565, 982, 565, 995], [785, 982, 785, 995], [565, 995, 785, 995], [675, 995, 675, 1008],
+  [675, 1126, 675, 1380], [675, 1380, 450, 1380], [450, 1380, 450, 1440],
 ];
-const CT_DOTS = [[450, 419], [225, 1283], [675, 851], [675, 995]];
+const CT_DOTS = [[450, 419], [225, 1283], [675, 851], [675, 995], [450, 1380]];
 function combatTreeSvg() {
-  return `<svg class="ctsvg" width="900" height="1414" viewBox="0 0 900 1414" aria-hidden="true">${CT_SEGS.map(s => `<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}"/>`).join('')}${CT_DOTS.map(d => `<circle cx="${d[0]}" cy="${d[1]}" r="4.5"/>`).join('')}</svg>`;
+  return `<svg class="ctsvg" width="900" height="1570" viewBox="0 0 900 1570" aria-hidden="true">${CT_SEGS.map(s => `<line x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}"/>`).join('')}${CT_DOTS.map(d => `<circle cx="${d[0]}" cy="${d[1]}" r="4.5"/>`).join('')}</svg>`;
 }
 function combatTabHtml(m) {
   const job = R().job, sp = SPEED[m.sp] ? m.sp : 'slow';
@@ -3548,7 +3777,7 @@ function combatTabHtml(m) {
     </${tag}>`;
   };
   return `${intro}${facHtml}${speedHtml}
-    <div class="ctwrap"><div class="cttree">${combatTreeSvg()}${COMBAT_KEYS.map(nodeHtml).join('')}<span class="ctand" style="left:790px;top:984px">🔗 둘 다 완료</span></div></div>`;
+    <div class="ctwrap"><div class="cttree">${combatTreeSvg()}${COMBAT_KEYS.map(nodeHtml).join('')}<span class="ctand" style="left:790px;top:984px">🔗 둘 다 완료</span><span class="ctand" style="left:560px;top:1348px">🔗 공군 1 연구 후</span></div></div>`;
 }
 
 const VIEWS = {
@@ -3752,7 +3981,7 @@ const VIEWS = {
     return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
       <div class="sub">우리 마을의 전투력으로 이웃 마을 <b>${RIVALS.length}곳</b>에 도전해요. 이기면 코인과 🏆 트로피를 주고, 그 마을을 <b>🏳️ 점령</b>해 <b>60초마다 조공</b>을 받아요. 지면 코인과 잠시 😊 행복도를 잃어요. 가끔 점령지가 <b>🚨 역습</b>을 걸어와요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
       <div class="warhead">
-        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}${spaceLv() ? ` <span class="endbadge" title="🚀 달 탐사 ${spaceLv()}/${SPACE_MAX}단계 — 전투력 보너스 +${pw.space}">🚀 ${spaceCur().e} ${spaceCur().n}</span>` : ''}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load} + 🚀 달 탐사 ${pw.space}</span></div>
+        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}${spaceLv() ? ` <span class="endbadge" title="🚀 달 탐사 ${spaceLv()}/${SPACE_MAX}단계 — 전투력 보너스 +${pw.space}">🚀 ${spaceCur().e} ${spaceCur().n}</span>` : ''}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load} + 🚀 달 탐사 ${pw.space}${pw.law ? ` + 📜 전시 경제 +${pw.law}` : ''}</span></div>
         <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
       </div>
       ${(() => {
@@ -3802,15 +4031,18 @@ const VIEWS = {
       const line = res.win
         ? (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (+🪙${fmt(res.bonus)}) · 방어 포상금`)
         : (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (-🪙${fmt(res.loss)}) · ${rv.e} ${rv.n} 조공 ${res.pause}초 중단`);
-      return `<div class="wardip"><div class="wde">${res.win ? '🛡️' : '💥'}</div><div><h2>${res.win ? `🛡️ 역습 방어 성공! ${rv.e} ${rv.n}의 반격을 물리쳤어요` : `💥 역습에 당했어요 — ${rv.e} ${rv.n}의 반격`}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 적 전투력 ${res.attacker} · 우리 전투력 ${res.power}${res.alliance ? ` (기본 ${res.base || (res.power - res.alliance)} + 🤝 동맹 지원 +${res.alliance})` : ''} · 승률 ${res.odds}%</div></div></div>
-        <div class="msg ${res.win ? 'good' : 'bad'}">${res.win ? `🏳️ <b>${rv.n}${josa(rv.n, '을', '를')} 지켜 냈어요!</b><br>${line}` : `🏳️ 마을을 잃지는 않았지만 피해를 받았어요.<br>${line}`}</div>
+      return `<div class="wardip"><div class="wde">${res.win ? '🛡️' : '💥'}</div><div><h2>${res.intercepted ? `🛡️ 미사일 방어 기지 자동 요격 성공! ${rv.e} ${rv.n}의 반격을 막았어요` : res.win ? `🛡️ 역습 방어 성공! ${rv.e} ${rv.n}의 반격을 물리쳤어요` : `💥 역습에 당했어요 — ${rv.e} ${rv.n}의 반격`}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 적 전투력 ${res.attacker} · 우리 전투력 ${res.power}${res.base ? ` (기본 ${res.base}${res.alliance ? ` + 🤝 동맹 지원 +${res.alliance}` : ''}${res.defense ? ` + 🛡️ 방어 기지 +${res.defense}` : ''})` : ''} · 승률 ${res.odds}%${res.intercept ? ` · 자동 요격 ${Math.round(res.intercept * 100)}%` : ''}</div></div></div>
+        <div class="msg ${res.win ? 'good' : 'bad'}">${res.intercepted ? `🛡️ <b>미사일 방어 기지가 적의 공격을 공중에서 요격했어요!</b> 코인 피해 0 · 조공 중단 없음.<br>${line}` : res.win ? `🏳️ <b>${rv.n}${josa(rv.n, '을', '를')} 지켜 냈어요!</b><br>${line}` : `🏳️ 마을을 잃지는 않았지만 피해를 받았어요.<br>${line}`}</div>
+        ${res.intercepted ? `<div class="msg info">🛡️ <b>미사일 방어 기지 자동 요격 성공!</b> — 방어 기지 ${res.defenseN || defenseN()}곳 · 요격 확률 ${Math.round((res.intercept || 0) * 100)}% · 방어 지원 +${res.defense || 0}</div>` : ''}
         ${res.alliance ? `<div class="msg info">🤝 <b>동맹 지원 +${res.alliance}</b> — 점령지 동맹이 방어 전투력에 보태 줬어요 (기본 ${res.base || (res.power - res.alliance)} + 동맹 ${res.alliance} = ${res.power})</div>` : ''}
         <div class="worknote">💡 ${res.win ? '전투력이 높을수록 역습을 막아 낼 확률이 올라가요 — 역습은 점령한 마을이 가끔 걸어와요.' : `조공이 ${res.pause}초 뒤에 다시 들어와요. 전투력을 높이면 다음 역습을 더 잘 막아요.`}</div>
         <div class="foot"><button class="gbtn" data-act="raidOk">알겠어요</button></div>`;
     }
     const r = w.raid;
     if (!r) return `<h2>🚨 역습</h2><div class="sub">지금 걸어온 역습이 없어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
-    const rv = RIVALS.find(x => x.id === r.rival) || RIVALS[0], pw = warPower(), ab = allianceBackup(rv.id), defTotal = pw.total + ab.total, odds = warOdds(defTotal, r.power);
+    const rv = RIVALS.find(x => x.id === r.rival) || RIVALS[0], pw = warPower(), ab = allianceBackup(rv.id);
+    const dN = defenseN(), dBonus = defenseBonus(), iChance = defenseIntercept();
+    const defTotal = pw.total + ab.total + dBonus, odds = warOdds(defTotal, r.power);
     const bonus = S.mode === 'sandbox' ? 0 : Math.max(20, Math.round(rv.power * 0.3));
     const allyLine = ab.total
       ? `<div class="msg info">🤝 <b>역습 동맹 지원 +${ab.total}</b> — 공격한 ${rv.n}을 뺀 점령지 동맹이 방어 전투력에 보태 줬어요: ${ab.list.map(x => `${x.e} ${x.n} +${x.bonus}`).join(' · ')}</div>`
@@ -3819,8 +4051,9 @@ const VIEWS = {
       <div class="raidwrap">
         <div class="rside atk"><small>⚔️ 적 전투력</small><b>${r.power}</b><span>${rv.e} ${rv.n} · ${rv.tier} · ${rivalStars(rv)}</span></div>
         <div class="rvs">VS</div>
-        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 동맹 지원 <b style="color:#7a4b12">+${ab.total}</b>` : ''} · 방어 승률 <b>${odds}%</b> · 승리 포상금 🪙${fmt(bonus)}</span></div>
+        <div class="rside def"><small>🛡️ 우리 마을 전투력</small><b>${defTotal}</b><span>기본 ${pw.total}${ab.total ? ` + 🤝 동맹 지원 <b style="color:#7a4b12">+${ab.total}</b>` : ''}${dBonus ? ` + 🛡️ 방어 기지 <b style="color:#2e7a3b">+${dBonus}</b>` : ''} · 방어 승률 <b>${odds}%</b> · 승리 포상금 🪙${fmt(bonus)}</span></div>
       </div>
+      <div class="msg ${dN ? 'good' : 'info'}">🛡️ <b>미사일 방어 기지 지원 +${dBonus}</b> (${dN}/${DEFENSE_CAP}곳 · 곳당 +${DEFENSE_EACH}) · <b>자동 요격 확률 ${Math.round(iChance * 100)}%</b>${dN ? ` (곳당 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% · 최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%) — 요격에 성공하면 코인 피해와 조공 중단이 <b>완전히 막혀요!</b>` : ` — ⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b> → 🛡️ 미사일 방어 기지를 지으면 방어 +${DEFENSE_EACH}·자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%가 생겨요`}</div>
       ${allyLine}
       <div class="raidbar"><i style="width:${odds}%"></i></div>
       <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🛡️ <b>방어 승률 ${odds}%</b> = 우리 전투력 ${defTotal} ÷ (우리 전투력 ${defTotal} + 적 전투력 ${r.power}) (최소 10% · 최대 90%)</div>
@@ -3840,6 +4073,7 @@ const VIEWS = {
     const stSpace = spaceState(), spCur = spaceCur();
     const rkNxtTxt = nrk ? (() => { const qs = nrk.reqs(rst); return `${nrk.e} ${nrk.n}까지 ${qs.filter(q => q.ok).length}/${qs.length} 조건 충족`; })() : '최고 등급을 달성했어요!';
     const allyMax = allianceMaxBonus();
+    const kl = ktxLink(), L = lawState();
     const gPol = Math.round(S.pollution || 0), cg = cityGrade(gPol), pct = Math.min(100, Math.max(0, Math.round(gPol / cityMax() * 100)));
     const zoneCard = z => {
       const owned = !!S.zones[z];
@@ -3850,7 +4084,7 @@ const VIEWS = {
         if (b.hurt && !b.hurt.soft) { hurt++; return; }
         done++;
         if (b.k === 'cityhall') hallN++; else if (b.k === 'police') polN++; else if (b.k === 'fire') fireN++;
-        if (isMilFac(b.k)) milN++;
+        if (isMilFac(b.k) || b.k === 'defense') milN++;
         if (isSciFac(b.k)) sciN++;
         if (b.k === 'shipyard') shipN++; else if (b.k === 'airbase') airN++;
       });
@@ -3891,8 +4125,9 @@ const VIEWS = {
     return `<h2>📊 마을 종합 리포트 — ${esc(S.name || MAPTAG[S.mapId] || '우리 마을')}${spaceLv() ? ` <span class="endbadge">🚀 ${spCur.e} ${spCur.n}</span>` : ''}</h2>
       <div class="sub">지금 마을의 모든 상태를 한눈에 정리했어요.${S.mode === 'hard' ? ' 🔥 하드모드 기준이에요.' : S.mode === 'sandbox' ? ' 🧪 샌드박스 기준이에요.' : ''}</div>
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
+      ${lawStripHtml(true)}
       <div class="rptiles">
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}`)}
@@ -3903,8 +4138,10 @@ const VIEWS = {
         ${T('🚀 달 탐사', spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})` : (spaceOn() ? '발사 대기' : '없음'), spaceLv() || spaceOn()
           ? `⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ` · 🚀 발사 중 (${mmss(Math.max(0, (stSpace.launch.endAt - Date.now()) / 1000))} 남음)` : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} 🪙${fmt(spaceNext().cost)} → 보상 🪙${fmt(spaceNext().reward)} · ⚔️ +${spaceNext().power - spaceCur().power}` : ' · 👑 달 제국 달성!'}`
           : '🔬 🧪 과학 연구 <b>🚀 우주 기지 & 달 탐사</b> → 🚀 우주 기지를 완공·가동하면 달 탐사를 시작해요')}
-        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}`)}
-        ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
+        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}${pw.law ? ` + 📜 전시 경제 ${pw.law}` : ''}`)}
+        ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}${lawOn('war_econ') ? ' · 📜 전시 경제 조공 +15%' : ''}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
+        ${T('🚄 고속철도', kl.label, `고속철도역 ${kl.stations}곳 · 🪙 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 🚒🚓 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' · 2개 구역 이상 연결하면 효과가 켜져요' : kl.n === 2 ? ' · 3개 구역 완전 개통까지 한 구역!' : ' · 🎉 전구간 완전 개통!'}`)}
+        ${T('🗼 랜드마크', `🗼 ${towerN()} · 🗽 ${statueN()}`, `전망 타워 🪙 수입 +${towerIncomePct()}% · 😊 행복도 +${towerHappy() + statueHappy()} · 평화 동상 15초마다 오염도 -${statueN()}`)}
       </div>
       ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
       ${gridStatusHtml()}
@@ -3912,7 +4149,7 @@ const VIEWS = {
       ${(spaceOn() || spaceLv() > 0) ? `<div class="wxstrip" style="background:#f4ecff;border-color:#d8c4ea"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n}</b><span>⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ' · 🚀 로켓 발사 중' : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} (🪙${fmt(spaceNext().cost)} · ⚔️ +${spaceNext().power - spaceCur().power})` : ' · 👑 달 제국 달성!'}</span><button class="gbtn" data-act="openSpace">🚀 달 탐사</button></div>` : ''}
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
-      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn ghost" data-act="night">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🎖️ 마을 승급 등급 ---- */
   rank(m) {
@@ -4193,6 +4430,27 @@ const VIEWS = {
             ${spaceMissionHtml()}
             <div class="bkbtns"><button class="gbtn rpbtn" data-act="openSpace">🚀 달 탐사 전체 보기</button></div></div>`
         : `<div class="msg info">🚀 <b>우주 기지</b> — 완공·정상 가동 중이면 달 탐사 로켓을 발사할 수 있어요.</div>`) : '';
+    /* 🚄 고속철도역 · 🛡️ 미사일 방어 기지 · 🗼 전망 타워 · 🗽 평화 동상 · 📜 시청 법안 (2026-12-23f) */
+    const ktxInfo = b.k === 'ktx' ? (() => {
+      const kl = ktxLink(), ok = bldWorks(b);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🚄 <b>고속철도역</b> — 완공·정상 가동 중인 역이 있는 <b>구역</b>을 이어요 (한 구역에 여러 곳은 한 구역으로 세요). ${ok ? '<b>운행 중!</b>' : '완공·정상 가동 중이면 연결에 들어가요.'}<br>지금: <b>${kl.n}/3 구역 연결</b> · 🪙 수입 <b>+${kl.pct}%</b> · 😊 행복도 <b>+${kl.happy}</b> · 🚒🚓 소방·경찰 구역 지원 <b>+${Math.round(kl.support * 100)}%</b>${kl.n < 2 ? ' — 2개 구역을 연결하면 효과가 켜져요' : kl.n === 2 ? ' — 3개 구역 전구간 연결로 완전 개통!' : ' — 🎉 전구간 완전 개통!'}</div>${ktxZoneRowsHtml()}`;
+    })() : '';
+    const defInfo = b.k === 'defense' ? (() => {
+      const dn = defenseN(), ok = bldWorks(b);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🛡️ <b>미사일 방어 기지</b> — ⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b>를 완료하면 건설이 열려요. 완공·정상 가동 중인 곳이 1곳 이상이면 🚨 역습 때 <b>방어 전투력 +${DEFENSE_EACH}/곳</b> (최대 ${DEFENSE_CAP}곳 = +${DEFENSE_CAP * DEFENSE_EACH}) · <b>자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%/곳</b> (최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%)이 켜져요. ${ok ? '<b>가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>지금: 방어 기지 <b>${dn}곳</b> · 방어 지원 <b>+${defenseBonus()}</b> · 자동 요격 <b>${Math.round(defenseIntercept() * 100)}%</b> — 요격에 성공하면 코인 피해와 조공 중단이 <b>완전히 막혀요</b>!</div>`;
+    })() : '';
+    const lmInfo = b.k === 'tower' ? (() => {
+      const n = towerN(), ok = bldWorks(b);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🗼 <b>전망 타워</b> — 마을 랜드마크. 완공·정상 가동 중인 곳 1곳당 😊 <b>행복도 +${TOWER_HAPPY}</b> · 🪙 <b>수입 +${TOWER_INCOME_PCT}%</b> (최대 ${LANDMARK_CAP}곳 합산). ${ok ? '<b>가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>지금: 전망 타워 <b>${n}곳</b> · 행복도 <b>+${towerHappy()}</b> · 수입 <b>+${towerIncomePct()}%</b></div>`;
+    })() : b.k === 'statue' ? (() => {
+      const n = statueN(), ok = bldWorks(b);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🗽 <b>평화 동상</b> — 마을 랜드마크. 완공·정상 가동 중인 곳 1곳당 😊 <b>행복도 +${STATUE_HAPPY}</b> · <b>${STATUE_EVERY}초마다 오염도 -1</b> (최대 ${LANDMARK_CAP}곳 합산). ${ok ? '<b>가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>지금: 평화 동상 <b>${n}곳</b> · 행복도 <b>+${statueHappy()}</b> · ${STATUE_EVERY}초마다 오염도 <b>-${n}</b></div>`;
+    })() : '';
+    const lawInfo = b.k === 'cityhall' ? (() => {
+      const L = lawState();
+      return `<div class="lawbox"><div class="lawhd"><b>📜 시행 중인 법안 ${L.length}/${LAW_MAX}</b><span>${L.length ? L.map(k => `<span class="lawtag">${LAWS[k].e} ${LAWS[k].n}</span>`).join('') : '<span class="lawtag off">시행 중인 법안 없음</span>'}</span></div>
+        <div class="lawrow"><button class="gbtn rpbtn" data-act="openLaws">📜 법안 제정 · 폐지</button><small>최대 ${LAW_MAX}개 · 시행비 🪙${fmt(LAW_COST)} · ${LAW_CD}초 쿨다운 · 폐지 무료</small></div></div>`;
+    })() : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
       ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
@@ -4221,6 +4479,7 @@ const VIEWS = {
       ${deadInfo}
       ${hallInfo}
       ${taxHtml}
+      ${lawInfo}
       ${polInfo}
       ${hospInfo}
       ${firInfo}
@@ -4229,6 +4488,9 @@ const VIEWS = {
       ${bankInfo}
       ${backupInfo}
       ${spaceInfo}
+      ${ktxInfo}
+      ${defInfo}
+      ${lmInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
       ${milInfo}
       ${NEEDM[b.k] ? `<div class="msg good">${NEEDM[b.k].e} 마을에 꼭 있어야 하는 시설이에요 — 하나가 주민 ${NEEDM[b.k].per}명까지 맡아요${NEEDM[b.k].cap ? ` (필요한 수는 최대 ${NEEDM[b.k].cap}곳까지 세요)` : ''}.</div>` : ''}
@@ -4537,8 +4799,40 @@ const VIEWS = {
       </div>
       <div class="foot" style="justify-content:flex-start;margin-top:12px">
         <button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
+        <button class="gbtn ghost nightbtn" data-act="night" title="마을을 밤 야경으로 바꿔 봐요">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button>
         <div class="grow"></div>
         <button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 📜 법안 — 최대 2개 시행 · 30초 쿨다운 · 시행비 🪙300 · 폐지 무료 ---- */
+  laws(m) {
+    const L = lawState(), cd = lawCdLeft(), cost = lawCost();
+    const t = town(), hx = happiness(), pw = warPower();
+    const activeBadges = L.length ? L.map(k => `<span class="lawtag">${LAWS[k].e} ${LAWS[k].n}</span>`).join('') : '<span class="lawtag off">아직 시행 중인 법안이 없어요</span>';
+    const card = k => {
+      const d = LAWS[k], on = L.includes(k);
+      const full = !on && L.length >= LAW_MAX;
+      const poor = !on && S.coins < cost;
+      const lockTxt = cd > 0 ? `⏳ ${mmss(cd / 1000)} 뒤에 바꿀 수 있어요` : full ? `최대 ${LAW_MAX}개 시행 중 — 하나를 폐지해 주세요` : poor ? `🪙${fmt(cost - S.coins)} 모자라요` : '';
+      const btnTxt = on ? '📜 폐지하기 (무료)' : `📜 시행하기 · 🪙${fmt(cost)}${S.mode === 'sandbox' ? ' (🧪 무료)' : ''}`;
+      const dis = cd > 0 || full || poor;
+      return `<div class="lawcard${on ? ' on' : ''}">
+        <div class="lawh"><span class="lawe">${d.e}</span><b>${d.n}</b>${on ? '<span class="lawon">✅ 시행 중</span>' : ''}</div>
+        <div class="lawd">${d.desc}</div>
+        <div class="lawpl"><span class="lawgood">👍 ${d.pro.join(' · ')}</span><span class="lawbad">⚠️ ${d.con.join(' · ')}</span></div>
+        <button class="gbtn ${on ? 'ghost' : ''} lawbtn" data-act="lawToggle" data-k="${k}"${dis ? ' disabled' : ''}>${on ? btnTxt : (lockTxt || btnTxt)}</button>
+      </div>`;
+    };
+    return `<h2>📜 법안 — 마을 법률 제정</h2>
+      <div class="sub">시청 정보 창이나 📊 리포트에서 열어요. 법안은 <b>최대 ${LAW_MAX}개까지 동시에</b> 시행하고, 시행·폐지할 때마다 <b>${LAW_CD}초 쿨다운</b>이 있어요. 새로 시행하면 <b>🪙${fmt(LAW_COST)}</b> 시행비가 들고, 폐지는 무료예요.${S.mode === 'sandbox' ? ' 🧪 샌드박스 — 시행비 무료.' : ''}</div>
+      <div class="lawsum">
+        <div><small>📜 시행 중</small><b>${L.length} / ${LAW_MAX}</b><span>${activeBadges}</span></div>
+        <div><small>🪙 수입</small><b>${lawIncomePct() ? `-${Math.abs(lawIncomePct())}%` : '변동 없음'}</b><span>지금 수입 ${fmt(t.income)}/분</span></div>
+        <div><small>😊 행복도</small><b>${lawHappy() > 0 ? '+' : ''}${lawHappy()}</b><span>지금 행복도 ${hx.h}%</span></div>
+        <div><small>⚔️ 전투력</small><b>${lawOn('war_econ') ? '+15%' : '변동 없음'}</b><span>지금 전투력 ${pw.total}${pw.law ? ` (법안 +${pw.law})` : ''}</span></div>
+      </div>
+      <div class="lawcards">${LAW_KEYS.map(card).join('')}</div>
+      <div class="worknote">💡 법안 효과는 실제 계산에 바로 반영돼요 — 🪙 수입 · 😊 행복도 · ⚔️ 전투력 · 🏳️ 조공 · 🔬 연구비·시간 · 🏭 오염 정화 · 🏗️ 건설비 · 도둑 빈도. 쿨다운: ${cd > 0 ? `${mmss(cd / 1000)} 남음` : '지금 바로 바꿀 수 있어요'}.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 시행비 🪙${fmt(cost)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
 };
 
@@ -4598,6 +4892,10 @@ function complete(b, i) {
       : `${s.e} ${s.n} 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`;
     milDone = true;
   }
+  else if (b.k === 'ktx') { const kl = ktxLink(); m = `🚄 고속철도역 완공! 지금 ${kl.label} · 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 소방·경찰 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' — 2개 구역을 연결하면 보너스가 켜져요' : kl.n === 2 ? ' — 3개 구역을 다 이으면 완전 개통!' : ' — 🎉 전구간 완전 개통!'}`; }
+  else if (b.k === 'defense') m = `🛡️ 미사일 방어 기지 완공! 역습 방어 +${DEFENSE_EACH} · 자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% (지금 ${defenseN()}곳 · 방어 +${defenseBonus()} · 요격 ${Math.round(defenseIntercept() * 100)}%)`;
+  else if (b.k === 'tower') m = `🗼 전망 타워 완공! 😊 행복도 +${towerHappy()} · 🪙 수입 +${towerIncomePct()}% (지금 ${towerN()}곳)`;
+  else if (b.k === 'statue') m = `🗽 평화 동상 완공! 😊 행복도 +${statueHappy()} · 15초마다 오염도 -${statueN()} (지금 ${statueN()}곳)`;
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
@@ -4615,6 +4913,7 @@ function reward(type) {
   let r = Math.min(70, 25 + t.res);
   if (type === 'sort' && countDone('recycle')) r *= 2;
   if (EV[type] && EV[type].work) r = Math.round(r * 1.4);   // 몸으로 한 일은 더 쳐 준다
+  r = Math.round(r * lawEcoActMul());                        // 📜 친환경 세금 법안 — 친환경 행동 보상 +20%
   return r;
 }
 const evFits = (d, b, i) => {
@@ -5338,6 +5637,31 @@ function tick() {
       }
     }
   }
+  // 🗽 평화 동상 — 완공·정상 가동 중이면 15초마다 오염도 -1 (곳당 · 최대 3곳 합산)
+  {
+    const sn = statueN();
+    if (sn > 0 && S.pollution > 0) {
+      S.statueT = (typeof S.statueT === 'number' && isFinite(S.statueT) && S.statueT >= 0 ? S.statueT : 0) + dt;
+      const sstep = Math.floor(S.statueT / STATUE_EVERY);
+      if (sstep > 0) {
+        S.statueT -= sstep * STATUE_EVERY;
+        S.pollution = Math.max(0, S.pollution - sstep * sn);
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (S.statueT) S.statueT = 0;
+  }
+  // 📜 친환경 세금 법안 — 15초마다 오염도 -1 (오염도가 있을 때만)
+  if (lawOn('eco_tax') && S.pollution > 0) {
+    S.lawPollT = (typeof S.lawPollT === 'number' && isFinite(S.lawPollT) && S.lawPollT >= 0 ? S.lawPollT : 0) + dt;
+    const lstep = Math.floor(S.lawPollT / LAW_POLL_EVERY);
+    if (lstep > 0) {
+      S.lawPollT -= lstep * LAW_POLL_EVERY;
+      S.pollution = Math.max(0, S.pollution - lstep);
+      if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+      updateSmog(); changed = true;
+    }
+  } else if (S.lawPollT) S.lawPollT = 0;
   // ⚡ 비상 발전기 — 전력이 모자라면 자동 가동 (부족분을 비상 예비 전력으로 메운다)
   {
     const bkOn = t.deficit > 0 && t.backupCap > 0;
@@ -5573,6 +5897,26 @@ function act(name, el) {
     case 'close': SND.click(); closeModal(); renderAll(); break;
     /* 🎖️ 마을 승급 등급 · 🛰️ 위성 기상 제어소 예보/재난 미루기 */
     case 'openRank': SND.click(); openModal({ view: 'rank' }); break;
+    /* 📜 법안 — 제정 · 폐지 */
+    case 'openLaws': SND.click(); openModal({ view: 'laws' }); break;
+    case 'lawToggle': {
+      const k = el.dataset.k;
+      const r = lawToggle(k);
+      if (!r.ok) { SND.bad(); toast(r.why, 3600); if (M && M.view === 'laws') drawModal(); break; }
+      const d = LAWS[k];
+      SND.ok();
+      toast(r.on ? `📜 법안 시행 — ${d.e} ${d.n}! ${r.cost ? `🪙${fmt(r.cost)} 시행비 · ` : ''}${d.effect}` : `📜 법안 폐지 — ${d.e} ${d.n}`, 4200);
+      renderAll();
+      if (M && (M.view === 'laws' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    /* 🌙 야경 모드 — 낮 / 밤 전환 */
+    case 'night': {
+      S.night = !S.night; save(); SND.click(); applyNight(); renderAll();
+      if (M && (M.view === 'settings' || M.view === 'report')) drawModal();
+      toast(S.night ? '🌙 야경 모드 ON — 마을에 불이 들어왔어요!' : '☀️ 낮 모드 ON — 환한 낮 마을로 돌아왔어요', 2600);
+      break;
+    }
     case 'openWeather': SND.click(); openModal({ view: 'weather' }); break;
     case 'wxDelay': {
       const r = wxDelayDisaster();
@@ -6130,7 +6474,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-23e';
+const BUILD = '2026-12-23f';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -6154,7 +6498,8 @@ setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
 window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutOnly, ecoUse, loadoutList, milLoadInfo, loadoutPower,
   SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, solarN, weatherN, roofCareOn, solarCareOn, weatherOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, TRADE_INCOME_PER, TRADE_INCOME_CAP, TRADE_BUILD_PER, TRADE_BUILD_CAP, ALLY_POWER_RATE, tradeIncomePct, tradeBuildPct, tradeBuildMul, allyBonusOf, allianceBackup, allianceMaxBonus, startRaid, resolveRaid, RAID_PAUSE_SEC, WX_DELAY_SEC, WX_DELAY_CD, WX_DELAY_COST, wxDelayCost, wxDelayCdLeft, wxForecast, wxDelayDisaster, wxStatusHtml, RANKS, rqNum, rqOr, rankStats, rankNow, rankCur, checkRank, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop,
-  BANK_SAVINGS_RATE, BANK_LOAN_RATE, BANK_INT_CAP, BANK_LOAN_CAP, BANK_EVERY, BANK_LOAN_MAX, bankState, bankOk, bankLoanLeft, bankDeposit, bankWithdraw, bankBorrow, bankRepay, BACKUP_CAP, BACKUP_EACH, backupN, backupCap, RADCLEAN_EVERY, RADCLEAN_HI, RADCLEAN_HI_DROP, RADCLEAN_LO_DROP, RADCLEAN_BOOM_CUT, radcleanN, radCleanOn, radDropOf, radBoomMul, SPACE_LEVELS, SPACE_MAX, spaceState, spaceLv, spaceCur, spaceNext, spacePower, spaceN, spaceOn, spaceLaunch, spaceMissionHtml, zonePower, gridStatusHtml };
+  BANK_SAVINGS_RATE, BANK_LOAN_RATE, BANK_INT_CAP, BANK_LOAN_CAP, BANK_EVERY, BANK_LOAN_MAX, bankState, bankOk, bankLoanLeft, bankDeposit, bankWithdraw, bankBorrow, bankRepay, BACKUP_CAP, BACKUP_EACH, backupN, backupCap, RADCLEAN_EVERY, RADCLEAN_HI, RADCLEAN_HI_DROP, RADCLEAN_LO_DROP, RADCLEAN_BOOM_CUT, radcleanN, radCleanOn, radDropOf, radBoomMul, SPACE_LEVELS, SPACE_MAX, spaceState, spaceLv, spaceCur, spaceNext, spacePower, spaceN, spaceOn, spaceLaunch, spaceMissionHtml, zonePower, gridStatusHtml,
+  LAWS, LAW_KEYS, LAW_MAX, LAW_CD, LAW_COST, lawState, lawOn, lawToggle, lawCdLeft, lawCost, lawHappy, lawIncomePct, ktxLink, ktxZoneSet, ktxCount, DEFENSE_CAP, DEFENSE_EACH, DEFENSE_INTERCEPT_EACH, DEFENSE_INTERCEPT_MAX, defenseN, defenseBonus, defenseIntercept, LANDMARK_CAP, TOWER_HAPPY, TOWER_INCOME_PCT, STATUE_HAPPY, STATUE_EVERY, towerN, statueN, towerHappy, statueHappy, towerIncomePct, lawStripHtml, applyNight };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -6176,7 +6521,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=32', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=33', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
