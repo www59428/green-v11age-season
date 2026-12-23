@@ -263,6 +263,11 @@ button{font-family:inherit; color:inherit; border:none; background:none; cursor:
 .scrubg.leaf .scell.d1{background:#d8bb80; border-color:#a98c52}
 .scrubg.leaf .scell.d2{background:#b3853f; border-color:#8e682d}
 .scrubg.leaf .scell.d3{background:#8e6027; border-color:#6d481a}
+.scrubg.weed{background:#4f6b46}
+.scrubg.weed .scell{background:#cfe6bf; border-color:#a6c793}
+.scrubg.weed .scell.d1{background:#94c072; border-color:#6f9c4f}
+.scrubg.weed .scell.d2{background:#5f8a3e; border-color:#456a29}
+.scrubg.weed .scell.d3{background:#3e6127; border-color:#2a4718}
 .scrubg.soot{background:#3b3430}
 .scrubg.soot .scell{background:#f0e3cd; border-color:#c9b697}
 .scrubg.soot .scell.d1{background:#9c8d84; border-color:#6f635b}
@@ -1318,6 +1323,8 @@ const EV = {
   gutter: { e: '🍂', n: '하수구가 낙엽으로 막혔어요', sub: '긁어내서 물길을 열어요', work: 'leaf', seasons: ['summer', 'autumn'],
     on: ['dam', 'school', 'apt', 'bike', 'bridge', 'library'] },
   bolt: { e: '🔩', n: '풍력 날개 볼트가 헐거워졌어요', sub: '꾹 눌러 조여요', work: 'bolt', on: ['wind'] },
+  weed: { e: '🌿', n: '옥상 정원에 잡초가 자랐어요', sub: '뽑아 줘요', work: 'weed', seasons: ['spring', 'summer'],
+    okAt: b => !!(b.d && (b.d.use || []).includes('garden')) },
   leak: { e: '🚰', n: '어디선가 물이 새요', sub: '새는 자리를 찾아 막아요', work: 'seal', seasons: ['autumn', 'winter'],
     on: ['house', 'apt', 'school', 'dam', 'shop'] },
   snowClr: { e: '🧹', n: '눈이 두껍게 쌓였어요', sub: '길을 치워요', work: 'snow', seasons: ['winter'],
@@ -1325,7 +1332,7 @@ const EV = {
 };
 const EV_EVERY = 30000, EV_MAX = 5;
 const SEASONS = [
-  { id: 'spring', e: '🌸', n: '봄', msg: '🌸 봄이 왔어요! 태양광 판 닦기 같은 할 일이 나와요.' },
+  { id: 'spring', e: '🌸', n: '봄', msg: '🌸 봄이 왔어요! 정원 가꾸기와 새싹 할 일이 나와요.' },
   { id: 'summer', e: '☀️', n: '여름', msg: '☀️ 여름이 왔어요! 태양광 관리와 물 절약 할 일이 나와요.' },
   { id: 'autumn', e: '🍂', n: '가을', msg: '🍂 가을이 왔어요! 낙엽 치우기와 재활용 할 일이 나와요.' },
   { id: 'winter', e: '❄️', n: '겨울', msg: '❄️ 겨울이 왔어요! 눈 치우기와 동파·누수 점검 할 일이 나와요.' }
@@ -1712,6 +1719,10 @@ const WORK = {
     sub: '쌓인 낙엽을 <b>긁어내요.</b> 겹겹이 쌓인 곳은 여러 번 긁어야 해요.',
     unit: '막힌 칸', end: '✅ 물길이 열렸어요! 이제 비가 와도 물이 잘 빠져요.',
     note: '물난리의 절반은 하수구가 막혀서 나요. <b>비 오기 전에</b> 걷어 두는 것이 가장 싼 방법이에요.' },
+  weed: { view: 'scrub', skin: 'weed', e: '🌿', t: '옥상 정원 손질', cells: 12, dirt: 2, p: .75,
+    sub: '웃자란 풀을 <b>문질러</b> 뽑아요. 뿌리 깊은 것은 여러 번 해야 뽑혀요.',
+    unit: '손볼 자리', end: '✅ 말끔해졌어요! 옥상 정원은 손이 가야 오래가요.',
+    note: '옥상 정원은 여름에 건물 안 온도를 몇 도나 낮춰 줘요. 대신 <b>돌보는 사람</b>이 있어야 유지돼요.' },
   soot: { view: 'scrub', skin: 'soot', e: '🧽', t: '그을음 걷어내기', cells: 12, dirt: 3, p: 1,
     sub: '새까맣게 탄 자리를 <b>문질러</b> 걷어내요. 깊이 밴 곳은 여러 번 해야 해요.',
     unit: '남은 자리', end: '✅ 벽이 드러났어요. 이제 어디를 새로 쌓아야 할지 보여요.',
@@ -1843,14 +1854,12 @@ function fixBld(b) {
   }
 }
 /* 예전 세이브에 남은 이용 항목 할 일 정리 — 친환경 이용 항목이 빠진 건물(⚓ 조선소·🛩️ 공군기지)에 붙어 있던
-   태양광 판 닦기 같은 할 일은 건물이 더 이상 그 항목을 갖지 않으면 지운다.
-   없어진 할 일(옛 옥상 정원 잡초 뽑기 등)도 함께 지운다 */
+   태양광 판 닦기·옥상 정원 잡초 뽑기 같은 할 일은 건물이 더 이상 그 항목을 갖지 않으면 지운다 */
 function fixEvents(w) {
   if (!w || !Array.isArray(w.events) || !Array.isArray(w.map)) return;
   w.events = w.events.filter(ev => {
     if (!ev || ev.type === 'repair') return true;      // 수리 할 일은 그대로
-    const d = EV[ev.type]; if (!d) return false;       // 없어진 할 일은 지운다
-    if (!d.okAt) return true;
+    const d = EV[ev.type]; if (!d || !d.okAt) return true;
     const b = w.map[ev.at];
     return !!(b && b.done && d.okAt(b, ev.at));
   });
@@ -5343,7 +5352,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-23c';
+const BUILD = '2026-12-23b';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -5388,7 +5397,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=30', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=29', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
