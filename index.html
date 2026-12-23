@@ -925,15 +925,15 @@ const RESEARCH = {
   ballistic: { e: '☄️', n: '탄도미사일', combat: true, cost: 1800, sec: 120, power: 70, req: ['air3'], mode: 'any', desc: '전투력 +70' },
   icbm:  { e: '🌍', n: '대륙간핵미사일', combat: true, cost: 3500, sec: 180, power: 200, req: ['nuke', 'ballistic'], mode: 'any', desc: '전투력 +200' },
   /* 🧪 과학 연구 5종 — 일반·하드 모두 가능. 완료하면 마을 시스템에 바로 적용된다 (샌드박스는 효과 없음) */
-  sci_drone: { e: '🤖', n: '자동 정화 드론', sci: true, unlock: 'drone', cost: 500, sec: 75, mode: 'any',
+  sci_drone: { e: '🤖', n: '자동 정화 드론', sci: true, unlock: 'drone', cost: 1000, sec: 75, mode: 'any',
     desc: '완료하면 🤖 드론 정화소 건설 해금 — 지으면 6초마다 오염도 -1 (최대 3곳 합산 · 초록 마을·오염된 도시 공통).' },
-  sci_radar: { e: '📡', n: '재난 조기 경보', sci: true, unlock: 'radar', cost: 600, sec: 90, mode: 'any',
+  sci_radar: { e: '📡', n: '재난 조기 경보', sci: true, unlock: 'radar', cost: 1200, sec: 90, mode: 'any',
     desc: '완료하면 📡 경보 레이더 건설 해금 — 지으면 재난 방어 +10% (최대 30%) · 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓.' },
-  sci_build: { e: '🏗️', n: '초고속 건설', sci: true, unlock: 'buildcenter', cost: 700, sec: 90, mode: 'any',
+  sci_build: { e: '🏗️', n: '초고속 건설', sci: true, unlock: 'buildcenter', cost: 1400, sec: 90, mode: 'any',
     desc: '완료하면 🏗️ 고속 건설소 건설 해금 — 지으면 모든 건물 공사 시간 -35% (추가 1곳마다 -5% · 최대 3곳 -45%).' },
-  sci_grid: { e: '🧠', n: '스마트 전력망', sci: true, unlock: 'grid', cost: 800, sec: 105, mode: 'any',
+  sci_grid: { e: '🧠', n: '스마트 전력망', sci: true, unlock: 'grid', cost: 1600, sec: 105, mode: 'any',
     desc: '완료하면 🧠 스마트 제어실 건설 해금 — 지으면 건물 전력 사용 -20% (추가 1곳마다 -5% · 최대 3곳 -30%) · 정전 방어.' },
-  sci_roof: { e: '🌿', n: '옥상 정원 수리기', sci: true, unlock: 'roofcare', cost: 750, sec: 90, mode: 'any',
+  sci_roof: { e: '🌿', n: '옥상 정원 수리기', sci: true, unlock: 'roofcare', cost: 1500, sec: 90, mode: 'any',
     desc: '완료하면 🌿 옥상 정원 수리기 건설 해금 — 완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요.' },
 };
 const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof'];
