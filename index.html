@@ -1105,6 +1105,92 @@ body.theme-retro #map{box-shadow:0 0 0 4px #0d2116,0 0 0 8px #2c5a3c}
 body.theme-retro .bld{filter:contrast(1.1) saturate(1.15)}
 body.theme-retro #start{background:linear-gradient(#0d2116,#06120b);color:#d8ffe0}
 body.theme-retro .slot,body.theme-retro #newgame{background:#0c1c12;border-color:#2c5a3c;color:#d8ffe0}
+/* ---------- 2026-12-24e — 🎰 행운의 룰렛 & 일일 출석 · 🏟️ 프로 스포츠 리그 · 🧬 스마트 팜 · 👑 명예의 전당 ---------- */
+.rlbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+.rlcard{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.rlcard > b{display:block;font-size:18px}
+.rlcard > small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:2px;word-break:keep-all}
+.rldays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.rlday{min-width:0;background:#fff;border:2px solid var(--line);border-radius:11px;padding:6px 2px;text-align:center}
+.rlday.done{border-color:#b9dcb0;background:#f3faf0}
+.rlday.today{border-color:#efcb7d;background:#fffaf0;box-shadow:0 0 0 3px rgba(201,138,18,.16)}
+.rlday .rdd{display:block;font-size:10.5px;font-weight:900;color:var(--muted);white-space:nowrap}
+.rlday .rde{display:block;font-size:19px;line-height:1.2}
+.rlday .rdc{display:block;font-size:10px;font-weight:900;color:var(--gold);white-space:nowrap}
+.rlday.done .rdc{color:#2e7a3b}
+.rlclaim{width:100%;margin-top:10px;min-height:46px;height:46px;font-size:15.5px;white-space:nowrap}
+.rwheel-wrap{position:relative;width:100%;max-width:280px;margin:10px auto 0;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.rpointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:26px;color:#b23b2e;z-index:5;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.rwheel{position:relative;width:100%;height:100%;border-radius:50%;border:6px solid #f6e7bf;box-shadow:0 0 0 4px #c98a12,0 8px 20px rgba(0,0,0,.18);transform:rotate(var(--rot,0deg));will-change:transform}
+.rwheel.spun{animation:rwheelSpin 1.7s cubic-bezier(.16,.72,.2,1) both}
+@keyframes rwheelSpin{from{transform:rotate(calc(var(--rot,0deg) - 1440deg))}to{transform:rotate(var(--rot,0deg))}}
+.rwlab{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a))}
+.rwlab > span{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translate(-50%,-50%) translateY(-86px);white-space:nowrap;pointer-events:none}
+.rwlab b{font-size:21px;line-height:1}
+.rwlab small{font-size:9.5px;font-weight:900;color:#3a2f12;background:rgba(255,255,255,.78);border-radius:6px;padding:0 3px}
+.rhub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;height:30%;border-radius:50%;background:#fffaf0;border:4px solid #c98a12;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.rwlegend{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.rwlegend span{font-size:11.5px;font-weight:800;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.rres{margin-top:10px}
+.rlog{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.4;max-height:130px;overflow-y:auto}
+.rlog div{border-bottom:1px dashed var(--line);padding:2px 0;word-break:keep-all}
+.rlog div:last-child{border-bottom:none}
+.lgbanner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f3f7ff;border:2px solid #b9c8ee;border-radius:16px;padding:12px 14px;margin-top:12px}
+.lgbanner > div{flex:1;min-width:190px}
+.lgbanner small{display:block;font-size:12.5px;font-weight:800;color:#2d4e8a}
+.lgbanner b{display:block;font-size:22px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+.lgbanner span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.lgtable{width:100%;border-collapse:separate;border-spacing:0 4px;margin-top:8px;font-size:13.5px}
+.lgtable th{font-size:11.5px;color:var(--muted);font-weight:900;text-align:center;padding:0 3px}
+.lgtable td{background:#fff;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:7px 3px;text-align:center;font-weight:800}
+.lgtable td:first-child{border-left:2px solid var(--line);border-radius:11px 0 0 11px}
+.lgtable td:last-child{border-right:2px solid var(--line);border-radius:0 11px 11px 0}
+.lgtable tr.us td{background:#f3faf0;border-color:#9dcc92;color:#1f6b32}
+.lgtable td.lgname{text-align:left;white-space:nowrap;padding-left:8px}
+.lgtable td.lgname b{font-size:13.5px}
+.lgtable td.lgpts{color:var(--gold);font-weight:900}
+.lgtable tr.us td.lgpts{color:#1f6b32}
+.lgmvs{display:flex;align-items:center;gap:10px;margin-top:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.lgmvs > div{flex:1;min-width:0}
+.lgmvs small{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.lgmvs b{display:block;font-size:19px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgmvs span{display:block;font-size:12px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.lgmvs .lgvs{flex:0 0 auto;font-size:18px;font-weight:900;color:var(--muted)}
+.lghist{display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.45}
+.hallhero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#fff8df,#fffdf4 55%,#f3f7ff);border:2px solid #e3cd8a;border-radius:18px;padding:14px 16px;margin-top:12px}
+.hallhero .hhico{font-size:46px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(180,130,20,.3))}
+.hallhero > div{flex:1;min-width:170px}
+.hallhero small{display:block;font-size:12.5px;font-weight:800;color:#8a5a08}
+.hallhero b{display:block;font-size:26px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+.hallhero span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.hallhero .hhcount{flex:0 0 auto;text-align:center;background:#fff;border:2px solid #efcb7d;border-radius:14px;padding:8px 14px}
+.hallhero .hhcount small{font-size:11px}
+.hallhero .hhcount b{font-size:24px;color:#8a5a08;white-space:nowrap}
+.hallrec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hallrec > div{min-width:0;background:#fffaf0;border:2px solid #efcb7d;border-radius:14px;padding:9px 11px}
+.hallrec small{display:block;font-size:12px;font-weight:800;color:#8a5a08}
+.hallrec b{display:block;font-size:23px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;color:#6b4a08;white-space:nowrap}
+.hallrec span{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.hallstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.hallstats > div{min-width:0;background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:8px 10px}
+.hallstats small{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.hallstats b{display:block;font-size:18px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+.hallstats span{display:block;font-size:11px;color:var(--muted);line-height:1.35;word-break:keep-all}
+.cabinet{margin-top:12px;background:linear-gradient(180deg,#f7ecd0,#fffaf0);border:2px solid #dfc583;border-radius:18px;padding:12px}
+.cabinet h3{margin:0 0 8px;font-size:17px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;color:#6b4a08}
+.shelves{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.shelf{min-width:0;background:#fffdf4;border:2px solid #e8d6a4;border-radius:14px;padding:9px 11px;box-shadow:0 3px 0 #e0c988}
+.shelf .shhd{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.shelf .shhd b{font-size:14.5px}
+.shelf .shhd span{font-size:12px;font-weight:900;color:#8a5a08;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.tr{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;background:#f4f1e8;border:1.5px solid #ddd6c3;border-radius:10px;padding:5px 2px}
+.tr.on{background:#fff6d8;border-color:#e6c56a;box-shadow:0 2px 0 #e0bd63}
+.tr i{font-style:normal;font-size:20px;line-height:1.1}
+.tr:not(.on) i{filter:grayscale(1);opacity:.5}
+.tr b{display:block;font-size:10.5px;line-height:1.2;word-break:keep-all}
+.tr small{display:block;font-size:10px;color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.rlbox{grid-template-columns:1fr}.hallrec,.hallstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hallrec > div:last-child:nth-child(odd),.hallstats > div:last-child:nth-child(odd){grid-column:1 / span 2}.rlday .rdc{font-size:9px}}
 /* ---- 🌙 야경 모드: #stage.night ---- */
 #stage.night{background:radial-gradient(120% 90% at 50% 0%, #1c2656 0%, #111834 58%, #0b1026 100%)}
 #stage.night #top{background:#182046; border-bottom-color:#2f3a6e; color:#e9ecff}
@@ -1388,7 +1474,15 @@ ST.onsen = { e: '♨️', n: '온천 리조트', cat: '건축', kind: 'bld', cos
 ST.airport = { e: '✈️', n: '국제공항', cat: '건축', kind: 'bld', cost: 2200, time: 200, jobs: 5, use: 5,
   desc: '국제 관광 · 마을 수입 +15% · 무역항 수출 보상 +15% · 계절 축제 입장료 +30% · 마을 올림픽 상금 +20% · 화석 박물관 관람료 +20% · 조건: 랜드마크 1곳 또는 고속철도 연결 · 일자리 5 · 에너지 5',
   catWhy: '국제공항은 여행객과 승무원, 공항 직원이 모여 머무는 공간이에요. 사람이 오가는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'tower', 'statue', 'defense', 'onsen', 'airport', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter'];
+/* 🏟️ 종합 경기장 — 연구 잠금 없음 · 완공·정상 가동 중이면 🏟️ 프로 스포츠 리그에 출전한다 (2026-12-24e) */
+ST.stadium = { e: '🏟️', n: '종합 경기장', cat: '건축', kind: 'bld', cost: 1400, time: 180, jobs: 4, use: 4,
+  desc: '프로 스포츠 리그 · 우리 마을 팀 홈구장 · 시즌 우승 상금과 🏆 트로피 · 일자리 4 · 에너지 4',
+  catWhy: '종합 경기장은 선수와 관중, 운영진이 모여 경기를 치르고 즐기는 공간이에요. 사람이 머무는 공간을 갖춘 건축 구조물이에요.' };
+/* 🧬 스마트 팜 — 🧪 과학 연구 '스마트 팜'을 완료하면 건설이 열린다. 완공·정상 가동 중이어야 효과가 켜진다 (2026-12-24e) */
+ST.smartfarm = { e: '🧬', n: '스마트 팜', cat: '건축', kind: 'bld', cost: 1350, time: 120, jobs: 2, use: 2,
+  desc: '과학 시설 · 🧬 스마트 팜 연구로 해금 · 마을 수입 +8%/곳 (최대 3곳 +24%) · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 (최대 -30%) · 일자리 2 · 에너지 2',
+  catWhy: '스마트 팜은 데이터와 자동화 설비로 작물을 기르는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -1461,8 +1555,11 @@ const RESEARCH = {
     desc: '완료하면 🌊 해상 풍력 단지 건설 해금 — 🏖️ 3구역 · 바닷가에만 · 지으면 에너지 +30 (오염 0) · ☀️ 여름 · ❄️ 겨울 강풍 +25%.' },
   sci_ai: { e: '🧠', n: 'AI 자동 운영', sci: true, unlock: 'aicenter', cost: 3600, sec: 240, mode: 'any',
     desc: '완료하면 🧠 AI 운영 센터 건설 해금 — 완공·정상 가동 중이면 자동 세율 최적화 · 자동 적금 재예치 · 예방 방재 모드(재난·정전 위험 -15%)가 켜지고 AI 활동 피드에 기록해요.' },
+  /* 🧬 스마트 팜 (2026-12-24e) — 14번째 과학 연구. 기본 연구비 🪙4,000 (하드 2배 = 🪙8,000) · 느리게 240초 / 기본 120초 / 빠르게 72초 */
+  sci_smartfarm: { e: '🧬', n: '스마트 팜', sci: true, unlock: 'smartfarm', cost: 4000, sec: 240, mode: 'any',
+    desc: '완료하면 🧬 스마트 팜 건설 해금 — 완공·정상 가동 중이면 마을 수입 +8%/곳 (최대 3곳 +24%) · 오염 0 · 12초마다 오염도 -1 · 🌦️ 계절 특수 재해 피해 -10%/곳 (최대 -30%).' },
 };
-const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space', 'sci_robot', 'sci_recycle', 'sci_offshore', 'sci_ai'];
+const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space', 'sci_robot', 'sci_recycle', 'sci_offshore', 'sci_ai', 'sci_smartfarm'];
 /* ⚔️ 전투 연구 트리 순서(위→아래) — 20개 노드 (2026-12-24a: 🛸 우주 함대 편성 · 🛰️ 궤도 방어 위성 추가) */
 const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm', 'missile_def', 'space_fleet', 'orbital_sat'];
 /* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
@@ -1493,6 +1590,7 @@ const SCI_FAC = {
   sci_recycle: { k: 'carbonrecycle', e: '♻️', label: '탄소 재활용 센터', short: '탄소 재활용 센터', badge: '해금: ♻️ 탄소 재활용 센터', hint: '🔒 재활용·탄소배출권 연구 필요' },
   sci_offshore: { k: 'offshore', e: '🌊', label: '해상 풍력 단지', short: '해상 풍력 단지', badge: '해금: 🌊 해상 풍력 단지', hint: '🔒 해상 풍력 발전 연구 필요' },
   sci_ai: { k: 'aicenter', e: '🧠', label: 'AI 운영 센터', short: 'AI 운영 센터', badge: '해금: 🧠 AI 운영 센터', hint: '🔒 AI 자동 운영 연구 필요' },
+  sci_smartfarm: { k: 'smartfarm', e: '🧬', label: '스마트 팜', short: '스마트 팜', badge: '해금: 🧬 스마트 팜', hint: '🔒 스마트 팜 연구 필요' },
 };
 const FAC_SCI = {}; for (const rq of SCIENCE_KEYS) FAC_SCI[SCI_FAC[rq].k] = rq;
 const sciFacLockTxt = k => { const rq = FAC_SCI[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
@@ -3075,6 +3173,291 @@ function aiTick(dt) {
   return changed;
 }
 
+/* =====================================================================
+   🎰 행운의 룰렛 & 일일 출석 · 🏟️ 프로 스포츠 리그 · 🧬 스마트 팜 · 👑 명예의 전당 (2026-12-24e)
+   ===================================================================== */
+
+/* ---- 🎰 행운의 룰렛 & 일일 출석 보상 ---- */
+const ROULETTE_CD = 60, ROULETTE_HAPPY = 10, ROULETTE_HAPPY_MS = 30000, ROULETTE_SPEED_CUT = 30, ROULETTE_JACKPOT_COINS = 1500;
+const ROULETTE_DAYS = [
+  { day: 1, e: '🪙', coins: 200 }, { day: 2, e: '🪙', coins: 300 }, { day: 3, e: '🪙', coins: 400 },
+  { day: 4, e: '🪙', coins: 550 }, { day: 5, e: '🪙', coins: 750 }, { day: 6, e: '🪙', coins: 1000 },
+  { day: 7, e: '🏅', coins: 1500, badge: true },
+];
+const ROULETTE_REWARDS = [
+  { k: 'gift',   e: '🎁', n: '소박한 선물',     short: '선물',   coins: 80,   w: 22, desc: '꽝 없이 소소한 코인 +🪙80' },
+  { k: 'coin_s', e: '🪙', n: '코인 소',         short: '코인소', coins: 200,  w: 20, desc: '🪙200' },
+  { k: 'coin_m', e: '💰', n: '코인 중',         short: '코인중', coins: 450,  w: 12, desc: '🪙450' },
+  { k: 'coin_l', e: '💎', n: '코인 대박',       short: '대박',   coins: ROULETTE_JACKPOT_COINS, w: 3, jackpot: true, desc: '🪙1,500 대박!' },
+  { k: 'speed',  e: '⏱', n: '연구 가속 -30초', short: '가속',   w: 12, desc: '진행 중인 연구 남은 시간 -30초 (없으면 🪙150)' },
+  { k: 'happy',  e: '😊', n: '행복도 부스트',   short: '행복',   w: 14, happy: ROULETTE_HAPPY, desc: '30초 동안 😊 행복도 +10' },
+  { k: 'carbon', e: '🌿', n: '탄소배출권 +2',   short: '🌿+2',   w: 12, carbon: 2, desc: '🌿 탄소배출권 +2개' },
+];
+const ROULETTE_SEG = 360 / ROULETTE_REWARDS.length;
+const ROULETTE_COLORS = ['#f7d97a', '#a9d98f', '#f4b6c2', '#ffe08a', '#b9d4f2', '#f6c48f', '#c9b6ee'];
+function freshRoulette() { return { streak: 0, lastClaim: '', lastClaimAt: 0, lastSpinAt: 0, spins: 0, jackpots: 0, badges: 0, claims: 0, totalCoins: 0, happyUntil: 0, dayOffset: 0, log: [] }; }
+function fixRoulette(x) {
+  const o = freshRoulette();
+  if (!x || typeof x !== 'object') return o;
+  ['streak', 'spins', 'jackpots', 'badges', 'claims', 'totalCoins'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  ['lastClaimAt', 'lastSpinAt', 'happyUntil'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] > 0) o[k] = Math.round(x[k]); });
+  if (typeof x.lastClaim === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.lastClaim)) o.lastClaim = x.lastClaim;
+  if (typeof x.dayOffset === 'number' && isFinite(x.dayOffset) && x.dayOffset >= 0) o.dayOffset = Math.floor(x.dayOffset);
+  if (Array.isArray(x.log)) o.log = x.log.filter(e => e && typeof e === 'object' && typeof e.at === 'number' && typeof e.txt === 'string').slice(0, 10)
+    .map(e => ({ at: Math.round(e.at), e: String(e.e || '🎰'), txt: String(e.txt).slice(0, 100) }));
+  return o;
+}
+const rouletteState = () => { if (!S.roulette || typeof S.roulette !== 'object') S.roulette = freshRoulette(); if (!Array.isArray(S.roulette.log)) S.roulette.log = []; return S.roulette; };
+const localDateStr = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const rouletteShift = () => ((S.mode === 'sandbox' ? (rouletteState().dayOffset || 0) : 0) || 0) * 86400000;
+const rouletteToday = () => localDateStr(Date.now() + rouletteShift());
+const rouletteYesterday = () => localDateStr(Date.now() - 86400000 + rouletteShift());
+const rouletteClaimedToday = () => rouletteState().lastClaim === rouletteToday();
+/* 다음에 받을 출석 일차(0~6) — 어제도 받았으면 연속 이어감, 아니면 1일차부터 */
+function rouletteNextIdx() {
+  const r = rouletteState();
+  if (rouletteClaimedToday()) return (Math.max(1, r.streak) - 1) % 7;
+  const cont = r.lastClaim === rouletteYesterday() && r.streak > 0;
+  return cont ? (r.streak % 7) : 0;
+}
+function rouletteClaim() {
+  const r = rouletteState(), today = rouletteToday();
+  if (r.lastClaim === today) return { ok: false, why: '🎁 오늘 출석 보상은 이미 받았어요 — 내일 다시 오세요!' };
+  const cont = r.lastClaim === rouletteYesterday() && r.streak > 0;
+  const streak = cont ? r.streak + 1 : 1;
+  const idx = (streak - 1) % 7, rw = ROULETTE_DAYS[idx];
+  r.streak = streak; r.lastClaim = today; r.lastClaimAt = Date.now(); r.claims = (r.claims || 0) + 1;
+  if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + rw.coins);
+  r.totalCoins = (r.totalCoins || 0) + rw.coins;
+  if (rw.badge) r.badges = (r.badges || 0) + 1;
+  r.log = [{ at: Date.now(), e: rw.e, txt: `${rw.day}일차 출석 보상 · 🪙${fmt(rw.coins)}${rw.badge ? ' · 🏅 7일 연속 출석 배지!' : ''}` }, ...r.log].slice(0, 10);
+  save();
+  newsAdd('life', '🎰', `${rw.day}일 연속 출석${rw.badge ? ' — 7일 완주 배지!' : ''}`, `출석 보상 🪙${fmt(rw.coins)}${rw.badge ? ' · 🏅 7일 연속 출석 배지 +1' : ''} · 연속 ${streak}일`, 'roulette:attend', 8000);
+  return { ok: true, rw, streak, idx, badge: !!rw.badge };
+}
+const rouletteCdLeft = () => (S && S.mode === 'sandbox') ? 0 : Math.max(0, (rouletteState().lastSpinAt || 0) + ROULETTE_CD * 1000 - Date.now());
+const rouletteHappy = () => (rouletteState().happyUntil || 0) > Date.now() ? ROULETTE_HAPPY : 0;
+function rouletteSpin() {
+  const r = rouletteState(), now = Date.now();
+  const cd = rouletteCdLeft();
+  if (cd > 0) return { ok: false, why: `🎰 룰렛이 돌아가는 중 — ${mmss(cd / 1000)} 뒤에 다시 돌릴 수 있어요` };
+  const tot = ROULETTE_REWARDS.reduce((n, x) => n + x.w, 0);
+  let roll = Math.random() * tot, idx = ROULETTE_REWARDS.length - 1;
+  for (let i = 0; i < ROULETTE_REWARDS.length; i++) { roll -= ROULETTE_REWARDS[i].w; if (roll <= 0) { idx = i; break; } }
+  const rw = ROULETTE_REWARDS[idx], note = []; let coins = 0;
+  if (rw.coins) coins += rw.coins;
+  if (rw.k === 'speed') {
+    const job = S.research && S.research.job;
+    if (job && job.endAt > now) { const cut = Math.min(ROULETTE_SPEED_CUT * 1000, job.endAt - now); job.endAt -= cut; note.push(`⏱ ${RESEARCH[job.key] ? RESEARCH[job.key].n : '연구'} 남은 시간 -${Math.round(cut / 1000)}초`); }
+    else { coins += 150; note.push('진행 중인 연구가 없어 🪙150으로 대신 챙겼어요'); }
+  }
+  if (rw.happy) { r.happyUntil = Math.max(r.happyUntil || 0, now) + ROULETTE_HAPPY_MS; note.push(`😊 ${ROULETTE_HAPPY_MS / 1000}초 동안 행복도 +${rw.happy}`); }
+  if (rw.carbon) { const cs = carbonState(); cs.credits = (cs.credits || 0) + rw.carbon; note.push(`🌿 탄소배출권 +${rw.carbon}개`); }
+  if (coins) { if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + coins); r.totalCoins = (r.totalCoins || 0) + coins; note.unshift(`🪙${fmt(coins)} 획득`); }
+  if (rw.jackpot) r.jackpots = (r.jackpots || 0) + 1;
+  r.spins = (r.spins || 0) + 1; r.lastSpinAt = now;
+  const txt = `${rw.e} ${rw.n}${note.length ? ' — ' + note.join(' · ') : ''}`;
+  r.log = [{ at: now, e: rw.e, txt }, ...r.log].slice(0, 10);
+  save();
+  if (rw.jackpot) newsAdd('life', '💎', '🎰 행운의 룰렛 대박!', `💎 코인 대박 🪙${fmt(rw.coins)} 적중! (누적 대박 ${r.jackpots}회 · 룰렛 ${r.spins}회)`, 'roulette:jackpot', 8000);
+  const rot = 360 * 5 + (360 - (idx * ROULETTE_SEG + ROULETTE_SEG / 2));
+  return { ok: true, idx, rw, note, coins, rot, jackpot: !!rw.jackpot };
+}
+function updateRouletteLive() {
+  if (!M || M.view !== 'roulette') return;
+  const cd = rouletteCdLeft(), btn = document.getElementById('rouBtn');
+  if (!btn) return;
+  const can = cd <= 0;
+  if (btn.disabled === can) btn.disabled = !can;
+  const txt = can ? '🎰 룰렛 돌리기 · 무료' : `🕒 룰렛 회전 ${mmss(cd / 1000)}`;
+  if (btn.textContent !== txt) btn.textContent = txt;
+}
+
+/* ---- 🏟️ 프로 스포츠 리그 ---- */
+const LEAGUE_CD = 30, LEAGUE_ROUNDS = 3, LEAGUE_WIN_PRIZE = 2500, LEAGUE_HAPPY = 10, LEAGUE_STADIUM_CAP = 3;
+const LEAGUE_TEAMS = {
+  ours:  { id: 'ours',  e: '🌿', n: '초록 유나이티드' },
+  fox:   { id: 'fox',   e: '🦊', n: '여우 FC',        base: 190 },
+  bear:  { id: 'bear',  e: '🐻', n: '곰 유나이티드',   base: 250 },
+  eagle: { id: 'eagle', e: '🦅', n: '매 이글스',       base: 320 },
+};
+const LEAGUE_RIVALS = ['fox', 'bear', 'eagle'];
+function freshLeagueTable() { const t = {}; for (const id of ['ours', ...LEAGUE_RIVALS]) t[id] = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }; return t; }
+function freshLeaguePowers(season) {
+  const o = {};
+  for (const id of LEAGUE_RIVALS) { const d = LEAGUE_TEAMS[id]; o[id] = Math.round(d.base * (1 + 0.12 * Math.max(0, (season || 1) - 1)) * (0.92 + Math.random() * 0.16)); }
+  return o;
+}
+function freshLeague() { return { season: 1, round: 1, order: ['fox', 'bear', 'eagle'], powers: freshLeaguePowers(1), table: freshLeagueTable(), nextAt: 0, last: null, lastSeason: null, titles: 0, trophies: 0, winStreak: 0, bestStreak: 0, matches: 0, earned: 0, history: [] }; }
+function fixLeague(x) {
+  const o = freshLeague();
+  if (!x || typeof x !== 'object') return o;
+  ['season', 'titles', 'trophies', 'winStreak', 'bestStreak', 'matches', 'earned'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  if (!(o.season >= 1)) o.season = 1;
+  if (typeof x.nextAt === 'number' && isFinite(x.nextAt) && x.nextAt > 0) o.nextAt = Math.round(x.nextAt);
+  if (Array.isArray(x.order) && x.order.length === LEAGUE_RIVALS.length && LEAGUE_RIVALS.every(id => x.order.includes(id))) o.order = x.order.slice();
+  if (x.powers && typeof x.powers === 'object') for (const id of LEAGUE_RIVALS) if (typeof x.powers[id] === 'number' && isFinite(x.powers[id]) && x.powers[id] > 0) o.powers[id] = Math.round(x.powers[id]);
+  o.round = Math.max(1, Math.min(LEAGUE_ROUNDS, Math.floor(Number(x.round) || 1)));
+  if (x.table && typeof x.table === 'object') {
+    o.table = freshLeagueTable();
+    for (const id of ['ours', ...LEAGUE_RIVALS]) {
+      const row = x.table[id]; if (!row || typeof row !== 'object') continue;
+      ['p', 'w', 'd', 'l', 'gf', 'ga', 'pts'].forEach(k => { if (typeof row[k] === 'number' && isFinite(row[k]) && row[k] >= 0) o.table[id][k] = Math.floor(row[k]); });
+    }
+  }
+  if (x.last && typeof x.last === 'object' && typeof x.last.at === 'number' && LEAGUE_TEAMS[x.last.oppId]) {
+    const L = x.last;
+    o.last = { outcome: ['win', 'draw', 'loss'].includes(L.outcome) ? L.outcome : 'draw', gf: Math.max(0, Math.round(Number(L.gf) || 0)), ga: Math.max(0, Math.round(Number(L.ga) || 0)),
+      oppId: L.oppId, ourP: Math.max(0, Math.round(Number(L.ourP) || 0)), oppP: Math.max(0, Math.round(Number(L.oppP) || 0)), at: Math.round(L.at), season: Math.max(1, Math.round(Number(L.season) || 1)), round: Math.max(1, Math.min(LEAGUE_ROUNDS, Math.round(Number(L.round) || 1))) };
+  }
+  if (x.lastSeason && typeof x.lastSeason === 'object' && LEAGUE_TEAMS[x.lastSeason.champion]) {
+    const S2 = x.lastSeason;
+    o.lastSeason = { season: Math.max(1, Math.round(Number(S2.season) || 1)), champion: S2.champion, champE: LEAGUE_TEAMS[S2.champion].e, champN: LEAGUE_TEAMS[S2.champion].n,
+      prize: Math.max(0, Math.round(Number(S2.prize) || 0)), rank: Math.max(1, Math.round(Number(S2.rank) || 1)), pts: Math.max(0, Math.round(Number(S2.pts) || 0)),
+      w: Math.max(0, Math.round(Number(S2.w) || 0)), d: Math.max(0, Math.round(Number(S2.d) || 0)), l: Math.max(0, Math.round(Number(S2.l) || 0)),
+      gf: Math.max(0, Math.round(Number(S2.gf) || 0)), ga: Math.max(0, Math.round(Number(S2.ga) || 0)), at: Math.round(Number(S2.at) || 0) };
+  }
+  if (Array.isArray(x.history)) o.history = x.history.filter(h => h && typeof h === 'object' && typeof h.at === 'number' && LEAGUE_TEAMS[h.champion] && ['fox', 'bear', 'eagle', 'ours'].includes(h.champion))
+    .slice(0, 6).map(h => ({ at: Math.round(h.at), season: Math.max(1, Math.round(Number(h.season) || 1)), champion: h.champion, won: h.champion === 'ours', rank: Math.max(1, Math.round(Number(h.rank) || 1)), pts: Math.max(0, Math.round(Number(h.pts) || 0)), prize: Math.max(0, Math.round(Number(h.prize) || 0)) }));
+  return o;
+}
+const leagueState = () => { if (!S.league || typeof S.league !== 'object') S.league = freshLeague(); if (!Array.isArray(S.league.history)) S.league.history = []; return S.league; };
+const leagueStadiumN = () => Math.min(LEAGUE_STADIUM_CAP, sciFacCount('stadium'));
+const leagueStadiumOk = () => sciFacCount('stadium') > 0;
+const leagueCdLeft = () => (S && S.mode === 'sandbox') ? 0 : Math.max(0, (leagueState().nextAt || 0) - Date.now());
+const leagueHappy = () => leagueState().winStreak >= 1 ? LEAGUE_HAPPY : 0;
+function leagueBasePower() {
+  const t = town(), hap = happiness().h, lm = olyLandmarkN(), st = leagueStadiumN(), best = Math.min(120, Math.round(warPower().total * 0.04));
+  return Math.round(70 + t.res * 2.2 + hap * 1.3 + lm * 30 + st * 140 + best);
+}
+const leaguePower = () => Math.round(leagueBasePower() * (0.93 + Math.random() * 0.14));
+function leagueStandings() {
+  const lg = leagueState();
+  return ['ours', ...LEAGUE_RIVALS].map(id => { const r = lg.table[id], d = LEAGUE_TEAMS[id]; return { id, e: d.e, n: d.n, p: r.p, w: r.w, d: r.d, l: r.l, gf: r.gf, ga: r.ga, pts: r.pts, gd: r.gf - r.ga }; })
+    .sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || (a.id === 'ours' ? -1 : b.id === 'ours' ? 1 : 0));
+}
+function leagueSimRivalMatch(aId, bId, powers) {
+  const a = Math.round(powers[aId] * (0.9 + Math.random() * 0.2)), b = Math.round(powers[bId] * (0.9 + Math.random() * 0.2));
+  const s = a / (a + b), roll = Math.random(); let gf, ga;
+  if (roll < s * 0.86) { gf = 2 + Math.floor(Math.random() * 3); ga = Math.floor(Math.random() * 2); }
+  else if (roll < s * 0.86 + 0.22) { gf = ga = 1 + Math.floor(Math.random() * 2); }
+  else { ga = 2 + Math.floor(Math.random() * 3); gf = Math.floor(Math.random() * 2); }
+  const lg = leagueState(), ta = lg.table[aId], tb = lg.table[bId];
+  ta.p++; tb.p++; ta.gf += gf; ta.ga += ga; tb.gf += ga; tb.ga += gf;
+  if (gf > ga) { ta.w++; tb.l++; ta.pts += 3; } else if (gf < ga) { tb.w++; ta.l++; tb.pts += 3; } else { ta.d++; tb.d++; ta.pts++; tb.pts++; }
+  return { a: aId, b: bId, gf, ga };
+}
+function leaguePlay() {
+  const lg = leagueState(), now = Date.now();
+  if (!leagueStadiumOk()) return { ok: false, why: '완공·정상 가동 중인 🏟️ 종합 경기장이 있어야 리그 경기를 치를 수 있어요' };
+  const cd = leagueCdLeft();
+  if (cd > 0) return { ok: false, why: `🕒 다음 경기까지 ${mmss(cd / 1000)} — 선수들이 쉬고 있어요` };
+  if (lg.round > LEAGUE_ROUNDS) lg.round = 1;
+  const oppId = lg.order[lg.round - 1], oppD = LEAGUE_TEAMS[oppId];
+  const ourP = leaguePower(), oppP = Math.round(lg.powers[oppId] * (0.92 + Math.random() * 0.16));
+  const strength = ourP / (ourP + oppP), roll = Math.random();
+  let outcome, gf, ga;
+  if (roll < strength * 0.86) { outcome = 'win'; gf = 2 + Math.floor(Math.random() * 3); ga = Math.floor(Math.random() * 2); }
+  else if (roll < strength * 0.86 + 0.22) { outcome = 'draw'; gf = ga = 1 + Math.floor(Math.random() * 2); }
+  else { outcome = 'loss'; ga = 2 + Math.floor(Math.random() * 3); gf = Math.floor(Math.random() * 2); }
+  const table = lg.table, us = table.ours;
+  us.p++; us.gf += gf; us.ga += ga;
+  if (outcome === 'win') { us.w++; us.pts += 3; lg.winStreak = (lg.winStreak || 0) + 1; lg.bestStreak = Math.max(lg.bestStreak || 0, lg.winStreak); }
+  else if (outcome === 'draw') { us.d++; us.pts += 1; lg.winStreak = 0; }
+  else { us.l++; lg.winStreak = 0; }
+  const rivalsPlayed = LEAGUE_RIVALS.filter(id => id !== oppId);
+  const other = leagueSimRivalMatch(rivalsPlayed[0], rivalsPlayed[1], lg.powers);
+  lg.matches = (lg.matches || 0) + 1;
+  lg.nextAt = S.mode === 'sandbox' ? 0 : now + LEAGUE_CD * 1000;
+  const res = { ok: true, outcome, gf, ga, oppId, oppE: oppD.e, oppN: oppD.n, ourP, oppP, round: lg.round, season: lg.season,
+    happiness: leagueHappy(), other, streak: lg.winStreak, at: now, seasonEnd: null };
+  lg.round++;
+  if (lg.round > LEAGUE_ROUNDS) {
+    const st = leagueStandings(), champ = st[0], usRow = st.find(x => x.id === 'ours');
+    const prize = champ.id === 'ours' ? Math.round(LEAGUE_WIN_PRIZE * (S.mode === 'hard' ? 1.5 : 1)) : 0;
+    if (champ.id === 'ours') {
+      lg.titles = (lg.titles || 0) + 1; lg.trophies = (lg.trophies || 0) + 1;
+      if (S.mode !== 'sandbox' && prize > 0) S.coins = Math.min(999999, S.coins + prize);
+      lg.earned = (lg.earned || 0) + prize;
+    }
+    const summary = { season: lg.season, champion: champ.id, champE: champ.e, champN: champ.n, prize, rank: st.findIndex(x => x.id === 'ours') + 1,
+      pts: usRow.pts, w: usRow.w, d: usRow.d, l: usRow.l, gf: usRow.gf, ga: usRow.ga, at: now };
+    lg.lastSeason = summary; res.seasonEnd = summary;
+    lg.history = [{ at: now, season: summary.season, champion: champ.id, won: champ.id === 'ours', rank: summary.rank, pts: summary.pts, prize }, ...(Array.isArray(lg.history) ? lg.history : [])].slice(0, 6);
+    lg.season = (lg.season || 1) + 1; lg.round = 1; lg.order = shuffle(LEAGUE_RIVALS.slice());
+    lg.powers = freshLeaguePowers(lg.season); lg.table = freshLeagueTable();
+    newsAdd('life', '🏟️', champ.id === 'ours' ? `🏆 프로 리그 우승 — 시즌 ${summary.season}!` : `프로 리그 시즌 ${summary.season} 종료 — ${champ.e} ${champ.n} 우승`,
+      champ.id === 'ours' ? `우리 팀 우승 · 보상 🪙${fmt(prize)} · 🏆 리그 트로피 +1 (통산 ${lg.titles}회 우승)` : `우리 팀 ${summary.rank}위 (${summary.pts}점) · ${champ.e} ${champ.n} 우승`,
+      'league:season', 8000);
+  }
+  lg.last = { outcome, gf, ga, oppId, ourP, oppP, at: now, season: res.season, round: res.round };
+  save();
+  return res;
+}
+function updateLeagueLive() {
+  if (!M || M.view !== 'league') return;
+  const cd = leagueCdLeft(), btn = document.getElementById('lgBtn');
+  if (btn) {
+    const can = leagueStadiumOk() && cd <= 0;
+    if (btn.disabled === can) btn.disabled = !can;
+    const txt = !leagueStadiumOk() ? '🔒 종합 경기장 필요' : cd > 0 ? `🕒 다음 경기 ${mmss(cd / 1000)}` : '⚽ 리그 경기 치르기';
+    if (btn.textContent !== txt) btn.textContent = txt;
+  }
+  document.querySelectorAll('#mbox [data-lgcd]').forEach(el => { el.textContent = cd > 0 ? `🕒 다음 경기까지 ${mmss(cd / 1000)} (경기 간격 ${LEAGUE_CD}초)` : '⚽ 바로 다음 경기를 치를 수 있어요'; });
+}
+
+/* ---- 🧬 스마트 팜 ---- */
+const SMARTFARM_CAP = 3, SMARTFARM_INCOME_PCT = 8, SMARTFARM_POLL_EVERY = 12, SMARTFARM_DIS_CUT = 0.10, SMARTFARM_DIS_MAX = 0.30;
+const smartfarmN = () => Math.min(SMARTFARM_CAP, sciFacCount('smartfarm'));
+const smartfarmIncomePct = () => smartfarmN() * SMARTFARM_INCOME_PCT;
+const smartfarmDisasterCut = () => Math.min(SMARTFARM_DIS_MAX, smartfarmN() * SMARTFARM_DIS_CUT);
+
+/* ---- 👑 명예의 전당 ---- */
+function freshHall() { return { maxCoins: 0, maxPower: 0, maxSpaceWave: 0, maxFossils: 0, updatedAt: 0 }; }
+function fixHall(x) {
+  const o = freshHall();
+  if (!x || typeof x !== 'object') return o;
+  ['maxCoins', 'maxPower', 'maxSpaceWave', 'maxFossils', 'updatedAt'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  return o;
+}
+const hallState = () => { if (!S.hall || typeof S.hall !== 'object') S.hall = freshHall(); return S.hall; };
+const HALL_TIERS = [{ e: '🥉', n: '동' }, { e: '🥈', n: '은' }, { e: '🥇', n: '금' }];
+const HALL_TROPHIES = [
+  { k: 'coins',  e: '💰', n: '역대 최고 자산',     d: '가진 코인의 역대 최고 기록', val: r => r.coins, fmt: v => `🪙${fmt(v)}`, tiers: [10000, 50000, 150000], names: ['첫 재산', '부자 마을', '황금 항아리'] },
+  { k: 'power',  e: '⚔️', n: '역대 최고 전투력',   d: '마을 전투력의 역대 최고 기록', val: r => r.power, fmt: v => `${fmt(v)}`, tiers: [300, 800, 1500], names: ['전투 본능', '강철 군단', '불패의 마을'] },
+  { k: 'space',  e: '👽', n: '우주 침공 웨이브',   d: '우주 침공 레이드에서 깬 최고 웨이브', val: r => r.spaceWave, fmt: v => `${v} 웨이브`, tiers: [1, 4, 8], names: ['달 수호자', '은하 방어대', '우주 전설'] },
+  { k: 'war',    e: '🏆', n: '누적 전쟁 승리',     d: '이웃 마을과의 전쟁에서 이긴 횟수', val: r => r.warWins, fmt: v => `${v}승`, tiers: [1, 5, 15], names: ['첫 승리', '백전노장', '전설의 지휘관'] },
+  { k: 'oly',    e: '🥇', n: '올림픽 금메달',       d: '마을 올림픽에서 딴 금메달', val: r => r.olyGold, fmt: v => `${v}개`, tiers: [1, 3, 8], names: ['금빛 스타트', '메달 수집가', '올림픽 영웅'] },
+  { k: 'fest',   e: '🎡', n: '축제 개최',           d: '계절 마을 축제를 연 횟수', val: r => r.festHosted, fmt: v => `${v}회`, tiers: [1, 5, 12], names: ['축제의 시작', '흥겨운 마을', '축제 명소'] },
+  { k: 'fossil', e: '🦖', n: '화석 도감',           d: '찾은 화석 (8종)', val: r => r.fossils, fmt: v => `${v} / ${FOSSILS.length}종`, tiers: [2, 5, 8], names: ['화석 수집가', '고고학자', '박물관장'] },
+  { k: 'league', e: '🏟️', n: '리그 우승',           d: '프로 스포츠 리그 우승 횟수', val: r => r.leagueTitles, fmt: v => `${v}회`, tiers: [1, 3, 6], names: ['리그 첫 우승', '3회 챔피언', '명문 구단'] },
+  { k: 'jackpot', e: '🎰', n: '룰렛 대박',          d: '행운의 룰렛 대박 적중', val: r => r.jackpots, fmt: v => `${v}회`, tiers: [1, 5, 12], names: ['행운아', '대박 손', '천운의 주인'] },
+];
+function hallRecords() {
+  const h = hallState(), lg = leagueState(), rl = rouletteState(), w = warState(), ol = olyState(), fs = festState();
+  const coins = Math.max(h.maxCoins || 0, Math.floor(S.coins || 0));
+  const power = Math.max(h.maxPower || 0, warPower().total);
+  const spaceWave = Math.max(h.maxSpaceWave || 0, spaceRaidState().cleared || 0);
+  const fossils = Math.max(h.maxFossils || 0, museumFoundN());
+  return { coins, power, spaceWave, fossils, fossilsMax: FOSSILS.length,
+    warWins: w.wins || 0, olyGold: ol.gold || 0, festHosted: fs.hosted || 0, leagueTitles: lg.titles || 0, jackpots: rl.jackpots || 0,
+    attendStreak: rl.streak || 0, attendBadges: rl.badges || 0, spins: rl.spins || 0, warTrophies: w.trophies || 0, spaceTrophies: spaceRaidState().trophies || 0, leagueTrophies: lg.trophies || 0 };
+}
+function hallCount(r) {
+  let n = 0, tot = 0;
+  for (const c of HALL_TROPHIES) { const v = c.val(r); for (const t of c.tiers) { tot++; if (v >= t) n++; } }
+  return { n, tot };
+}
+function hallTick() {
+  const h = hallState(); let ch = false;
+  const coins = Math.floor(S.coins || 0); if (coins > (h.maxCoins || 0)) { h.maxCoins = coins; ch = true; }
+  const pw = warPower().total; if (pw > (h.maxPower || 0)) { h.maxPower = pw; ch = true; }
+  const sw = spaceRaidState().cleared || 0; if (sw > (h.maxSpaceWave || 0)) { h.maxSpaceWave = sw; ch = true; }
+  const fo = museumFoundN(); if (fo > (h.maxFossils || 0)) { h.maxFossils = fo; ch = true; }
+  if (ch) h.updatedAt = Date.now();
+  return ch;
+}
+
 /* 구역 — 땅을 사려면 마을이 균형 잡혀 있어야 한다(GRADES) */
 const ZONES = [
   { e: '🏞️', n: '1구역 · 강 마을' },
@@ -3899,7 +4282,8 @@ function freshWorld(mapId) {
            laws: [], lawAt: 0, lawPollT: 0, statueT: 0,
            trade: freshTrade(), stock: freshStock(), spaceRaid: freshSpaceRaid(), robotT: 0, robotFixed: 0, robotFixedOC: 0,
            fest: freshFest(), missions: freshMissions(), carbon: freshCarbon(),
-           olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi() };
+           olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi(),
+           roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0 };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -3974,6 +4358,11 @@ function fixWorldFields(w) {
   w.museum = fixMuseum(w.museum);
   // 🧠 AI 자동 운영 센터 (2026-12-24d) — 예전 세이브에도 기본값을 채운다
   w.ai = fixAi(w.ai);
+  // 🎰 행운의 룰렛 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당 · 🧬 스마트 팜 (2026-12-24e) — 예전 세이브에도 기본값을 채운다
+  w.roulette = fixRoulette(w.roulette);
+  w.league = fixLeague(w.league);
+  w.hall = fixHall(w.hall);
+  if (typeof w.smartT !== 'number' || !isFinite(w.smartT) || w.smartT < 0) w.smartT = 0;
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -4245,6 +4634,8 @@ function happiness() {
     fest: festHappy(),                       // 🎡 계절 마을 축제 — 진행 중 +12~+18
     oly: olyHappy(),                         // 🏅 마을 올림픽 — 개최 중 +20
     onsen: onsenHappy(),                     // ♨️ 온천 리조트 — +6/곳 (❄️ 겨울 ×2 · 최대 3곳)
+    roul: rouletteHappy(),                   // 🎰 룰렛 행복도 부스트 — +10 (30초)
+    league: leagueHappy(),                   // 🏟️ 프로 스포츠 리그 연승 부스터 — +10 (연승 중)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -4253,7 +4644,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -4272,6 +4663,8 @@ function happyReason() {
   if (x.plus.fest) bits.push(`🎡 축제 +${x.plus.fest}`);
   if (x.plus.oly) bits.push(`🏅 올림픽 +${x.plus.oly}`);
   if (x.plus.onsen) bits.push(`♨️ 온천 리조트 +${x.plus.onsen}`);
+  if (x.plus.roul) bits.push(`🎰 룰렛 행복 부스트 +${x.plus.roul}`);
+  if (x.plus.league) bits.push(`🏟️ 리그 연승 +${x.plus.league}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
@@ -4540,7 +4933,8 @@ function town() {
   t.museumPct = museumIncomePct();                  // 🦖 화석 박물관 — 찾은 화석 관람료 수익 (발굴지 가동 중 · ✈️ 국제공항 +20%)
   t.onsenPct = onsenIncomePct();                    // ♨️ 온천 리조트 — 입장 수입 +6%/곳 (❄️ 겨울 ×2 · 최대 3곳)
   t.airportPct = airportOn() ? AIRPORT_INCOME_PCT : 0;   // ✈️ 국제공항 — 마을 수입 +15%
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100);
+  t.smartfarmPct = smartfarmIncomePct();            // 🧬 스마트 팜 — 오염 없는 수입 +8%/곳 (최대 3곳 +24%)
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100);
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -5055,7 +5449,7 @@ function renderPanel() {
     · 🙂 일반 모드: <b>원자로 안정성 1 → 2 → 3레벨</b> 순서로 연구하고, 원자로 설계 창 <b>💡 이용할 때</b>에서 연구한 레벨을 골라 지어요 (연구 전 기본 원자로도 지을 수 있어요).<br>
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
-    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초), ☢️ <b>방사능 비상 정화기</b> → ☢️ <b>방사능 정화기</b>(5초마다 오염도 -5 · 오염도 20 미만이면 -2 · 최대 3곳 합산 · 원자로 폭발 오염 완화), 🚀 <b>우주 기지 & 달 탐사</b> → 🚀 <b>우주 기지</b>(달 탐사 4단계 · 코인 보상 · ⚔️ 전투력 보너스), 🤖 <b>자동 수리·방재 로봇</b> → 🤖 <b>로봇 본부</b>(18초÷로봇 수마다 고장 건물 자동 수리 · 과부하·도둑 자동 대응 40%/곳 최대 85%), ♻️ <b>재활용·탄소배출권</b> → ♻️ <b>탄소 재활용 센터</b>(6초마다 오염도 -1 · 탄소배출권 생산 · 시장에서 판매 · 최대 3곳 합산). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
+    · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초), ☢️ <b>방사능 비상 정화기</b> → ☢️ <b>방사능 정화기</b>(5초마다 오염도 -5 · 오염도 20 미만이면 -2 · 최대 3곳 합산 · 원자로 폭발 오염 완화), 🚀 <b>우주 기지 & 달 탐사</b> → 🚀 <b>우주 기지</b>(달 탐사 4단계 · 코인 보상 · ⚔️ 전투력 보너스), 🤖 <b>자동 수리·방재 로봇</b> → 🤖 <b>로봇 본부</b>(18초÷로봇 수마다 고장 건물 자동 수리 · 과부하·도둑 자동 대응 40%/곳 최대 85%), ♻️ <b>재활용·탄소배출권</b> → ♻️ <b>탄소 재활용 센터</b>(6초마다 오염도 -1 · 탄소배출권 생산 · 시장에서 판매 · 최대 3곳 합산), 🧬 <b>스마트 팜</b> → 🧬 <b>스마트 팜</b>(기본 연구비 🪙4,000 · 하드 🪙8,000 · 240초 · 수입 +8%/곳 최대 +24% · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 최대 -30%). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
     · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후)을 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설·과학 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
   const tq = town();
@@ -5092,6 +5486,11 @@ function renderPanel() {
     · 🏆 <b>시즌 도전 과제 (미션 패스)</b>(📊 리포트 → 🏆 도전 과제, 🏅 업적·🎖️ 승급 창): 계절마다 도전 과제 <b>3개</b>가 열리고 진행 상황이 실시간으로 쌓여요. 하나를 받으면 코인 + 🏅 시즌 점수 + 배지, 3개를 모두 받으면 <b>시즌 패스 클리어 보너스 🪙${fmt(msPassBonus())} + 50점 + 배지</b>가 주어져요. 계절이 바뀌면 새 도전 과제 3개가 열리고, 🧪 샌드박스에서는 🔄 새로고침으로 다시 뽑을 수 있어요. 지금: ${missionsState().claimed.filter(Boolean).length}/3 완료 · 🏅 점수 ${missionsState().score || 0} · 배지 ${missionsState().badges || 0} · 패스 클리어 ${missionsState().passes || 0}회<br>
     · ♻️ <b>탄소 재활용 센터</b>(🧪 과학 연구 <b>재활용·탄소배출권</b>으로 해금 · 연구비 🪙2,800 · 240초 · 하드 2배 · 건물 🪙1,100): 완공·정상 가동 중이면 ${CARBON_POLL_EVERY}초마다 오염도 <b>-1</b> · ${CARBON_EARN_EVERY}초마다 <b>탄소배출권</b>을 만들어요 (최대 ${CARBON_CAP}곳 합산 · 오염도가 낮고 😊 행복도가 높을수록 더 빨리·더 좋은 시세). 정보 창이나 📊 리포트의 <b>♻️ 탄소배출권 시장</b>에서 1개·5개·전량을 시세대로 팔아 코인으로 바꿔요 (시세 ${CARBON_PRICE_TICK}초마다 변동). 지금: ${carbonOn() ? `${carbonN()}곳 가동 · 배출권 ${fmt(Math.floor(carbonState().credits || 0))}개 · 시세 🪙${fmt(carbonState().price)} · 누적 판매 🪙${fmt(carbonState().earned || 0)}` : '없음'}<br>
     · 🚨 <b>지하 벙커</b>(🪙900 · 일자리 1 · 에너지 1 · 연구 잠금 없음): 완공·정상 가동 중인 곳 1곳당 <b>주민 보호율 +${Math.round(BUNKER_EACH * 100)}%</b> (최대 ${BUNKER_CAP}곳 = ${Math.round(BUNKER_MAX * 100)}%) · 대피 정원 <b>${BUNKER_SHELTER}명/곳</b>. 🚨 역습 실패 시 코인 피해·조공 중단 감소, 🌦️ 재난 건물·주민 피해 감소, ☢️ 원자로 폭발 시 주민 대피, 👽 우주 침공 방어 전투력 보너스·패배 쿨다운 감소. 사이렌 알림이 떠요. 지금: ${bunkerActive() ? `${bunkerN()}곳 가동 · 보호율 ${bunkerPct()}% · 대피 정원 ${bunkerShelter()}명` : '없음'}</div>`;
+  h += `<div class="rule" style="border-color:#efcb7d;background:#fffaf0"><b style="border-color:#e6c56a">🎰 행운의 룰렛 · 일일 출석 · 🏟️ 프로 스포츠 리그 · 🧬 스마트 팜 · 👑 명예의 전당 (2026-12-24e)</b><br>
+    · 🎰 <b>행운의 룰렛 & 일일 출석</b>(📊 리포트 → 🎰 룰렛, 🏛️ 시청 정보 창): 하루 한 번 <b>일일 출석 보상</b>을 받아요 — 1일차 🪙${fmt(ROULETTE_DAYS[0].coins)} → 7일차 🪙${fmt(ROULETTE_DAYS[6].coins)} + 🏅 7일 연속 출석 배지 (하루 건너뛰면 1일차부터). <b>행운의 룰렛</b>은 ${ROULETTE_CD}초마다 무료로 돌려 🪙 코인 소·중·대박(🪙${fmt(ROULETTE_JACKPOT_COINS)}) · ⏱ 연구 가속 -${ROULETTE_SPEED_CUT}초 · 😊 행복도 부스트 +${ROULETTE_HAPPY}(${ROULETTE_HAPPY_MS / 1000}초) · 🌿 탄소배출권 +2 · 🎁 소박한 선물 중 하나를 받아요 (꽝 없음). 지금: 연속 출석 ${rouletteState().streak || 0}일 · 룰렛 ${rouletteState().spins || 0}회 · 💎 대박 ${rouletteState().jackpots || 0}회<br>
+    · 🏟️ <b>종합 경기장</b>(🪙${fmt(ST.stadium.cost)} · 일자리 4 · 에너지 4): 완공·정상 가동 중이면 <b>🏟️ 프로 스포츠 리그</b>에 출전해요. 🌿 초록 유나이티드 vs 🦊 여우 FC · 🐻 곰 유나이티드 · 🦅 매 이글스 4팀 리그, 시즌은 ${LEAGUE_ROUNDS}라운드 · 경기 간격 ${LEAGUE_CD}초(샌드박스 0초) · 시즌 우승 시 🪙${fmt(LEAGUE_WIN_PRIZE)} + 🏆 트로피. 우리 팀 전력은 😊 행복도 · 👥 주민 수 · 🗼🗽 랜드마크 · 🏟️ 경기장 수 · 마을 전투력으로 올라가고, 연승 중이면 😊 행복도 +${LEAGUE_HAPPY} 부스터가 켜져요. 지금: 시즌 ${leagueState().season} · ${leagueState().round}/${LEAGUE_ROUNDS}라운드 · 우승 ${leagueState().titles || 0}회<br>
+    · 🧬 <b>스마트 팜</b>(🧪 과학 연구 <b>스마트 팜</b>으로 해금 · 기본 연구비 🪙4,000 · 하드 🪙8,000 · 느리게 240초 · 건물 🪙${fmt(ST.smartfarm.cost)}): 완공·정상 가동 중인 곳 1곳당 마을 수입 <b>+${SMARTFARM_INCOME_PCT}%</b> (최대 ${SMARTFARM_CAP}곳 = +${SMARTFARM_INCOME_PCT * SMARTFARM_CAP}%) · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 <b>-1</b> · 🌦️ 계절 특수 재해(☀️ 폭염 · 🌀 태풍 · 🌨️ 폭설 · 🧊 대형 동파) 피해 부담 <b>-${Math.round(SMARTFARM_DIS_CUT * 100)}%/곳</b> (최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%). 지금: ${smartfarmN() ? `✅ ${smartfarmN()}곳 가동 · 수입 +${smartfarmIncomePct()}% · 재해 -${Math.round(smartfarmDisasterCut() * 100)}% · ${SMARTFARM_POLL_EVERY}초마다 오염 -${smartfarmN()}` : '없음'}<br>
+    · 👑 <b>명예의 전당</b>(📊 리포트 → 👑 명예의 전당, 🏅 업적 · 🎖️ 승급 창): 역대 최고 자산 · 전투력 · 우주 침공 웨이브와 누적 전쟁 승리 · 올림픽 금메달 · 축제 개최 · 화석 도감 · 리그 우승 · 룰렛 대박을 기록하고 9개 분야 27개 트로피를 진열해요. 지금: 🏆 ${hallCount(hallRecords()).n} / ${hallCount(hallRecords()).tot} 획득</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -5394,6 +5793,121 @@ const VIEWS = {
       <div class="worknote">💡 AI 운영 센터가 부서지거나 고장 나면 위 세 기능이 <b>자동으로 멈춰요</b>. 지금 마을: 행복도 ${happiness().h}% · 전력 여유 ${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use} · 세율 ${[0, 1, 2].map(z => S.zones && S.zones[z] ? TAX[taxOf(z)].e : '–').join(' ')}</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 활동 기록 ${(a.log || []).length}건</div><button class="gbtn ghost" data-act="openReport">📊 리포트</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
+  /* ---- 🎰 행운의 룰렛 & 일일 출석 보상 (2026-12-24e) ---- */
+  roulette(m) {
+    const r = rouletteState(), today = rouletteToday(), claimed = rouletteClaimedToday();
+    const nextIdx = rouletteNextIdx(), cd = rouletteCdLeft(), spin = m && m.spin;
+    const sandbox = S.mode === 'sandbox';
+    const days = ROULETTE_DAYS.map((d, i) => {
+      const done = claimed ? i < nextIdx : i < nextIdx;
+      const todayDone = claimed && i === nextIdx, isToday = !claimed && i === nextIdx;
+      const cls = todayDone ? 'done' : isToday ? 'today' : done ? 'done' : '';
+      return `<div class="rlday ${cls}">
+        <span class="rdd">${d.day}일</span><span class="rde">${todayDone ? '✅' : d.e}</span>
+        <span class="rdc">${d.badge ? '🏅+🪙' : '🪙'}${fmt(d.coins)}</span></div>`;
+    }).join('');
+    const nx = ROULETTE_DAYS[nextIdx];
+    const claimBtn = `<button class="gbtn rlclaim" data-act="rouletteClaim"${claimed ? ' disabled' : ''}>${claimed ? '✅ 오늘 출석 보상 받음 — 내일 또 오세요' : `🎁 ${nx.day}일차 출석 보상 받기 · 🪙${fmt(nx.coins)}${nx.badge ? ' + 🏅 배지' : ''}`}</button>`;
+    const seg = ROULETTE_SEG;
+    const stops = ROULETTE_REWARDS.map((rw, i) => `${ROULETTE_COLORS[i % ROULETTE_COLORS.length]} ${(i * seg).toFixed(2)}deg ${((i + 1) * seg).toFixed(2)}deg`).join(', ');
+    const rot = spin ? spin.rot : 0;
+    const wheel = `<div class="rwheel-wrap"><div class="rpointer">▼</div>
+      <div class="rwheel${spin ? ' spun' : ''}" style="--rot:${rot}deg;background:conic-gradient(${stops})">
+        ${ROULETTE_REWARDS.map((rw, i) => `<span class="rwlab" style="--a:${(i * seg + seg / 2).toFixed(2)}deg"><span><b>${rw.e}</b><small>${rw.short}</small></span></span>`).join('')}
+      </div>
+      <div class="rhub">${spin ? spin.rw.e : '🎰'}</div></div>`;
+    const legend = `<div class="rwlegend">${ROULETTE_REWARDS.map(rw => `<span>${rw.e} ${rw.n}</span>`).join('')}</div>`;
+    const resHtml = spin ? `<div class="msg ${spin.jackpot ? 'good' : 'info'} rres">🎉 <b>${spin.rw.e} ${spin.rw.n}</b>${spin.note.length ? ` — ${spin.note.join(' · ')}` : ''}${spin.jackpot ? ` · 💎 대박! 누적 대박 ${r.jackpots}회` : ''}</div>` : '';
+    const logs = (r.log || []).length ? r.log.map(x => `<div>${new Date(x.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${x.e} ${esc(x.txt)}</div>`).join('') : '<div>아직 출석·룰렛 기록이 없어요 — 오늘 출석 보상을 받고 룰렛을 돌려 보세요!</div>';
+    return `<h2>🎰 행운의 룰렛 · 일일 출석</h2>
+      <div class="sub">매일 출석하면 7일 연속 보상이 커지고, <b>🎰 행운의 룰렛</b>은 <b>${ROULETTE_CD}초</b>마다 무료로 한 번 돌릴 수 있어요 (꽝 없음).${sandbox ? ' 🧪 샌드박스 — 룰렛 쿨다운 0초 · 날짜 넘기기 테스트 버튼이 있어요.' : ''}</div>
+      <div class="rlbox">
+        <div class="rlcard"><b>📅 일일 출석 보상 — 연속 ${r.streak || 0}일${r.badges ? ` · 🏅 배지 ${r.badges}개` : ''}</b>
+          <small>하루에 한 번 받아요. 하루를 건너뛰면 1일차부터 다시 시작해요. 7일을 채우면 🪙${fmt(ROULETTE_DAYS[6].coins)}과 🏅 7일 연속 출석 배지를 줘요.</small>
+          <div class="rldays">${days}</div>${claimBtn}
+          ${sandbox ? `<button class="gbtn ghost" data-act="rouletteDay" style="width:100%;margin-top:6px">🧪 테스트: 날짜 하루 넘기기 (오늘 ${today})</button>` : ''}
+        </div>
+        <div class="rlcard"><b>🎰 행운의 룰렛 — ${r.spins || 0}회 회전 · 💎 대박 ${r.jackpots || 0}회</b>
+          <small>룰렛에는 코인 소·중·대박, ⏱ 연구 가속(-${ROULETTE_SPEED_CUT}초), 😊 행복도 부스트(+${ROULETTE_HAPPY}, ${ROULETTE_HAPPY_MS / 1000}초), 🌿 탄소배출권 +2, 🎁 소박한 선물이 있어요.</small>
+          ${wheel}${legend}${resHtml}
+          <button class="gbtn rlclaim" id="rouBtn" data-act="rouletteSpin"${cd > 0 ? ' disabled' : ''}>${cd > 0 ? `🕒 룰렛 회전 ${mmss(cd / 1000)}` : '🎰 룰렛 돌리기 · 무료'}</button>
+        </div>
+      </div>
+      <div class="worknote">💡 연구 가속은 진행 중인 연구가 있을 때 남은 시간을 ${ROULETTE_SPEED_CUT}초 줄여요. 진행 중인 연구가 없으면 대신 🪙150을 받아요. 룰렛 회전은 코인을 쓰지 않아요.</div>
+      <div class="rlcard" style="margin-top:10px"><b>📜 최근 기록</b><div class="rlog">${logs}</div></div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 출석 누적 보상 🪙${fmt(r.totalCoins || 0)}${rouletteHappy() ? ` · 😊 행복도 부스트 +${ROULETTE_HAPPY} 적용 중` : ''}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🏟️ 프로 스포츠 리그 (2026-12-24e) ---- */
+  league(m) {
+    const lg = leagueState(), ok = leagueStadiumOk(), sandbox = S.mode === 'sandbox';
+    const res = m && m.result;
+    if (!ok) return `<h2>🏟️ 프로 스포츠 리그</h2>
+      <div class="sub">완공·정상 가동 중인 🏟️ 종합 경기장이 없어요.</div>
+      <div class="msg info">🏗️ <b>짓기</b>에서 🏟️ 종합 경기장(🪙${fmt(ST.stadium.cost)})을 지어 완공·정상 가동하면 4개 팀 프로 리그에 출전할 수 있어요.</div>
+      <div class="worknote">💡 리그 팀 전력은 😊 행복도 · 👥 주민 수 · 🗼🗽 랜드마크 · 🏟️ 종합 경기장 수에 따라 올라가요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const st = leagueStandings(), cd = leagueCdLeft(), base = leagueBasePower();
+    const row = (x, i) => `<tr class="${x.id === 'ours' ? 'us' : ''}"><td>${i + 1}</td><td class="lgname"><b>${x.e} ${x.n}</b></td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}:${x.ga}</td><td>${x.gd > 0 ? '+' : ''}${x.gd}</td><td class="lgpts">${x.pts}</td></tr>`;
+    const tableHtml = `<table class="lgtable"><thead><tr><th>#</th><th style="text-align:left">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득:실</th><th>+/-</th><th>승점</th></tr></thead><tbody>${st.map(row).join('')}</tbody></table>`;
+    const oppId = lg.order[Math.max(0, Math.min(LEAGUE_ROUNDS - 1, lg.round - 1))], opp = LEAGUE_TEAMS[oppId], oppP = lg.powers[oppId] || 0;
+    const can = cd <= 0;
+    let center;
+    if (res && res.ok) {
+      const win = res.outcome === 'win', draw = res.outcome === 'draw';
+      const se = res.seasonEnd;
+      const oTxt = `${LEAGUE_TEAMS[res.other.a].e} ${LEAGUE_TEAMS[res.other.a].n} ${res.other.gf} : ${res.other.ga} ${LEAGUE_TEAMS[res.other.b].e} ${LEAGUE_TEAMS[res.other.b].n}`;
+      center = `<div class="wardip" style="background:${win ? '#f3faf0' : draw ? '#fffaf0' : '#fff4f1'}"><div class="wde">${win ? '🏆' : draw ? '🤝' : '💥'}</div><div><h2>${win ? `⚽ 승리! ${res.gf} : ${res.ga}` : draw ? `🤝 무승부 ${res.gf} : ${res.ga}` : `💥 패배 ${res.gf} : ${res.ga}`}</h2><div class="wds">시즌 ${res.season} · ${res.round}라운드 · ${res.oppE} ${res.oppN}전 · 우리 전력 ${res.ourP} vs 상대 ${res.oppP}</div></div></div>
+        <div class="msg ${win ? 'good' : draw ? 'info' : 'bad'}">${win ? `✅ 3점을 얻었어요!${res.streak >= 1 ? ` 🔥 ${res.streak}연승 — 😊 행복도 +${LEAGUE_HAPPY} (연승 부스터)` : ''}` : draw ? '1점을 얻었어요 — 연승은 여기서 끊겼지만 좋은 경기였어요.' : '승점을 얻지 못했어요 — 다음 경기에서 이겨요!'}<br>다른 경기 — ${oTxt}</div>
+        ${se ? `<div class="msg ${se.champion === 'ours' ? 'good' : 'info'}">🏁 <b>시즌 ${se.season} 종료!</b> 우승 — <b>${se.champE} ${se.champN}</b>${se.champion === 'ours' ? ` · 🎉 우리 팀 우승! 우승 상금 🪙${fmt(se.prize)} · 🏆 트로피 +1 (통산 ${lg.titles}회)` : ` · 우리 팀 ${se.rank}위 (${se.pts}점 · 🥇${se.w} 🥈${se.d} 🥉${se.l})`}</div>` : ''}
+        <div class="foot" style="border:none;padding:8px 0 0"><button class="gbtn" data-act="leagueBack">🏟️ 리그 순위표 보기</button><button class="gbtn ghost" data-act="close">닫기</button></div>`;
+    } else {
+      center = `<div class="lgmvs">
+          <div><small>🌿 우리 팀 · ${LEAGUE_TEAMS.ours.n}</small><b>⚡ ${base}</b><span>😊 ${happiness().h}% · 👥 ${town().res}명 · 🗼🗽 ${olyLandmarkN()}곳 · 🏟️ ${leagueStadiumN()}곳 (경기마다 ±7% 운빨)</span></div>
+          <div class="lgvs">VS</div>
+          <div><small>${opp.e} ${opp.n} · 시즌 전력</small><b>⚡ ${oppP}</b><span>시즌 ${lg.season} · ${lg.round}라운드 / ${LEAGUE_ROUNDS}</span></div>
+        </div>
+        <div class="msg info" data-lgcd>${cd > 0 ? `🕒 다음 경기까지 ${mmss(cd / 1000)} (경기 간격 ${LEAGUE_CD}초)` : '⚽ 바로 다음 경기를 치를 수 있어요'}</div>
+        <button class="gbtn rlclaim" id="lgBtn" data-act="leaguePlay"${can ? '' : ' disabled'}>${can ? '⚽ 리그 경기 치르기' : `🕒 다음 경기 ${mmss(cd / 1000)}`}</button>`;
+    }
+    const hist = (lg.history || []).length ? lg.history.map(h => `<div>${new Date(h.at).toLocaleDateString('ko-KR', { month: '2-digit', day: '2-digit' })} · 시즌 ${h.season} — ${h.won ? '🏆 우리 팀 우승!' : `${LEAGUE_TEAMS[h.champion].e} ${LEAGUE_TEAMS[h.champion].n} 우승`} · 우리 팀 ${h.rank}위 (${h.pts}점)${h.prize ? ` · 상금 🪙${fmt(h.prize)}` : ''}</div>`).join('') : '<div>아직 끝난 시즌이 없어요 — 3라운드를 치르면 우승 팀이 가려져요.</div>';
+    return `<h2>🏟️ 프로 스포츠 리그 — 시즌 ${lg.season}</h2>
+      <div class="sub">우리 마을 팀 <b>🌿 초록 유나이티드</b>가 3개 팀과 겨루는 4팀 리그예요. 시즌은 <b>${LEAGUE_ROUNDS}라운드</b>(우리 팀 ${LEAGUE_ROUNDS}경기)이고, 우승하면 <b>🪙${fmt(LEAGUE_WIN_PRIZE)}</b>(🔥 하드 1.5배)와 🏆 트로피를 받아요.${sandbox ? ' 🧪 샌드박스 — 경기 간격 0초.' : ` 경기 간격 ${LEAGUE_CD}초.`}</div>
+      <div class="lgbanner"><span class="rkbige">🏆</span><div><small>누적 리그 우승 · 트로피</small><b>${lg.titles || 0}회 우승 · 🏆 ${lg.trophies || 0}개</b><span>${lg.winStreak >= 1 ? `🔥 ${lg.winStreak}연승 중 — 😊 행복도 +${LEAGUE_HAPPY} 부스터 켜짐 (최고 ${lg.bestStreak || 0}연승)` : `연승하면 😊 행복도 +${LEAGUE_HAPPY} 부스터가 켜져요 (지거나 비기면 꺼짐)`}</span></div></div>
+      ${center}
+      <div class="worknote" style="margin-top:10px"><b>📊 시즌 ${lg.season} 순위표</b>${tableHtml}</div>
+      <div class="rlcard" style="margin-top:10px"><b>📜 역대 시즌 기록</b><div class="lghist">${hist}</div></div>
+      <div class="worknote">💡 우리 팀 전력은 😊 행복도 · 👥 주민 수 · 🗼🗽 랜드마크 · 🏟️ 종합 경기장 수 · 마을 전투력으로 올라가요. 경기마다 조금씩 운이 갈려요. 상대 팀은 시즌이 지날수록 조금씩 강해져요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🏟️ 가동 중인 종합 경기장 ${leagueStadiumN()}곳 · 🪙 보유 ${fmt(S.coins)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 👑 명예의 전당 (2026-12-24e) ---- */
+  hall() {
+    const r = hallRecords(), cnt = hallCount(r);
+    const shelves = HALL_TROPHIES.map(c => {
+      const v = c.val(r);
+      const tiers = c.tiers.map((t, i) => { const ok = v >= t; return `<div class="tr${ok ? ' on' : ''}"><i>${ok ? '🏆' : '🔒'}</i><b>${HALL_TIERS[i].e} ${c.names[i]}</b><small>${c.fmt ? c.fmt(t) : t} 이상</small></div>`; }).join('');
+      return `<div class="shelf"><div class="shhd"><b>${c.e} ${c.n}</b><span>지금 ${c.fmt ? c.fmt(v) : v}</span></div><div class="tiers">${tiers}</div></div>`;
+    }).join('');
+    return `<h2>👑 명예의 전당</h2>
+      <div class="sub">이 마을의 <b>역대 기록</b>과 <b>트로피 진열장</b>이에요. 기록은 이 세이브에 영구히 남아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스 기록도 함께 남아요.' : ''}</div>
+      <div class="hallhero"><span class="hhico">🏆</span><div><small>트로피 진열장</small><b>${cnt.n} / ${cnt.tot} 획득</b><span>역대 최고 자산 · 전투력 · 우주 웨이브부터 전쟁 · 올림픽 · 축제 · 화석 도감 · 리그 우승 · 룰렛 대박까지 9개 분야 ${cnt.tot}개 트로피</span></div>
+        <div class="hhcount"><small>완성도</small><b>${cnt.n >= cnt.tot ? '👑 완성!' : `${Math.round(cnt.n / cnt.tot * 100)}%`}</b></div></div>
+      <div class="hallrec">
+        <div><small>💰 역대 최고 자산</small><b>🪙${fmt(r.coins)}</b><span>코인을 가장 많이 모은 순간</span></div>
+        <div><small>⚔️ 역대 최고 전투력</small><b>${fmt(r.power)}</b><span>마을 전투력 최고 기록</span></div>
+        <div><small>👽 역대 최고 우주 웨이브</small><b>${r.spaceWave} 웨이브</b><span>우주 침공 레이드 클리어 최고 기록 · 🏆 우주 트로피 ${r.spaceTrophies}</span></div>
+      </div>
+      <div class="hallstats">
+        <div><small>⚔️ 누적 전쟁 승리</small><b>${r.warWins}승</b><span>🏆 전쟁 트로피 ${r.warTrophies}</span></div>
+        <div><small>🥇 올림픽 금메달</small><b>${r.olyGold}개</b><span>마을 올림픽에서 딴 금메달</span></div>
+        <div><small>🎡 축제 개최</small><b>${r.festHosted}회</b><span>계절 마을 축제</span></div>
+        <div><small>🦖 화석 도감</small><b>${r.fossils} / ${r.fossilsMax}종</b><span>${r.fossils >= r.fossilsMax ? '🏅 도감 완성!' : '화석 발굴지에서 발굴'}</span></div>
+        <div><small>🏟️ 리그 우승</small><b>${r.leagueTitles}회</b><span>🏆 리그 트로피 ${r.leagueTrophies}</span></div>
+        <div><small>🎰 룰렛 대박</small><b>${r.jackpots}회</b><span>룰렛 ${r.spins}회 회전 · 연속 출석 ${r.attendStreak}일</span></div>
+      </div>
+      <div class="cabinet"><h3>🏆 트로피 진열장 — ${cnt.n}/${cnt.tot}</h3><div class="shelves">${shelves}</div></div>
+      <div class="worknote">💡 🥉🥈🥇 단계마다 조건을 넘으면 트로피가 금빛으로 켜져요. 기록은 마을을 돌보는 동안 자동으로 갱신돼요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${cnt.n >= cnt.tot ? '👑 모든 트로피를 모았어요!' : `다음 트로피까지 ${cnt.tot - cnt.n}개 남았어요`}</div><button class="gbtn ghost" data-act="openRoulette">🎰 룰렛</button><button class="gbtn ghost" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
   /* ---- 🔬 연구 — 연구소가 있어야 열린다. 하드: 원자력 발전 / 일반: 원자로 안정성 1→2→3레벨 / 샌드박스: 전부 열림 ---- */
   research(m) {
     const head = `<h2>🔬 연구</h2>`;
@@ -5440,6 +5954,7 @@ const VIEWS = {
         : key === 'sci_recycle' ? '✅ 연구 완료 — ♻️ 탄소 재활용 센터 건설 해금 (6초마다 오염 정화 · 탄소배출권 생산 · 시장에서 판매)'
         : key === 'sci_offshore' ? '✅ 연구 완료 — 🌊 해상 풍력 단지 건설 해금 (3구역 바닷가 전용 · 에너지 +30 · 오염 0 · 여름·겨울 +25%)'
         : key === 'sci_ai' ? '✅ 연구 완료 — 🧠 AI 운영 센터 건설 해금 (자동 세율 최적화 · 자동 적금 재예치 · 예방 방재 모드 · AI 활동 피드)'
+        : key === 'sci_smartfarm' ? '✅ 연구 완료 — 🧬 스마트 팜 건설 해금 (수입 +8%/곳 최대 +24% · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 최대 -30%)'
         : '✅ 연구 완료 — 🌿 옥상 정원 수리기 건설 해금 (완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임 안 뜸)';
       const costTxt = key => {
         const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
@@ -5466,7 +5981,7 @@ const VIEWS = {
         }).join('')}</div>` : '';
       return `${head}${tabs}${labWarn}
         <div class="sub">🧪 <b>과학 연구</b> — 연구를 완료하면 <b>과학 시설 건설이 해금</b>되고, 그 시설을 완공·정상 가동하면 효과가 켜져요. 연구는 한 번에 하나씩 진행해요.</div>
-        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span><span class="sci-tag">☢️ 방사능 정화기 — 5초마다 강력 정화 · 원자로 폭발 오염 완화</span><span class="sci-tag">🚀 우주 기지 — 달 탐사 4단계 · 전투력 보너스</span><span class="sci-tag">🤖 로봇 본부 — 자동 수리 · 과부하·도둑 자동 대응</span><span class="sci-tag">♻️ 탄소 재활용 센터 — 오염 정화 · 탄소배출권 판매</span><span class="sci-tag">🌊 해상 풍력 단지 — 3구역 바닷가 · 에너지 +30 · 오염 0 · 여름·겨울 +25%</span><span class="sci-tag">🧠 AI 운영 센터 — 자동 세율 · 자동 적금 · 예방 방재</span></div>
+        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span><span class="sci-tag">☢️ 방사능 정화기 — 5초마다 강력 정화 · 원자로 폭발 오염 완화</span><span class="sci-tag">🚀 우주 기지 — 달 탐사 4단계 · 전투력 보너스</span><span class="sci-tag">🤖 로봇 본부 — 자동 수리 · 과부하·도둑 자동 대응</span><span class="sci-tag">♻️ 탄소 재활용 센터 — 오염 정화 · 탄소배출권 판매</span><span class="sci-tag">🌊 해상 풍력 단지 — 3구역 바닷가 · 에너지 +30 · 오염 0 · 여름·겨울 +25%</span><span class="sci-tag">🧠 AI 운영 센터 — 자동 세율 · 자동 적금 · 예방 방재</span><span class="sci-tag">🧬 스마트 팜 — 수입 +8%/곳 · 오염 0 · 계절 재해 -10%/곳</span></div>
         ${speedHtml}<div class="reslist">${SCIENCE_KEYS.map(sciItem).join('')}</div>
         <div class="worknote">💡 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요. 완료한 과학 연구는 🏗️ <b>짓기</b> 칸에 과학 시설을 열어 줘요 — 시설을 완공·정상 가동하면 효과가 켜져요 (여러 곳은 최대 3곳까지 합산).</div>
         <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -5868,8 +6383,8 @@ const VIEWS = {
     const cIds = conqueredIds(), per = tributePerMin();
     const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
     missionsEnsure();
-    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'offshore', 'aicenter'].reduce((n, k) => n + sciFacCount(k), 0);
-    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')} · ☢️ ${sciFacCount('radclean')} · 🚀 ${sciFacCount('spacebase')} · 🤖 로봇 ${sciFacCount('robot')} · ♻️ 탄소 재활용 ${sciFacCount('carbonrecycle')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'} · 방사능 정화 ${radcleanN() ? `5초마다 -${radDropOf()}` : 'OFF'} · 달 탐사 ${spaceLv() ? `${spaceCur().e} ${spaceCur().n}` : 'OFF'} · 로봇 본부 ${robotOn() ? `${robotN()}곳 · 자동 대응 ${Math.round(robotInterceptChance() * 100)}%` : 'OFF'} · ♻️ 탄소 재활용 ${carbonOn() ? `${carbonN()}곳 · 6초마다 -${carbonN()} · 배출권 +${carbonRate().toFixed(1)}/12초` : 'OFF'} · 🌊 해상 풍력 ${offshoreN() ? `${offshoreN()}곳 +${offshorePower()} (오염 0 · ${offshoreWindOn() ? '강풍 +25%' : '여름·겨울 +25%'})` : 'OFF'} · 🧠 AI 운영 ${aiOn() ? 'ON' : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
+    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'offshore', 'aicenter', 'smartfarm'].reduce((n, k) => n + sciFacCount(k), 0);
+    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')} · ☢️ ${sciFacCount('radclean')} · 🚀 ${sciFacCount('spacebase')} · 🤖 로봇 ${sciFacCount('robot')} · ♻️ 탄소 재활용 ${sciFacCount('carbonrecycle')} · 🧬 스마트 팜 ${sciFacCount('smartfarm')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'} · 방사능 정화 ${radcleanN() ? `5초마다 -${radDropOf()}` : 'OFF'} · 달 탐사 ${spaceLv() ? `${spaceCur().e} ${spaceCur().n}` : 'OFF'} · 로봇 본부 ${robotOn() ? `${robotN()}곳 · 자동 대응 ${Math.round(robotInterceptChance() * 100)}%` : 'OFF'} · ♻️ 탄소 재활용 ${carbonOn() ? `${carbonN()}곳 · 6초마다 -${carbonN()} · 배출권 +${carbonRate().toFixed(1)}/12초` : 'OFF'} · 🌊 해상 풍력 ${offshoreN() ? `${offshoreN()}곳 +${offshorePower()} (오염 0 · ${offshoreWindOn() ? '강풍 +25%' : '여름·겨울 +25%'})` : 'OFF'} · 🧠 AI 운영 ${aiOn() ? 'ON' : 'OFF'} · 🧬 스마트 팜 ${smartfarmN() ? `${smartfarmN()}곳 · 수입 +${smartfarmIncomePct()}% · 재해 -${Math.round(smartfarmDisasterCut() * 100)}% · ${SMARTFARM_POLL_EVERY}초마다 -${smartfarmN()}` : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
     const wxf = wxForecast();
     const wxNames = wxf.pool.length ? wxf.pool.map(k => `${DIS[k].e} ${DIS[k].n}`).join(' · ') : '없음';
     const rk = rankCur(), rkn = rankNow(), nrk = RANKS[rkn + 1], rst = rankStats();
@@ -5930,7 +6445,7 @@ const VIEWS = {
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       ${lawStripHtml(true)}
       <div class="rptiles">
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
@@ -5977,6 +6492,10 @@ const VIEWS = {
         ${T('🧠 AI 자동 운영', aiOn() ? 'ON' : 'OFF', aiOn() ? `센터 ${aiCenterN()}곳 · 📊 세율 ${aiState().tax !== false ? 'ON' : 'OFF'} · 🏦 적금 ${aiState().save !== false ? 'ON' : 'OFF'} · 🛡️ 방재 ${aiState().guard !== false ? 'ON' : 'OFF'} · 활동 ${(aiState().log || []).length}건 · 재난·정전 위험 -${Math.round((1 - aiGuardMul()) * 100)}%` : '🧪 과학 연구 🧠 AI 자동 운영 → 🧠 AI 운영 센터(🪙1,600)를 완공·가동하면 자동 세율·적금·예방 방재가 켜져요')}
         ${T('♨️ 온천 리조트', onsenN() ? `${onsenN()}곳${onsenWinter() ? ' · ❄️ ×2' : ''}` : '없음', onsenN() ? `입장 수입 +${onsenIncomePct()}% · 😊 행복도 +${onsenHappy()} · 겨울 동파 피해 -${Math.round(onsenFreezeCut() * 100)}% · ${onsenWinter() ? '❄️ 겨울 특별 보너스 ×2 적용 중!' : '❄️ 겨울이면 보너스 ×2'} · ⛰️ ${ZONES[1].n} 전용` : `🏗️ ${ZONES[1].e} ${ZONES[1].n} 전용 ♨️ 온천 리조트(🪙${fmt(ST.onsen.cost)})를 완공·가동하면 입장 수입·행복도·동파 방어가 켜져요 (❄️ 겨울 ×2)`)}
         ${T('✈️ 국제공항', airportOn() ? `${airportN()}곳 가동` : '없음', airportOn() ? `마을 수입 +${AIRPORT_INCOME_PCT}% · 무역항 수출 +${AIRPORT_TRADE_PCT}% · 축제 입장료 +${AIRPORT_FEST_PCT}% · 올림픽 상금 +${AIRPORT_OLY_PCT}% · 박물관 관람료 +${AIRPORT_MUSEUM_PCT}% · 조건 ${airportReqTxt()}` : `🏗️ ✈️ 국제공항(🪙${fmt(ST.airport.cost)}) — 조건: ${airportReqTxt()} · 완공·가동하면 수입·무역·축제·올림픽·박물관 보너스가 모두 켜져요`)}
+        ${T('🎰 룰렛 · 출석', `${rouletteState().streak || 0}일 연속 · 💎 ${rouletteState().jackpots || 0}회`, `오늘 출석 ${rouletteClaimedToday() ? '✅ 받음' : `🎁 ${ROULETTE_DAYS[rouletteNextIdx()].day}일차 🪙${fmt(ROULETTE_DAYS[rouletteNextIdx()].coins)} 받을 수 있어요`} · 룰렛 ${rouletteState().spins || 0}회 회전 · 쿨다운 ${rouletteCdLeft() > 0 ? mmss(rouletteCdLeft() / 1000) : '가능'} · ${rouletteHappy() ? `😊 행복 부스트 +${ROULETTE_HAPPY} 적용 중` : '행복 부스트 대기'}`)}
+        ${T('🏟️ 프로 스포츠 리그', leagueStadiumOk() ? `시즌 ${leagueState().season} · ${leagueState().round}/${LEAGUE_ROUNDS}라운드` : '경기장 없음', leagueStadiumOk() ? `🌿 초록 유나이티드 · 우승 ${leagueState().titles || 0}회 · 🏆 ${leagueState().trophies || 0}개 · ${leagueState().winStreak >= 1 ? `🔥 ${leagueState().winStreak}연승 (😊 +${LEAGUE_HAPPY})` : '연승 없음'} · 다음 경기 ${leagueCdLeft() > 0 ? mmss(leagueCdLeft() / 1000) : '가능'}` : `🏗️ 🏟️ 종합 경기장(🪙${fmt(ST.stadium.cost)})을 완공·가동하면 4팀 프로 리그에 출전해요 (우승 🪙${fmt(LEAGUE_WIN_PRIZE)} + 🏆)`)}
+        ${T('🧬 스마트 팜', smartfarmN() ? `${smartfarmN()}/${SMARTFARM_CAP}곳 가동` : '없음', smartfarmN() ? `마을 수입 +${smartfarmIncomePct()}% · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -${smartfarmN()} · 🌦️ 계절 특수 재해 피해 -${Math.round(smartfarmDisasterCut() * 100)}% (최대 -30%)` : `🔬 🧪 과학 연구 🧬 스마트 팜(🪙4,000 · 240초) → 🧬 스마트 팜(🪙${fmt(ST.smartfarm.cost)})을 완공·가동하면 수입 +8%/곳 · 오염 0 · 계절 재해 -10%/곳이 켜져요`)}
+        ${T('👑 명예의 전당', `🏆 ${hallCount(hallRecords()).n} / ${hallCount(hallRecords()).tot}`, `역대 최고 자산 🪙${fmt(hallRecords().coins)} · 전투력 ${fmt(hallRecords().power)} · 우주 웨이브 ${hallRecords().spaceWave} · 전쟁 ${hallRecords().warWins}승 · 금메달 ${hallRecords().olyGold} · 축제 ${hallRecords().festHosted}회 · 화석 ${hallRecords().fossils}/${FOSSILS.length} · 리그 우승 ${hallRecords().leagueTitles}회 · 룰렛 대박 ${hallRecords().jackpots}회`)}
       </div>
       ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
       ${gridStatusHtml()}
@@ -5986,6 +6505,7 @@ const VIEWS = {
       <div class="wxstrip" style="background:#fff4f8;border-color:#f0c4d8"><b>🎡 축제 · 🏆 도전 과제 · ♻️ 탄소배출권 · 🚨 지하 벙커</b><span>계절 축제 개최 · 시즌 미션 패스 · 탄소배출권 판매 · 방공호 주민 보호</span><button class="gbtn" data-act="openFestival">🎡 축제</button><button class="gbtn" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="openCarbon">♻️ 탄소배출권</button></div>
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏅 올림픽 · 📰 마을 신문 · 🦖 화석 박물관</b><span>마을 올림픽 유치 · 실시간 호외 피드 · 8종 화석 도감과 관람료 수익</span><button class="gbtn" data-act="openOlympics">🏅 올림픽</button><button class="gbtn" data-act="openNews">📰 마을 신문</button><button class="gbtn" data-act="openMuseum">🦖 박물관</button></div>
       <div class="wxstrip" style="background:#f3f7ff;border-color:#b9c8ee"><b>🎨 테마 상점 · 🧠 AI 운영 센터 · ♨️ 온천 리조트 · ✈️ 국제공항</b><span>마을 테마 구매·적용 · AI 자동 운영(세율·적금·방재) · 겨울 온천 보너스 · 글로벌 관광 보너스</span><button class="gbtn" data-act="openThemes">🎨 테마 상점</button><button class="gbtn" data-act="openAi">🧠 AI 센터</button></div>
+      <div class="wxstrip" style="background:#fffaf0;border-color:#efcb7d"><b>🎰 행운의 룰렛 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당</b><span>일일 출석 보상과 행운의 룰렛 · 4팀 프로 스포츠 리그 · 역대 기록 트로피 진열장 · 🧬 스마트 팜 현황</span><button class="gbtn" data-act="openRoulette">🎰 룰렛 · 출석</button><button class="gbtn" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="openHall">👑 명예의 전당</button></div>
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn ghost" data-act="night">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -6006,7 +6526,7 @@ const VIEWS = {
       <div class="rkladder">${RANKS.map((r, i) => `${i ? '<span>→</span>' : ''}<b class="${i === cur ? 'on' : i < cur ? 'done' : ''}">${r.e} ${r.n}</b>`).join('')}</div>
       <div class="rklist">${RANKS.map(card).join('')}</div>
       <div class="worknote">💡 승급 보상: 🌳 생태 도시 🪙500 · 🏙️ 미래 수도 🪙1,500 · 👑 초록 제국 🪙5,000. 조건은 일반·하드모드 공통이에요.</div>
-      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${RANKS[cur + 1] ? `다음 등급 ${RANKS[cur + 1].e} ${RANKS[cur + 1].n} — 조건을 다 채우면 자동으로 승급해요` : '🏆 최고 등급이에요!'}</div><button class="gbtn ghost" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="close">닫기</button></div>`;
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${RANKS[cur + 1] ? `다음 등급 ${RANKS[cur + 1].e} ${RANKS[cur + 1].n} — 조건을 다 채우면 자동으로 승급해요` : '🏆 최고 등급이에요!'}</div><button class="gbtn ghost" data-act="openHall">👑 명예의 전당</button><button class="gbtn ghost" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🛰️ 위성 기상 제어소 — 재난 레이더 ---- */
   weather(m) {
@@ -6098,7 +6618,7 @@ const VIEWS = {
     return `<h2>🏅 업적 — 트로피 도감</h2>
       <div class="sub">달성한 업적 <b>${unlocked} / ${ACH.length}</b> · 업적은 이 세이브에 저장되어 새로고침해도 남아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스에서는 업적이 열리지 않아요.' : ''}</div>
       <div class="achgrid">${cards}</div>
-      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">업적을 달성하면 🏅 축하 알림이 떠요.</div><button class="gbtn ghost" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="close">닫기</button></div>`;
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">업적을 달성하면 🏅 축하 알림이 떠요.</div><button class="gbtn ghost" data-act="openHall">👑 명예의 전당</button><button class="gbtn ghost" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 허가 신청 ① 무슨 구조물인가 ---- */
   cat(m) {
@@ -6276,6 +6796,9 @@ const VIEWS = {
                   : b.k === 'aicenter'
                     ? (ok ? `✅ AI 자동 운영 중 — 📊 자동 세율 최적화 · 🏦 자동 적금 재예치 · 🛡️ 예방 방재 모드(재난·정전 위험 -15%) · 활동 기록 ${(aiState().log || []).length}건`
                           : '완공·정상 가동 중이면 AI 자동 운영이 켜져요 (부서지거나 멈추면 자동 일시정지)')
+                  : b.k === 'smartfarm'
+                    ? (ok ? `✅ 스마트 팜 가동 중 — 마을 수입 <b>+${smartfarmIncomePct()}%</b> (최대 3곳 +24%) · <b>오염 0</b> · ${SMARTFARM_POLL_EVERY}초마다 오염도 <b>-${smartfarmN()}</b> · 🌦️ 계절 특수 재해 피해 부담 <b>-${Math.round(smartfarmDisasterCut() * 100)}%</b> (최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%) · ${ZONES[0].e} 지금 ${smartfarmN()}/${SMARTFARM_CAP}곳 가동`
+                          : `완공·정상 가동 중이면 마을 수입 +${SMARTFARM_INCOME_PCT}%/곳 · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -1 · 계절 특수 재해 피해 -${Math.round(SMARTFARM_DIS_CUT * 100)}%/곳 (최대 -30%)이 켜져요`)
                   : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상(또는 발전 + 비상 예비 전력이 사용량 이상)이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
       return `<div class="msg ${ok ? 'good' : 'info'}">${f.e} <b>${s.n}</b> — 🧪 <b>${RESEARCH[rq].e} ${RESEARCH[rq].n}</b> 연구를 완료해 건설이 열린 과학 시설이에요. ${ok ? '<b>정상 가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>${eff}</div>`;
     })();
@@ -6361,6 +6884,13 @@ const VIEWS = {
         <div class="bkbtns"><button class="gbtn rpbtn" data-act="openMuseum">🦖 화석 도감 & 박물관 열기</button></div>`;
     })() : '';
     const newsInfo = b.k === 'cityhall' ? `<div class="bkbtns" style="margin-top:6px"><button class="gbtn rpbtn" data-act="openNews">📰 마을 신문 보기</button></div>` : '';
+    const rouletteInfo = b.k === 'cityhall' ? `<div class="msg info" style="background:#fffaf0;color:#7a4b12">🎰 <b>행운의 룰렛 · 일일 출석</b> — ${rouletteClaimedToday() ? `오늘 출석 보상 완료 (연속 ${rouletteState().streak || 0}일)` : `🎁 ${ROULETTE_DAYS[rouletteNextIdx()].day}일차 출석 보상 🪙${fmt(ROULETTE_DAYS[rouletteNextIdx()].coins)}를 받을 수 있어요`} · 룰렛 ${rouletteState().spins || 0}회 회전 · 💎 대박 ${rouletteState().jackpots || 0}회</div>
+      <div class="bkbtns"><button class="gbtn rpbtn" data-act="openRoulette">🎰 행운의 룰렛 · 출석 열기</button><button class="gbtn ghost rpbtn" data-act="openHall">👑 명예의 전당</button></div>` : '';
+    const stadiumInfo = b.k === 'stadium' ? (() => {
+      const ok = bldWorks(b), lg = leagueState();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🏟️ <b>종합 경기장</b> — 완공·정상 가동 중인 경기장이 1곳 이상이면 <b>🏟️ 프로 스포츠 리그</b>에 출전해요. 우리 팀 <b>🌿 초록 유나이티드</b>가 3개 팀과 겨루고, 시즌 우승 시 <b>🪙${fmt(LEAGUE_WIN_PRIZE)}</b>와 🏆 트로피를 받아요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 리그에 출전할 수 있어요.'}<br>지금: 경기장 ${leagueStadiumN()}곳 가동 · 시즌 ${lg.season} · ${lg.round}/${LEAGUE_ROUNDS}라운드 · 우승 ${lg.titles || 0}회 · ${lg.winStreak >= 1 ? `🔥 ${lg.winStreak}연승 (😊 +${LEAGUE_HAPPY})` : '연승 없음'}</div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openLeague">🏟️ 프로 스포츠 리그 열기</button></div>`;
+    })() : '';
     const spaceInfo = b.k === 'spacebase'
       ? (bldWorks(b)
         ? `<div class="spacebox"><div class="sbh"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})</b><span class="sbs">⚔️ 전투력 보너스 +${spacePower()}</span></div>
@@ -6434,6 +6964,8 @@ const VIEWS = {
       ${olyInfo}
       ${museumInfo}
       ${newsInfo}
+      ${rouletteInfo}
+      ${stadiumInfo}
       ${bankInfo}
       ${backupInfo}
       ${spaceInfo}
@@ -6825,6 +7357,8 @@ function complete(b, i) {
       : `☢️ 원자로 완공! 에너지 +${effOf(b, i).prod} — 🛡️ ${reactorStabDef(b).n}: ${reactorStabDef(b).desc}`;
   else if (b.k === 'lab') m = `🔬 연구소 완공! 상단 🔬 연구 버튼에서 연구할 수 있어요`;
   else if (b.k === 'drone') m = `🤖 드론 정화소 완공! 6초마다 오염도 -1 정화를 시작해요 (최대 3곳 합산)`;
+  else if (b.k === 'stadium') m = `🏟️ 종합 경기장 완공! 정보 창이나 📊 마을 종합 리포트에서 🏟️ 프로 스포츠 리그를 열어 시즌 경기를 치를 수 있어요`;
+  else if (b.k === 'smartfarm') m = `🧬 스마트 팜 완공! 수입 +${smartfarmIncomePct()}% (최대 3곳 +24%) · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -${smartfarmN()} · 계절 특수 재해 피해 -${Math.round(smartfarmDisasterCut() * 100)}%`;
   else if (b.k === 'radar') m = `📡 경보 레이더 완공! 재난 방어 +10% · 방어 작전 제한 시간 ×1.25 (최대 3곳 합산)`;
   else if (b.k === 'buildcenter') m = `🏗️ 고속 건설소 완공! 모든 건물 공사 시간 -${buildCutPct()}%`;
   else if (b.k === 'grid') m = `🧠 스마트 제어실 완공! 모든 건물 전력 사용 -${gridCutPct()}% · 정전 방어`;
@@ -7214,7 +7748,8 @@ function applyDis(good, rescue) {
     : [];
 
   const fd = fireDefense(), hd = hospitalDefense();
-  let fireSaved = 0, hospSaved = 0, onsenSaved = 0;
+  let fireSaved = 0, hospSaved = 0, onsenSaved = 0, smartSaved = 0;
+  const smartSeasonCut = SEASONAL_DIS.includes(k) ? smartfarmDisasterCut() : 0;   // 🧬 스마트 팜 — 계절 특수 재해 피해 부담 -10%/곳 (최대 -30%)
   // 🚒 소방서 — 관할 구역은 강하게, 다른 구역은 약하게 건물 피해를 막는다
   // 🏥 병원 — 관할 구역의 주택·아파트는 주민 피해를 막는다
   const guardRoll = (b, i) => {
@@ -7229,6 +7764,7 @@ function applyDis(good, rescue) {
     let left = good ? Math.max(1, hits - 1) : hits;
     if (mini && rescue) left = Math.max(0, left - Math.ceil(left / 2));    // 🛡️ 방어 작전 성공 — 피해를 절반 이하로
     if (bp > 0) left = Math.round(left * (1 - bp));                        // 🚨 지하 벙커 — 주민 보호율만큼 건물 피해 감소
+    if (smartSeasonCut > 0 && left > 0) { const b4 = left; left = Math.round(left * (1 - smartSeasonCut)); smartSaved += b4 - left; }   // 🧬 스마트 팜 — 계절 특수 재해 피해 감소
     const cutActual = Math.min(left, fd.cut);           // 🚒 소방서 — 한 번에 다치는 건물 수를 줄인다
     if (cutActual > 0) { left -= cutActual; fireSaved += cutActual; }
     for (const i of pickable) {
@@ -7284,7 +7820,7 @@ function applyDis(good, rescue) {
       rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
     }
   } else if (d.kind === 'heat') {
-    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp)));
+    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp) * (1 - smartSeasonCut)));
     const safeN = S.map.filter(b => b && b.done && ST[b.k].use && d.safe(b)).length;
     rp.notes.push('더위를 식히느라 마을이 쓰는 에너지가 <b>확 늘었어요.</b>');
     if (safeN) rp.notes.push('🌿 그래도 ' + safeN + '곳은 ' + d.safeSay);
@@ -7310,6 +7846,13 @@ function applyDis(good, rescue) {
   if (onsenSaved > 0) {
     rp.onsenSaved = onsenSaved;
     rp.notes.push(`♨️ <b>온천 리조트</b> — 따뜻한 온천 열로 <b>${onsenSaved}곳</b>의 동파 피해를 막았어요 (겨울 동파 피해 -${Math.round(onsenFreezeCut() * 100)}%)`);
+  }
+  // 🧬 스마트 팜 — 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해 부담 감소
+  if (smartSeasonCut > 0) {
+    rp.smartSaved = smartSaved;
+    rp.notes.push(d.kind === 'heat'
+      ? `🧬 <b>스마트 팜</b> — 오염 없이 기른 작물과 그늘이 더위를 식혀 폭염 지속 시간 <b>-${Math.round(smartSeasonCut * 100)}%</b> (${smartfarmN()}곳 · 최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%)`
+      : `🧬 <b>스마트 팜</b> — 계절 특수 재해 피해 부담 <b>-${Math.round(smartSeasonCut * 100)}%</b> (${smartfarmN()}곳 · 최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%)${smartSaved > 0 ? ` · 건물 피해 ${smartSaved}곳 감소` : ''}`);
   }
   // 🚒 소방서 출동 — 방어에 성공하면 알림을 띄우고 방어 횟수를 센다
   if (fireSaved > 0) {
@@ -7728,6 +8271,20 @@ function tick() {
       }
     } else if (S.statueT) S.statueT = 0;
   }
+  // 🧬 스마트 팜 — 완공·정상 가동 중이면 12초마다 오염도 -1 (곳당 · 최대 3곳 합산)
+  {
+    const sf = smartfarmN();
+    if (sf > 0 && S.pollution > 0) {
+      S.smartT = (typeof S.smartT === 'number' && isFinite(S.smartT) && S.smartT >= 0 ? S.smartT : 0) + dt;
+      const step = Math.floor(S.smartT / SMARTFARM_POLL_EVERY);
+      if (step > 0) {
+        S.smartT -= step * SMARTFARM_POLL_EVERY;
+        S.pollution = Math.max(0, S.pollution - step * sf);
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (S.smartT) S.smartT = 0;
+  }
   // 📜 친환경 세금 법안 — 15초마다 오염도 -1 (오염도가 있을 때만)
   if (lawOn('eco_tax') && S.pollution > 0) {
     S.lawPollT = (typeof S.lawPollT === 'number' && isFinite(S.lawPollT) && S.lawPollT >= 0 ? S.lawPollT : 0) + dt;
@@ -7802,6 +8359,7 @@ function tick() {
   if (hapNow > (S.maxHappy || 0)) { S.maxHappy = hapNow; changed = true; }
   if (checkAch()) changed = true;
   if (checkRank()) changed = true;
+  if (hallTick()) changed = true;               // 👑 명예의 전당 — 역대 최고 자산·전투력·우주 웨이브 갱신
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   renderTop();
   if (!M) {
@@ -7873,6 +8431,10 @@ function tick() {
     updateMuseumLive();                // 🦖 화석 박물관 — 발굴 버튼 쿨다운만 갱신
   } else if (M.view === 'weather') {
     drawModal();                     // 🛰️ 기상 예보 — 다음 재난 남은 시간 · 재난 미루기 쿨다운을 1초마다 갱신
+  } else if (M.view === 'roulette') {
+    updateRouletteLive();            // 🎰 행운의 룰렛 — 회전 쿨다운만 갱신
+  } else if (M.view === 'league') {
+    updateLeagueLive();              // 🏟️ 프로 스포츠 리그 — 다음 경기 쿨다운만 갱신
   } else if (M.view === 'war') {
     syncWarCd();                       // ⚔️ 전쟁 창의 출전 쿨다운 표시 갱신
   } else if (M.view === 'research') {
@@ -8080,6 +8642,43 @@ function act(name, el) {
     case 'openReport': SND.click(); openModal({ view: 'report' }); break;
     case 'openThemes': SND.click(); openModal({ view: 'themes' }); break;
     case 'openAi': SND.click(); openModal({ view: 'ai' }); break;
+    /* 🎰 행운의 룰렛 & 일일 출석 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당 (2026-12-24e) */
+    case 'openRoulette': SND.click(); openModal({ view: 'roulette' }); break;
+    case 'openLeague': SND.click(); openModal({ view: 'league' }); break;
+    case 'openHall': SND.click(); openModal({ view: 'hall' }); break;
+    case 'rouletteClaim': {
+      const r = rouletteClaim();
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.get();
+      toast(`🎁 ${r.rw.day}일차 출석 보상! 🪙${fmt(r.rw.coins)}${r.badge ? ' + 🏅 7일 연속 출석 배지' : ''} (연속 ${r.streak}일)${S.mode === 'sandbox' ? ' · 🧪 샌드박스' : ''}`, 4400);
+      renderAll(); if (M && (M.view === 'roulette' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'rouletteSpin': {
+      const r = rouletteSpin();
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      if (M && M.view === 'roulette') { M.spin = r; drawModal(); }
+      if (r.jackpot) { SND.get(); toast(`🎰 행운의 룰렛 대박! 💎 ${r.rw.n} — 🪙${fmt(r.rw.coins)} 적중!`, 4400); }
+      else { SND.ok(); toast(`🎰 룰렛 결과 — ${r.rw.e} ${r.rw.n}! ${r.note.join(' · ')}`, 3800); }
+      renderAll();
+      break;
+    }
+    case 'rouletteDay': {
+      if (S.mode !== 'sandbox') break;
+      const rr = rouletteState(); rr.dayOffset = (rr.dayOffset || 0) + 1; save(); SND.click();
+      toast(`🧪 샌드박스 테스트 — 날짜를 하루 넘겼어요 (${rouletteToday()})`, 2600);
+      if (M && M.view === 'roulette') { M.spin = null; drawModal(); }
+      break;
+    }
+    case 'leaguePlay': {
+      const r = leaguePlay();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); if (M && M.view === 'league') drawModal(); break; }
+      if (r.outcome === 'win') SND.ok(); else SND.bad();
+      if (M && M.view === 'league') { M.result = r; drawModal(); }
+      renderAll();
+      break;
+    }
+    case 'leagueBack': if (M && M.view === 'league') { SND.click(); M.result = null; drawModal(); } break;
     case 'themeBuy': {
       const r = themeBuy(el.dataset.k);
       if (!r.ok) { SND.bad(); toast(r.why, 3400); if (M && M.view === 'themes') drawModal(); break; }
@@ -8721,7 +9320,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-24d';
+const BUILD = '2026-12-24e';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -8755,7 +9354,8 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   OFFSHORE_PROD, offshoreN, offshorePower, offshoreWindOn, offshoreWindMul, offshoreWindTxt, OLY_MS, OLY_CD, OLY_FEE, OLY_HAPPY, OLY_MEDALS, olyState, olyOn, olyLeft, olyCdLeft, olyFee, olyHappy, olyReqs, olyEvents, olyPrizeOf, olyHost, olyFinish, NEWS_MAX, NEWS_CATS, newsState, newsAdd, FOSSILS, FOSSIL_MAP, FOSSIL_RAR, DIG_COST, DIG_CD, FOSSIL_REWARD, museumN, museumOn, museumState, museumFoundN, museumIncomeBasePct, museumIncomePct, digCost, digCdLeft, digFossil,
   THEMES, THEME_KEYS, themeOwned, themeApply, themeBuy, themeEquip, onsenN, onsenWinter, onsenIncomePct, onsenHappy, onsenFreezeCut, onsenSeasonTxt, ONSEN_CAP, ONSEN_INCOME_PCT, ONSEN_HAPPY, ONSEN_FREEZE_MAX,
   AIRPORT_INCOME_PCT, AIRPORT_TRADE_PCT, AIRPORT_FEST_PCT, AIRPORT_OLY_PCT, AIRPORT_MUSEUM_PCT, airportOn, airportN, airportReqOk, airportReqTxt,
-  AI_NAMES, AI_TAX_EVERY, AI_SAVE_EVERY, AI_GUARD_EVERY, freshAi, fixAi, aiState, aiCenterN, aiOn, aiActive, aiGuardMul, aiGuardWaitMul, aiLog, aiToggle, aiTick };
+  AI_NAMES, AI_TAX_EVERY, AI_SAVE_EVERY, AI_GUARD_EVERY, freshAi, fixAi, aiState, aiCenterN, aiOn, aiActive, aiGuardMul, aiGuardWaitMul, aiLog, aiToggle, aiTick,
+  ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -8777,7 +9377,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=37', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=38', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
