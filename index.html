@@ -2271,6 +2271,9 @@ function updateFestLive() {
   const on = festOn(), cd = festCdLeft(), f = festState();
   document.querySelectorAll('#mbox [data-festleft]').forEach(el => { el.textContent = on ? mmss(festLeft() / 1000) : (cd > 0 ? mmss(cd / 1000) : '지금 가능'); });
   document.querySelectorAll('#mbox [data-festearn]').forEach(el => { el.textContent = `🪙${fmt(f.earned || 0)}`; });
+  const lg0 = f.log && f.log[0];
+  const lgEl = document.querySelector('#mbox [data-festlog0]');
+  if (lgEl && lg0) lgEl.textContent = `${new Date(lg0.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${FESTIVALS[lg0.season].e} ${FESTIVALS[lg0.season].n} · 관광 수입 🪙${fmt(lg0.coins || 0)}`;
   const btn = document.getElementById('festBtn');
   if (btn) {
     const can = !on && cd <= 0;
@@ -2322,6 +2325,7 @@ function missionBuildList(seasonIdx) {
   const t = town(), f = festState(), out = [];
   for (const key of order) {
     if (out.length >= 3) break;
+    if (S.mode === 'sandbox' && (key === 'research' || key === 'coins')) continue;   // 🧪 샌드박스에서는 연구·고정 코인 잔고 목표가 막혀요
     const meta = MISSION_META[key];
     const mm = { key, reward: meta.rw, score: meta.sc, base: 0, target: 1 };
     if (key === 'pol') {
@@ -2342,7 +2346,8 @@ function missionBuildList(seasonIdx) {
 }
 function missionsEnsure(force) {
   const ms = missionsState(), si = ((S.seasonIdx || 0) % SEASONS.length + SEASONS.length) % SEASONS.length;
-  if (!force && ms.seasonIdx === si && Array.isArray(ms.list) && ms.list.length === 3) return false;
+  const badSb = S.mode === 'sandbox' && Array.isArray(ms.list) && ms.list.some(m => m && (m.key === 'research' || m.key === 'coins'));
+  if (!force && !badSb && ms.seasonIdx === si && Array.isArray(ms.list) && ms.list.length === 3) return false;
   ms.seasonIdx = si; ms.season = SEASONS[si].id;
   ms.list = missionBuildList(si);
   const t = town();
@@ -4483,7 +4488,7 @@ function renderAll() { renderMap(); renderPanel(); renderGoal(); renderTop(); }
    창
    ===================================================================== */
 let M = null;   // 지금 열린 창의 상태
-function openModal(state) { M = state; $('modal').hidden = false; drawModal(); }
+function openModal(state) { M = state; $('modal').hidden = false; drawModal(); const mb = $('mbox'); if (mb) mb.scrollTop = 0; }
 function closeModal() {
   if (M && M.view === 'overclock') { ocStopTimer(); if (M.running) M.running = false; }
   M = null; $('modal').hidden = true; $('mbox').innerHTML = '';
@@ -4896,7 +4901,7 @@ const VIEWS = {
       <div><small>😊 행복도 · 기타</small><b>${hap >= 75 ? '+30%' : hap >= 60 ? '+10%' : '+0%'}</b><span>지금 ${hap}%${beach ? ' · 🏖️ 해변 축제 +50%' : ''}${tradeIncomePct() ? ` · 무역 +${tradeIncomePct()}%` : ''}</span></div>
     </div>`;
     const logs = (f.log || []).length
-      ? f.log.map(x => `<div>${new Date(x.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${FESTIVALS[x.season].e} ${FESTIVALS[x.season].n} · 관광 수입 🪙${fmt(x.coins || 0)}</div>`).join('')
+      ? f.log.map((x, li) => `<div${li === 0 ? ' data-festlog0' : ''}>${new Date(x.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${FESTIVALS[x.season].e} ${FESTIVALS[x.season].n} · 관광 수입 🪙${fmt(x.coins || 0)}</div>`).join('')
       : '<div>아직 축제 기록이 없어요</div>';
     return `<h2>🎡 계절 마을 축제 & 관광</h2>
       <div class="sub">지금 계절에 맞는 축제를 열어 <b>${Math.round(FEST_MS / 1000)}초</b> 동안 😊 행복도를 올리고 관광객 입장료를 받아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스 — 개최비 무료 · 쿨다운 없음.' : ` 개최 후 ${FEST_CD / 1000}초 쿨다운이 있어요.`}</div>
