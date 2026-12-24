@@ -11288,11 +11288,13 @@ function quitApp() {
 $('exitReopen').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.ok(); showStart(); });
 
 $('start').addEventListener('click', e => {
-  const mb = e.target.closest('[data-mode]');
+  // ⚠️ 선택자에 반드시 '#start ' 범위를 둔다 — planetApply()가 <body data-planet="earth"> 를 붙이므로
+  //    범위 없는 closest('[data-planet]') 는 이름 입력칸 등 아무 곳이나 눌러도 body 를 잡아 시작 행성을 earth 로 되돌린다 (2026-12-24j 수정)
+  const mb = e.target.closest('#start [data-mode]');
   if (mb) { pickMode = mb.dataset.mode; SND.init(); SND.click(); updatePickUI(); return; }
-  const pb = e.target.closest('[data-pickmap]');
+  const pb = e.target.closest('#start [data-pickmap]');
   if (pb) { pickMap = pb.dataset.pickmap; SND.click(); updatePickUI(); return; }
-  const plb = e.target.closest('[data-planet]');
+  const plb = e.target.closest('#start [data-planet]');
   if (plb) { pickPlanet = PLANETS[plb.dataset.planet] ? plb.dataset.planet : 'earth'; SND.init(); SND.click(); updatePickUI(); return; }
 });
 $('bGuide').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'guide' }); });
