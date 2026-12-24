@@ -1317,6 +1317,78 @@ body.planet-mars #start{background:linear-gradient(#fbe0c4,#d98663)}
 .planetbox .sub{font-size:15px; color:var(--muted); line-height:1.45; margin-top:2px}
 .planetmods{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .planetmods span{display:inline-flex; align-items:center; font-size:13.5px; font-weight:800; border-radius:999px; padding:3px 10px; border:1.5px solid #f0c4ad; background:#fff; color:#8a3b12; white-space:nowrap}
+
+/* ---------- 2026-12-24j — 📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (최종 10차) ---------- */
+.bgmbox{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:linear-gradient(90deg,#f2fbf1,#f3f0ff); border:2px solid #bcd7b5; border-radius:14px; padding:10px 14px; margin-top:10px}
+.bgmbox .bgminfo{flex:1 1 220px; min-width:0}
+.bgmbox .bgminfo b{font-size:18px}
+.bgmbox .bgminfo small{display:block; font-size:13px; color:var(--muted); line-height:1.45; margin-top:2px; word-break:keep-all}
+.bgmsw{display:inline-flex; align-items:center; gap:8px; min-height:46px; border-radius:999px; border:2px solid #b8c9b0; background:#fff; padding:0 16px; font-size:17px; font-weight:800; color:#3c5a35; cursor:pointer}
+.bgmsw.on{background:#3f9b4f; border-color:#34873f; color:#fff}
+.bgmsw i{width:34px; height:20px; border-radius:999px; background:#cfd8ca; position:relative; display:inline-block; transition:background .15s}
+.bgmsw i::after{content:''; position:absolute; left:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; transition:left .15s}
+.bgmsw.on i{background:rgba(255,255,255,.45)}
+.bgmsw.on i::after{left:16px}
+.bgmvol{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:800; color:#4d5b48; white-space:nowrap}
+.bgmvol input[type=range]{width:150px; accent-color:#3f9b4f; height:30px}
+.galnow{display:flex; align-items:center; gap:12px; background:#fffaf0; border:2px solid #efd28f; border-radius:16px; padding:10px 14px; margin-top:12px}
+.galnow .galnowe{font-size:34px; line-height:1; flex:0 0 auto}
+.galnow small{display:block; font-size:13px; color:var(--muted); font-weight:700}
+.galnow b{display:block; font-size:19px}
+.galnow span{display:block; font-size:13.5px; color:var(--muted); line-height:1.4; margin-top:2px}
+.galcap{display:flex; gap:10px; align-items:center; margin-top:12px; background:#f7fbf5; border:2px solid #cfe3c8; border-radius:16px; padding:10px 12px}
+.galcap input[type=text]{flex:1; min-width:0; min-height:46px; border:2px solid var(--line); border-radius:12px; padding:0 12px; font-size:17px; background:#fff}
+.galcap .gbtn{min-height:46px; white-space:nowrap}
+.galgrid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px}
+.gcard{background:#fff; border:2px solid var(--line); border-radius:18px; overflow:hidden; display:flex; flex-direction:column}
+.gcard .gmeta{padding:10px 12px 4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.gcard .gmeta b{font-size:17px}
+.gcard .gmeta .gdate{font-size:13px; color:var(--muted); margin-left:auto; white-space:nowrap}
+.gcard .gstats{padding:4px 12px 0; display:flex; flex-wrap:wrap; gap:5px}
+.gcard .gstats span{font-size:12.5px; font-weight:800; border:1.5px solid var(--line); background:#f7faf4; border-radius:999px; padding:2px 8px; white-space:nowrap}
+.gcard .gcapTxt{padding:6px 12px 0; font-size:14.5px; font-weight:700; color:#3f5a39}
+.gcard .gfoot{padding:8px 12px 10px; display:flex; gap:8px; align-items:center; justify-content:flex-end}
+.gcard .gfoot .grow{flex:1; font-size:12.5px; color:var(--muted)}
+.gcard .gbtn{min-height:40px; padding:0 14px; font-size:15px}
+.gthumb{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding:8px; background:#e9f2e3; border-bottom:2px solid var(--line)}
+.gthumb.p-moon{background:#dfe8f1}
+.gthumb.p-mars{background:#f3d7c2}
+.gthumb .gzone{display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(6,1fr); gap:1px; background:#cdddc5; border-radius:6px; padding:2px; aspect-ratio:4/3}
+.gthumb .gcell{display:flex; align-items:center; justify-content:center; font-size:9px; line-height:1; border-radius:2px; background:#b7dd9b; overflow:hidden; min-width:0}
+.gthumb.p-moon .gcell{background:#c3d0dd}
+.gthumb.p-mars .gcell{background:#d9926f}
+.gthumb .gcell.river{background:#7fc0ec}
+.gthumb .gcell.mount{background:#a09580}
+.gthumb .gcell.sea{background:#5ba8dc}
+.gthumb .gcell.fog{background:#d8ddd3}
+.goldegg{display:flex; align-items:center; gap:12px; margin-top:12px; border:2px dashed #d9c98a; border-radius:16px; padding:10px 14px; background:#fffbee}
+.goldegg.on{border-style:solid; border-color:#f1c232; background:linear-gradient(90deg,#fff8d9,#fff3c4); box-shadow:inset 0 0 18px rgba(255,214,80,.35)}
+.goldegg .geico{font-size:34px; line-height:1; flex:0 0 auto}
+.goldegg small{display:block; font-size:12.5px; font-weight:800; color:#8a6a1c}
+.goldegg b{display:block; font-size:19px; color:#6b4e12}
+.goldegg span{display:block; font-size:14px; color:#6b5a3a; line-height:1.45; margin-top:2px; word-break:keep-all}
+.psthero{display:flex; gap:14px; align-items:center; background:linear-gradient(135deg,#f2f0ff,#fff6e0); border:2px solid #cdbdf0; border-radius:18px; padding:14px 18px; margin-top:14px}
+.psthero .pste{font-size:50px; line-height:1; flex:0 0 auto}
+.psthero small{display:block; font-size:14px; color:var(--muted); font-weight:700}
+.psthero b{display:block; font-size:30px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#5a3f9e}
+.psthero span{display:block; font-size:14.5px; color:var(--muted); line-height:1.45}
+.pstmul{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+.pstmul div{background:#fff; border:2px solid #e2d8f5; border-radius:16px; padding:10px 12px}
+.pstmul small{display:block; font-size:13.5px; color:var(--muted); font-weight:700}
+.pstmul b{display:block; font-size:25px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:#3f6b36; margin-top:2px}
+.pstmul span{display:block; font-size:13px; color:var(--muted); line-height:1.4; margin-top:2px}
+.pstreq{margin-top:12px; border:2px solid var(--line); border-radius:16px; background:#fafcf8; padding:10px 14px}
+.pstreq div{display:flex; align-items:center; gap:8px; font-size:16px; font-weight:700; padding:4px 0; line-height:1.4}
+.pstreq div.ok{color:#2e7a3b}
+.pstkeep{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+.pstkeep div{border:2px solid var(--line); border-radius:16px; padding:10px 14px; background:#fff; font-size:14.5px; line-height:1.55; word-break:keep-all}
+.pstkeep .keep{border-color:#bcd9b3; background:#f5fbf2}
+.pstkeep .lost{border-color:#f0c0b4; background:#fff6f3}
+.pstwarn{border:2px solid #e8a48f; background:#fff1ea; color:#8a2f1c; border-radius:16px; padding:12px 16px; margin-top:12px; font-size:17px; font-weight:800; line-height:1.5}
+.tile.goldhall{background-image:radial-gradient(circle at 50% 50%, rgba(255,232,130,.95) 0 30%, rgba(255,200,60,.4) 55%, transparent 78%)!important; animation:goldShine 2.6s ease-in-out infinite}
+.tile.goldhall .bld{filter:drop-shadow(0 0 6px rgba(255,205,60,.95)); animation:goldGlow 1.8s ease-in-out infinite}
+@keyframes goldGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,205,60,.75))}50%{filter:drop-shadow(0 0 12px rgba(255,235,140,1))}}
+@keyframes goldShine{0%,100%{box-shadow:inset 0 0 0 3px #f1c232, inset 0 0 10px rgba(255,214,80,.6)}50%{box-shadow:inset 0 0 0 3px #ffe27a, inset 0 0 18px rgba(255,230,140,1)}}
 </style>
 </head>
 <body>
@@ -1591,6 +1663,11 @@ ST.fusion = { e: '⚡', n: '핵융합 발전소', cat: '토목', kind: 'civ', co
 ST.climatetower = { e: '🌡️', n: '기후 복원 타워', cat: '건축', kind: 'bld', cost: 2000, time: 160, jobs: 3, use: 3,
   desc: '과학 시설 · 🌡️ 기후 복원 연구로 해금 · 🌦️ 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해·지속 시간 -30%/곳 (최대 2곳 -60%) · 10초마다 오염도 -2/곳 · 일자리 3 · 에너지 3',
   catWhy: '기후 복원 타워는 기후를 관측하고 대기를 되돌리는 연구원과 기술자가 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* ✨ 황금 시청 — 비밀 이스터에그 건물 (2026-12-24j). 특별한 비밀 조건을 달성하면 저절로 해금된다. 1곳만 건설 가능.
+   완공·정상 가동 중이면 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 · 지도 위 금빛 반짝임 */
+ST.goldhall = { e: '✨', n: '황금 시청', cat: '건축', kind: 'bld', cost: 3000, time: 180, jobs: 3, use: 3,
+  desc: '비밀 이스터에그 · 🔒 비밀 조건 달성 시 해금 · 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 · 일자리 3 · 에너지 3',
+  catWhy: '황금 시청은 공무원과 시민이 그 안에서 일하고 마을을 축하하러 오는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
 /* 🚄 자기부상 하이퍼루프역 — 🚄 고속철도역 또는 🔬 연구소 1곳이 완공돼야 지을 수 있다. 완공·정상 가동 중이면 고속철도망을 상위 호환으로 업그레이드 (2026-12-24i) */
 ST.hyperloop = { e: '🚄', n: '하이퍼루프역', cat: '건축', kind: 'bld', cost: 2400, time: 160, jobs: 2, use: 4,
   desc: '자기부상 하이퍼루프 · 고속철도 상위 호환 · 2구역 연결: 수입 +18% · 행복 +8 · 구역 지원 +25% / 3구역: +35% · +16 · +50% · 일자리 2 · 에너지 4',
@@ -1611,7 +1688,7 @@ ST.university = { e: '🎓', n: '대학교', cat: '건축', kind: 'bld', cost: 1
 ST.broadcast = { e: '📺', n: '방송국', cat: '건축', kind: 'bld', cost: 1500, time: 150, jobs: 3, use: 3,
   desc: '홍보 캠페인 3종 (45초) · 🏙️ 관광 홍보 (마을 수입 +20% · 축제·공항·박물관 보너스 +15%) · 💰 세수 캠페인 (수입 +30%) · 🌿 친환경 홍보 (😊 +10 · 5초마다 오염 -2) · 일자리 3 · 에너지 3',
   catWhy: '방송국은 방송인과 제작진이 스튜디오에서 방송을 만들고 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower'];
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -1834,7 +1911,7 @@ const SPEED_ORDER = ['slow', 'mid', 'fast'];
 const researchMul = () => (S && S.mode === 'hard') ? 2 : 1;
 /* 🔬 연구 보조금 법안 — 연구비 -15%(기본·추가금 모두) · 연구 시간 -25% */
 const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(), lc = lawResearchCostMul() * uniCostMul() * planetResearchMul(key); const base = Math.round(def.cost * m * lc), add = Math.round(s.add * m * lc); return { base, add, total: base + add }; };
-const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul()));
+const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul() * prestigeResearchMul()));   // 🔄 환생 — 연구 속도 +10%/회 (2026-12-24j)
 /* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 (⚔️ 전투 연구 완료 기록 combat · 🧪 과학 연구 science 포함) */
 /* 🧪 과학 시설 가동 — 완공·정상 가동 중(수리·고장·굳는 중 아님)인 과학 시설만 효과가 켜진다. 여러 곳은 합산(최대 3곳) */
 const bldWorks = b => !!(b && b.done && !b.re && !(b.hurt && !b.hurt.soft));
@@ -4642,9 +4719,11 @@ function warPower() {
   const space = spacePower();             // 🚀 달 탐사 단계 보너스 (달 착륙 +50 → 달 제국 +750)
   const mars = marsPower();               // 🔴 화성 식민지 개척 단계 보너스 (화성 착륙 +50 → 화성 제국 +750)
   const merc = mercActive() ? MERC_POWER : 0;   // 💰 용병 고용 — 120초 / 다음 전투 1회 +200
-  const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space + mars + merc;
-  const total = Math.round(raw * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
-  return { total, raw, law: total - raw, res, bld, pol, hall, fire, combat, load, space, mars, merc };
+  const gold = goldhallOn() ? 150 : 0;          // ✨ 황금 시청 — 전투력 +150 (2026-12-24j)
+  const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space + mars + merc + gold;
+  const lawTotal = Math.round(raw * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
+  const total = Math.round(raw * lawWarMul() * prestigePowerMul());   // 🔄 환생 — 전투력 +20%/회
+  return { total, raw, law: lawTotal - raw, prestige: total - lawTotal, prestigeCount: prestigeCount(), res, bld, pol, hall, fire, combat, load, space, mars, merc, gold };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
@@ -5081,6 +5160,141 @@ const KEY = 'gv.state';
 const SLOT_KEYS = ['gv.slot1', 'gv.slot2', 'gv.slot3'];
 const MAPTAG = { green: '🌿 초록 마을', city: '🏭 오염된 도시' };
 
+/* =====================================================================
+   📸 마을 사진관 · 🎵 BGM 설정 · ✨ 황금 시청 · 🔄 환생 (2026-12-24j · 최종 10차)
+   ===================================================================== */
+/* ---- 📸 마을 사진관 — 스냅샷 앨범 (S.gallery · 최대 12장 · 가벼운 미니 지도 저장) ---- */
+const GALLERY_MAX = 12;
+function freshGallery() { return []; }
+function fixGallery(x) {
+  if (!Array.isArray(x)) return [];
+  return x.filter(it => it && typeof it === 'object' && typeof it.at === 'number')
+    .slice(0, GALLERY_MAX).map((it, i) => ({
+      id: Math.round(Number(it.id) || (x.length - i)), at: Math.round(it.at),
+      name: String(it.name || '마을').slice(0, 20), planet: PLANETS[it.planet] ? it.planet : 'earth',
+      season: String(it.season || 'spring'), seasonE: String(it.seasonE || '🌸'), seasonN: String(it.seasonN || '봄'),
+      day: Math.max(1, Math.round(Number(it.day) || 1)), mode: String(it.mode || 'normal'),
+      coins: Math.max(0, Math.floor(Number(it.coins) || 0)), res: Math.max(0, Math.floor(Number(it.res) || 0)),
+      pollution: Math.max(0, Math.floor(Number(it.pollution) || 0)), happy: Math.max(0, Math.min(100, Math.round(Number(it.happy) || 0))),
+      rankE: String(it.rankE || '🌱'), rankN: String(it.rankN || '초록 마을'), built: Math.max(0, Math.floor(Number(it.built) || 0)),
+      caption: String(it.caption || '').slice(0, 40),
+      tiles: Array.isArray(it.tiles) ? it.tiles.slice(0, TILES).map(v => String(v || '').slice(0, 12)) : Array(TILES).fill(''),
+    }));
+}
+const galleryState = () => { if (!Array.isArray(S.gallery)) S.gallery = freshGallery(); return S.gallery; };
+const villageDay = () => { const st = (typeof S.startedAt === 'number' && isFinite(S.startedAt) && S.startedAt > 0) ? S.startedAt : Date.now(); return Math.max(1, Math.floor((Date.now() - st) / 86400000) + 1); };
+function gallerySnapshot() {
+  const p = planet(), se = curSeason(), rk = rankCur(), t = town(), h = happiness().h;
+  const tiles = [];
+  for (let z = 0; z < 3; z++) for (let j = 0; j < ZT; j++) {
+    const i = z * ZT + j, b = S.map[i], tr = terr(i);
+    if (!S.zones[z]) { tiles.push('f'); continue; }
+    if (b) { const st = ST[b.k]; tiles.push(b.done ? (st.e || (b.k === 'wind' ? '🌬️' : '🏗️')) : (b.re ? '🧱' : '🏗️')); }
+    else if (tr === 'river') tiles.push('~');
+    else if (tr === 'mount') tiles.push('^');
+    else if (tr === 'sea') tiles.push('w');
+    else tiles.push('');
+  }
+  return {
+    id: galleryState().reduce((n, x) => Math.max(n, x.id || 0), 0) + 1, at: Date.now(),
+    name: String(S.name || MAPTAG[S.mapId] || '우리 마을').slice(0, 20), planet: p.k,
+    season: se.id, seasonE: se.e, seasonN: se.n, day: villageDay(), mode: S.mode,
+    coins: Math.floor(S.coins || 0), res: t.res, pollution: Math.round(S.pollution || 0), happy: h,
+    rankE: rk.e, rankN: rk.n, built: t.built, caption: '', tiles,
+  };
+}
+function captureGallery(caption) {
+  const g = galleryState();
+  if (g.length >= GALLERY_MAX) return { ok: false, why: `📸 사진첩이 가득 찼어요 (최대 ${GALLERY_MAX}장) — 오래된 사진을 지워 주세요` };
+  const sn = gallerySnapshot();
+  sn.caption = String(caption || '').trim().slice(0, 40);
+  g.unshift(sn);
+  save();
+  return { ok: true, sn };
+}
+function deleteGallery(id) {
+  const g = galleryState(), before = g.length;
+  S.gallery = g.filter(x => x.id !== Number(id));
+  if (S.gallery.length !== before) save();
+  return S.gallery.length !== before;
+}
+function galleryThumbHtml(sn) {
+  const cells = [];
+  for (let z = 0; z < 3; z++) {
+    let zone = '';
+    for (let j = 0; j < ZT; j++) {
+      const v = (sn.tiles && sn.tiles[z * ZT + j]) || '';
+      let cls = 'gcell', ch = '';
+      if (v === 'f') cls += ' fog'; else if (v === '~') cls += ' river'; else if (v === '^') cls += ' mount'; else if (v === 'w') cls += ' sea'; else if (v) ch = esc(v);
+      zone += `<i class="${cls}">${ch}</i>`;
+    }
+    cells.push(`<div class="gzone">${zone}</div>`);
+  }
+  return `<div class="gthumb p-${sn.planet}">${cells.join('')}</div>`;
+}
+
+/* ---- 🎵 BGM 설정 (S.audio) — 기본 OFF (브라우저 자동재생 오류 방지) ---- */
+function freshAudio() { return { on: false, vol: 0.5 }; }
+function fixAudio(x) {
+  const o = freshAudio(); if (!x || typeof x !== 'object') return o;
+  o.on = !!x.on;
+  if (typeof x.vol === 'number' && isFinite(x.vol)) o.vol = Math.max(0, Math.min(1, x.vol));
+  return o;
+}
+const audioState = () => { if (!S.audio || typeof S.audio !== 'object') S.audio = freshAudio(); return S.audio; };
+
+/* ---- 🔄 환생 (프레스티지) (S.prestige) — 영구 배율: 수입 +25%/회 · 전투력 +20%/회 · 연구 속도 +10%/회 ---- */
+const PRESTIGE_INCOME = 25, PRESTIGE_POWER = 20, PRESTIGE_RESEARCH = 10, PRESTIGE_COINS = 20000, PRESTIGE_RANK = 2;
+function freshPrestige() { return { count: 0, at: 0 }; }
+function fixPrestige(x) {
+  const o = freshPrestige(); if (!x || typeof x !== 'object') return o;
+  if (typeof x.count === 'number' && isFinite(x.count) && x.count > 0) o.count = Math.min(999, Math.floor(x.count));
+  if (typeof x.at === 'number' && isFinite(x.at) && x.at > 0) o.at = Math.floor(x.at);
+  return o;
+}
+const prestigeState = () => { if (!S.prestige || typeof S.prestige !== 'object') S.prestige = freshPrestige(); return S.prestige; };
+const prestigeCount = () => { const p = prestigeState(); return (typeof p.count === 'number' && isFinite(p.count) && p.count > 0) ? Math.floor(p.count) : 0; };
+const prestigeIncomeMul = () => 1 + PRESTIGE_INCOME / 100 * prestigeCount();
+const prestigePowerMul = () => 1 + PRESTIGE_POWER / 100 * prestigeCount();
+const prestigeResearchMul = () => 1 / (1 + PRESTIGE_RESEARCH / 100 * prestigeCount());
+function prestigeReqs() {
+  const rankOk = rankNow() >= PRESTIGE_RANK, coinsOk = Math.floor(S.coins || 0) >= PRESTIGE_COINS, sb = S.mode === 'sandbox';
+  return { rankOk, coinsOk, sb, rankNow: rankNow(), rankNeed: RANKS[PRESTIGE_RANK], coins: Math.floor(S.coins || 0), ok: sb || rankOk || coinsOk };
+}
+const prestigeEligible = () => prestigeReqs().ok;
+function doPrestige() {
+  if (!prestigeEligible()) return { ok: false, why: '아직 환생 조건을 채우지 못했어요' };
+  const prev = prestigeState();
+  const keep = {
+    name: S.name, slot: S.slot, mode: S.mode, mapId: S.mapId, planet: PLANETS[S.planet] ? S.planet : 'earth',
+    audio: fixAudio(S.audio), snd: S.snd !== false, themes: Array.isArray(S.themes) ? S.themes.slice() : [], theme: THEMES[S.theme] ? S.theme : 'default',
+    hall: fixHall(S.hall), gallery: fixGallery(S.gallery),
+  };
+  const next = fresh({ mode: keep.mode, mapId: keep.mapId, slot: keep.slot, planet: keep.planet });
+  next.name = keep.name; next.audio = keep.audio; next.snd = keep.snd; next.themes = keep.themes; next.theme = keep.theme;
+  next.hall = keep.hall; next.gallery = keep.gallery;
+  next.prestige = { count: (typeof prev.count === 'number' && prev.count > 0 ? Math.floor(prev.count) : 0) + 1, at: Date.now() };
+  next.goldSeen = false;
+  next.last = Date.now(); next.seasonAt = next.last; next.curZone = 0;
+  S = next; zone = 0; placing = null; wiping = false;
+  $('placing').hidden = true;
+  save();
+  return { ok: true, count: S.prestige.count };
+}
+
+/* ---- ✨ 황금 시청 — 비밀 이스터에그 건물 ---- */
+const goldhallN = () => (S && Array.isArray(S.map)) ? S.map.filter(b => b && b.k === 'goldhall' && bldWorks(b)).length : 0;
+const goldhallOn = () => goldhallN() > 0;
+const goldhallBuilt = () => (S && Array.isArray(S.map)) ? S.map.some(b => b && b.k === 'goldhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) : false;
+function goldMilestones() {
+  const t = town(), h = happiness().h, pol = Math.round(S.pollution || 0), w = warState();
+  const peace = t.built >= 5 && h >= 80 && pol <= 10;
+  const war = (w.wins || 0) >= 3;
+  const rank = rankNow() >= 2;
+  return { peace, war, rank, ok: S.mode === 'sandbox' || peace || war || rank, built: t.built, happy: h, pollution: pol, wins: w.wins || 0 };
+}
+const goldUnlocked = () => goldMilestones().ok;
+
 function freshWorld(mapId) {
   return { name: '', map: Array(TILES).fill(null), permits: 0, acts: 0, level: 3, goal: 0, catKnown: {}, events: [], nextEv: 0,
            cert: false, certDue: false, nextDis: 0, nextOC: 0, nextThief: 0, thiefLog: [], dis: null, powerOff: 0, heatOff: 0, smogOff: 0, dryOff: 0,
@@ -5099,7 +5313,7 @@ function freshWorld(mapId) {
            pirate: freshPirate(), climateT: 0 };
 }
 function fresh(opts) {
-  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
     bank: { deposit: 0, loan: 0, depT: 0, loanT: 0, earned: 0 }, space: { level: 0, launch: null },
     ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {},
@@ -5197,6 +5411,12 @@ function fixSaveFields(s) {
   // 🪐 시작 행성 · 🔴 화성 식민지 개척 (2026-12-24i) — 예전 세이브는 지구('earth')로 기본값을 채운다
   if (!PLANETS[s.planet]) s.planet = 'earth';
   s.mars = fixMars(s.mars);
+  // 📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (2026-12-24j) — 예전 세이브에도 기본값을 채운다
+  s.audio = fixAudio(s.audio);
+  s.prestige = fixPrestige(s.prestige);
+  s.gallery = fixGallery(s.gallery);
+  if (typeof s.startedAt !== 'number' || !isFinite(s.startedAt) || s.startedAt <= 0) s.startedAt = Date.now();
+  if (typeof s.goldSeen !== 'boolean') s.goldSeen = false;
   fixThemeSave(s);                                          // 🎨 마을 테마 상점 (2026-12-24d)
   s.war = fixWar(s.war);            // ⚔️ 전쟁 기록 — 예전 세이브에도 기본값을 채운다
   // 🎖️ 마을 승급 등급 — 예전 세이브에 없어도 기본값으로 채운다
@@ -5311,6 +5531,112 @@ const SND = {
   alarm() { for (let i = 0; i < 3; i++) { this.tone(880, .22, 'square', .17, i * .42); this.tone(660, .22, 'square', .17, i * .42 + .21); } },
   rub() { this.tone(2400, .05, 'sine', .07); this.tone(1800, .06, 'sine', .05, .03); },
 };
+
+/* =====================================================================
+   🎵 계절·전쟁 BGM — 순수 Web Audio API (외부 파일 0 · 오프라인/PWA 안전) (2026-12-24j)
+   S.audio = { on:false, vol:0.5 } · 기본 OFF · 사용자 클릭(gesture)에서만 시작 · 탭 숨김 시 일시정지
+   ===================================================================== */
+const BGM_CHORDS = {
+  spring: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 64]],   // 🌸 봄 — C 메이저 펜타토닉, 따뜻한 화음
+  summer: [[62, 66, 69, 74], [59, 62, 66, 69], [55, 59, 62, 67], [57, 61, 64, 69]],   // ☀️ 여름 — D 메이저, 밝고 청량한 화음
+  autumn: [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 64]],   // 🍂 가을 — A 마이너 펜타토닉, 차분한 화음
+  winter: [[52, 55, 59, 62], [48, 55, 59, 64], [45, 52, 57, 60], [47, 54, 59, 62]],   // ❄️ 겨울 — E 마이너, 차가운 화음
+  war:    [[50, 57, 62, 65], [46, 53, 58, 62], [53, 57, 60, 65], [45, 52, 57, 61]],   // ⚔️ 전쟁 — D 마이너, 긴장감
+};
+const BGM_WAR_VIEWS = ['war', 'raid', 'spaceRaid', 'pirate'];
+const BGM = {
+  ctx: null, master: null, timer: null, step: 0, moodKey: '',
+  ensure() {
+    if (this.ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try {
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0;
+      this.master.connect(this.ctx.destination);
+    } catch (e) { this.ctx = null; this.master = null; return false; }
+    return true;
+  },
+  vol() { const a = audioState(); return Math.max(0, Math.min(1, (typeof a.vol === 'number' && isFinite(a.vol)) ? a.vol : 0.5)); },
+  want() { return !!(S && S.audio && S.audio.on) && !document.hidden; },
+  mood() {
+    const se = curSeason().id;
+    const war = !!(M && BGM_WAR_VIEWS.includes(M.view));
+    if (war) return { key: 'war', stepMs: 2300, wave: 'sawtooth', cutoff: 900, gain: 0.075, chords: BGM_CHORDS.war, octave: 0 };
+    if (S.night) return { key: 'night-' + se, stepMs: 5200, wave: 'sine', cutoff: 1100, gain: 0.08, chords: BGM_CHORDS[se], octave: -12 };
+    return { key: se, stepMs: 4300, wave: 'triangle', cutoff: 1500, gain: 0.095, chords: BGM_CHORDS[se], octave: 0 };
+  },
+  applyVol() {
+    if (!this.ctx || !this.master) return;
+    const on = this.want();
+    const target = on ? Math.max(0.0001, 0.14 * this.vol()) : 0;
+    try { this.master.gain.setTargetAtTime(target, this.ctx.currentTime, 0.25); } catch (e) { try { this.master.gain.value = target; } catch (e2) { } }
+  },
+  playChord() {
+    const ctx = this.ctx, master = this.master; if (!ctx || !master) return;
+    const m = this.mood(), chord = m.chords[this.step % m.chords.length]; this.step++;
+    const t0 = ctx.currentTime + 0.05, sec = m.stepMs / 1000;
+    try {
+      chord.forEach((midi0, i) => {
+        const midi = midi0 + m.octave;
+        const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+        o.type = m.wave; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+        f.type = 'lowpass'; f.frequency.value = m.cutoff; f.Q.value = 0.4;
+        const peak = m.gain * (i === 0 ? 0.9 : i === 1 ? 0.68 : 0.52);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(peak, t0 + Math.min(1.5, sec * 0.36));
+        g.gain.setValueAtTime(peak, t0 + Math.max(0.5, sec - 1.0));
+        g.gain.linearRampToValueAtTime(0.0001, t0 + sec + 0.35);
+        o.connect(f); f.connect(g); g.connect(master);
+        o.start(t0); o.stop(t0 + sec + 0.5);
+      });
+    } catch (e) { }
+  },
+  arm() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    const m = this.mood(); this.moodKey = m.key;
+    this.timer = setInterval(() => {
+      if (!this.want()) { this.sync(); return; }
+      const nm = this.mood();
+      if (nm.key !== this.moodKey) { this.arm(); return; }
+      this.playChord();
+    }, m.stepMs);
+  },
+  sync() {
+    if (!this.want()) { this.stop(); return; }
+    if (!this.ensure()) return;
+    try { if (this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { }
+    if (!this.timer) { this.step = 0; this.applyVol(); this.playChord(); this.arm(); }
+    else {
+      if (this.mood().key !== this.moodKey) this.arm();
+      this.applyVol();
+    }
+  },
+  stop() {
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.moodKey = '';
+    if (this.ctx && this.master) {
+      try { this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.12); } catch (e) { }
+      try {
+        if (this.ctx.state === 'running') {
+          const c = this.ctx;
+          setTimeout(() => { try { if (!this.timer && c.state === 'running') c.suspend(); } catch (e) { } }, 700);
+        }
+      } catch (e) { }
+    }
+  },
+};
+/* 🎵 BGM 설정 상자 — ⚙️ 설정 · 📊 리포트에서 함께 쓴다 */
+function bgmBoxHtml() {
+  const a = audioState(), on = !!a.on, v = Math.round(((typeof a.vol === 'number' && isFinite(a.vol)) ? a.vol : 0.5) * 100);
+  const se = curSeason(), war = !!(M && BGM_WAR_VIEWS.includes(M.view));
+  return `<div class="bgmbox">
+    <div class="bgminfo"><b>🎵 계절·전쟁 BGM</b><small>${on ? `재생 중 — ${war ? '⚔️ 전쟁 긴장' : S.night ? '🌙 야경' : `${se.e} ${se.n}`} 무드 · 순수 Web Audio(외부 파일 0 · 오프라인 지원)` : '꺼짐 (기본 OFF — 브라우저 자동재생 오류 없음) · 켜면 계절 · 🌙 야경 · ⚔️ 전쟁 창에 따라 분위기가 바뀌어요'}</small></div>
+    <button class="bgmsw${on ? ' on' : ''}" data-act="bgmToggle" role="switch" aria-checked="${on}"><i></i>${on ? 'ON' : 'OFF'}</button>
+    <label class="bgmvol">🔉 <input type="range" min="0" max="100" value="${v}" data-bgmvol aria-label="BGM 볼륨"> <span id="bgmvolLb">${v}%</span></label>
+  </div>`;
+}
 
 /* =====================================================================
    도구
@@ -5471,6 +5797,7 @@ function happiness() {
     cinema: cinemaHappy(),                   // 🎬 영화관 — +7/곳 (최대 2곳 +14) + 신작 개봉 중 +8
     night: nightmarketHappy(),               // 🍢 야시장 — +5/곳 (🌙 야경 모드 +3/곳 · 최대 2곳)
     camp: campHappy(),                       // 📺 친환경 홍보 캠페인 — +10 (45초)
+    gold: goldhallOn() ? 15 : 0,             // ✨ 황금 시청 — 행복도 +15 (2026-12-24j)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -5479,7 +5806,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -5506,6 +5833,7 @@ function happyReason() {
   if (x.plus.cinema) bits.push(`🎬 영화관 +${x.plus.cinema}`);
   if (x.plus.night) bits.push(`🍢 야시장 +${x.plus.night}`);
   if (x.plus.camp) bits.push(`📺 친환경 홍보 +${x.plus.camp}`);
+  if (x.plus.gold) bits.push(`✨ 황금 시청 +${x.plus.gold}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
@@ -5785,7 +6113,9 @@ function town() {
   t.campPct = campIncomePct();                      // 📺 홍보 캠페인 — 관광 홍보 +20% · 세수 캠페인 +30%
   t.campTour = campOn('tour') ? CAMPAIGNS.tour.tourBonusPct : 0;   // 📺 관광 홍보 — 축제·공항·박물관 보너스 +15%
   t.planetPct = planetIncomePct();                 // 🪐 시작 행성 — 🔴 화성 기술 수입 +20% · 🌙 달 기지 보급 비용 -8% (지구 0)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100);
+  t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
+  t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -5807,11 +6137,13 @@ function priceOf(k, d) {
   return Math.round(p * tradeBuildMul() * lawCostMul());       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10%
 }
 function lockReason(k) {
+  if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return '🔒 비밀 조건 달성 시 해금';   // ✨ 황금 시청 — 비밀 이스터에그 (2026-12-24j)
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
   const fl = facLockTxt(k); if (fl) return fl;  // 군사 시설 — 해당 전투 연구를 먼저 마쳐야 한다
   const sl = sciFacLockTxt(k); if (sl) return sl;  // 과학 시설 — 해당 과학 연구를 먼저 마쳐야 한다
   if (k === 'airport' && !airportReqOk()) return '🗼 랜드마크(전망 타워·평화 동상) 1곳 또는 🚄 고속철도 2구역 연결이 필요해요';   // ✈️ 국제공항
   if (k === 'hyperloop' && !hyperReqOk()) return '🚄 고속철도역 또는 🔬 연구소 1곳이 완공돼야 해요';   // 🚄 자기부상 하이퍼루프
+  if (k === 'goldhall' && countAll('goldhall') >= 1) return '✨ 황금 시청은 1곳만 지을 수 있어요';   // ✨ 황금 시청
   if (S.mode === 'hard' && k === 'reactor' && !R().nuclear) return '🔬 연구소에서 「☢️ 원자력 발전」 연구가 필요해요';
   const z = ST[k].zone; if (z && !S.zones[z]) return `${ZONES[z].e} ${ZONES[z].n.split(' · ')[0]} 땅을 사야 해요`;
   const need = ST[k].need;
@@ -5826,6 +6158,8 @@ function canBuildAt(k, i) {
   if (srq && !researchDone(srq)) return false;                         // 과학 시설은 해당 과학 연구를 마쳐야 지을 수 있다 (샌드박스는 researchDone 이 true)
   if (k === 'airport' && !airportReqOk()) return false;                // ✈️ 국제공항 — 랜드마크 1곳 또는 고속철도 2구역 연결 (샌드박스에서도 지킨다)
   if (k === 'hyperloop' && S.mode !== 'sandbox' && !hyperReqOk()) return false;   // 🚄 자기부상 하이퍼루프 — 고속철도역 또는 연구소 1곳 (샌드박스는 자유)
+  if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return false;   // ✨ 황금 시청 — 비밀 조건 달성 시 해금 (2026-12-24j)
+  if (k === 'goldhall' && countAll('goldhall') >= 1) return false;                   // ✨ 황금 시청 — 1곳만
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
   if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
@@ -5863,6 +6197,7 @@ function renderMap() {
     else if (HILLS.has(i)) cls += ' hill'; else if (z === 2 && r === ROWS - 2) cls += ' sand'; else if ((r + c) % 2) cls += ' g2';
     if (fogged(i) || !own) cls += ' fog';
     if (b && b.k === 'cityhall' && b.done) cls += ' hall';
+    if (b && b.k === 'goldhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) cls += ' goldhall';   // ✨ 황금 시청 — 금빛 반짝임 (2026-12-24j)
     if (b && b.k === 'police' && b.done) cls += ' police';
     if (b && b.dead) cls += ' dead';
     if (placing && canBuildAt(placing, i)) cls += ' can';
@@ -6083,7 +6418,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space', 'night', 'planet', 'mars'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space', 'night', 'planet', 'mars', 'audio', 'prestige', 'gallery', 'startedAt', 'goldSeen'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -6208,8 +6543,9 @@ function renderPanel() {
         : S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
+      const goldPd = k === 'goldhall' ? (goldUnlocked() ? `<em class="pd" style="background:#fff4c9;color:#8a5a00" title="비밀 이스터에그 건물 — 완공·정상 가동 중이면 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0">✨ 황금 시청 — 수입 +15% · 행복 +15 · 전투력 +150</em>` : `<em class="pd" style="background:#f3ecfb;color:#6a3d99">🔒 비밀 조건 달성 시 해금</em>`) : '';
       const tradePd = tradeBuildPct() ? `<em class="pd" style="background:#fff4d8;color:#7a4b12" title="🤝 점령지 무역 — 점령지 1곳당 건설비 -${TRADE_BUILD_PER}% (최대 -${TRADE_BUILD_CAP}%) · 지금 -${tradeBuildPct()}%">🤝 건설비 -${tradeBuildPct()}%</em>` : '';
-      const badges = `${pd}${tradePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}`;
+      const badges = `${pd}${tradePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}${goldPd}`;
       const ccCost = Math.round(s.cost * tradeBuildMul());
       if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🔒 ${lock}</div></div>`;
       else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${ccCost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🪙${fmt(ccCost)}~<small>⏱ ${mmss(buildSec(k))}</small></div></button>`;
@@ -6358,6 +6694,11 @@ function renderPanel() {
     · 🚄 <b>자기부상 하이퍼루프역</b>(🪙${fmt(ST.hyperloop.cost)} · 일자리 2 · 에너지 4 · 조건: ${hyperReqTxt()}): 완공·정상 가동 중이면 고속철도망을 <b>상위 호환</b>으로 업그레이드해요 — 하이퍼루프 가동 중에는 고속철도 보너스와 겹쳐 더하지 않고 <b>하이퍼루프 보너스만</b> 켜져요. 2구역 연결: 수입 <b>+18%</b> · 행복 <b>+8</b> · 🚒🚓 소방·경찰 구역 지원 <b>+25%</b> / 3구역 전구간: 수입 <b>+35%</b> · 행복 <b>+16</b> · 지원 <b>+50%</b>. 지금: ${ktxLink().label} · 하이퍼루프역 ${hyperCount()}곳<br>
     · 🪐 <b>시작 행성</b>(새 게임 시작 화면에서 선택 · 세이브 슬롯마다 저장 · 예전 세이브는 🌍 지구): ${PLANET_KEYS.slice(1).map(k => `<b>${PLANETS[k].e} ${PLANETS[k].n}</b> — ${PLANETS[k].mods.join(' · ')}`).join(' / ')}. 지금: ${planet().e} ${planet().n}<br>
     · 🔴 <b>화성 식민지 개척</b>(🚀 우주 기지 창·📊 리포트에서 열기): 🔴 화성 착륙(+50) → 🏕️ 돔 기지(+150) → 🌱 테라포밍(+350) → 👑 화성 제국(+750). 단계마다 코인 보상과 ⚔️ 전투력 보너스가 주어지고 ⚔️ 전쟁 전투력에 합산돼요. 🔴 화성 식민지 행성에서 시작하면 <b>처음부터</b>, 🌍 지구·🌙 달 기지는 🌙 달 착륙(달 탐사 1단계) 달성 후 열려요. 지금: ${marsLv() ? `${marsCur().e} ${marsCur().n} (${marsLv()}/${MARS_MAX}) · ⚔️ +${marsPower()}` : marsUnlocked() ? '개척 대기' : '🔒 달 착륙 후 열림'}</div>`;
+  h += `<div class="rule" style="border-color:#e3cd8a;background:#fffaf0"><b style="border-color:#e6c56a">📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (2026-12-24j · 최종 10차)</b><br>
+    · 📸 <b>마을 사진관</b>(📊 리포트 → 📸 사진관 · ⚙️ 설정): <b>📸 현재 마을 찍기</b>로 지금 마을의 스냅샷을 저장해요 (최대 ${GALLERY_MAX}장 · 한 줄 설명 선택). 사진마다 행성 · 계절 · 마을 이름 · 일차 · 모드 · 코인 · 주민 · 오염도 · 행복도 · 승급 등급 · 건물 수와 미니 지도가 들어가고, 🗑 삭제도 돼요. 지금: ${galleryState().length} / ${GALLERY_MAX}장<br>
+    · 🎵 <b>계절·전쟁 BGM</b>(⚙️ 설정 · 📊 리포트): 기본 <b>OFF</b> — 켜면 순수 Web Audio API로 외부 파일 없이 🌸 봄 · ☀️ 여름 · 🍂 가을 · ❄️ 겨울 · 🌙 야경 · ⚔️ 전쟁·레이드 창에 따라 잔잔한 화음 무드가 바뀌어요. 볼륨 슬라이더로 크기를 조절하고, 창을 끄거나 탭을 숨기면 조용히 멈춰요. 지금: ${audioState().on ? `ON · 볼륨 ${Math.round((audioState().vol || 0) * 100)}%` : 'OFF'}<br>
+    · ✨ <b>황금 시청</b>(비밀 이스터에그 건물 · 🪙${fmt(ST.goldhall.cost)} · 일자리 3 · 에너지 3 · 1곳): <b>🔒 비밀 조건 달성 시 해금</b> — 완공 건물 5개 이상 + 😊 행복도 80% 이상 + 🏭 오염도 10 이하, 또는 ⚔️ 전쟁 3승, 또는 🎖️ 마을 승급 ${RANKS[2].e} ${RANKS[2].n} 이상 중 하나를 달성하면 저절로 열려요. 완공·정상 가동 중이면 <b>모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0</b>과 지도 위 금빛 반짝임이 켜져요. 지금: ${goldhallOn() ? `✅ ${goldhallN()}곳 가동` : goldUnlocked() ? '해금 — 건설 가능' : '🔒 비밀 조건 달성 시 해금'}<br>
+    · 🔄 <b>환생 (프레스티지)</b>(👑 명예의 전당 · 📊 리포트 → 🔄 환생): 🎖️ ${RANKS[PRESTIGE_RANK].e} ${RANKS[PRESTIGE_RANK].n} 이상 또는 🪙${fmt(PRESTIGE_COINS)} 이상(또는 🧪 샌드박스)이면 환생할 수 있어요. 현재 마을이 초기화되는 대신 <b>🔄 환생 횟수</b>가 쌓이고 회차마다 <b>모든 수입 +${PRESTIGE_INCOME}% · ⚔️ 전투력 +${PRESTIGE_POWER}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH}%</b>가 영구 적용돼요 (🪐 시작 행성 · 🎨 테마 · 👑 명예의 전당 · 📸 사진관 · 🔊 설정은 유지). ⚠️ 두 번 눌러 확인해요. 지금: ${prestigeCount()}회차</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -6377,12 +6718,12 @@ function renderAll() { renderMap(); renderPanel(); renderGoal(); renderTop(); }
    창
    ===================================================================== */
 let M = null;   // 지금 열린 창의 상태
-function openModal(state) { M = state; $('modal').hidden = false; drawModal(); const mb = $('mbox'); if (mb) mb.scrollTop = 0; }
+function openModal(state) { M = state; $('modal').hidden = false; drawModal(); const mb = $('mbox'); if (mb) mb.scrollTop = 0; BGM.sync(); }
 function closeModal() {
   if (M && M.view === 'overclock') { ocStopTimer(); if (M.running) M.running = false; }
-  M = null; $('modal').hidden = true; $('mbox').innerHTML = '';
+  M = null; $('modal').hidden = true; $('mbox').innerHTML = ''; BGM.sync();
 }
-function drawModal() { if (M) $('mbox').innerHTML = VIEWS[M.view](M); }
+function drawModal() { if (M) $('mbox').innerHTML = VIEWS[M.view](M); BGM.sync(); }
 
 const esc = t => String(t || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
 /* 슬롯 카드 — 시작 화면(start) · 게임 안 저장(game) · 덮어쓰기 고르기(overwrite) */
@@ -6759,6 +7100,7 @@ const VIEWS = {
       <div class="sub">이 마을의 <b>역대 기록</b>과 <b>트로피 진열장</b>이에요. 기록은 이 세이브에 영구히 남아요.${S.mode === 'sandbox' ? ' 🧪 샌드박스 기록도 함께 남아요.' : ''}</div>
       <div class="hallhero"><span class="hhico">🏆</span><div><small>트로피 진열장</small><b>${cnt.n} / ${cnt.tot} 획득</b><span>역대 최고 자산 · 전투력 · 우주 웨이브부터 전쟁 · 올림픽 · 축제 · 화석 도감 · 리그 우승 · 룰렛 대박까지 9개 분야 ${cnt.tot}개 트로피</span></div>
         <div class="hhcount"><small>완성도</small><b>${cnt.n >= cnt.tot ? '👑 완성!' : `${Math.round(cnt.n / cnt.tot * 100)}%`}</b></div></div>
+      ${(() => { const gm = goldMilestones(), built = goldhallBuilt(); return `<div class="goldegg${gm.ok ? ' on' : ''}"><span class="geico">${gm.ok ? '✨' : '🔒'}</span><div><small>비밀 이스터에그 건물</small><b>${gm.ok ? `✨ 황금 시청${built ? ' — 완공!' : ' — 해금됨'}` : '??? — ???'}</b><span>${gm.ok ? (built ? '금빛으로 반짝이는 황금 시청이 완공돼 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150이 켜져 있어요!' : '비밀 조건을 달성해 해금됐어요 — 🏗️ 짓기에서 ✨ 황금 시청(🪙3,000)을 완공하면 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150!') : '🔒 비밀 조건 달성 시 해금'}</span></div></div>`; })()}
       <div class="hallrec">
         <div><small>💰 역대 최고 자산</small><b>🪙${fmt(r.coins)}</b><span>코인을 가장 많이 모은 순간</span></div>
         <div><small>⚔️ 역대 최고 전투력</small><b>${fmt(r.power)}</b><span>마을 전투력 최고 기록</span></div>
@@ -6774,7 +7116,7 @@ const VIEWS = {
       </div>
       <div class="cabinet"><h3>🏆 트로피 진열장 — ${cnt.n}/${cnt.tot}</h3><div class="shelves">${shelves}</div></div>
       <div class="worknote">💡 🥉🥈🥇 단계마다 조건을 넘으면 트로피가 금빛으로 켜져요. 기록은 마을을 돌보는 동안 자동으로 갱신돼요.</div>
-      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${cnt.n >= cnt.tot ? '👑 모든 트로피를 모았어요!' : `다음 트로피까지 ${cnt.tot - cnt.n}개 남았어요`}</div><button class="gbtn ghost" data-act="openRoulette">🎰 룰렛</button><button class="gbtn ghost" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="close">닫기</button></div>`;
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${cnt.n >= cnt.tot ? '👑 모든 트로피를 모았어요!' : `다음 트로피까지 ${cnt.tot - cnt.n}개 남았어요`}</div><button class="gbtn ghost" data-act="openRoulette">🎰 룰렛</button><button class="gbtn ghost" data-act="openLeague">🏟️ 리그</button><button class="gbtn ghost" data-act="openPrestige">🔄 환생</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🐠 아쿠아리움 전시관 (2026-12-24f) ---- */
   aquarium() {
@@ -7607,6 +7949,10 @@ const VIEWS = {
           broadcastOn() ? `방송국 ${broadcastN()}곳 가동 · 🏙️ 관광 홍보(수입 +${CAMPAIGNS.tour.incomePct}% · 축제·공항·박물관 +${CAMPAIGNS.tour.tourBonusPct}%) · 💰 세수 캠페인(수입 +${CAMPAIGNS.tax.incomePct}%) · 🌿 친환경 홍보(😊 +${CAMPAIGNS.eco.happy} · ${BROADCAST_POLL_EVERY}초마다 오염 -${BROADCAST_ECO_POLL}) · 누적 방송 ${broadcastState().runs || 0}회${campActive() ? ` · 지금 ${CAMPAIGNS[campActive().k].desc}` : ''}`
             : `🏗️ 📺 방송국(🪙${fmt(ST.broadcast.cost)})을 완공·가동하면 관광·세수·친환경 홍보 캠페인(${Math.round(BROADCAST_MS / 1000)}초)을 방송할 수 있어요`)}
         ${T('👑 명예의 전당', `🏆 ${hallCount(hallRecords()).n} / ${hallCount(hallRecords()).tot}`, `역대 최고 자산 🪙${fmt(hallRecords().coins)} · 전투력 ${fmt(hallRecords().power)} · 우주 웨이브 ${hallRecords().spaceWave} · 전쟁 ${hallRecords().warWins}승 · 금메달 ${hallRecords().olyGold} · 축제 ${hallRecords().festHosted}회 · 화석 ${hallRecords().fossils}/${FOSSILS.length} · 리그 우승 ${hallRecords().leagueTitles}회 · 룰렛 대박 ${hallRecords().jackpots}회`)}
+        ${T('📸 마을 사진관', `${galleryState().length} / ${GALLERY_MAX}장`, galleryState().length ? `최근: ${esc(galleryState()[0].caption || galleryState()[0].name)} · ${galleryState()[0].seasonE} ${galleryState()[0].seasonN} ${galleryState()[0].day}일차 · 🪙${fmt(galleryState()[0].coins)} · 😊 ${galleryState()[0].happy}%` : '아직 사진이 없어요 — 📸 사진관에서 지금 마을을 첫 스냅샷으로 남겨 보세요')}
+        ${T('🎵 계절·전쟁 BGM', audioState().on ? `ON · 볼륨 ${Math.round((audioState().vol || 0) * 100)}%` : 'OFF', audioState().on ? `지금 무드: ${(M && ['war', 'raid', 'spaceRaid', 'pirate'].includes(M.view)) ? '⚔️ 전쟁 긴장' : S.night ? '🌙 야경' : `${curSeason().e} ${curSeason().n}`} · 순수 Web Audio(오프라인 지원) · ⚙️ 설정·리포트에서 켜고 끌 수 있어요` : '기본 OFF — ⚙️ 설정·리포트의 🎵 스위치로 켜면 계절·🌙 야경·⚔️ 전쟁 창에 따라 분위기가 바뀌어요')}
+        ${T('✨ 황금 시청', goldhallOn() ? `${goldhallN()}곳 가동` : goldUnlocked() ? '해금 — 건설 가능' : '🔒 비밀 조건 달성 시 해금', goldhallOn() ? '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 · 지도 위 금빛 반짝임 — 비밀 이스터에그 건물이 완공됐어요!' : `비밀 이스터에그 건물(🪙${fmt(ST.goldhall.cost)}) — 완공 건물 5개 이상 + 😊 80% 이상 + 🏭 10 이하, 또는 ⚔️ 전쟁 3승, 또는 🎖️ ${RANKS[2].e} ${RANKS[2].n} 이상이면 해금`)}
+        ${T('🔄 환생 (프레스티지)', `${prestigeCount()}회차`, `영구 배율 💰 모든 수입 +${PRESTIGE_INCOME * prestigeCount()}% · ⚔️ 전투력 +${PRESTIGE_POWER * prestigeCount()}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH * prestigeCount()}% · ${prestigeEligible() ? '✅ 지금 환생 가능' : `🔒 ${RANKS[PRESTIGE_RANK].e} ${RANKS[PRESTIGE_RANK].n} 이상 또는 🪙${fmt(PRESTIGE_COINS)} 이상 필요`} · 환생해도 🪐 행성 · 🎨 테마 · 👑 명예의 전당 · 📸 사진관은 유지`)}
       </div>
       ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
       ${gridStatusHtml()}
@@ -7620,6 +7966,8 @@ const VIEWS = {
       <div class="wxstrip" style="background:#fffaf0;border-color:#efcb7d"><b>🎰 행운의 룰렛 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당</b><span>일일 출석 보상과 행운의 룰렛 · 4팀 프로 스포츠 리그 · 역대 기록 트로피 진열장 · 🧬 스마트 팜 현황</span><button class="gbtn" data-act="openRoulette">🎰 룰렛 · 출석</button><button class="gbtn" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="openHall">👑 명예의 전당</button></div>
       <div class="wxstrip" style="background:#eef9f6;border-color:#9fd4c4"><b>🐠 아쿠아리움 · 🌲 국립공원 · 🎣 어선단 & 수산시장</b><span>희귀 해양생물 전시관 · 국립공원 야생동물 보호구역 · 원양 어선 조업과 수산시장 시세 판매 · 💧 담수화 플랜트 가뭄·폭염 대비</span><button class="gbtn" data-act="openAquarium">🐠 아쿠아리움</button><button class="gbtn" data-act="openNatpark">🌲 국립공원</button><button class="gbtn" data-act="openFishing">🎣 수산시장</button></div>
       <div class="wxstrip" style="background:#fff2f6;border-color:#f0b9cd"><b>🎬 영화관 · 🍢 야시장 · 🎓 대학교 · 📺 방송국</b><span>계절 신작 개봉 상영관 · 야경 모드 연동 야시장 ×2 · 인재 양성 연구 할인 · 홍보 캠페인 방송</span><button class="gbtn" data-act="openCinema">🎬 영화관</button><button class="gbtn" data-act="openBroadcast">📺 방송국</button><button class="gbtn ghost" data-act="night">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button></div>
+      <div class="wxstrip" style="background:#f6f2ff;border-color:#d5c6f2"><b>📸 마을 사진관 · 🎵 계절·전쟁 BGM · 🔄 환생</b><span>스냅샷 앨범(최대 ${GALLERY_MAX}장) · 계절·야경·전쟁 무드 BGM · 영구 배율 환생(프레스티지) — 최종 10차</span><button class="gbtn" data-act="openGallery">📸 사진관</button><button class="gbtn ghost" data-act="openPrestige">🔄 환생</button></div>
+      ${bgmBoxHtml()}
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn ghost" data-act="night">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -8518,7 +8866,10 @@ const VIEWS = {
         </div>
         <div class="exnote">${S.slot ? `나가기 전에 지금 마을은 <b>슬롯 ${S.slot}</b>에 자동 저장돼요.` : '지금 마을은 어느 슬롯에도 저장되어 있지 않아요.'}</div>
       </div>
-      <div class="foot" style="justify-content:flex-start;margin-top:12px">
+      ${bgmBoxHtml()}
+      <div class="foot" style="justify-content:flex-start;margin-top:10px">
+        <button class="gbtn ghost" data-act="openGallery">📸 마을 사진관</button>
+        <button class="gbtn ghost" data-act="openPrestige">🔄 환생</button>
         <button class="gbtn ghost" data-act="snd">${S.snd ? '🔊 소리 켜짐' : '🔇 소리 꺼짐'}</button>
         <button class="gbtn ghost nightbtn" data-act="night" title="마을을 밤 야경으로 바꿔 봐요">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button>
         <button class="gbtn ghost" data-act="openThemes" title="마을 테마 상점">🎨 테마 상점</button>
@@ -8556,6 +8907,65 @@ const VIEWS = {
       <div class="worknote">💡 법안 효과는 실제 계산에 바로 반영돼요 — 🪙 수입 · 😊 행복도 · ⚔️ 전투력 · 🏳️ 조공 · 🔬 연구비·시간 · 🏭 오염 정화 · 🏗️ 건설비 · 도둑 빈도. 쿨다운: ${cd > 0 ? `${mmss(cd / 1000)} 남음` : '지금 바로 바꿀 수 있어요'}.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 시행비 🪙${fmt(cost)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
+  /* ---- 📸 마을 사진관 — 스냅샷 앨범 (최대 12장, 2026-12-24j) ---- */
+  gallery(m) {
+    const g = galleryState(), p = planet(), se = curSeason(), rk = rankCur(), t = town(), h = happiness().h;
+    const modeLb = S.mode === 'sandbox' ? '🧪 샌드박스' : S.mode === 'hard' ? '🔥 하드모드' : '🙂 일반';
+    const cards = g.length ? g.map(sn => {
+      const pl = PLANETS[sn.planet] || PLANETS.earth;
+      const d = new Date(sn.at), when = `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      const md = sn.mode === 'sandbox' ? '🧪 샌드박스' : sn.mode === 'hard' ? '🔥 하드' : '🙂 일반';
+      const armed = !!(m && m.armDel === sn.id);
+      return `<div class="gcard">${galleryThumbHtml(sn)}
+        <div class="gmeta"><b>${pl.e} ${esc(sn.name)}</b><span class="gdate">${when}</span></div>
+        ${sn.caption ? `<div class="gcapTxt">💬 ${esc(sn.caption)}</div>` : ''}
+        <div class="gstats">
+          <span>${sn.seasonE} ${sn.seasonN} · ${sn.day}일차 · ${md}</span>
+          <span>🪙${fmt(sn.coins)}</span><span>👥 ${sn.res}명</span><span>🏭 오염 ${sn.pollution}</span><span>😊 ${sn.happy}%</span>
+          <span>${sn.rankE} ${esc(sn.rankN)}</span><span>🏗️ 건물 ${sn.built}</span>
+        </div>
+        <div class="gfoot"><div class="grow">📸 ${when} 저장</div>
+          ${armed ? `<button class="gbtn red" data-act="galleryDel" data-id="${sn.id}">정말 지우기</button><button class="gbtn ghost" data-act="galleryCancel">그만</button>`
+            : `<button class="gbtn ghost" data-act="galleryArm" data-id="${sn.id}">🗑 삭제</button>`}</div>
+      </div>`;
+    }).join('') : `<div class="msg info" style="grid-column:1 / -1">📭 아직 사진이 없어요 — 위의 <b>📸 현재 마을 찍기</b>로 지금 마을을 첫 스냅샷으로 남겨 보세요!</div>`;
+    return `<h2>📸 마을 사진관 — 스냅샷 앨범</h2>
+      <div class="sub">지금 마을의 순간을 사진처럼 저장해요. 최대 <b>${GALLERY_MAX}장</b> · 사진 <b>${g.length} / ${GALLERY_MAX}장</b>${S.mode === 'sandbox' ? ' · 🧪 샌드박스' : ''}</div>
+      <div class="galnow"><span class="galnowe">${p.e} ${se.e} ${rk.e}</span><div><small>지금 찍을 마을</small><b>${esc(S.name || MAPTAG[S.mapId] || '우리 마을')} — ${p.e} ${p.n} · ${se.e} ${se.n} · ${rk.e} ${rk.n}</b><span>🪙${fmt(Math.floor(S.coins))} · 👥 ${t.res}명 · 🏭 오염 ${Math.round(S.pollution || 0)} · 😊 ${h}% · 🏗️ 건물 ${t.built}개 · ${modeLb} · ${villageDay()}일차</span></div></div>
+      <div class="galcap"><input type="text" id="galCap" maxlength="40" placeholder="한 줄 설명 (선택) — 예: 겨울 첫 눈 온 날"><button class="gbtn" data-act="galleryCap"${g.length >= GALLERY_MAX ? ' disabled' : ''}>${g.length >= GALLERY_MAX ? '📸 가득 참 (최대 12장)' : '📸 현재 마을 찍기'}</button></div>
+      <div class="galgrid">${cards}</div>
+      <div class="worknote">💡 스냅샷은 마을 배치·지표·캡션만 가볍게 저장해요(용량 걱정 없음). 🔄 환생으로 마을이 새로 시작돼도 사진관은 그대로 남아요!</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📸 사진 ${g.length} / ${GALLERY_MAX}장</div><button class="gbtn ghost" data-act="openPrestige">🔄 환생</button><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🔄 환생 (프레스티지) — 영구 배율 (2026-12-24j) ---- */
+  prestige(m) {
+    const ps = prestigeState(), pc = prestigeCount(), rq = prestigeReqs(), armed = !!(m && m.armed);
+    const nx = pc + 1;
+    const curInc = PRESTIGE_INCOME * pc, curPw = PRESTIGE_POWER * pc, curRs = PRESTIGE_RESEARCH * pc;
+    const nextInc = PRESTIGE_INCOME * nx, nextPw = PRESTIGE_POWER * nx, nextRs = PRESTIGE_RESEARCH * nx;
+    const lastAt = ps.at ? new Date(ps.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+    return `<h2>🔄 환생 (프레스티지) — 영구 배율</h2>
+      <div class="sub">마을을 처음 상태로 되돌리는 대신 <b>영구 배율</b>이 겹겹이 쌓여요. 환생할수록 새 마을이 훨씬 빠르고 강해져요!${S.mode === 'sandbox' ? ' 🧪 샌드박스 — 조건 없이 환생 흐름을 시험해 볼 수 있어요.' : ''}</div>
+      <div class="psthero"><span class="pste">🔄</span><div><small>지금까지 환생</small><b>${pc}회차${pc && lastAt ? ` · 최근 ${lastAt}` : ''}</b><span>영구 배율은 이 세이브에 계속 남아요 — 환생해도 사라지지 않아요.</span></div></div>
+      <div class="pstmul">
+        <div><small>💰 모든 수입</small><b>+${curInc}%</b><span>1회차마다 +${PRESTIGE_INCOME}% · 다음 +${nextInc}%</span></div>
+        <div><small>⚔️ 전투력</small><b>+${curPw}%</b><span>1회차마다 +${PRESTIGE_POWER}% · 다음 +${nextPw}%</span></div>
+        <div><small>🔬 연구 속도</small><b>+${curRs}%</b><span>1회차마다 +${PRESTIGE_RESEARCH}% · 다음 +${nextRs}%</span></div>
+      </div>
+      <div class="pstreq">
+        <div class="${rq.sb || rq.rankOk ? 'ok' : ''}">${rq.sb || rq.rankOk ? '✅' : '⬜'} 🎖️ 마을 승급 등급 <b>${rq.rankNeed.e} ${rq.rankNeed.n}</b> 이상 — 지금 ${rankCur().e} ${rankCur().n}${rq.sb ? ' (🧪 샌드박스 열림)' : ''}</div>
+        <div class="${rq.sb || rq.coinsOk ? 'ok' : ''}">${rq.sb || rq.coinsOk ? '✅' : '⬜'} 🪙 코인 <b>${fmt(PRESTIGE_COINS)}</b> 이상 — 지금 🪙${fmt(rq.coins)}</div>
+        <div style="font-size:14px;color:var(--muted)">둘 중 <b>하나</b>만 충족하면 환생할 수 있어요${rq.sb ? ' (샌드박스는 항상 가능)' : ''}.</div>
+      </div>
+      <div class="pstkeep">
+        <div class="keep"><b>✅ 유지되는 것</b><br>🪐 시작 행성(${planet().e} ${planet().n}) · 🔄 환생 횟수와 <b>영구 배율</b> · 🎨 보유 테마 · 👑 명예의 전당 <b>역대 최고 기록</b> · 📸 마을 사진관 사진 · 🔊 소리·🎵 BGM 설정 · 마을 이름</div>
+        <div class="lost"><b>♻️ 초기화되는 것</b><br>🏗️ 지은 건물·구역 땅·주민 · 🪙 코인·은행 · 🔬 연구 진행·완료 · ⚔️ 전쟁·점령지·거래 기록 · 🎖️ 승급 등급(1회차부터) · 🏆 시즌·축제·리그 진행</div>
+      </div>
+      ${armed ? `<div class="pstwarn">⚠️ 현재 마을이 초기화됩니다! 지은 건물·코인·연구·전쟁 기록이 모두 사라지고 새 마을로 시작해요. (환생 횟수는 ${nx}회차로 올라가고 영구 배율이 적용돼요)</div>
+        <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">되돌릴 수 없어요 — 한 번 더 확인해 주세요</div><button class="gbtn ghost" data-act="prestigeCancel">그만</button><button class="gbtn red" data-act="prestigeGo">🔄 정말 환생하기 (+${nextInc}% / +${nextPw}% / +${nextRs}%)</button></div>`
+        : `<div class="worknote">💡 환생하면 <b>🔄 ${nx}회차</b>가 되어 모든 수입 +${nextInc}% · 전투력 +${nextPw}% · 연구 속도 +${nextRs}%가 영구 적용돼요.</div>
+        <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${rq.ok ? '✅ 환생 조건을 채웠어요' : `🔒 환생 조건 미달 — 승급 등급 ${rq.rankNeed.e} ${rq.rankNeed.n} 이상 또는 🪙${fmt(PRESTIGE_COINS)} 이상이 필요해요`}</div><button class="gbtn ghost" data-act="close">닫기</button><button class="gbtn" data-act="prestigeArm"${rq.ok ? '' : ' disabled'}>🔄 환생하기${rq.ok ? ` (${nx}회차)` : ''}</button></div>`}`;
+  },
 };
 
 /* =====================================================================
@@ -8586,7 +8996,7 @@ function complete(b, i) {
     toast(`${s.e || '🌀'} ${s.n} 수리 완료! 굳었어요 — 다시 돌아가요${s.res ? ` · 주민 ${s.res}명이 돌아왔어요` : ''}`, 4200);
     return;
   }
-  let m = `${s.e || '🌀'} ${s.n} 완공!`, milDone = false;
+  let m = `${s.e || '🌀'} ${s.n} 완공!`, milDone = false, goldDone = false;
   if (b.k === 'cityhall') { const td = thiefDefense(); m = `🏛️ ${zoneFull(zoneOf(i))} 시청 완공! 시청 ${td.halls}곳 · 경찰 ${td.police}곳 — 도둑 방어 확률 ${Math.round(td.block * 100)}% · 피해 ${Math.round(td.cut * 100)}% 감소`; }
   else if (b.k === 'police') { const td = thiefDefense(); m = `🚓 ${zoneFull(zoneOf(i))} 경찰서 완공! 경찰 ${td.police}곳 — 도둑 체포 확률 ${Math.round(td.block * 100)}% · 체포 시 포상금 🪙30`; }
   else if (b.k === 'reactor') m = S.mode === 'hard'
@@ -8630,13 +9040,14 @@ function complete(b, i) {
   else if (b.k === 'hyperloop') { const kl = ktxLink(); m = `🚄 하이퍼루프역 완공! 자기부상 하이퍼루프가 가동돼 고속철도망을 상위 호환으로 업그레이드했어요 — 지금 ${kl.label} · 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 소방·경찰 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' (2개 구역 이상 연결하면 보너스가 켜져요)' : ''}`; }
   else if (b.k === 'fusion') m = `⚡ 핵융합 발전소 완공! 궁극의 대용량 에너지 +${effOf(b, i).prod} — 오염 0 · 방사능·멜트다운 위험 0 · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2' : ''}`;
   else if (b.k === 'climatetower') m = `🌡️ 기후 복원 타워 완공! 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해·지속 시간 -${Math.round(climateDisasterCut() * 100)}% (최대 2곳 -${Math.round(CLIMATE_DIS_MAX * 100)}%) · ${CLIMATE_POLL_EVERY}초마다 오염도 -${climateN() * CLIMATE_POLL_DROP}`;
+  else if (b.k === 'goldhall') { goldDone = true; m = `✨ 황금 시청 완공! 마을이 금빛으로 반짝여요 — 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0`; newsAdd('life', '✨', '황금 시청 완공 — 전설의 금빛 마을!', '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 — 비밀 이스터에그 건물이 완공됐어요!', 'goldhall', 8000); }
   else if (b.k === 'defense') m = `🛡️ 미사일 방어 기지 완공! 역습 방어 +${DEFENSE_EACH} · 자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% (지금 ${defenseN()}곳 · 방어 +${defenseBonus()} · 요격 ${Math.round(defenseIntercept() * 100)}%)`;
   else if (b.k === 'tower') m = `🗼 전망 타워 완공! 😊 행복도 +${towerHappy()} · 🪙 수입 +${towerIncomePct()}% (지금 ${towerN()}곳)`;
   else if (b.k === 'statue') m = `🗽 평화 동상 완공! 😊 행복도 +${statueHappy()} · 15초마다 오염도 -${statueN()} (지금 ${statueN()}곳)`;
   else if (s.res) m += ` 주민 ${s.res}명이 이사 왔어요`;
   else if (s.jobs) m += ` 일자리 ${s.jobs}개가 생겼어요`;
   else if (b.k === 'bridge') m += ' 강 건너 땅이 열렸어요';
-  toast(m, milDone ? 5600 : 3500);
+  toast(m, milDone ? 5600 : goldDone ? 7000 : 3500);
   // 오염된 도시 · 원자로 폭발로 오염된 초록 마을 — 맑게 짓는 만큼 공기가 나아진다
   if (S.mapId === 'city' || (S.pollution || 0) > 0) polDown(polDropOf(b.d));
 }
@@ -9754,6 +10165,13 @@ function tick() {
   if (hapNow > (S.maxHappy || 0)) { S.maxHappy = hapNow; changed = true; }
   if (checkAch()) changed = true;
   if (checkRank()) changed = true;
+  // ✨ 황금 시청 — 비밀 조건을 처음 달성하면 화려하게 해금 알림 (2026-12-24j)
+  if (!S.goldSeen && goldUnlocked()) {
+    S.goldSeen = true; changed = true; SND.get();
+    toast('✨ 비밀 해금! 전설의 건물 「✨ 황금 시청」이 건설 목록에 나타났어요 — 🪙3,000 · 모든 수입 +15% · 😊 +15 · ⚔️ +150', 7600);
+    newsAdd('life', '✨', '비밀 해금 — ✨ 황금 시청 등장!', '숨겨진 전설의 건물이 건설 목록에 열렸어요 — 🪙3,000 · 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150', 'gold_unlock', 10000);
+    if (M && (M.view === 'hall' || M.view === 'prestige' || M.view === 'report')) drawModal();
+  }
   if (hallTick()) changed = true;               // 👑 명예의 전당 — 역대 최고 자산·전투력·우주 웨이브 갱신
   if (speciesTick()) { changed = true; if (M && (M.view === 'aquarium' || M.view === 'natpark')) drawModal(); }   // 🐠 아쿠아리움 · 🌲 국립공원 — 새로 보이는 생물 도감 등록
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
@@ -9868,7 +10286,7 @@ function tick() {
    입력 — 한 군데에서 받는다
    ===================================================================== */
 $('stage').addEventListener('click', e => {
-  SND.init();
+  SND.init(); BGM.sync();
   const tabBtn = e.target.closest('[data-tab]');
   if (tabBtn) { SND.click(); tab = tabBtn.dataset.tab; renderPanel(); return; }
   const tile = e.target.closest('.tile');
@@ -10697,6 +11115,52 @@ function act(name, el) {
         : (isReactor(b) ? `🔌 원자로 오버클럭 OFF — 멜트다운 타이머가 0으로 초기화됐어요` : `🔌 ${ST[b.k].n} 오버클럭 OFF — 기본 생산량으로 돌아갔어요`), 3000);
       break;
     }
+    /* 📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (2026-12-24j · 최종 10차) */
+    case 'openGallery': SND.click(); openModal({ view: 'gallery' }); break;
+    case 'galleryCap': {
+      const inp = document.getElementById('galCap');
+      const r = captureGallery(inp ? inp.value : '');
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.ok();
+      toast(`📸 스냅샷을 저장했어요 — ${planet().e} ${r.sn.seasonE} ${r.sn.seasonN} · ${r.sn.day}일차 · 🪙${fmt(r.sn.coins)} · 😊 ${r.sn.happy}% (${galleryState().length}/${GALLERY_MAX}장)`, 3600);
+      newsAdd('life', '📸', `마을 사진관 — 스냅샷 저장 (${r.sn.seasonE} ${r.sn.seasonN} ${r.sn.day}일차)`, `${r.sn.name}${r.sn.caption ? ` · ${r.sn.caption}` : ''} — 🪙${fmt(r.sn.coins)} · 👥 ${r.sn.res}명 · 😊 ${r.sn.happy}% · 🏭 ${r.sn.pollution}`, 'gallery', 2500);
+      renderAll(); if (M && M.view === 'gallery') { M.armDel = 0; drawModal(); }
+      break;
+    }
+    case 'galleryArm': if (M && M.view === 'gallery') { SND.click(); M.armDel = +el.dataset.id; drawModal(); } break;
+    case 'galleryCancel': if (M && M.view === 'gallery') { SND.click(); M.armDel = 0; drawModal(); } break;
+    case 'galleryDel': {
+      if (!M || M.view !== 'gallery') break;
+      const id = +el.dataset.id;
+      if (M.armDel !== id) { M.armDel = id; drawModal(); break; }
+      const ok = deleteGallery(id);
+      M.armDel = 0;
+      if (ok) { SND.bad(); toast('🗑 스냅샷을 지웠어요', 2600); } else SND.click();
+      drawModal();
+      break;
+    }
+    case 'bgmToggle': {
+      const a = audioState();
+      a.on = !a.on; save();
+      SND.init(); SND.click();
+      BGM.sync();
+      drawModal();
+      toast(a.on ? '🎵 BGM 켜짐 — 계절·🌙 야경·⚔️ 전쟁 무드에 따라 잔잔한 음악이 흘러요' : '🎵 BGM 꺼짐', 2600);
+      break;
+    }
+    case 'openPrestige': SND.click(); openModal({ view: 'prestige' }); break;
+    case 'prestigeArm': if (M && M.view === 'prestige') { const r = prestigeReqs(); if (!r.ok) { SND.bad(); break; } SND.click(); M.armed = true; drawModal(); } break;
+    case 'prestigeCancel': if (M && M.view === 'prestige') { SND.click(); M.armed = false; drawModal(); } break;
+    case 'prestigeGo': {
+      if (!M || M.view !== 'prestige' || !M.armed) break;
+      const r = doPrestige();
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.get();
+      closeModal(); renderAll(); tick();
+      toast(`🔄 환생 ${r.count}회차! 새 마을이 시작됐어요 — 영구 배율: 💰 수입 +${PRESTIGE_INCOME * r.count}% · ⚔️ 전투력 +${PRESTIGE_POWER * r.count}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH * r.count}%`, 7000);
+      newsAdd('life', '🔄', `환생 ${r.count}회차 — 새 마을 시작`, `영구 배율 💰 수입 +${PRESTIGE_INCOME * r.count}% · ⚔️ 전투력 +${PRESTIGE_POWER * r.count}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH * r.count}% · 🪐 ${planet().e} ${planet().n} · 📸 사진관 ${galleryState().length}장 유지 · 👑 명예의 전당 유지`, 'prestige', 5000);
+      break;
+    }
     case 'event': SND.click(); openEvent(+el.dataset.id); break;
     case 'snd': S.snd = !S.snd; save(); SND.init(); SND.click(); drawModal(); break;
     case 'exitMain': exitToMain(); break;
@@ -10711,6 +11175,18 @@ $('bResearch').addEventListener('click', e => { e.stopPropagation(); SND.init();
 $('bAch').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'ach' }); });
 $('bReport').addEventListener('click', e => { e.stopPropagation(); SND.init(); SND.click(); openModal({ view: 'report' }); });
 $('modal').addEventListener('click', e => { if (e.target.id === 'modal' && M && !['result', 'cert', 'dis', 'meltdown', 'raid'].includes(M.view)) { closeModal(); renderAll(); } });
+/* 🎵 BGM 볼륨 슬라이더 — 끌 때는 저장하지 않고 소리만 바로 바꾼다, 손을 떼면 저장 */
+function onBgmVol(e) {
+  const el = e.target;
+  if (!el || !el.matches || !el.matches('[data-bgmvol]')) return;
+  const v = Math.max(0, Math.min(100, Math.round(Number(el.value) || 0)));
+  const a = audioState(); a.vol = v / 100;
+  const lb = document.getElementById('bgmvolLb'); if (lb) lb.textContent = v + '%';
+  BGM.applyVol();
+  if (e.type === 'change') save();
+}
+$('modal').addEventListener('input', onBgmVol);
+$('modal').addEventListener('change', onBgmVol);
 
 /* 노동 입력 — 손가락을 끌고 다니는 동안은 화면을 다시 안 그린다.
    터치는 처음 누른 칸으로 이벤트가 몰리므로 elementFromPoint 로 지금 닿은 칸을 찾는다 */
@@ -10831,13 +11307,13 @@ $('bStart').addEventListener('click', e => {
 renderSlots(); updatePickUI(); renderAll();
 setInterval(() => { if ($('start').hidden && !inExit) tick(); }, 1000);
 setInterval(() => { if (!inExit) save(); }, 10000);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!inExit) save(); } else { if ($('start').hidden && !inExit) tick(); checkBuild(); } });
+document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.hidden) { if (!inExit) save(); } else { if ($('start').hidden && !inExit) tick(); checkBuild(); } });
 
 /* 새 판 알아채기 — 깃허브에 고친 판을 올리면, 이미 열어 둔 태블릿도 스스로 새로고침한다.
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-24i';
+const BUILD = '2026-12-24j';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -10875,7 +11351,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -10897,7 +11373,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=42', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=43', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
