@@ -1278,6 +1278,23 @@ body.theme-retro .cinebar,body.theme-retro .campbar{background:#0d2116;border:1.
 #stage.night .flower{filter:brightness(1.1)}
 #stage.night #smog{mix-blend-mode:screen}
 #stage.night #placing div{background:#f0c96a; color:#2a2210}
+/* ---------- 2026-12-24h — 🛰️ 첩보 위성 · 🤖 전투 드론 · 💰 용병 고용 · 🕊️ 평화 협정 · 🏴‍☠️ 해적선 격퇴 ---------- */
+.rvintel{display:inline-block; padding:2px 7px; border-radius:999px; font-size:12px; font-weight:900; line-height:1.25; white-space:nowrap; color:#1f5a86; background:#e8f4ff; border:1.5px solid #b7d7f2}
+.rvact .rvsbtn{min-width:98px; min-height:36px; height:36px; margin-top:5px; font-size:13.5px; padding:0 6px; white-space:nowrap}
+.warcmd{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px}
+.wcmd{min-width:0; background:#fff; border:2px solid var(--line); border-radius:14px; padding:8px 12px; display:flex; flex-direction:column; gap:3px}
+.wcmd small{display:block; font-size:12.5px; font-weight:800; color:var(--muted)}
+.wcmd b{display:block; font-size:16px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; color:var(--ink); line-height:1.3}
+.wcmd span{display:block; font-size:12px; color:var(--muted); line-height:1.35; word-break:keep-all}
+.wcmd .gbtn{width:100%; min-height:40px; height:40px; padding:0 8px; margin-top:4px; font-size:14.5px; white-space:nowrap}
+.wcmd.merc.on{background:#fffaf0; border-color:#efcb7d}
+.wcmd.truce.on{background:#f2f9ee; border-color:#b9dcb0}
+.piratebox{margin-top:12px; background:#eef7ff; border:2px solid #b7d7f2; border-radius:16px; padding:12px 16px}
+.piratebox .pbh{display:flex; align-items:center; gap:12px}
+.piratebox .pbe{font-size:48px; line-height:1; flex:0 0 auto}
+.piratebox h2{margin:0}
+.piratebox .sub{font-size:15px; color:var(--muted); line-height:1.45; margin-top:2px}
+@media (max-width:760px){ .warcmd{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -1678,11 +1695,13 @@ const LOADOUT = {
     { k: 'sub1',   e: '🤿', n: '잠수함',            req: 'sub1',   say: `잠수함을 건조해요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.sub1.power}` },
     { k: 'slcm',   e: '🚀', n: '잠수함 순항미사일', req: 'slcm',   say: `잠수함 발사 순항미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.slcm.power}` },
     { k: 'nucsub', e: '🛥️', n: '핵잠수함',         req: 'nucsub', say: `핵추진 잠수함이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.nucsub.power}` },
+    { k: 'seaDrone', e: '🚤', n: '해상 드론 편대',   req: 'navy1', power: 70, say: '무인 해상 드론 편대예요 · 탑재하면 ⚔️ 전투력 +70' },
   ],
   airbase: [
     { k: 'nuke',      e: '☢️', n: '핵',                req: 'nuke',      say: `핵 무장이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.nuke.power}` },
     { k: 'ballistic', e: '☄️', n: '탄도미사일',          req: 'ballistic', say: `탄도미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.ballistic.power}` },
     { k: 'icbm',      e: '🌍', n: '핵탄도미사일 (ICBM)', req: 'icbm',      say: `대륙간핵미사일이에요 · 탑재하면 ⚔️ 전투력 +${RESEARCH.icbm.power}` },
+    { k: 'droneSquad', e: '🤖', n: '전투 드론 전대',     req: 'air1', power: 90, say: '무인 전투 드론 전대예요 · 탑재하면 ⚔️ 전투력 +90' },
   ],
 };
 const LOADOUTM = {}; for (const fac in LOADOUT) for (const o of LOADOUT[fac]) LOADOUTM[o.k] = o;
@@ -1693,8 +1712,10 @@ const ecoUse = k => !noUse(k) && !loadoutOnly(k);   // 💡 이용할 때에서 
 /* 이 건물에 실제로 탑재된 장비 목록 — 예전 세이브(loadout 없음)나 잘못된 값은 빈 목록으로 */
 function loadoutList(b) {
   if (!b || !b.d || !LOADOUT[b.k] || !Array.isArray(b.d.loadout)) return [];
-  return b.d.loadout.filter(key => LOADOUTM[key] && LOADOUT[b.k].some(o => o.k === key) && researchDone(key));
+  return b.d.loadout.filter(key => { const o = LOADOUTM[key]; return !!(o && LOADOUT[b.k].some(x => x.k === key) && researchDone(o.req)); });
 }
+/* 탑재 장비 1개당 전투력 — 연구 보너스(무장) 또는 자체 power(전투 드론 전대 +90 · 해상 드론 편대 +70) */
+const loadoutPw = k => { const o = LOADOUTM[k]; if (!o) return 0; return typeof o.power === 'number' ? o.power : ((RESEARCH[o.req] && RESEARCH[o.req].power) || 0); };
 /* 군사 시설 현황 — placed: 지은(짓는 중 포함) 수 · done: 완공·정상 수 · editable: 무장을 바꿀 수 있는 시설(조선소·공군기지) 수 · equipped: 탑재한 무장 수 */
 function milLoadInfo() {
   let placed = 0, done = 0, editable = 0, equipped = 0;
@@ -1714,7 +1735,7 @@ function loadoutPower() {
   S.map.forEach(b => {
     if (!b || !b.done || b.re || (b.hurt && !b.hurt.soft)) return;
     if (!LOADOUT[b.k]) return;
-    for (const key of loadoutList(b)) { const o = LOADOUTM[key]; if (o) n += RESEARCH[o.req].power || 0; }
+    for (const key of loadoutList(b)) n += loadoutPw(key);
   });
   return n;
 }
@@ -2148,7 +2169,7 @@ function tradeSell(k, qty) {
 /* 해상 무역선 — 보유 물건을 최대 10개 싣고 35초 뒤 수출 대금으로 돌아온다. 점령지 1곳당 +3% (최대 +30%) */
 const tradeExportPct = () => Math.min(TRADE_EXPORT_CAP, conqueredIds().length * TRADE_EXPORT_PER_CONQ);
 /* ✈️ 국제공항이 가동 중이면 무역항 수출 보상 +15% */
-const tradeExportMul = () => (TRADE_EXPORT_BASE + tradeExportPct()) * (1 + (airportOn() ? (AIRPORT_TRADE_PCT / 100) * campTourMul() : 0));
+const tradeExportMul = () => (TRADE_EXPORT_BASE + tradeExportPct()) * (1 + (airportOn() ? (AIRPORT_TRADE_PCT / 100) * campTourMul() : 0)) * (pirateSlowOn() ? (1 - PIRATE_SLOW_CUT) : 1);
 function tradeVoyageLeft() { const v = tradeState().voy; return v ? Math.max(0, (v.endAt - Date.now()) / 1000) : 0; }
 function tradeVoyageStart(k) {
   const g = TRADE_GOODM[k]; if (!g) return { ok: false, why: '그런 품목이 없어요' };
@@ -4396,6 +4417,11 @@ function warState() {
   if (!Array.isArray(w.tributeLog)) w.tributeLog = [];
   if (typeof w.nextRaidAt !== 'number' || !isFinite(w.nextRaidAt)) w.nextRaidAt = 0;
   if (w.raid === undefined) w.raid = null;
+  // 2026-12-24h — 🛰️ 첩보 위성 · 💰 용병 · 🕊️ 평화 협정
+  if (!w.intel || typeof w.intel !== 'object' || Array.isArray(w.intel)) w.intel = {};
+  if (typeof w.reconAt !== 'number' || !isFinite(w.reconAt) || w.reconAt < 0) w.reconAt = 0;
+  if (typeof w.mercUntil !== 'number' || !isFinite(w.mercUntil) || w.mercUntil < 0) w.mercUntil = 0;
+  if (typeof w.truceUntil !== 'number' || !isFinite(w.truceUntil) || w.truceUntil < 0) w.truceUntil = 0;
   return w;
 }
 /* 점령한 마을 목록 — RIVALS 순서 그대로 */
@@ -4434,15 +4460,20 @@ function warPower() {
   const combat = combatBonus();          // ⚔️ 전투 연구 보너스 (완료한 전투 연구 합계)
   const load = loadoutPower();            // 🛠️ 탑재 장비 (완공한 조선소·공군기지에 탑재한 무장)
   const space = spacePower();             // 🚀 달 탐사 단계 보너스 (달 착륙 +50 → 달 제국 +750)
-  const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space;
+  const merc = mercActive() ? MERC_POWER : 0;   // 💰 용병 고용 — 120초 / 다음 전투 1회 +200
+  const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space + merc;
   const total = Math.round(raw * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
-  return { total, raw, law: total - raw, res, bld, pol, hall, fire, combat, load, space };
+  return { total, raw, law: total - raw, res, bld, pol, hall, fire, combat, load, space, merc };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
 function warDipLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().dipUntil || 0) - Date.now()); }
 function resolveWar(rival) {
-  const now = Date.now(), w = warState(), pw = warPower(), odds = warOdds(pw.total, rival.power);
+  const now = Date.now(), w = warState(), pw = warPower();
+  const intel = reconIntel(rival.id);                                   // 🛰️ 첩보 위성 — 약점 파악
+  const effPower = intel ? Math.round(pw.total * (1 + RECON_BONUS)) : pw.total;
+  const odds = intel ? Math.min(90, warOdds(effPower, rival.power) + RECON_ODDS_BOOST) : warOdds(effPower, rival.power);
+  const mercUsed = mercActive() ? MERC_POWER : 0;                      // 💰 용병 — 이번 전투에 참전하고 소모
   const win = Math.random() * 100 < odds;
   const sandbox = S.mode === 'sandbox', before = Math.floor(S.coins);
   let coins = 0, trophies = 0, dip = 0;
@@ -4464,15 +4495,17 @@ function resolveWar(rival) {
       w.dipUntil = now + WAR_DIP_MS; dip = WAR_DIP;
     }
   }
+  if (intel) delete w.intel[rival.id];      // 🛰️ 정찰 정보는 한 번 싸우면 소모
+  if (mercUsed) w.mercUntil = 0;            // 💰 용병은 다음 전투 1회에 참전하고 소모
   w.nextAt = sandbox ? 0 : now + WAR_CD;
   w.last = { rival: rival.id, win, odds, at: now, coins, trophies, conquered: win };
   newsAdd('war', win ? '⚔️' : '💥',
     win ? `전쟁 승리 — ${rival.e} ${rival.n}${firstConq ? ' 점령!' : ' 격파'}` : `전쟁 패배 — ${rival.e} ${rival.n}에게 패배`,
-    win ? `승률 ${odds}% · 전투력 ${pw.total} · 보상 🪙${fmt(coins)} · 🏆 +${trophies}${firstConq ? ' · 60초마다 조공' : ''}`
-        : `승률 ${odds}% · 전투력 ${pw.total} · 🪙${fmt(coins)} 피해${dip ? ` · 😊 행복도 -${dip}` : ''}`,
+    win ? `승률 ${odds}% · 전투력 ${effPower} · 보상 🪙${fmt(coins)} · 🏆 +${trophies}${firstConq ? ' · 60초마다 조공' : ''}${intel ? ` · 🛰️ 약점 파악 +${RECON_ODDS_BOOST}%` : ''}${mercUsed ? ` · 💰 용병 +${mercUsed}` : ''}`
+        : `승률 ${odds}% · 전투력 ${effPower} · 🪙${fmt(coins)} 피해${dip ? ` · 😊 행복도 -${dip}` : ''}${intel ? ` · 🛰️ 약점 파악 +${RECON_ODDS_BOOST}%` : ''}${mercUsed ? ` · 💰 용병 +${mercUsed}` : ''}`,
     'war:' + rival.id, 8000);
   save();
-  return { rival: rival.id, win, odds, power: pw.total, before, after: Math.floor(S.coins), coins, trophies, dip, at: now,
+  return { rival: rival.id, win, odds, power: effPower, recon: intel ? RECON_ODDS_BOOST : 0, merc: mercUsed, before, after: Math.floor(S.coins), coins, trophies, dip, at: now,
            first: firstConq, conquered: win, tribute: rivalTribute(rival) };
 }
 /* 🚨 역습 — 점령한 마을이 가끔 반격을 걸어온다. 창이 열려 있는 동안에는 시간이 흐르지 않는다.
@@ -4500,7 +4533,8 @@ function resolveRaid() {
   const win = intercepted || Math.random() * 100 < odds;
   const sandbox = S.mode === 'sandbox', now = Date.now();
   const bp = bunkerProtect();
-  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, defense: dBonus, defenseN: dN, intercept: iChance, intercepted, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now, protect: Math.round(bp * 100), shelter: bunkerShelter() };
+  const mercUsed = mercActive() ? MERC_POWER : 0;
+  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, defense: dBonus, defenseN: dN, intercept: iChance, intercepted, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now, protect: Math.round(bp * 100), shelter: bunkerShelter(), merc: mercUsed };
   if (win) {
     res.bonus = sandbox ? 0 : Math.max(20, Math.round(rv.power * 0.3));
     if (!sandbox) S.coins = Math.min(999999, S.coins + res.bonus);
@@ -4518,6 +4552,7 @@ function resolveRaid() {
     win ? `${intercepted ? '🛡️ 미사일 요격 성공! ' : ''}방어 승률 ${odds}% · 전투력 ${defTotal} · 방어 포상 🪙${fmt(res.bonus)}`
         : `공격 ${w.raid.power} vs 방어 ${defTotal} · 🪙${fmt(res.loss)} 피해 · 조공 ${res.pause}초 중단`,
     'raid:' + rv.id, 8000);
+  if (mercUsed) w.mercUntil = 0;      // 💰 용병 — 이번 역습 방어에 참전하고 소모
   w.raid = null; w.raidResult = res;
   save(); renderAll();
   return res;
@@ -4527,15 +4562,196 @@ function syncWarCd() {
   const cd = warCdLeft();
   document.querySelectorAll('#mbox [data-warcd]').forEach(b => {
     if (cd > 0) { b.disabled = true; b.textContent = `🕒 ${mmss(cd / 1000)}`; }
-    else if (b.disabled) { b.disabled = false; b.textContent = '⚔️ 출전'; }
+    else if (b.disabled) { b.disabled = false; b.textContent = b.dataset.again === '1' ? '⚔️ 재출전' : '⚔️ 출전'; }
   });
   document.querySelectorAll('#mbox [data-warrescd]').forEach(el => {
     el.textContent = cd > 0 ? `🕒 다음 출전까지 ${mmss(cd / 1000)}` : '⚔️ 바로 다시 출전할 수 있어요';
   });
+  document.querySelectorAll('#mbox [data-reconcd]').forEach(b => {
+    const rc = reconCdLeft();
+    if (rc > 0) { b.disabled = true; b.textContent = `🕒 ${mmss(rc / 1000)}`; }
+    else if (b.disabled) { b.disabled = false; b.textContent = b.dataset.label || '🛰️ 정찰'; }
+  });
+  syncWarSupportCd();
+}
+
+/* =====================================================================
+   🛰️ 첩보 위성 · 💰 용병 고용 · 🕊️ 평화 협정 · 🏴‍☠️ 해적선 격퇴 (2026-12-24h)
+   ===================================================================== */
+const RECON_COST = 150, RECON_CD = 15000, RECON_BONUS = 0.12, RECON_ODDS_BOOST = 12;
+const MERC_COST = 350, MERC_POWER = 200, MERC_MS = 120000;
+const TRUCE_COST = 300, TRUCE_SEC = 120;
+const reconCost = () => S.mode === 'sandbox' ? 0 : Math.round(RECON_COST * (S.mode === 'hard' ? 1.5 : 1));
+const mercCost = () => S.mode === 'sandbox' ? 0 : Math.round(MERC_COST * (S.mode === 'hard' ? 1.5 : 1));
+const truceCost = () => S.mode === 'sandbox' ? 0 : Math.round(TRUCE_COST * (S.mode === 'hard' ? 1.5 : 1));
+const reconCdLeft = () => S.mode === 'sandbox' ? 0 : Math.max(0, (warState().reconAt || 0) + RECON_CD - Date.now());
+const reconIntel = id => { const w = warState(); return !!(w.intel && typeof w.intel[id] === 'number' && w.intel[id] > 0); };
+const reconIntelN = () => RIVALS.filter(r => reconIntel(r.id)).length;
+const mercLeft = () => Math.max(0, (warState().mercUntil || 0) - Date.now());
+const mercActive = () => mercLeft() > 0;
+const truceLeft = () => Math.max(0, (warState().truceUntil || 0) - Date.now());
+const truceActive = () => truceLeft() > 0;
+/* 정찰한 마을과 싸울 때 — 약점 파악으로 유효 전투력 ×1.12 · 승률 +12%p (최대 90%) */
+function warFightPower(rv) { const pw = warPower(); return reconIntel(rv.id) ? Math.round(pw.total * (1 + RECON_BONUS)) : pw.total; }
+function warFightOdds(rv) {
+  const eff = warFightPower(rv);
+  if (!reconIntel(rv.id)) return warOdds(eff, rv.power);
+  return Math.min(90, warOdds(eff, rv.power) + RECON_ODDS_BOOST);
+}
+function scanRival(id) {
+  const rv = RIVALS.find(r => r.id === id); if (!rv) return { ok: false, why: '그런 마을이 없어요' };
+  const w = warState();
+  if (w.conquered[id]) return { ok: false, why: '이미 점령한 마을이에요 — 더 정찰할 필요가 없어요' };
+  if (reconIntel(id)) return { ok: false, why: '🛰️ 이미 정찰을 마쳤어요 — 약점을 파악했어요' };
+  const cd = reconCdLeft(); if (cd > 0) return { ok: false, why: `🕒 첩보 위성 재정찰 준비 중 — ${mmss(cd / 1000)} 뒤에 다시 스캔할 수 있어요` };
+  const cost = reconCost();
+  if (S.mode !== 'sandbox' && S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 (정찰비 🪙${fmt(cost)})` };
+  const now = Date.now();
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  w.intel[id] = now; w.reconAt = now;
+  const odds = warFightOdds(rv);
+  newsAdd('war', '🛰️', `첩보 위성 정찰 완료 — ${rv.e} ${rv.n}`, `약점 파악! 승률 +${RECON_ODDS_BOOST}% · 승률 ${odds}% · 정찰비 🪙${fmt(cost)}${S.mode === 'sandbox' ? ' (🧪 샌드박스)' : ''}`, 'recon:' + id, 8000);
+  save();
+  return { ok: true, cost, rv, bonus: RECON_ODDS_BOOST, odds };
+}
+function hireMercenary() {
+  const w = warState();
+  if (mercActive()) return { ok: false, why: `💰 이미 용병이 대기 중이에요 — ${mmss(mercLeft() / 1000)} 남음` };
+  const cost = mercCost();
+  if (S.mode !== 'sandbox' && S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 (용병비 🪙${fmt(cost)})` };
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  w.mercUntil = Date.now() + MERC_MS;
+  newsAdd('war', '💰', `용병 고용 — 전투력 +${MERC_POWER}`, `다음 전쟁 1회 또는 역습 방어에 참전 · 120초 유효 · 용병비 🪙${fmt(cost)}${S.mode === 'sandbox' ? ' (🧪 샌드박스)' : ''}`, 'merc', 8000);
+  save();
+  return { ok: true, cost, until: w.mercUntil };
+}
+function signTruce() {
+  const w = warState(), now = Date.now();
+  if (truceActive()) return { ok: false, why: `🕊️ 이미 평화 협정 중이에요 — ${mmss(truceLeft() / 1000)} 남음` };
+  const cost = truceCost();
+  if (S.mode !== 'sandbox' && S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 (협정비 🪙${fmt(cost)})` };
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  w.truceUntil = now + TRUCE_SEC * 1000;
+  if (w.nextRaidAt && w.nextRaidAt < w.truceUntil) w.nextRaidAt = w.truceUntil + 5000;
+  newsAdd('war', '🕊️', `평화 협정 체결 — 역습 ${TRUCE_SEC}초 정지`, `적과 임시 휴전 · 협정비 🪙${fmt(cost)} · 들어오는 역습이 ${TRUCE_SEC}초 동안 멈춰요${S.mode === 'sandbox' ? ' (🧪 샌드박스)' : ''}`, 'truce', 8000);
+  save();
+  return { ok: true, cost, until: w.truceUntil };
+}
+/* 💰 용병 · 🕊️ 평화 협정 카운트다운 — 전쟁 창과 리포트 타일에서 1초마다 갱신 */
+function syncWarSupportCd() {
+  const w = warState(), now = Date.now();
+  const tl = Math.max(0, (w.truceUntil || 0) - now), ml = Math.max(0, (w.mercUntil || 0) - now);
+  document.querySelectorAll('#mbox [data-trucecd]').forEach(el => { el.textContent = tl > 0 ? `🕊️ 평화 협정 — 역습 정지 ${mmss(tl / 1000)}` : '🕊️ 평화 협정 대기 중'; });
+  document.querySelectorAll('#mbox [data-merccd]').forEach(el => { el.textContent = ml > 0 ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(ml / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`; });
+  document.querySelectorAll('#mbox [data-mercbtn]').forEach(b => {
+    if (ml > 0) { if (!b.disabled) b.disabled = true; if (b.textContent !== '💰 용병 대기 중') b.textContent = '💰 용병 대기 중'; }
+    else if (b.disabled) { b.disabled = false; b.textContent = b.dataset.label || '💰 용병 고용'; }
+  });
+  document.querySelectorAll('#mbox [data-trucebtn]').forEach(b => {
+    if (tl > 0) { if (!b.disabled) b.disabled = true; if (b.textContent !== '🕊️ 협정 유지 중') b.textContent = '🕊️ 협정 유지 중'; }
+    else if (b.disabled) { b.disabled = false; b.textContent = b.dataset.label || '🕊️ 평화 협정'; }
+  });
+}
+
+/* 🏴‍☠️ 해적선 격퇴 — 🏖️ 3구역 · 바닷가 땅을 가지면 가끔 해적선이 나타난다 (2026-12-24h) */
+const PIRATE_FIRST = 180000, PIRATE_EVERY = 240000, PIRATE_SLOW_SEC = 90, PIRATE_SLOW_CUT = 0.30;
+const PIRATE_BASE = 300, PIRATE_STEP = 60, PIRATE_MAX = 1400, PIRATE_TROPHIES = 3;
+const PIRATE_SHIP_PTS = 90, PIRATE_TRADE_PTS = 70, PIRATE_BUNKER_PTS = 40;
+const PIRATE_NAMES = ['🏴‍☠️ 검은 파도호', '☠️ 해골 약탈선', '🦈 상어급 함대', '🌊 폭풍의 약탈단', '🪝 갈고리 해적선'];
+function freshPirate() { return { wins: 0, losses: 0, trophies: 0, earned: 0, lastAt: 0, nextAt: 0, ship: null, result: null, slowUntil: 0, log: [] }; }
+function fixPirate(x) {
+  const o = freshPirate();
+  if (!x || typeof x !== 'object') return o;
+  ['wins', 'losses', 'trophies', 'earned'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  ['lastAt', 'nextAt', 'slowUntil'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] > 0) o[k] = Math.round(x[k]); });
+  if (x.ship && typeof x.ship === 'object' && typeof x.ship.power === 'number' && isFinite(x.ship.power) && x.ship.power > 0)
+    o.ship = { power: Math.round(x.ship.power), at: Math.round(Number(x.ship.at) || 0), name: typeof x.ship.name === 'string' ? x.ship.name.slice(0, 40) : PIRATE_NAMES[0] };
+  if (x.result && typeof x.result === 'object') {
+    const r = x.result;
+    o.result = { win: !!r.win, odds: Math.max(0, Math.min(100, Math.round(Number(r.odds) || 0))), power: Math.max(0, Math.round(Number(r.power) || 0)),
+      base: Math.max(0, Math.round(Number(r.base) || 0)), naval: Math.max(0, Math.round(Number(r.naval) || 0)), enemy: Math.max(0, Math.round(Number(r.enemy) || 0)),
+      name: typeof r.name === 'string' ? r.name.slice(0, 40) : PIRATE_NAMES[0], before: Math.max(0, Math.round(Number(r.before) || 0)), after: Math.max(0, Math.round(Number(r.after) || 0)),
+      coins: Math.max(0, Math.round(Number(r.coins) || 0)), loss: Math.max(0, Math.round(Number(r.loss) || 0)), trophies: Math.max(0, Math.round(Number(r.trophies) || 0)),
+      slow: Math.max(0, Math.round(Number(r.slow) || 0)), at: Math.round(Number(r.at) || 0) };
+  }
+  if (Array.isArray(x.log)) o.log = x.log.filter(e => e && typeof e === 'object' && typeof e.at === 'number').slice(0, 8)
+    .map(e => ({ at: Math.round(e.at), win: !!e.win, name: String(e.name || '해적선').slice(0, 40), coins: Math.round(Number(e.coins) || 0), loss: Math.round(Number(e.loss) || 0) }));
+  return o;
+}
+const pirateState = () => { if (!S.pirate || typeof S.pirate !== 'object') S.pirate = freshPirate(); if (!Array.isArray(S.pirate.log)) S.pirate.log = []; return S.pirate; };
+const pirateUnlocked = () => !!(S && Array.isArray(S.zones) && S.zones[2]);
+const pirateFirstWait = () => ((S && S.mode === 'hard') ? 90000 : PIRATE_FIRST);
+const pirateWait = () => Math.round(((S && S.mode === 'hard') ? 120000 : PIRATE_EVERY) * (0.8 + Math.random() * 0.4));
+const pirateSlowOn = () => { const st = (S && S.pirate && typeof S.pirate === 'object') ? S.pirate : null; return !!(st && st.slowUntil > Date.now()); };
+const pirateSlowLeft = () => { const st = (S && S.pirate && typeof S.pirate === 'object') ? S.pirate : null; return st ? Math.max(0, (st.slowUntil || 0) - Date.now()) : 0; };
+function pirateDefense() {
+  const pw = warPower();
+  const ship = Math.min(3, sciFacCount('shipyard')), trade = Math.min(3, sciFacCount('tradeport'));
+  const def = defenseBonus(), bn = bunkerN() * PIRATE_BUNKER_PTS;
+  const shipPts = ship * PIRATE_SHIP_PTS, tradePts = trade * PIRATE_TRADE_PTS;
+  const naval = shipPts + tradePts + def + bn;
+  return { total: pw.total + naval, base: pw.total, naval, ship, trade, shipPts, tradePts, def, bunker: bn, bunkerN: bunkerN() };
+}
+function piratePowerNow() {
+  const st = pirateState();
+  const base = Math.min(PIRATE_MAX, PIRATE_BASE + (st.wins || 0) * PIRATE_STEP);
+  return Math.round(base * (S.mode === 'hard' ? 1.35 : 1) * (0.9 + Math.random() * 0.2));
+}
+const pirateRewardOf = p => Math.round(p * 8);
+function startPirate(now) {
+  const st = pirateState(), t = now || Date.now();
+  if (st.ship) return false;
+  const power = piratePowerNow(), name = PIRATE_NAMES[Math.floor(Math.random() * PIRATE_NAMES.length)];
+  st.ship = { power, at: t, name };
+  st.nextAt = S.mode === 'sandbox' ? 0 : t + pirateWait();
+  save(); SND.alarm(); openModal({ view: 'pirate' });
+  return true;
+}
+function resolvePirate() {
+  const st = pirateState(), ship = st.ship; if (!ship) return null;
+  const d = pirateDefense(), odds = warOdds(d.total, ship.power), now = Date.now();
+  const sandbox = S.mode === 'sandbox';
+  const win = Math.random() * 100 < odds;
+  const res = { win, odds, power: d.total, base: d.base, naval: d.naval, enemy: ship.power, name: ship.name,
+    before: Math.floor(S.coins), after: 0, coins: 0, loss: 0, trophies: 0, slow: 0, at: now };
+  if (win) {
+    const rw = pirateRewardOf(ship.power), tr = PIRATE_TROPHIES;
+    if (!sandbox) { const b0 = S.coins; S.coins = Math.min(999999, S.coins + rw); res.coins = Math.floor(S.coins - b0); st.earned = (st.earned || 0) + res.coins; }
+    else res.coins = rw;
+    res.trophies = tr;
+    st.wins = (st.wins || 0) + 1; st.trophies = (st.trophies || 0) + tr;
+    const w = warState(); w.trophies = (w.trophies || 0) + tr;
+  } else {
+    st.losses = (st.losses || 0) + 1;
+    if (!sandbox) {
+      res.loss = Math.min(Math.floor(S.coins), Math.round(ship.power * 1.5));
+      S.coins = Math.max(0, S.coins - res.loss);
+      res.slow = PIRATE_SLOW_SEC; st.slowUntil = now + PIRATE_SLOW_SEC * 1000;
+    }
+  }
+  res.after = Math.floor(S.coins);
+  st.ship = null; st.lastAt = now; st.result = res;
+  st.log = [{ at: now, win, name: ship.name, coins: res.coins, loss: res.loss }, ...(Array.isArray(st.log) ? st.log : [])].slice(0, 8);
+  newsAdd('war', win ? '🏴‍☠️' : '☠️',
+    win ? `해적선 격퇴 성공 — ${ship.name} 격침!` : `해적선 습격 — ${ship.name}에게 당했어요`,
+    win ? `방어 전투력 ${d.total} vs 적 ${ship.power} · 승률 ${odds}% · 보상 🪙${fmt(res.coins)} · 🏆 +${res.trophies}`
+        : `방어 전투력 ${d.total} vs 적 ${ship.power} · 승률 ${odds}% · 🪙${fmt(res.loss)} 피해${res.slow ? ` · 무역 둔화 ${res.slow}초` : ''}`,
+    'pirate', 8000);
+  save();
+  return res;
+}
+function pirateFlee() {
+  const st = pirateState(); if (!st.ship) return false;
+  st.ship = null; st.lastAt = Date.now();
+  st.nextAt = S.mode === 'sandbox' ? 0 : Date.now() + Math.max(30000, Math.round(pirateWait() * 0.6));
+  save(); closeModal(); renderAll();
+  toast('🏃 해적선이 이번에는 물러났어요 — 다음에 또 나타나요', 3200);
+  return true;
 }
 function fixWar(w) {
   const o = { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null,
-              conquered: {}, pause: {}, tributeT: 0, tributeLog: [], nextRaidAt: 0, raid: null, raidResult: null };
+              conquered: {}, pause: {}, tributeT: 0, tributeLog: [], nextRaidAt: 0, raid: null, raidResult: null,
+              intel: {}, reconAt: 0, mercUntil: 0, truceUntil: 0 };
   const valid = RIVALS.map(r => r.id);
   if (w && typeof w === 'object') {
     ['wins', 'losses', 'trophies'].forEach(k => { if (typeof w[k] === 'number' && isFinite(w[k]) && w[k] >= 0) o[k] = Math.floor(w[k]); });
@@ -4547,6 +4763,8 @@ function fixWar(w) {
     if (Array.isArray(w.tributeLog)) o.tributeLog = w.tributeLog.filter(x => x && typeof x === 'object' && typeof x.at === 'number' && typeof x.coins === 'number')
       .slice(0, 5).map(x => ({ at: Math.round(x.at), coins: Math.max(0, Math.round(x.coins)), n: Math.max(0, Math.round(Number(x.n) || 0)) }));
     if (typeof w.nextRaidAt === 'number' && isFinite(w.nextRaidAt) && w.nextRaidAt > 0) o.nextRaidAt = w.nextRaidAt;
+    if (w.intel && typeof w.intel === 'object' && !Array.isArray(w.intel)) valid.forEach(id => { if (typeof w.intel[id] === 'number' && isFinite(w.intel[id]) && w.intel[id] > 0) o.intel[id] = Math.round(w.intel[id]); });
+    ['reconAt', 'mercUntil', 'truceUntil'].forEach(k => { if (typeof w[k] === 'number' && isFinite(w[k]) && w[k] > 0) o[k] = w[k]; });
     if (w.raid && typeof w.raid === 'object' && valid.includes(w.raid.rival) && typeof w.raid.power === 'number' && isFinite(w.raid.power) && w.raid.power > 0)
       o.raid = { rival: w.raid.rival, power: Math.round(w.raid.power), at: Math.round(Number(w.raid.at) || 0) };
     if (w.raidResult && typeof w.raidResult === 'object' && valid.includes(w.raidResult.rival))
@@ -4696,7 +4914,8 @@ function freshWorld(mapId) {
            fest: freshFest(), missions: freshMissions(), carbon: freshCarbon(),
            olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi(),
            roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0,
-           aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0, cinema: freshCinema(), uni: freshUni(), broadcast: freshBroadcast() };
+           aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0, cinema: freshCinema(), uni: freshUni(), broadcast: freshBroadcast(),
+           pirate: freshPirate() };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -4785,6 +5004,8 @@ function fixWorldFields(w) {
   w.cinema = fixCinema(w.cinema);
   w.uni = fixUni(w.uni);
   w.broadcast = fixBroadcast(w.broadcast);
+  // 🛰️ 첩보 위성 · 💰 용병 · 🕊️ 평화 협정 · 🏴‍☠️ 해적선 격퇴 (2026-12-24h) — 예전 세이브에도 기본값을 채운다
+  w.pirate = fixPirate(w.pirate);
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -5890,7 +6111,7 @@ function renderPanel() {
     · 🌿 <b>오염 정화 강화</b> 연구(기본 연구비 🪙400 · 하드모드 🪙800, 일반·하드 모두 가능): 완료하면 건물 완공 시 오염 감소가 <b>+4</b>(일반 -15~-17 · 토목·발전 -13) 늘고, 오염도가 <b>10초마다 1씩</b> 저절로 줄어요 (초록 마을·오염된 도시 공통). 지금: ${purifyActive() ? '✅ 완료 (자동 정화 작동 중)' : S.mode === 'sandbox' ? '🧪 샌드박스 — 오염도를 직접 조절해요' : '미완료'}<br>
     · ⚔️ <b>전투 연구</b>(연구 탭 ⚔️ 전투): 🔬 <b>연구소</b>만 정상 가동 중이면 군사 시설 없이 보병 1→2→3을 연구할 수 있고, 그다음 🚢 해군 1(해군 계열 전체) · ✈️ 공군 1(공군 계열 전체)로 이어져요. 연구를 완료하면 군사 시설 건설이 열려요 — 🪖 <b>보병 1</b> → 💂 <b>위병소</b>, 🚢 <b>해군 1</b> → ⚓ <b>조선소</b>(🏖️ 3구역 · 바닷가에만), ✈️ <b>공군 1</b> → 🛩️ <b>공군기지</b>(⛰️ 2구역 · 산 너머에만). 🌍 <b>대륙간핵미사일</b>은 ☢️ 핵과 ☄️ 탄도미사일을 둘 다 완료해야 열려요. 완료한 전투 연구 보너스는 ⚔️ 전쟁 전투력에 합산돼요.<br>
     · 🧪 <b>과학 연구</b>(연구 탭 🧪 과학): 연구를 완료하면 <b>과학 시설</b> 건설이 열려요 — 🤖 <b>자동 정화 드론</b> → 🤖 <b>드론 정화소</b>(6초마다 오염도 -1 · 최대 3곳 합산), 📡 <b>재난 조기 경보</b> → 📡 <b>경보 레이더</b>(곳당 재난 방어 +10% · 최대 30%, 계절 재난 방어 작전 제한 시간↑ · 필요 횟수↓), 🏗️ <b>초고속 건설</b> → 🏗️ <b>고속 건설소</b>(모든 건물 공사 시간 -35% · 추가 1곳마다 -5% · 최대 -45%), 🧠 <b>스마트 전력망</b> → 🧠 <b>스마트 제어실</b>(모든 건물 전력 사용 -20% · 추가 1곳마다 -5% · 최대 -30% · 정전 방어), 🌿 <b>옥상 정원 수리기</b> → 🌿 <b>옥상 정원 수리기</b>(완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임이 뜨지 않아요), ☀️ <b>태양광 자동 세척기</b> → ☀️ <b>태양광 세척기</b>(완공·정상 가동 중이면 태양광 판 닦기 미니게임이 뜨지 않아요), 🛰️ <b>위성 기상 제어소</b> → 🛰️ <b>위성 기상 제어소</b>(완공·정상 가동 중이면 다음 재난 예보 · 재난 미루기 🪙300 · 하드 🪙600 · +120초), ☢️ <b>방사능 비상 정화기</b> → ☢️ <b>방사능 정화기</b>(5초마다 오염도 -5 · 오염도 20 미만이면 -2 · 최대 3곳 합산 · 원자로 폭발 오염 완화), 🚀 <b>우주 기지 & 달 탐사</b> → 🚀 <b>우주 기지</b>(달 탐사 4단계 · 코인 보상 · ⚔️ 전투력 보너스), 🤖 <b>자동 수리·방재 로봇</b> → 🤖 <b>로봇 본부</b>(18초÷로봇 수마다 고장 건물 자동 수리 · 과부하·도둑 자동 대응 40%/곳 최대 85%), ♻️ <b>재활용·탄소배출권</b> → ♻️ <b>탄소 재활용 센터</b>(6초마다 오염도 -1 · 탄소배출권 생산 · 시장에서 판매 · 최대 3곳 합산), 🧬 <b>스마트 팜</b> → 🧬 <b>스마트 팜</b>(기본 연구비 🪙4,000 · 하드 🪙8,000 · 240초 · 수입 +8%/곳 최대 +24% · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 최대 -30%). 과학 시설은 <b>완공·정상 가동 중</b>이어야 효과가 켜져요.<br>
-    · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후)을 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
+    · 🛠️ <b>군사 시설 수정 · 탑재 장비</b>: 완공한 군사 시설 정보 창의 <b>🛠️ 건물 수정</b>에서 허물지 않고 설계를 다시 바꿀 수 있어요. ⚓ <b>조선소</b>의 <b>💡 이용할 때</b>에서는 🤿 잠수함(잠수함 1 연구 후) · 🚀 잠수함 순항미사일(잠수함 발사 순항미사일 연구 후) · 🛥️ 핵잠수함(핵잠수함 연구 후) · 🚤 해상 드론 편대(해군 1 연구 후 · +70), 🛩️ <b>공군기지</b>에서는 ☢️ 핵(핵 연구 후) · ☄️ 탄도미사일(탄도미사일 연구 후) · 🌍 핵탄도미사일(대륙간핵미사일 연구 후) · 🤖 전투 드론 전대(공군 1 연구 후 · +90)를 탑재할 수 있어요. 탑재한 무장만큼 ⚔️ 전투력이 올라가요. 💂 위병소는 <b>💡 이용할 때</b> 단계가 없어요.<br>
     · 🧪 샌드박스: 연구소·원자로를 포함한 모든 건물과 안정성 1~3레벨이 열려 있어요. 군사 시설·과학 시설도 연구 없이 지을 수 있고, 구역 제한(⛰️ 2구역 · 🏖️ 3구역)은 그대로 지켜요.</div>`;
   const tq = town();
   h += `<div class="rule" style="border-color:#d8c4ea;background:#fbf7ff"><b style="border-color:#c9b0e6">☢️ 방사능 정화기 · 🚀 우주 기지 & 달 탐사</b><br>
@@ -6053,8 +6274,8 @@ function loadoutColHtml(m) {
     const ok = researchDone(o.req), on = ok && chosen.includes(o.k);
     return `<button class="opt mil${on ? ' on' : ''}" data-act="mil" data-k="${o.k}" aria-pressed="${on}"${ok ? '' : ' disabled'} style="${ok ? '' : 'opacity:.55'}"><span class="pr">${ok ? (on ? '✅ 탑재' : '탑재') : '🔒 잠김'}</span><b>${o.e} ${o.n}</b><span>${ok ? o.say : `🔒 ${RESEARCH[o.req].n} 연구 필요`}</span></button>`;
   }).join('');
-  const cur = list.filter(o => chosen.includes(o.k) && researchDone(o.k));
-  const add = cur.reduce((s, o) => s + (RESEARCH[o.k].power || 0), 0);
+  const cur = list.filter(o => chosen.includes(o.k) && researchDone(o.req));
+  const add = cur.reduce((s, o) => s + loadoutPw(o.k), 0);
   return `<div class="milbox">
     <div class="milhd">🛠️ 탑재 장비 <small>${cur.length ? `탑재 시 ⚔️ 전투력 +${add}` : '여러 개 골라도 돼요'}</small></div>
     ${opts}
@@ -6860,31 +7081,54 @@ const VIEWS = {
         ? (res.first ? `<br>🏳️ <b>${rv.e} ${rv.n}${josa(rv.n, '을', '를')} 점령했어요!</b> 이제 60초마다 조공 <b>🪙${fmt(res.tribute)}</b>을 보내요.`
                      : `<br>🏳️ 점령 중인 마을 — 조공 <b>🪙${fmt(res.tribute)}/분</b> 유지 · 다시 이기면 보상도 또 받아요.`)
         : '';
+      const extras = `${res.recon ? `<br>🛰️ 첩보 위성 약점 파악 적용! 승률 +${res.recon}% · 유효 전투력 ${res.power} (정찰 정보 소모)` : ''}${res.merc ? `<br>💰 용병 +${res.merc} 참전 — 이번 전투에 소모했어요` : ''}`;
       return `<div class="wardip"><div class="wde">${res.win ? '🏆' : '💥'}</div><div><h2>${title}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 전투력 ${rv.power} · ${stars}</div></div></div>
-        <div class="msg ${res.win ? 'good' : 'bad'}">⚔️ 우리 전투력 <b>${res.power}</b> · 승률 <b>${res.odds}%</b> — ${res.win ? '승리했어요!' : '아쉽게 졌어요.'}<br>${lines.join('')}${conq}</div>
+        <div class="msg ${res.win ? 'good' : 'bad'}">⚔️ 우리 전투력 <b>${res.power}</b> · 승률 <b>${res.odds}%</b> — ${res.win ? '승리했어요!' : '아쉽게 졌어요.'}<br>${lines.join('')}${conq}${extras}</div>
         <div class="worknote">${res.win ? '🏆 트로피는 전쟁 기록에 쌓여요.' : '💡 전투력을 높이면 승률이 올라가요 — 🏠 주택·🏢 아파트(주민), 🏛️ 시청·🚓 경찰서·🚒 소방서, 완공된 건물, ⚔️ 전투 연구, 🚀 달 탐사가 전투력이 돼요.'} ${cdTxt}</div>
         <div class="foot"><button class="gbtn ghost" data-act="warBack">⚔️ 다른 마을 보기</button><button class="gbtn" data-act="close">닫기</button></div>`;
     }
     const pw = warPower(), cd = warCdLeft(), dip = warDipLeft();
+    const intelN = reconIntelN();
     const rivalCard = rv => {
-      const odds = warOdds(pw.total, rv.power), stars = rivalStars(rv), tc = RIVAL_TIER_CLASS[rv.tier] || 't1';
+      const intel = reconIntel(rv.id), baseOdds = warOdds(pw.total, rv.power);
+      const odds = intel ? warFightOdds(rv) : baseOdds;
+      const stars = rivalStars(rv), tc = RIVAL_TIER_CLASS[rv.tier] || 't1';
       const armed = pw.res >= WAR_MIN_RES, wait = cd > 0;
       const isConq = !!w.conquered[rv.id], pzUntil = w.pause[rv.id] || 0, paused = isConq && pzUntil > Date.now();
+      const rcd = reconCdLeft(), rCost = reconCost();
       const btn = !armed ? `<button class="gbtn" disabled>🏠 주민 필요</button>`
-        : `<button class="gbtn" data-act="warFight" data-r="${rv.id}"${wait ? ' disabled' : ''} data-warcd="${rv.id}">${wait ? `🕒 ${mmss(cd / 1000)}` : isConq ? '⚔️ 재출전' : '⚔️ 출전'}</button>`;
+        : `<button class="gbtn" data-act="warFight" data-r="${rv.id}" data-again="${isConq ? 1 : 0}"${wait ? ' disabled' : ''} data-warcd="${rv.id}">${wait ? `🕒 ${mmss(cd / 1000)}` : isConq ? '⚔️ 재출전' : '⚔️ 출전'}</button>`;
+      const scanLabel = sandbox ? '🛰️ 정찰 (무료)' : `🛰️ 정찰 🪙${fmt(rCost)}`;
+      const scanBtn = isConq ? '' : intel
+        ? `<button class="gbtn ghost rvsbtn" disabled>🛰️ 정찰 완료</button>`
+        : `<button class="gbtn ghost rvsbtn" data-act="recon" data-r="${rv.id}" data-label="${scanLabel}" data-reconcd="1"${rcd > 0 ? ' disabled' : ''}>${rcd > 0 ? `🕒 ${mmss(rcd / 1000)}` : scanLabel}</button>`;
       return `<div class="rival">
         <div class="rve">${rv.e}</div>
-        <div class="rvt"><b><span class="rvname">${rv.n}</span><span class="rvtier ${tc}">${rv.tier}</span><em>${stars}</em>${isConq ? `<span class="rvconq${paused ? ' pause' : ''}">${paused ? `⏸️ 조공 중단 ${mmss((pzUntil - Date.now()) / 1000)}` : '🏳️ 점령'}</span>` : ''}</b><small>${rv.desc}</small>
-          <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span>${isConq ? `<span class="win">🏳️ 조공 🪙${fmt(rivalTribute(rv))}/분</span><span class="rvtrade">🤝 무역 +${TRADE_INCOME_PER}% · 건설 -${TRADE_BUILD_PER}%</span>` : ''}</div>
+        <div class="rvt"><b><span class="rvname">${rv.n}</span><span class="rvtier ${tc}">${rv.tier}</span><em>${stars}</em>${isConq ? `<span class="rvconq${paused ? ' pause' : ''}">${paused ? `⏸️ 조공 중단 ${mmss((pzUntil - Date.now()) / 1000)}` : '🏳️ 점령'}</span>` : ''}${intel ? `<span class="rvintel">🛰️ 약점 파악! 승률 +${RECON_ODDS_BOOST}%</span>` : ''}</b><small>${rv.desc}</small>
+          <div class="rvmeta"><span>⚔️ 전투력 ${rv.power}</span><span class="win">승리 🪙${fmt(rv.reward)} · 🏆 ${rv.trophies}</span><span class="lose">패배 최대 🪙${fmt(rv.loss)} · 😊 -${WAR_DIP}</span>${isConq ? `<span class="win">🏳️ 조공 🪙${fmt(rivalTribute(rv))}/분</span><span class="rvtrade">🤝 무역 +${TRADE_INCOME_PER}% · 건설 -${TRADE_BUILD_PER}%</span>` : intel ? `<span style="color:#1f5a86">🛰️ 정찰 완료 +${RECON_ODDS_BOOST}%</span>` : ''}</div>
         </div>
-        <div class="rvact"><b class="rvodds">승률 ${odds}%</b>${btn}</div>
+        <div class="rvact"><b class="rvodds">승률 ${odds}%</b>${btn}${scanBtn}</div>
       </div>`;
     };
     return `<h2>⚔️ 전쟁 — 다른 마을과 겨루기</h2>
       <div class="sub">우리 마을의 전투력으로 이웃 마을 <b>${RIVALS.length}곳</b>에 도전해요. 이기면 코인과 🏆 트로피를 주고, 그 마을을 <b>🏳️ 점령</b>해 <b>60초마다 조공</b>을 받아요. 지면 코인과 잠시 😊 행복도를 잃어요. 가끔 점령지가 <b>🚨 역습</b>을 걸어와요.${sandbox ? ' 🧪 샌드박스 — 쿨다운·코인 변동 없이 연습할 수 있어요.' : ` 출전 간격 ${WAR_CD / 1000}초.`}</div>
       <div class="warhead">
-        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}${spaceLv() ? ` <span class="endbadge" title="🚀 달 탐사 ${spaceLv()}/${SPACE_MAX}단계 — 전투력 보너스 +${pw.space}">🚀 ${spaceCur().e} ${spaceCur().n}</span>` : ''}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load} + 🚀 달 탐사 ${pw.space}${pw.law ? ` + 📜 전시 경제 +${pw.law}` : ''}</span></div>
+        <div class="wbox"><small>우리 마을 전투력</small><b class="wpw">⚔️ ${pw.total}${spaceLv() ? ` <span class="endbadge" title="🚀 달 탐사 ${spaceLv()}/${SPACE_MAX}단계 — 전투력 보너스 +${pw.space}">🚀 ${spaceCur().e} ${spaceCur().n}</span>` : ''}</b><span>👥 주민 ${pw.res} + 🏗️ 건물 ${pw.bld}×2 + 🏛️ 시청 ${pw.hall}×10 + 🚓 경찰 ${pw.pol}×12 + 🚒 소방 ${pw.fire}×8 + ⚔️ 전투 연구 ${pw.combat} + 🛠️ 탑재 장비 ${pw.load} + 🚀 달 탐사 ${pw.space}${pw.merc ? ` + 💰 용병 +${pw.merc}` : ''}${pw.law ? ` + 📜 전시 경제 +${pw.law}` : ''}</span></div>
         <div class="wbox"><small>전적</small><b>${w.wins || 0}승 ${w.losses || 0}패</b><span>🏆 트로피 ${w.trophies || 0} · ${sandbox ? '다음 출전 바로 가능' : cd > 0 ? `다음 출전 ${mmss(cd / 1000)} 뒤` : '다음 출전 가능'}</span></div>
+      </div>
+      <div class="warcmd">
+        <div class="wcmd merc${mercActive() ? ' on' : ''}">
+          <small>💰 용병 고용</small>
+          <b data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</b>
+          <span>다음 전쟁 1회 또는 🚨 역습 방어에 참전해요. 전투를 치르면 소모되고, 120초가 지나면 사라져요.</span>
+          <button class="gbtn rpbtn" data-act="mercHire" data-mercbtn="1" data-label="${sandbox ? '💰 용병 고용 (무료)' : `💰 용병 고용 · 🪙${fmt(mercCost())}`}"${mercActive() ? ' disabled' : ''}>${mercActive() ? '💰 용병 대기 중' : sandbox ? '💰 용병 고용 (무료)' : `💰 용병 고용 · 🪙${fmt(mercCost())}`}</button>
+        </div>
+        <div class="wcmd truce${truceActive() ? ' on' : ''}">
+          <small>🕊️ 평화 협정</small>
+          <b data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</b>
+          <span>적과 임시 휴전을 맺어 들어오는 🚨 역습을 ${TRUCE_SEC}초 동안 멈춰요.</span>
+          <button class="gbtn rpbtn" data-act="truceSign" data-trucebtn="1" data-label="${sandbox ? '🕊️ 평화 협정 (무료)' : `🕊️ 평화 협정 · 🪙${fmt(truceCost())}`}"${truceActive() ? ' disabled' : ''}>${truceActive() ? '🕊️ 협정 유지 중' : sandbox ? '🕊️ 평화 협정 (무료)' : `🕊️ 평화 협정 · 🪙${fmt(truceCost())}`}</button>
+        </div>
       </div>
       ${(() => {
         const cIds = conqueredIds(), per = tributePerMin(), lgl = (w.tributeLog || [])[0];
@@ -6917,12 +7161,18 @@ const VIEWS = {
         if (mi.placed <= 0) return '';
         if (mi.equipped > 0) return `<div class="msg good">🛠️ <b>탑재 장비</b> — ⚓ 조선소·🛩️ 공군기지에 무장 <b>${mi.equipped}개</b> 탑재 · ⚔️ 전투력 <b>+${pw.load}</b></div>`;
         const onlyGuard = mi.editable <= 0;
-        return `<div class="msg info">💡 <b>군사 시설을 지었어요!</b> ${onlyGuard ? '⚓ 조선소·🛩️ 공군기지를 지어 ' : ''}정보 창의 <b>🛠️ 건물 수정 → 💡 이용할 때</b>에서 무장(잠수함·순항미사일·핵잠수함 / 핵·탄도미사일·핵탄도미사일)을 추가하면 ⚔️ 전투력이 올라가요.</div>`;
+        return `<div class="msg info">💡 <b>군사 시설을 지었어요!</b> ${onlyGuard ? '⚓ 조선소·🛩️ 공군기지를 지어 ' : ''}정보 창의 <b>🛠️ 건물 수정 → 💡 이용할 때</b>에서 무장(잠수함·순항미사일·핵잠수함·해상 드론 편대 / 핵·탄도미사일·핵탄도미사일·전투 드론 전대)을 추가하면 ⚔️ 전투력이 올라가요.</div>`;
       })()}
+      <div class="warcombat" style="background:#eef7ff;border-color:#b7d7f2"><div class="wct" style="color:#1f5a86">🏴‍☠️ <b>해적선 격퇴</b> — ${(() => {
+        const pst = pirateState(), pDef = pirateDefense();
+        if (!pirateUnlocked()) return `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 나타나요`;
+        if (pst.ship) return `${esc(pst.ship.name)} 출현! · 적 ${pst.ship.power} vs 우리 해군 ${pDef.total} (승률 ${warOdds(pDef.total, pst.ship.power)}%)`;
+        return `🏴‍☠️ 승 ${pst.wins || 0} · 패 ${pst.losses || 0} · 🏆 ${pst.trophies || 0} · ${sandbox ? '🧪 샌드박스 — 체험 버튼으로 바로 출현' : (pst.nextAt ? `다음 출현까지 ${mmss(Math.max(0, (pst.nextAt - Date.now()) / 1000))}` : '출현 대기 중')}${pst.slowUntil > Date.now() ? ` · 🐌 무역 둔화 ${mmss((pst.slowUntil - Date.now()) / 1000)}` : ''}`;
+      })()}</div>${sandbox && pirateUnlocked() ? (pirateState().ship ? '<button class="gbtn wcbtn" data-act="openPirate">⚔️ 해적선 격퇴</button>' : '<button class="gbtn wcbtn" data-act="pirateSpawn">🏴‍☠️ 해적선 출현 체험</button>') : (pirateState().ship ? '<button class="gbtn wcbtn" data-act="openPirate">⚔️ 해적선 격퇴</button>' : '')}</div>
       ${dip > 0 ? `<div class="msg bad">😊 패배의 여파 — 행복도 -${WAR_DIP} (${mmss(dip / 1000)} 남음)</div>` : ''}
       ${pw.res < WAR_MIN_RES ? `<div class="msg bad">🏠 주민이 한 명도 없어 출전할 수 없어요 — 주택을 지어 주민이 살면 전투할 수 있어요.</div>` : ''}
       <div class="rivals">${RIVALS.map(rivalCard).join('')}</div>
-      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스 + 🛠️ 탑재 장비(조선소·공군기지에 탑재한 무장) + 🚀 달 탐사 보너스. 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%).</div>
+      <div class="worknote">💡 전투력 = 👥 주민 + 완공 건물×2 + 🏛️ 시청×10 + 🚓 경찰서×12 + 🚒 소방서×8 + ⚔️ 전투 연구 보너스 + 🛠️ 탑재 장비(조선소·공군기지에 탑재한 무장·전투 드론) + 🚀 달 탐사 보너스 + 💰 용병(+${MERC_POWER}, 120초·전투 1회)${pw.merc ? ` (지금 +${pw.merc})` : ''}. 승률 = 내 전투력 ÷ (내 전투력 + 상대 전투력) (최소 10% · 최대 90%). 🛰️ 첩보 위성으로 정찰한 마을은 <b>약점 파악! 전투력 ×1.12 · 승률 +${RECON_ODDS_BOOST}%</b>가 붙고, 한 번 싸우면 정보가 소모돼요${intelN ? ` (정찰 완료 ${intelN}곳)` : ''}.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">전쟁 기록은 세이브 슬롯에 저장돼요.</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🚨 역습 — 점령지가 반격을 걸어온다 ---- */
@@ -6936,7 +7186,7 @@ const VIEWS = {
         ? (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (+🪙${fmt(res.bonus)}) · 방어 포상금`)
         : (sb ? '🧪 샌드박스 — 코인 변동은 없어요.' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (-🪙${fmt(res.loss)}) · ${rv.e} ${rv.n} 조공 ${res.pause}초 중단`);
       return `<div class="wardip"><div class="wde">${res.win ? '🛡️' : '💥'}</div><div><h2>${res.intercepted ? `🛡️ 미사일 방어 기지 자동 요격 성공! ${rv.e} ${rv.n}의 반격을 막았어요` : res.win ? `🛡️ 역습 방어 성공! ${rv.e} ${rv.n}의 반격을 물리쳤어요` : `💥 역습에 당했어요 — ${rv.e} ${rv.n}의 반격`}</h2><div class="wds">${rv.e} ${rv.n} · ⚔️ 적 전투력 ${res.attacker} · 우리 전투력 ${res.power}${res.base ? ` (기본 ${res.base}${res.alliance ? ` + 🤝 동맹 지원 +${res.alliance}` : ''}${res.defense ? ` + 🛡️ 방어 기지 +${res.defense}` : ''})` : ''} · 승률 ${res.odds}%${res.intercept ? ` · 자동 요격 ${Math.round(res.intercept * 100)}%` : ''}</div></div></div>
-        <div class="msg ${res.win ? 'good' : 'bad'}">${res.intercepted ? `🛡️ <b>미사일 방어 기지가 적의 공격을 공중에서 요격했어요!</b> 코인 피해 0 · 조공 중단 없음.<br>${line}` : res.win ? `🏳️ <b>${rv.n}${josa(rv.n, '을', '를')} 지켜 냈어요!</b><br>${line}` : `🏳️ 마을을 잃지는 않았지만 피해를 받았어요.<br>${line}`}</div>
+        <div class="msg ${res.win ? 'good' : 'bad'}">${res.intercepted ? `🛡️ <b>미사일 방어 기지가 적의 공격을 공중에서 요격했어요!</b> 코인 피해 0 · 조공 중단 없음.<br>${line}` : res.win ? `🏳️ <b>${rv.n}${josa(rv.n, '을', '를')} 지켜 냈어요!</b><br>${line}` : `🏳️ 마을을 잃지는 않았지만 피해를 받았어요.<br>${line}`}${res.merc ? `<br>💰 용병 +${res.merc} 참전 — 이번 역습 방어에 소모했어요` : ''}</div>
         ${res.intercepted ? `<div class="msg info">🛡️ <b>미사일 방어 기지 자동 요격 성공!</b> — 방어 기지 ${res.defenseN || defenseN()}곳 · 요격 확률 ${Math.round((res.intercept || 0) * 100)}% · 방어 지원 +${res.defense || 0}</div>` : ''}
         ${res.alliance ? `<div class="msg info">🤝 <b>동맹 지원 +${res.alliance}</b> — 점령지 동맹이 방어 전투력에 보태 줬어요 (기본 ${res.base || (res.power - res.alliance)} + 동맹 ${res.alliance} = ${res.power})</div>` : ''}
         ${res.protect > 0 ? `<div class="msg info" style="background:#fff1f1;color:#9b2c29">🚨 <b>지하 벙커 주민 보호율 ${res.protect}%</b> — 대피 정원 ${res.shelter || bunkerShelter()}명 · ${res.win ? '주민을 안전하게 지켰어요' : `코인 피해·조공 중단 ${res.protect}% 감소`}</div>` : ''}
@@ -6960,11 +7210,43 @@ const VIEWS = {
       </div>
       <div class="msg ${dN ? 'good' : 'info'}">🛡️ <b>미사일 방어 기지 지원 +${dBonus}</b> (${dN}/${DEFENSE_CAP}곳 · 곳당 +${DEFENSE_EACH}) · <b>자동 요격 확률 ${Math.round(iChance * 100)}%</b>${dN ? ` (곳당 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% · 최대 ${Math.round(DEFENSE_INTERCEPT_MAX * 100)}%) — 요격에 성공하면 코인 피해와 조공 중단이 <b>완전히 막혀요!</b>` : ` — ⚔️ 전투 연구 <b>🛡️ 미사일 방어 체계</b> → 🛡️ 미사일 방어 기지를 지으면 방어 +${DEFENSE_EACH}·자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}%가 생겨요`}</div>
       ${allyLine}
+      ${mercActive() ? `<div class="msg info">💰 <b>용병 +${MERC_POWER} 참전 중</b> — 이번 역습 방어에 합류했어요 (방어 후 소모)</div>` : ''}
       <div class="msg info" style="background:#fff1f1;color:#9b2c29">${bunkerActive() ? `🚨 <b>지하 벙커 주민 보호율 ${bunkerPct()}%</b> (${bunkerN()}/${BUNKER_CAP}곳 · 대피 정원 ${bunkerShelter()}명) — 방어에 실패해도 코인 피해와 조공 중단이 <b>${bunkerPct()}%</b> 줄어요` : '🚨 지하 벙커를 완공·정상 가동하면 역습 실패 시 코인 피해·조공 중단이 25%/곳 (최대 75%) 줄어요'}</div>
       <div class="raidbar"><i style="width:${odds}%"></i></div>
       <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🛡️ <b>방어 승률 ${odds}%</b> = 우리 전투력 ${defTotal} ÷ (우리 전투력 ${defTotal} + 적 전투력 ${r.power}) (최소 10% · 최대 90%)</div>
       <div class="worknote">💡 방어 성공: ${rv.n}${josa(rv.n, '을', '를')} 지키고 방어 포상금을 받아요. 방어 실패: 코인을 조금 잃고 ${rv.n}의 조공이 ${RAID_PAUSE_SEC}초 동안 멈춰요 — 마을을 영영 잃지는 않아요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">점령지 조공은 60초마다 자동으로 들어와요.</div><button class="gbtn red" data-act="raidDefend">🛡️ 방어하기</button></div>`;
+  },
+  /* ---- 🏴‍☠️ 해적선 격퇴 — 3구역 · 바닷가 해안 방어 이벤트 ---- */
+  pirate(m) {
+    const st = pirateState(), res = m.result || null, sb = S.mode === 'sandbox';
+    if (res) {
+      const line = res.win
+        ? (sb ? `🧪 샌드박스 — 코인 변동은 없어요 (보상 미리보기 🪙${fmt(res.coins)}) · 🏆 트로피 +${res.trophies}` : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (+🪙${fmt(res.coins)}) · 🏆 트로피 <b>+${res.trophies}</b>`)
+        : (sb ? '🧪 샌드박스 — 코인·무역 둔화 변동은 없어요' : `🪙${fmt(res.before)} → <b>🪙${fmt(res.after)}</b> (-🪙${fmt(res.loss)}) · 🐌 무역 둔화 ${res.slow}초 (-${Math.round(PIRATE_SLOW_CUT * 100)}% 수출)`);
+      return `<div class="wardip"><div class="wde">${res.win ? '🏴‍☠️' : '☠️'}</div><div><h2>${res.win ? `🏴‍☠️ 해적선 격퇴 성공! ${esc(res.name)} 격침` : `☠️ 해적선에게 당했어요 — ${esc(res.name)}`}</h2><div class="wds">${esc(res.name)} · 적 ${res.enemy} vs 우리 해군 ${res.power} (마을 ${res.base} + 해군 보너스 +${res.naval}) · 승률 ${res.odds}%</div></div></div>
+        <div class="msg ${res.win ? 'good' : 'bad'}">${res.win ? '🏴‍☠️ 해적선을 바다로 몰아냈어요! 약탈품을 되찾았어요.' : '💥 해적선이 항구를 약탈했어요.'}<br>${line}</div>
+        <div class="worknote">💡 방어 전투력 = 마을 전투력 ${res.base} + ⚓ 조선소·🚢 무역항·🛡️ 미사일 방어 기지·🚨 지하 벙커 해군 보너스 +${res.naval}. 해군을 키우면 다음 해적선을 더 잘 막아요.${sb ? ' 🧪 샌드박스에서는 체험용이라 기록에 승/패는 남지만 코인은 실제로 오가지 않아요.' : ''}</div>
+        <div class="foot"><button class="gbtn" data-act="pirateOk">알겠어요</button></div>`;
+    }
+    const ship = st.ship;
+    if (!ship) {
+      return `<div class="piratebox"><div class="pbh"><div class="pbe">🏴‍☠️</div><div><h2>🏴‍☠️ 해적선 격퇴</h2><div class="sub">지금 출현한 해적선이 없어요.${pirateUnlocked() ? ` 다음 출현까지 ${st.nextAt ? mmss(Math.max(0, (st.nextAt - Date.now()) / 1000)) : '대기 중'} · 지금까지 ${st.wins || 0}승 ${st.losses || 0}패` : ` 🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 나타나요.`}</div></div></div></div>
+        <div class="foot">${S.mode === 'sandbox' && pirateUnlocked() ? '<button class="gbtn" data-act="pirateSpawn">🏴‍☠️ 해적선 출현 체험</button>' : ''}<button class="gbtn ghost" data-act="close">닫기</button></div>`;
+    }
+    const d = pirateDefense(), odds = warOdds(d.total, ship.power), rw = pirateRewardOf(ship.power), loss = Math.round(ship.power * 1.5);
+    return `<div class="piratebox">
+        <div class="pbh"><div class="pbe">🏴‍☠️</div><div><h2>🏴‍☠️ 해적선 출현! ${esc(ship.name)}</h2><div class="sub">${ZONES[2].e} ${ZONES[2].n} 앞바다에 해적선이 나타났어요. <b>⚔️ 해적선 격퇴</b>를 눌러 해안을 지켜 내세요!</div></div></div>
+        <div class="raidwrap">
+          <div class="rside atk"><small>🏴‍☠️ 해적선 전투력</small><b>${ship.power}</b><span>${esc(ship.name)} · 약탈 함대</span></div>
+          <div class="rvs">VS</div>
+          <div class="rside def"><small>🛡️ 우리 해군 방어 전투력</small><b>${d.total}</b><span>마을 ${d.base} + ⚓ 조선소 ${d.shipPts} + 🚢 무역항 ${d.tradePts} + 🛡️ 미사일 방어 ${d.def} + 🚨 벙커 ${d.bunker}<br>승률 <b>${odds}%</b></span></div>
+        </div>
+        <div class="msg ${odds >= 50 ? 'good' : 'bad'}">🎯 <b>방어 승률 ${odds}%</b> = 우리 해군 ${d.total} ÷ (우리 해군 ${d.total} + 해적선 ${ship.power}) (최소 10% · 최대 90%)</div>
+        <div class="msg info">승리하면 <b>🪙${fmt(rw)}</b>과 <b>🏆 트로피 +${PIRATE_TROPHIES}</b>를 받아요. 패배하면 <b>🪙${fmt(loss)}</b>을 잃고 <b>${PIRATE_SLOW_SEC}초 동안 무역 수출 둔화</b>(-${Math.round(PIRATE_SLOW_CUT * 100)}%)가 붙어요.</div>
+        <div class="worknote">💡 방어 전투력에는 ⚓ 조선소(+${PIRATE_SHIP_PTS}/곳) · 🚢 무역항(+${PIRATE_TRADE_PTS}/곳) · 🛡️ 미사일 방어 기지(+${DEFENSE_EACH}/곳) · 🚨 지하 벙커(+${PIRATE_BUNKER_PTS}/곳) 해군 보너스가 더해져요.${sb ? ' 🧪 샌드박스 — 코인 변동은 없어요.' : ''}</div>
+      </div>
+      <div class="foot"><button class="gbtn ghost" data-act="pirateFlee">🏃 피하기</button><button class="gbtn red" data-act="pirateFight">⚔️ 해적선 격퇴</button></div>`;
   },
   /* ---- 📊 마을 종합 리포트 ---- */
   report() {
@@ -7045,8 +7327,10 @@ const VIEWS = {
         ${T('🚀 달 탐사', spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})` : (spaceOn() ? '발사 대기' : '없음'), spaceLv() || spaceOn()
           ? `⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ` · 🚀 발사 중 (${mmss(Math.max(0, (stSpace.launch.endAt - Date.now()) / 1000))} 남음)` : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} 🪙${fmt(spaceNext().cost)} → 보상 🪙${fmt(spaceNext().reward)} · ⚔️ +${spaceNext().power - spaceCur().power}` : ' · 👑 달 제국 달성!'}`
           : '🔬 🧪 과학 연구 <b>🚀 우주 기지 & 달 탐사</b> → 🚀 우주 기지를 완공·가동하면 달 탐사를 시작해요')}
-        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}${pw.law ? ` + 📜 전시 경제 ${pw.law}` : ''}`)}
+        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}${pw.merc ? ` + 💰 용병 ${pw.merc}` : ''}${pw.law ? ` + 📜 전시 경제 ${pw.law}` : ''}`)}
         ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}${lawOn('war_econ') ? ' · 📜 전시 경제 조공 +15%' : ''}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
+        ${T('🛰️ 첩보 · 💰 용병 · 🕊️ 평화 협정', `${reconIntelN()} / ${RIVALS.length}곳 정찰 완료`, `<span data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</span> · <span data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</span> · 🛰️ 정찰한 마을은 약점 파악(+${RECON_ODDS_BOOST}% · 전투력 ×1.12) · 💰 용병비 🪙${fmt(mercCost())} · 🕊️ 협정비 🪙${fmt(truceCost())}`)}
+        ${T('🏴‍☠️ 해적선 격퇴', `${pirateState().wins || 0}승 ${pirateState().losses || 0}패`, `🏆 해적 트로피 ${pirateState().trophies || 0} · 누적 🪙${fmt(pirateState().earned || 0)} · ${pirateUnlocked() ? (pirateState().ship ? `${esc(pirateState().ship.name)} 출현! (적 ${pirateState().ship.power} vs 우리 해군 ${pirateDefense().total})` : `방어 전투력 ${pirateDefense().total} (마을 ${pw.total} + 해군 보너스 +${pirateDefense().naval}) · ${S.mode === 'sandbox' ? '🧪 ⚔️ 전쟁 창의 체험 버튼으로 출현' : (pirateState().nextAt ? `다음 출현 ${mmss(Math.max(0, (pirateState().nextAt - Date.now()) / 1000))}` : '출현 대기')}`) : `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`}${pirateSlowLeft() > 0 ? ` · 🐌 무역 둔화 ${mmss(pirateSlowLeft() / 1000)}` : ''}`)}
         ${T('🚄 고속철도', kl.label, `고속철도역 ${kl.stations}곳 · 🪙 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 🚒🚓 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' · 2개 구역 이상 연결하면 효과가 켜져요' : kl.n === 2 ? ' · 3개 구역 완전 개통까지 한 구역!' : ' · 🎉 전구간 완전 개통!'}`)}
         ${T('🗼 랜드마크', `🗼 ${towerN()} · 🗽 ${statueN()}`, `전망 타워 🪙 수입 +${towerIncomePct()}% · 😊 행복도 +${towerHappy() + statueHappy()} · 평화 동상 15초마다 오염도 -${statueN()}`)}
         ${T('🚢 무역항', tradeOn() ? (tradeState().voy ? `무역선 항해 ${mmss(tradeVoyageLeft())}` : '무역 시장 열림') : (countAll('tradeport') ? '공사·중지' : '없음'),
@@ -7343,7 +7627,7 @@ const VIEWS = {
     if (LOADOUT[b.k]) {
       const keys = loadoutList(b);
       const names = keys.length ? keys.map(k => `${LOADOUTM[k].e} ${LOADOUTM[k].n}`).join(' · ') : '없음';
-      const lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
+      const lpw = keys.reduce((n, k) => n + loadoutPw(k), 0);
       rows += `<div><b style="color:var(--ink);flex-basis:130px">🛠️ 탑재 장비</b><span>${names}${lpw ? ` · ⚔️ 전투력 +${lpw}` : ''}</span></div>`;
     }
     const status = b.done ? [e.res && `👥 주민 ${e.res}명`, b.dead && '☢️ 주민 0명 (방사능 피해)', e.jobs && `💼 일자리 ${e.jobs}`, e.bonus && `📈 수입 +${e.bonus * 100}%`, `⚡ 만듦 ${e.prod} · 씀 ${e.use}`, ocStatus, s.save && `🚲 마을 에너지 -${s.save}`].filter(Boolean).join(' · ')
@@ -7616,9 +7900,9 @@ const VIEWS = {
     const milInfo = b.k === 'guard'
       ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
       : b.k === 'shipyard'
-        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 🚢 <b>해군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${shipOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 🤿 잠수함·🚀 잠수함 순항미사일·🛥️ 핵잠수함을 탑재하면 ⚔️ 전투력이 올라가요.</div>`
+        ? `<div class="msg ${shipOn ? 'good' : 'info'}">⚓ <b>조선소</b> — <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 🚢 <b>해군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${shipOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 🤿 잠수함·🚀 잠수함 순항미사일·🛥️ 핵잠수함·🚤 해상 드론 편대를 탑재하면 ⚔️ 전투력이 올라가요.</div>`
         : b.k === 'airbase'
-          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 ✈️ <b>공군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${airOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 ☢️ 핵·☄️ 탄도미사일·🌍 핵탄도미사일(ICBM)을 탑재하면 ⚔️ 전투력이 올라가요.</div>`
+          ? `<div class="msg ${airOn ? 'good' : 'info'}">🛩️ <b>공군기지</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요). ⚔️ 전투 연구의 ✈️ <b>공군 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 3개가 생겨요.${airOn ? ' <b>정상 가동 중!</b>' : ''}<br>🛠️ <b>건물 수정</b> → 💡 <b>이용할 때</b>에서 ☢️ 핵·☄️ 탄도미사일·🌍 핵탄도미사일(ICBM)·🤖 전투 드론 전대를 탑재하면 ⚔️ 전투력이 올라가요.</div>`
           : '';
     const hospInfo = b.k === 'clinic' && hospitalOk(b)
       ? `<div class="msg good">🏥 <b>${zoneFull(zh)} 병원 정상 가동 중</b> — 재해 때 주민 피해를 줄여요.<br>지금: ${hospitalStatsText()}<br>완공한 병원이 있는 구역은 재해 주민 이탈이 <b>병원 1곳당 35%</b>(최대 70%) 줄고, 그 구역 주택·아파트의 재해 피해를 <b>25%</b>(최대 75%) 막아요. ☢️ 원자로 폭발 때는 그 구역 주민의 <b>50%</b>를 살려내요.</div>`
@@ -8081,7 +8365,7 @@ function complete(b, i) {
   else if (b.k === 'bunker') m = `🚨 지하 벙커 완공! 주민 보호율 ${bunkerPct()}% (지금 ${bunkerN()}곳 · 최대 ${Math.round(BUNKER_MAX * 100)}%) · 대피 정원 ${bunkerShelter()}명 — 역습·재난·원자로 폭발·우주 침공 피해를 줄여요`;
   else if (b.k === 'guard') { m = `💂 위병소 완공! 🛠️ 건물 수정에서 설정을 바꿀 수 있어요 — ⚔️ 무장은 ⚓ 조선소·🛩️ 공군기지의 '이용할 때'에서 추가해요`; milDone = true; }
   else if (b.k === 'shipyard' || b.k === 'airbase') {
-    const keys = loadoutList(b), lpw = keys.reduce((n, k) => n + (RESEARCH[k].power || 0), 0);
+    const keys = loadoutList(b), lpw = keys.reduce((n, k) => n + loadoutPw(k), 0);
     m = keys.length
       ? `${s.e} ${s.n} 완공! 🛠️ 탑재 장비 ${keys.length}개 탑재(⚔️ 전투력 +${lpw}) — 🛠️ 건물 수정에서 더 바꿀 수 있어요`
       : `${s.e} ${s.n} 완공! 🛠️ 건물 수정 → 💡 이용할 때에서 무장을 추가해야 전투력이 올라가요`;
@@ -9177,6 +9461,7 @@ function tick() {
   if (speciesTick()) { changed = true; if (M && (M.view === 'aquarium' || M.view === 'natpark')) drawModal(); }   // 🐠 아쿠아리움 · 🌲 국립공원 — 새로 보이는 생물 도감 등록
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   renderTop();
+  syncWarSupportCd();                 // 💰 용병 · 🕊️ 평화 협정 · 🛰️ 정찰 카운트다운 (전쟁 창 · 리포트 타일)
   if (!M) {
     if (Array.isArray(S.explodeQueue) && S.explodeQueue.length) {
       const info = S.explodeQueue.shift(); save(); openModal({ view: 'meltdown', info });
@@ -9190,6 +9475,7 @@ function tick() {
     else if (S.certDue && !S.cert) { S.cert = true; S.certDue = false; save(); SND.ok(); openModal({ view: 'cert' }); }
     else if (S.dis) { openModal({ view: 'dis' }); }
     else if (warState().raid) { openModal({ view: 'raid' }); }
+    else if (pirateState().ship) { openModal({ view: 'pirate' }); }
     else if (t.built >= 3 && (S.mode !== 'sandbox' || S.sbDis)) {
       if (!S.nextDis) { S.nextDis = now + disFirstWait(); save(); }
       else if (now >= S.nextDis) startDis(now);
@@ -9205,8 +9491,21 @@ function tick() {
         const w = warState(), cN = conqueredIds().length;
         if (cN > 0 && !w.raid) {
           if (!w.nextRaidAt) { w.nextRaidAt = now + raidFirstWait(); save(); }
-          else if (now >= w.nextRaidAt) startRaid(now);
+          else if (now >= w.nextRaidAt) {
+            if (truceActive()) { w.nextRaidAt = now + 5000; save(); }   // 🕊️ 평화 협정 — 역습 정지 중
+            else startRaid(now);
+          }
         } else if (!cN && w.nextRaidAt) { w.nextRaidAt = 0; save(); }
+      }
+      // 🏴‍☠️ 해적선 출현 — 🏖️ 3구역 · 바닷가 땅을 가지면 가끔 해적선이 나타난다. 창이 열려 있는 동안에는 시간이 흐르지 않는다
+      if (!M && (S.mode === 'normal' || S.mode === 'hard')) {
+        const pst = pirateState();
+        if (pirateUnlocked()) {
+          if (!pst.ship) {
+            if (!pst.nextAt) { pst.nextAt = now + pirateFirstWait(); save(); }
+            else if (now >= pst.nextAt) startPirate(now);
+          }
+        } else if (pst.nextAt) { pst.nextAt = 0; save(); }
       }
       // 도둑 — 일반·하드모드에서 가끔. 코인이 있을 때만, 다른 창이 없을 때만
       if (!M && (S.mode === 'normal' || S.mode === 'hard')) {
@@ -9357,6 +9656,50 @@ function act(name, el) {
       break;
     }
     case 'warBack': if (M && M.view === 'war') { SND.click(); M.result = null; drawModal(); } break;
+    /* 🛰️ 첩보 위성 정찰 · 💰 용병 고용 · 🕊️ 평화 협정 · 🏴‍☠️ 해적선 (2026-12-24h) */
+    case 'recon': {
+      const r = scanRival(el.dataset.r);
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      SND.ok();
+      toast(`🛰️ 첩보 위성 정찰 완료 — ${r.rv.e} ${r.rv.n} 약점 파악! 승률 +${r.bonus}% → ${r.odds}%${r.cost ? ` · 🪙${fmt(r.cost)} 사용` : ' · 🧪 샌드박스'}`, 4200);
+      renderAll(); if (M && M.view === 'war') drawModal();
+      break;
+    }
+    case 'mercHire': {
+      const r = hireMercenary();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); if (M && M.view === 'war') drawModal(); break; }
+      SND.ok();
+      toast(`💰 용병 고용 완료 — ⚔️ 전투력 +${MERC_POWER} · 120초 유효 · 다음 전투 1회에 참전해요${r.cost ? ` · 🪙${fmt(r.cost)}` : ' · 🧪 샌드박스'}`, 4400);
+      renderAll(); if (M && (M.view === 'war' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'truceSign': {
+      const r = signTruce();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); if (M && M.view === 'war') drawModal(); break; }
+      SND.ok();
+      toast(`🕊️ 평화 협정 체결 — 들어오는 🚨 역습이 ${TRUCE_SEC}초 동안 멈춰요${r.cost ? ` · 🪙${fmt(r.cost)}` : ' · 🧪 샌드박스'}`, 4400);
+      renderAll(); if (M && (M.view === 'war' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'pirateSpawn': {
+      if (!pirateUnlocked()) { SND.bad(); toast(`🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`, 3200); break; }
+      if (S.mode !== 'sandbox') { SND.bad(); toast('🏴‍☠️ 해적선은 일반·하드모드에서 가끔 스스로 출현해요', 3200); break; }
+      if (pirateState().ship) { openModal({ view: 'pirate' }); break; }
+      SND.click(); startPirate(Date.now());
+      break;
+    }
+    case 'openPirate': SND.click(); openModal({ view: 'pirate' }); break;
+    case 'pirateFight': {
+      if (!M || M.view !== 'pirate' || M.result) break;
+      const r = resolvePirate();
+      if (!r) { closeModal(); break; }
+      if (r.win) SND.ok(); else SND.bad();
+      M.result = r; drawModal(); renderAll();
+      break;
+    }
+    case 'pirateOk': { SND.click(); pirateState().result = null; save(); closeModal(); renderAll(); break; }
+    case 'pirateFlee': { SND.click(); pirateFlee(); break; }
+
     /* 🚨 역습 — 점령지 반격 방어 */
     case 'raidDefend': {
       if (m && m.view === 'raid' && warState().raid) {
@@ -10175,7 +10518,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-24g';
+const BUILD = '2026-12-24h';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -10212,7 +10555,8 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   AI_NAMES, AI_TAX_EVERY, AI_SAVE_EVERY, AI_GUARD_EVERY, freshAi, fixAi, aiState, aiCenterN, aiOn, aiActive, aiGuardMul, aiGuardWaitMul, aiLog, aiToggle, aiTick,
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
-  FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast };
+  FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -10234,7 +10578,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=40', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=41', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
