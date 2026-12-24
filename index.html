@@ -3818,7 +3818,7 @@ function updateBroadcastLive() {
   document.querySelectorAll('#mbox [data-act="campStart"]').forEach(btn => {
     const k = btn.dataset.k, c = CAMPAIGNS[k], on = !!(a && a.k === k);
     const dis = !!a || cd > 0 || !broadcastOn();
-    if (btn.disabled === dis) btn.disabled = !dis;
+    if (btn.disabled !== dis) btn.disabled = dis;
     const txt = on ? '📺 방송 중…' : a ? '⏸ 다른 캠페인 방송 중' : cd > 0 ? `⏳ ${mmss(cd / 1000)} 뒤에 가능` : `📺 ${c.n} 방송하기`;
     if (btn.textContent !== txt) btn.textContent = txt;
   });
