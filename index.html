@@ -1191,6 +1191,36 @@ body.theme-retro .slot,body.theme-retro #newgame{background:#0c1c12;border-color
 .tr b{display:block;font-size:10.5px;line-height:1.2;word-break:keep-all}
 .tr small{display:block;font-size:10px;color:var(--muted);white-space:nowrap}
 @media(max-width:760px){.rlbox{grid-template-columns:1fr}.hallrec,.hallstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hallrec > div:last-child:nth-child(odd),.hallstats > div:last-child:nth-child(odd){grid-column:1 / span 2}.rlday .rdc{font-size:9px}}
+/* ---------- 2026-12-24f — 🐠 아쿠아리움 · 🌲 국립공원 · 🎣 어선단 & 수산시장 · 💧 해수 담수화 플랜트 ---------- */
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.spcard{min-width:0;background:#fff;border:2px solid var(--line);border-radius:13px;padding:8px 10px;text-align:center}
+.spcard.on{border-color:#7fbf8a;background:#f3faf0}
+.spcard.lock{background:#f4f1e8;opacity:.72}
+.spcard i{display:block;font-style:normal;font-size:26px;line-height:1.15}
+.spcard.lock i{filter:grayscale(1);opacity:.5}
+.spcard b{display:block;font-size:13px;word-break:keep-all}
+.spcard small{display:block;font-size:11px;color:var(--muted);line-height:1.3;word-break:keep-all}
+.sphero{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f0f9ff;border:2px solid #a9d4ee;border-radius:16px;padding:12px 14px;margin-top:12px}
+.sphero > div{flex:1;min-width:170px}
+.sphero small{display:block;font-size:12.5px;font-weight:800;color:#1f6b8a}
+.sphero b{display:block;font-size:22px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+.sphero span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4;word-break:keep-all}
+.fishgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.fishcard{min-width:0;background:#fff;border:2px solid var(--line);border-radius:13px;padding:9px 10px;text-align:center}
+.fishcard i{display:block;font-style:normal;font-size:24px;line-height:1.15}
+.fishcard b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fishcard .fp{display:block;font-size:15px;font-weight:900;color:var(--gold)}
+.fishcard small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.fishcard.up .fp{color:#1f6b32}
+.fishcard.down .fp{color:#b23b2e}
+.fishbar{height:12px;border-radius:999px;background:#e7ecef;overflow:hidden;margin-top:8px;border:1.5px solid var(--line)}
+.fishbar i{display:block;height:100%;background:linear-gradient(90deg,#6cc4ea,#2e7a9b);border-radius:999px}
+.spcount{flex:0 0 auto;text-align:center;background:#fff;border:2px solid #a9d4ee;border-radius:14px;padding:8px 14px}
+.spcount small{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.spcount b{display:block;font-size:24px;font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;white-space:nowrap}
+body.theme-cyber .spcard,body.theme-cyber .fishcard{background:#101a31;border-color:#27406b;color:#cfeaf7}
+body.theme-retro .spcard,body.theme-retro .fishcard{background:#0d2116;border:2px solid #2c5a3c;border-radius:8px;color:#c8f5d4}
+@media(max-width:760px){.fishgrid{grid-template-columns:1fr 1fr}.spgrid{grid-template-columns:1fr 1fr}}
 /* ---- 🌙 야경 모드: #stage.night ---- */
 #stage.night{background:radial-gradient(120% 90% at 50% 0%, #1c2656 0%, #111834 58%, #0b1026 100%)}
 #stage.night #top{background:#182046; border-bottom-color:#2f3a6e; color:#e9ecff}
@@ -1482,7 +1512,23 @@ ST.stadium = { e: '🏟️', n: '종합 경기장', cat: '건축', kind: 'bld', 
 ST.smartfarm = { e: '🧬', n: '스마트 팜', cat: '건축', kind: 'bld', cost: 1350, time: 120, jobs: 2, use: 2,
   desc: '과학 시설 · 🧬 스마트 팜 연구로 해금 · 마을 수입 +8%/곳 (최대 3곳 +24%) · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 (최대 -30%) · 일자리 2 · 에너지 2',
   catWhy: '스마트 팜은 데이터와 자동화 설비로 작물을 기르는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm'];
+/* 🐠 아쿠아리움 — 3구역 · 바닷가 전용 (🪨 방파제 1곳 필요). 완공·정상 가동 중이면 입장 수입·😊 행복도·희귀 해양생물 전시 (2026-12-24f) */
+ST.aquarium = { e: '🐠', n: '아쿠아리움', cat: '건축', kind: 'bld', cost: 1200, time: 150, jobs: 3, use: 3, zone: 2, need: { seawall: 1 },
+  desc: '🏖️ 3구역 · 바닷가에만 · 입장 수입 +7%/곳 (오염도가 낮을수록 최대 ×2) · 😊 행복도 +8/곳 · 희귀 해양생물 5종 전시 · 일자리 3 · 에너지 3',
+  catWhy: '아쿠아리움은 관람객과 사육사가 그 안에서 물고기를 보고 돌보는 공간이에요. 사람이 머무는 공간을 갖춘 건축 구조물이에요.' };
+/* 🌲 국립공원 & 야생동물 보호구역 — 구역 제한 없음 · 최대 3곳 합산 (2026-12-24f) */
+ST.natpark = { e: '🌲', n: '국립공원', cat: '건축', kind: 'bld', cost: 1000, time: 130, jobs: 2, use: 2,
+  desc: '생태 보호 · 10초마다 오염도 -2/곳 (최대 3곳 -6) · 😊 행복도 +6/곳 · 생태 관광 수입 +4%/곳 · 희귀 야생동물 5종 관찰 도감 · 일자리 2 · 에너지 2',
+  catWhy: '국립공원은 탐방객과 관리원이 숲과 야생동물을 지키며 머무는 자연 보호 공간이에요. 사람이 머무는 공간을 갖춘 구조물이에요.' };
+/* 🎣 수산시장 — 3구역 · 바닷가 전용 (🪨 방파제 1곳 필요). 완공·정상 가동 중이면 🎣 원양 어선단 & 수산시장을 연다 (2026-12-24f) */
+ST.fishmarket = { e: '🎣', n: '수산시장', cat: '건축', kind: 'bld', cost: 950, time: 120, jobs: 3, use: 2, zone: 2, need: { seawall: 1 },
+  desc: '🏖️ 3구역 · 바닷가에만 · 원양 어선 출항 (30초 조업) · 고등어·참치·황금 다랑어 · 시세 변동 판매 · 일자리 3 · 에너지 2',
+  catWhy: '수산시장은 어부가 잡아 온 생선을 팔고 상인과 주민이 오가는 공간이에요. 사람이 일하고 머무는 공간을 갖춘 건축 구조물이에요.' };
+/* 💧 담수화 플랜트 — 🧪 과학 연구 '해수 담수화'를 완료하면 건설이 열린다. 3구역 · 바닷가 전용 (2026-12-24f) */
+ST.desal = { e: '💧', n: '담수화 플랜트', cat: '건축', kind: 'bld', cost: 1450, time: 150, jobs: 3, use: 3, zone: 2, need: { seawall: 1 },
+  desc: '과학 시설 · 💧 해수 담수화 연구로 해금 · 🏖️ 3구역 · 바닷가에만 · 여름 가뭄·폭염 물 부족 피해 -35%/곳 (최대 2곳 -70%) · 😊 행복도 +4/곳 · 일자리 3 · 에너지 3',
+  catWhy: '담수화 플랜트는 바닷물을 민물로 바꾸는 설비를 직원이 관리하는 시설이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -1558,8 +1604,11 @@ const RESEARCH = {
   /* 🧬 스마트 팜 (2026-12-24e) — 14번째 과학 연구. 기본 연구비 🪙4,000 (하드 2배 = 🪙8,000) · 느리게 240초 / 기본 120초 / 빠르게 72초 */
   sci_smartfarm: { e: '🧬', n: '스마트 팜', sci: true, unlock: 'smartfarm', cost: 4000, sec: 240, mode: 'any',
     desc: '완료하면 🧬 스마트 팜 건설 해금 — 완공·정상 가동 중이면 마을 수입 +8%/곳 (최대 3곳 +24%) · 오염 0 · 12초마다 오염도 -1 · 🌦️ 계절 특수 재해 피해 -10%/곳 (최대 -30%).' },
+  /* 💧 해수 담수화 (2026-12-24f) — 15번째 과학 연구. 기본 연구비 🪙4,400 (하드 2배 = 🪙8,800) · 느리게 300초 / 기본 150초 / 빠르게 90초 */
+  sci_desal: { e: '💧', n: '해수 담수화', sci: true, unlock: 'desal', cost: 4400, sec: 300, mode: 'any',
+    desc: '완료하면 💧 담수화 플랜트 건설 해금 — 🏖️ 3구역 · 바닷가에만 · 지으면 ☀️ 여름 가뭄·폭염 물 부족 피해 -35%/곳 (최대 2곳 -70%) · 😊 행복도 +4/곳.' },
 };
-const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space', 'sci_robot', 'sci_recycle', 'sci_offshore', 'sci_ai', 'sci_smartfarm'];
+const SCIENCE_KEYS = ['sci_drone', 'sci_radar', 'sci_build', 'sci_grid', 'sci_roof', 'sci_solar', 'sci_weather', 'sci_radclean', 'sci_space', 'sci_robot', 'sci_recycle', 'sci_offshore', 'sci_ai', 'sci_smartfarm', 'sci_desal'];
 /* ⚔️ 전투 연구 트리 순서(위→아래) — 20개 노드 (2026-12-24a: 🛸 우주 함대 편성 · 🛰️ 궤도 방어 위성 추가) */
 const COMBAT_KEYS = ['inf1', 'inf2', 'inf3', 'navy1', 'navy2', 'navy3', 'sub1', 'sub2', 'sub3', 'slcm', 'nucsub', 'air1', 'air2', 'air3', 'nuke', 'ballistic', 'icbm', 'missile_def', 'space_fleet', 'orbital_sat'];
 /* 군사 시설 ↔ 전투 연구 해금 짝 — 군사 시설이 연구를 여는 게 아니라, 전투 연구를 완료해야 군사 시설 건설이 열린다.
@@ -1591,6 +1640,7 @@ const SCI_FAC = {
   sci_offshore: { k: 'offshore', e: '🌊', label: '해상 풍력 단지', short: '해상 풍력 단지', badge: '해금: 🌊 해상 풍력 단지', hint: '🔒 해상 풍력 발전 연구 필요' },
   sci_ai: { k: 'aicenter', e: '🧠', label: 'AI 운영 센터', short: 'AI 운영 센터', badge: '해금: 🧠 AI 운영 센터', hint: '🔒 AI 자동 운영 연구 필요' },
   sci_smartfarm: { k: 'smartfarm', e: '🧬', label: '스마트 팜', short: '스마트 팜', badge: '해금: 🧬 스마트 팜', hint: '🔒 스마트 팜 연구 필요' },
+  sci_desal: { k: 'desal', e: '💧', label: '담수화 플랜트', short: '담수화 플랜트', badge: '해금: 💧 담수화 플랜트', hint: '🔒 해수 담수화 연구 필요' },
 };
 const FAC_SCI = {}; for (const rq of SCIENCE_KEYS) FAC_SCI[SCI_FAC[rq].k] = rq;
 const sciFacLockTxt = k => { const rq = FAC_SCI[k]; return (rq && !researchDone(rq)) ? `${RESEARCH[rq].n} 연구 필요` : ''; };
@@ -3406,11 +3456,183 @@ function updateLeagueLive() {
   document.querySelectorAll('#mbox [data-lgcd]').forEach(el => { el.textContent = cd > 0 ? `🕒 다음 경기까지 ${mmss(cd / 1000)} (경기 간격 ${LEAGUE_CD}초)` : '⚽ 바로 다음 경기를 치를 수 있어요'; });
 }
 
+function updateFishingLive() {
+  if (!M || M.view !== 'fishing') return;
+  const f = fishingState(), now = Date.now(), left = fishVoyageLeft(), sailing = !!(f.boat && f.boat.endAt > now);
+  const btn = document.getElementById('fishBtn');
+  if (btn) {
+    const can = fishOn() && !sailing;
+    if (btn.disabled === can) btn.disabled = !can;
+    const txt = sailing ? `🚢 조업 중… ${mmss(left)}` : '🚢 원양 어선 출항하기 · 무료';
+    if (btn.textContent !== txt) btn.textContent = txt;
+  }
+  document.querySelectorAll('#mbox [data-fishcd]').forEach(el => {
+    const html = sailing ? `🚢 원양 어선이 조업 중이에요 — 돌아오기까지 <b>${mmss(left)}</b>` : '⚓ 어선이 정박 중이에요 — 바로 출항할 수 있어요';
+    if (el.innerHTML !== html) el.innerHTML = html;
+  });
+  const bar = document.getElementById('fishbar');
+  if (bar && f.boat) bar.style.width = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / f.boat.total) * 100))) + '%';
+  const tickTxt = mmss(Math.max(0, FISH_TICK - (f.t || 0)));
+  document.querySelectorAll('#mbox [data-fishtick]').forEach(el => { if (el.textContent !== tickTxt) el.textContent = tickTxt; });
+}
+
 /* ---- 🧬 스마트 팜 ---- */
 const SMARTFARM_CAP = 3, SMARTFARM_INCOME_PCT = 8, SMARTFARM_POLL_EVERY = 12, SMARTFARM_DIS_CUT = 0.10, SMARTFARM_DIS_MAX = 0.30;
 const smartfarmN = () => Math.min(SMARTFARM_CAP, sciFacCount('smartfarm'));
 const smartfarmIncomePct = () => smartfarmN() * SMARTFARM_INCOME_PCT;
 const smartfarmDisasterCut = () => Math.min(SMARTFARM_DIS_MAX, smartfarmN() * SMARTFARM_DIS_CUT);
+
+/* ---- 🐠 아쿠아리움 · 🌲 국립공원 & 야생동물 보호구역 (2026-12-24f) ---- */
+const AQUA_CAP = 2, AQUA_INCOME_PCT = 7, AQUA_HAPPY = 8;
+const NATPARK_CAP = 3, NATPARK_POLL_EVERY = 10, NATPARK_POLL_EACH = 2, NATPARK_HAPPY = 6, NATPARK_INCOME_PCT = 4;
+const aquariumN = () => Math.min(AQUA_CAP, sciFacCount('aquarium'));
+const natparkN = () => Math.min(NATPARK_CAP, sciFacCount('natpark'));
+const lowPolFactor = () => { const pct = Math.min(100, Math.max(0, Math.round((S.pollution || 0) / cityMax() * 100))); return 1 + (1 - pct / 100); };
+const aquariumIncomeEach = () => Math.round(AQUA_INCOME_PCT * lowPolFactor() * 10) / 10;   // 오염 0 → 14% · 매우 오염 → 7%
+const aquariumIncomePct = () => aquariumN() ? Math.round(aquariumN() * aquariumIncomeEach() * 10) / 10 : 0;
+const aquariumHappy = () => aquariumN() * AQUA_HAPPY;
+const natparkHappy = () => natparkN() * NATPARK_HAPPY;
+const natparkIncomePct = () => natparkN() * NATPARK_INCOME_PCT;
+const natparkPollDrop = () => natparkN() * NATPARK_POLL_EACH;
+/* 희귀 해양생물 5종 — 오염도가 낮을수록 더 많이 보여요 (완공·정상 가동 중인 아쿠아리움에서 전시) */
+const AQUA_SPECIES = [
+  { k: 'dolphin',    e: '🐬', n: '돌고래',     pol: 80, say: '영리한 돌고래가 사람을 보고 헤엄쳐요' },
+  { k: 'turtle',     e: '🐢', n: '바다거북',   pol: 60, say: '느긋한 바다거북이 유영해요' },
+  { k: 'manta',      e: '🥏', n: '만타가오리', pol: 40, say: '넓은 날개를 펄럭이며 미끄러지듯 헤엄쳐요' },
+  { k: 'whaleshark', e: '🦈', n: '고래상어',   pol: 20, say: '점박이 등이 큰 고래상어가 천천히 지나가요' },
+  { k: 'goldcoral',  e: '🪸', n: '황금 산호',  pol: 0,  say: '맑은 바다에만 사는 빛나는 황금 산호예요' },
+];
+const NAT_WILDLIFE = [
+  { k: 'bear',  e: '🐻', n: '반달곰', pol: 80, say: '가슴에 초승달 무늬가 있는 반달곰의 발자국을 봤어요' },
+  { k: 'goat',  e: '🐐', n: '산양',   pol: 60, say: '절벽을 가볍게 오르는 산양이 관찰됐어요' },
+  { k: 'stork', e: '🦢', n: '황새',   pol: 40, say: '멀어졌던 황새가 논 위를 날아요' },
+  { k: 'otter', e: '🦦', n: '수달',   pol: 20, say: '맑은 물가에서 수달이 조개를 깨고 있어요' },
+  { k: 'fox',   e: '🦊', n: '여우',   pol: 0,  say: '깨끗한 숲에 여우가 모습을 드러냈어요' },
+];
+function freshAqua() { return { seen: [] }; }
+function fixAqua(x) { const o = freshAqua(); if (x && typeof x === 'object' && Array.isArray(x.seen)) o.seen = x.seen.filter(k => AQUA_SPECIES.some(sp => sp.k === k)).filter((k, i, a) => a.indexOf(k) === i); return o; }
+const aquaState = () => { if (!S.aquarium || typeof S.aquarium !== 'object') S.aquarium = freshAqua(); if (!Array.isArray(S.aquarium.seen)) S.aquarium.seen = []; return S.aquarium; };
+function freshNatpark() { return { seen: [] }; }
+function fixNatpark(x) { const o = freshNatpark(); if (x && typeof x === 'object' && Array.isArray(x.seen)) o.seen = x.seen.filter(k => NAT_WILDLIFE.some(sp => sp.k === k)).filter((k, i, a) => a.indexOf(k) === i); return o; }
+const natparkState = () => { if (!S.natpark || typeof S.natpark !== 'object') S.natpark = freshNatpark(); if (!Array.isArray(S.natpark.seen)) S.natpark.seen = []; return S.natpark; };
+/* 지금 오염도에서 볼 수 있는 생물 — 완공·정상 가동 중인 시설이 있을 때만 */
+const aquaAvailable = sp => aquariumN() > 0 && Math.round(S.pollution || 0) <= sp.pol;
+const wildAvailable = sp => natparkN() > 0 && Math.round(S.pollution || 0) <= sp.pol;
+/* 도감 등록 — 새로 보인 생물을 seen 에 남기고 소식을 싣는다 (틱마다 불려도 소식은 한 번만) */
+function speciesTick() {
+  let changed = false;
+  if (aquariumN() > 0) {
+    const a = aquaState();
+    for (const sp of AQUA_SPECIES) if (aquaAvailable(sp) && !a.seen.includes(sp.k)) {
+      a.seen.push(sp.k); changed = true;
+      newsAdd('life', sp.e, `🐠 아쿠아리움 — 희귀 해양생물 「${sp.n}」 공개!`, `${sp.say} · 오염도 ${Math.round(S.pollution || 0)} 이하에서 서식 · 도감 ${a.seen.length}/${AQUA_SPECIES.length}`, 'aqua:' + sp.k, 600000);
+    }
+  }
+  if (natparkN() > 0) {
+    const a = natparkState();
+    for (const sp of NAT_WILDLIFE) if (wildAvailable(sp) && !a.seen.includes(sp.k)) {
+      a.seen.push(sp.k); changed = true;
+      newsAdd('life', sp.e, `🌲 국립공원 — 희귀 야생동물 「${sp.n}」 관찰!`, `${sp.say} · 오염도 ${Math.round(S.pollution || 0)} 이하에서 관찰 · 도감 ${a.seen.length}/${NAT_WILDLIFE.length}`, 'wild:' + sp.k, 600000);
+    }
+  }
+  return changed;
+}
+
+/* ---- 🎣 원양 어선단 & 수산시장 (2026-12-24f) ---- */
+const FISH_VOYAGE_SEC = 30, FISH_VOYAGE_SANDBOX_SEC = 3, FISH_TICK = 20, FISHMARKET_CAP = 2;
+const FISH_GRADES = [
+  { k: 'mackerel', e: '🐟', n: '고등어',      base: 28,  vol: 0.18, w: 62 },
+  { k: 'tuna',     e: '🐠', n: '참치',        base: 90,  vol: 0.24, w: 30 },
+  { k: 'golden',   e: '👑', n: '황금 다랑어', base: 320, vol: 0.32, w: 8 },
+];
+const FISHM = {}; for (const g of FISH_GRADES) FISHM[g.k] = g;
+const fishmarketN = () => Math.min(FISHMARKET_CAP, sciFacCount('fishmarket'));
+const fishOn = () => fishmarketN() > 0;
+function freshFishing() {
+  const prices = {}, prev = {}, stock = {};
+  for (const g of FISH_GRADES) { prices[g.k] = g.base; prev[g.k] = g.base; stock[g.k] = 0; }
+  return { boat: null, stock, prices, prev, t: 0, voyages: 0, catches: 0, golden: 0, earned: 0, log: [] };
+}
+function fixFishing(x) {
+  const o = freshFishing();
+  if (!x || typeof x !== 'object') return o;
+  if (x.boat && typeof x.boat === 'object' && typeof x.boat.endAt === 'number' && isFinite(x.boat.endAt)) {
+    o.boat = { startAt: Math.round(+x.boat.startAt || 0), endAt: Math.round(x.boat.endAt), total: Math.max(1000, Math.round(+x.boat.total || FISH_VOYAGE_SEC * 1000)) };
+  }
+  for (const g of FISH_GRADES) {
+    if (x.stock && typeof x.stock[g.k] === 'number' && isFinite(x.stock[g.k]) && x.stock[g.k] >= 0) o.stock[g.k] = Math.floor(x.stock[g.k]);
+    if (x.prices && typeof x.prices[g.k] === 'number' && isFinite(x.prices[g.k]) && x.prices[g.k] > 0) o.prices[g.k] = Math.round(x.prices[g.k]);
+    if (x.prev && typeof x.prev[g.k] === 'number' && isFinite(x.prev[g.k]) && x.prev[g.k] > 0) o.prev[g.k] = Math.round(x.prev[g.k]);
+  }
+  for (const k of ['t', 'voyages', 'catches', 'golden', 'earned']) if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = x[k];
+  if (Array.isArray(x.log)) o.log = x.log.filter(e => e && typeof e === 'object' && typeof e.txt === 'string' && typeof e.at === 'number').slice(0, 10).map(e => ({ at: Math.round(e.at), e: String(e.e || '🎣'), txt: String(e.txt).slice(0, 120) }));
+  return o;
+}
+const fishingState = () => { if (!S.fishing || typeof S.fishing !== 'object') S.fishing = freshFishing(); if (!Array.isArray(S.fishing.log)) S.fishing.log = []; return S.fishing; };
+const fishVoyageSec = () => S.mode === 'sandbox' ? FISH_VOYAGE_SANDBOX_SEC : FISH_VOYAGE_SEC;
+const fishVoyageLeft = () => { const f = fishingState(); return (f.boat && f.boat.endAt) ? Math.max(0, (f.boat.endAt - Date.now()) / 1000) : 0; };
+const fishStockTotal = () => { const f = fishingState(); return FISH_GRADES.reduce((n, g) => n + (f.stock[g.k] || 0), 0); };
+function fishTick() {
+  const f = fishingState();
+  f.t = 0;
+  for (const g of FISH_GRADES) {
+    f.prev[g.k] = f.prices[g.k];
+    const reversion = (g.base - f.prices[g.k]) / g.base * 0.25;             // 기준가로 살짝 되돌아가는 힘
+    const drift = (Math.random() * 2 - 1) * g.vol * 0.6 + reversion;
+    const np = Math.max(Math.round(g.base * 0.45), Math.min(Math.round(g.base * 2.2), Math.round(f.prices[g.k] * (1 + drift))));
+    f.prices[g.k] = np;
+  }
+}
+function fishingStart() {
+  const f = fishingState(), now = Date.now();
+  if (!fishOn()) return { ok: false, why: '완공·정상 가동 중인 🎣 수산시장이 있어야 원양 어선을 띄울 수 있어요' };
+  if (f.boat && f.boat.endAt > now) return { ok: false, why: `🚢 어선이 조업 중이에요 — ${mmss(fishVoyageLeft())} 뒤에 돌아와요` };
+  const sec = fishVoyageSec(), total = sec * 1000;
+  f.boat = { startAt: now, endAt: now + total, total };
+  save();
+  return { ok: true, sec, total };
+}
+function fishingFinish(now) {
+  const f = fishingState(); if (!f.boat || now < f.boat.endAt) return null;
+  // 오염도가 낮을수록 귀한 어종이 더 잘 걸린다 (👑 황금 다랑어 가중치 ×1~×2.2)
+  const pct = Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100));
+  const goldBoost = 1 + (1 - pct / 100) * 1.2;
+  const n = 3 + Math.floor(Math.random() * 3) + (fishmarketN() > 1 ? 1 : 0);   // 3~5마리 (2곳 가동 시 +1)
+  const picks = [];
+  for (let i = 0; i < n; i++) {
+    const tot = FISH_GRADES.reduce((a, g) => a + g.w * (g.k === 'golden' ? goldBoost : 1), 0);
+    let roll = Math.random() * tot, pick = FISH_GRADES[0];
+    for (const g of FISH_GRADES) { roll -= g.w * (g.k === 'golden' ? goldBoost : 1); if (roll <= 0) { pick = g; break; } }
+    f.stock[pick.k] = (f.stock[pick.k] || 0) + 1; picks.push(pick.k);
+  }
+  f.boat = null; f.voyages = (f.voyages || 0) + 1; f.catches = (f.catches || 0) + n;
+  const counted = {}; for (const k of picks) counted[k] = (counted[k] || 0) + 1;
+  const gN = counted.golden || 0; if (gN) f.golden = (f.golden || 0) + gN;
+  const txt = FISH_GRADES.filter(g => counted[g.k]).map(g => `${g.e} ${g.n} ${counted[g.k]}마리`).join(' · ');
+  f.log = [{ at: now, e: '🚢', txt: `원양 어선 귀항 — ${txt}` }, ...f.log].slice(0, 10);
+  if (gN) newsAdd('life', '👑', `🎣 황금 다랑어 ${gN}마리 포획!`, `원양 어선이 귀한 황금 다랑어를 잡아 왔어요 · ${txt}`, 'fish:gold', 30000);
+  save();
+  return { n, picks, txt, golden: gN };
+}
+function fishSell(k) {
+  const f = fishingState(), g = FISHM[k];
+  if (!g) return { ok: false, why: '없는 어종이에요' };
+  const qty = f.stock[k] || 0;
+  if (qty <= 0) return { ok: false, why: `${g.e} ${g.n} 재고가 없어요 — 원양 어선을 먼저 띄워요` };
+  const price = f.prices[k], gain = price * qty;
+  f.stock[k] = 0;
+  if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + gain);
+  f.earned = (f.earned || 0) + gain;
+  f.log = [{ at: Date.now(), e: g.e, txt: `${g.n} ${qty}마리 판매 — 🪙${fmt(price)} × ${qty} = 🪙${fmt(gain)}` }, ...f.log].slice(0, 10);
+  save();
+  return { ok: true, qty, price, gain, g };
+}
+
+/* ---- 💧 해수 담수화 플랜트 (2026-12-24f) ---- */
+const DESAL_CAP = 2, DESAL_DIS_CUT = 0.35, DESAL_DIS_MAX = 0.70, DESAL_HAPPY = 4;
+const desalN = () => Math.min(DESAL_CAP, sciFacCount('desal'));
+const desalDisasterCut = () => Math.min(DESAL_DIS_MAX, desalN() * DESAL_DIS_CUT);
+const desalHappy = () => desalN() * DESAL_HAPPY;
 
 /* ---- 👑 명예의 전당 ---- */
 function freshHall() { return { maxCoins: 0, maxPower: 0, maxSpaceWave: 0, maxFossils: 0, updatedAt: 0 }; }
@@ -4283,7 +4505,8 @@ function freshWorld(mapId) {
            trade: freshTrade(), stock: freshStock(), spaceRaid: freshSpaceRaid(), robotT: 0, robotFixed: 0, robotFixedOC: 0,
            fest: freshFest(), missions: freshMissions(), carbon: freshCarbon(),
            olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi(),
-           roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0 };
+           roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0,
+           aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0 };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -4363,6 +4586,11 @@ function fixWorldFields(w) {
   w.league = fixLeague(w.league);
   w.hall = fixHall(w.hall);
   if (typeof w.smartT !== 'number' || !isFinite(w.smartT) || w.smartT < 0) w.smartT = 0;
+  // 🐠 아쿠아리움 · 🌲 국립공원 · 🎣 어선단 & 수산시장 (2026-12-24f) — 예전 세이브에도 기본값을 채운다
+  w.aquarium = fixAqua(w.aquarium);
+  w.natpark = fixNatpark(w.natpark);
+  w.fishing = fixFishing(w.fishing);
+  if (typeof w.natT !== 'number' || !isFinite(w.natT) || w.natT < 0) w.natT = 0;
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -4636,6 +4864,9 @@ function happiness() {
     onsen: onsenHappy(),                     // ♨️ 온천 리조트 — +6/곳 (❄️ 겨울 ×2 · 최대 3곳)
     roul: rouletteHappy(),                   // 🎰 룰렛 행복도 부스트 — +10 (30초)
     league: leagueHappy(),                   // 🏟️ 프로 스포츠 리그 연승 부스터 — +10 (연승 중)
+    aqua: aquariumHappy(),                   // 🐠 아쿠아리움 — +8/곳 (최대 2곳 +16)
+    nat: natparkHappy(),                     // 🌲 국립공원 — +6/곳 (최대 3곳 +18)
+    desal: desalHappy(),                     // 💧 담수화 플랜트 — 마을 안정 행복도 +4/곳 (최대 2곳 +8)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -4644,7 +4875,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -4665,6 +4896,9 @@ function happyReason() {
   if (x.plus.onsen) bits.push(`♨️ 온천 리조트 +${x.plus.onsen}`);
   if (x.plus.roul) bits.push(`🎰 룰렛 행복 부스트 +${x.plus.roul}`);
   if (x.plus.league) bits.push(`🏟️ 리그 연승 +${x.plus.league}`);
+  if (x.plus.aqua) bits.push(`🐠 아쿠아리움 +${x.plus.aqua}`);
+  if (x.plus.nat) bits.push(`🌲 국립공원 +${x.plus.nat}`);
+  if (x.plus.desal) bits.push(`💧 담수화 플랜트 +${x.plus.desal}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
@@ -4934,7 +5168,9 @@ function town() {
   t.onsenPct = onsenIncomePct();                    // ♨️ 온천 리조트 — 입장 수입 +6%/곳 (❄️ 겨울 ×2 · 최대 3곳)
   t.airportPct = airportOn() ? AIRPORT_INCOME_PCT : 0;   // ✈️ 국제공항 — 마을 수입 +15%
   t.smartfarmPct = smartfarmIncomePct();            // 🧬 스마트 팜 — 오염 없는 수입 +8%/곳 (최대 3곳 +24%)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100);
+  t.aquaPct = aquariumIncomePct();                  // 🐠 아쿠아리움 — 입장 수입 +7%/곳 (오염도가 낮을수록 최대 ×2)
+  t.natparkPct = natparkIncomePct();                // 🌲 국립공원 — 생태 관광 수입 +4%/곳 (최대 3곳 +12%)
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100);
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -5908,6 +6144,87 @@ const VIEWS = {
       <div class="worknote">💡 🥉🥈🥇 단계마다 조건을 넘으면 트로피가 금빛으로 켜져요. 기록은 마을을 돌보는 동안 자동으로 갱신돼요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">${cnt.n >= cnt.tot ? '👑 모든 트로피를 모았어요!' : `다음 트로피까지 ${cnt.tot - cnt.n}개 남았어요`}</div><button class="gbtn ghost" data-act="openRoulette">🎰 룰렛</button><button class="gbtn ghost" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
+  /* ---- 🐠 아쿠아리움 전시관 (2026-12-24f) ---- */
+  aquarium() {
+    const n = aquariumN(), ok = n > 0, pol = Math.round(S.pollution || 0);
+    const pct = Math.min(100, Math.max(0, Math.round(pol / cityMax() * 100)));
+    const seen = aquaState().seen, live = AQUA_SPECIES.filter(aquaAvailable).length;
+    if (!ok) return `<h2>🐠 아쿠아리움 전시관</h2>
+      <div class="sub">완공·정상 가동 중인 🐠 아쿠아리움이 없어요.</div>
+      <div class="msg info">🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> — 🏗️ <b>짓기</b>에서 🐠 아쿠아리움(🪙${fmt(ST.aquarium.cost)})을 지어 완공·정상 가동하면 입장 수입·😊 행복도·희귀 해양생물 전시가 켜져요 (🪨 방파제 1곳 필요).</div>
+      <div class="worknote">💡 입장 수입은 오염도가 낮을수록 커져요 — 오염도 0이면 한 곳당 +${AQUA_INCOME_PCT * 2}%, 아주 오염되면 +${AQUA_INCOME_PCT}%예요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const cards = AQUA_SPECIES.map(sp => {
+      const on = aquaAvailable(sp), got = seen.includes(sp.k) || on;
+      return `<div class="spcard ${on ? 'on' : got ? '' : 'lock'}"><i>${on || got ? sp.e : '🔒'}</i><b>${on ? sp.n : got ? `${sp.n} (휴식 중)` : '???'}</b><small>${on ? sp.say : got ? `오염도 ${sp.pol} 이하에서 다시 보여요 (지금 ${pol})` : `오염도 ${sp.pol} 이하에서 등장`}</small></div>`;
+    }).join('');
+    return `<h2>🐠 아쿠아리움 전시관</h2>
+      <div class="sub">완공·정상 가동 중인 아쿠아리움 <b>${n}곳</b> (최대 ${AQUA_CAP}곳 합산) · 지금 오염도 <b>${pol}</b> (${pct}%) — 오염도가 낮을수록 입장 수입이 커지고 희귀 해양생물이 더 많이 보여요.</div>
+      <div class="sphero"><span style="font-size:42px;line-height:1">🐠</span><div><small>한 곳당 입장 수입 (오염도 연동)</small><b>+${aquariumIncomeEach()}% → 지금 +${aquariumIncomePct()}%</b><span>오염도 0이면 ×2 (+${AQUA_INCOME_PCT * 2}%/곳) · 아주 오염되면 +${AQUA_INCOME_PCT}%/곳 · 😊 행복도 +${aquariumHappy()} (곳당 +${AQUA_HAPPY})</span></div><div class="spcount"><small>도감</small><b>${seen.length} / ${AQUA_SPECIES.length}</b></div></div>
+      <div class="fishbar" style="margin-top:10px"><i style="width:${pct}%"></i></div>
+      <div class="worknote" style="margin-top:6px">🏭 오염도 ${pol} (${pct}%) — 오염도가 낮을수록(왼쪽) 입장 수입 ×2에 가까워지고 해양생물이 더 많이 보여요. <b>지금 전시 ${live}종</b></div>
+      <div class="cabinet" style="background:linear-gradient(180deg,#e6f4fb,#f7fcff);border-color:#a9d4ee"><h3>🐬 희귀 해양생물 전시관 — ${seen.length}/${AQUA_SPECIES.length} 공개</h3><div class="spgrid">${cards}</div></div>
+      <div class="worknote">💡 오염도를 낮추면 잠긴 해양생물이 하나씩 나타나고, 한 번 공개된 생물은 도감에 남아요. 🏗️ 국립공원·🌲 정화 시설로 오염도를 낮춰 보세요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🐠 아쿠아리움 ${n}/${AQUA_CAP}곳 가동 · 😊 행복도 +${aquariumHappy()} · 🪙 수입 +${aquariumIncomePct()}%</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🌲 국립공원 & 야생동물 보호구역 (2026-12-24f) ---- */
+  natpark() {
+    const n = natparkN(), ok = n > 0, pol = Math.round(S.pollution || 0);
+    const pct = Math.min(100, Math.max(0, Math.round(pol / cityMax() * 100)));
+    const seen = natparkState().seen, live = NAT_WILDLIFE.filter(wildAvailable).length;
+    if (!ok) return `<h2>🌲 국립공원 & 야생동물 보호구역</h2>
+      <div class="sub">완공·정상 가동 중인 🌲 국립공원이 없어요.</div>
+      <div class="msg info">🏗️ <b>짓기</b>에서 🌲 국립공원(🪙${fmt(ST.natpark.cost)})을 지어 완공·정상 가동하면 ${NATPARK_POLL_EVERY}초마다 오염도 -${NATPARK_POLL_EACH} · 😊 행복도 +${NATPARK_HAPPY} · 생태 관광 수입 +${NATPARK_INCOME_PCT}%가 켜져요 (구역 제한 없음 · 최대 ${NATPARK_CAP}곳 합산).</div>
+      <div class="worknote">💡 국립공원은 잠금 없이 지을 수 있어요. 최대 ${NATPARK_CAP}곳까지 효과가 합산돼요.</div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const cards = NAT_WILDLIFE.map(sp => {
+      const on = wildAvailable(sp), got = seen.includes(sp.k) || on;
+      return `<div class="spcard ${on ? 'on' : got ? '' : 'lock'}"><i>${on || got ? sp.e : '🔒'}</i><b>${on ? sp.n : got ? `${sp.n} (잠적)` : '???'}</b><small>${on ? sp.say : got ? `오염도 ${sp.pol} 이하에서 다시 관찰돼요 (지금 ${pol})` : `오염도 ${sp.pol} 이하에서 관찰`}</small></div>`;
+    }).join('');
+    return `<h2>🌲 국립공원 & 야생동물 보호구역</h2>
+      <div class="sub">완공·정상 가동 중인 국립공원 <b>${n}곳</b> (최대 ${NATPARK_CAP}곳 합산) · 지금 오염도 <b>${pol}</b> (${pct}%) — 공기가 맑아질수록 희귀 야생동물이 찾아와요.</div>
+      <div class="sphero" style="background:#f1faf1;border-color:#a9d6a9"><span style="font-size:42px;line-height:1">🌲</span><div><small>국립공원 효과 (지금)</small><b>${NATPARK_POLL_EVERY}초마다 오염도 -${natparkPollDrop()} · 😊 +${natparkHappy()} · 수입 +${natparkIncomePct()}%</b><span>곳당 오염도 -${NATPARK_POLL_EACH} · 😊 행복도 +${NATPARK_HAPPY} · 생태 관광 수입 +${NATPARK_INCOME_PCT}% (최대 3곳 +${NATPARK_INCOME_PCT * NATPARK_CAP}%)</span></div><div class="spcount" style="border-color:#a9d6a9"><small>도감</small><b>${seen.length} / ${NAT_WILDLIFE.length}</b></div></div>
+      <div class="fishbar" style="margin-top:10px"><i style="width:${pct}%;background:linear-gradient(90deg,#7cc47c,#2e7a3b)"></i></div>
+      <div class="worknote" style="margin-top:6px">🏭 오염도 ${pol} (${pct}%) — 오염도가 낮을수록(왼쪽) 야생동물이 더 많이 보여요. <b>지금 관찰 ${live}종</b> · 도감 ${seen.length}/${NAT_WILDLIFE.length}</div>
+      <div class="cabinet" style="background:linear-gradient(180deg,#e6f5e6,#f7fdf7);border-color:#a9d6a9"><h3>🐾 희귀 야생동물 관찰 도감 — ${seen.length}/${NAT_WILDLIFE.length} 관찰</h3><div class="spgrid">${cards}</div></div>
+      <div class="worknote">💡 오염도가 내려가면 잠긴 야생동물이 하나씩 나타나고, 한 번 관찰한 동물은 도감에 남아요. 국립공원은 ${NATPARK_POLL_EVERY}초마다 오염도를 스스로 줄여요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🌲 국립공원 ${n}/${NATPARK_CAP}곳 가동 · 오염도 ${NATPARK_POLL_EVERY}초마다 -${natparkPollDrop()} · 😊 +${natparkHappy()} · 🪙 수입 +${natparkIncomePct()}%</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🎣 원양 어선단 & 수산시장 (2026-12-24f) ---- */
+  fishing(m) {
+    const f = fishingState(), ok = fishOn(), sandbox = S.mode === 'sandbox';
+    if (!ok) return `<h2>🎣 원양 어선단 & 수산시장</h2>
+      <div class="sub">완공·정상 가동 중인 🎣 수산시장이 없어요.</div>
+      <div class="msg info">🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> — 🏗️ <b>짓기</b>에서 🎣 수산시장(🪙${fmt(ST.fishmarket.cost)})을 지어 완공·정상 가동하면 원양 어선을 띄우고 어획물을 시세대로 팔 수 있어요 (🪨 방파제 1곳 필요).</div>
+      <div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const left = fishVoyageLeft(), sailing = !!(f.boat && f.boat.endAt > Date.now());
+    const total = f.boat ? f.boat.total : fishVoyageSec() * 1000;
+    const pct = sailing ? Math.max(0, Math.min(100, Math.round((1 - left * 1000 / total) * 100))) : 0;
+    const tickLeft = Math.max(0, FISH_TICK - (f.t || 0));
+    const cards = FISH_GRADES.map(g => {
+      const p = f.prices[g.k], prev = f.prev[g.k] || p, diff = p - prev, qty = f.stock[g.k] || 0;
+      return `<div class="fishcard ${diff > 0 ? 'up' : diff < 0 ? 'down' : ''}">
+        <i>${g.e}</i><b>${g.n}</b><span class="fp">🪙${fmt(p)}</span><small>${diff > 0 ? `▲ +${fmt(diff)}` : diff < 0 ? `▼ ${fmt(diff)}` : '— 변동 없음'} · 재고 ${qty}마리</small>
+        <button class="gbtn${qty ? '' : ' ghost'}" data-act="fishSell" data-k="${g.k}"${qty ? '' : ' disabled'} style="width:100%;margin-top:6px;min-height:40px;height:40px;font-size:13.5px;padding:0 6px">${qty ? `${qty}마리 판매 · 🪙${fmt(p * qty)}` : '재고 없음'}</button>
+      </div>`;
+    }).join('');
+    const log = (f.log || []).length ? f.log.map(x => `<div>${new Date(x.at).toLocaleString('ko-KR', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · ${x.e} ${esc(x.txt)}</div>`).join('') : '<div>아직 조업·판매 기록이 없어요 — 원양 어선을 띄워 보세요!</div>';
+    return `<h2>🎣 원양 어선단 & 수산시장</h2>
+      <div class="sub">수산시장 <b>${fishmarketN()}곳</b> 가동 · 원양 어선을 띄워 <b>${FISH_VOYAGE_SEC}초</b>${sandbox ? ` (🧪 샌드박스 ${FISH_VOYAGE_SANDBOX_SEC}초·무료)` : ''} 조업하면 고등어·참치·황금 다랑어를 잡아 와요. 시세는 <b>${FISH_TICK}초마다</b> 바뀌어요.</div>
+      <div class="rlcard"><b>🚢 원양 어선 — ${sailing ? `조업 중 (${mmss(left)} 남음)` : '정박 중'}</b>
+        <small>누적 출항 ${f.voyages || 0}회 · 어획 ${f.catches || 0}마리 · 👑 황금 다랑어 ${f.golden || 0}마리 · 누적 판매 🪙${fmt(f.earned || 0)}</small>
+        <div class="fishbar"><i id="fishbar" style="width:${pct}%"></i></div>
+        <div class="msg info" data-fishcd style="margin-top:8px">${sailing ? `🚢 원양 어선이 조업 중이에요 — 돌아오기까지 <b>${mmss(left)}</b>` : '⚓ 어선이 정박 중이에요 — 바로 출항할 수 있어요'}</div>
+        <button class="gbtn rlclaim" id="fishBtn" data-act="fishingStart"${sailing ? ' disabled' : ''}>${sailing ? `🚢 조업 중… ${mmss(left)}` : '🚢 원양 어선 출항하기 · 무료'}</button>
+      </div>
+      <div class="rlcard" style="margin-top:10px"><b>🐟 수산시장 시세 — <span data-fishtick>${mmss(tickLeft)}</span> 뒤 갱신</b>
+        <small>시세는 ${FISH_TICK}초마다 오르내려요 — 비쌀 때 팔면 이득! 오염도가 낮으면 👑 황금 다랑어가 더 자주 걸려요.</small>
+        <div class="fishgrid">${cards}</div>
+      </div>
+      <div class="rlcard" style="margin-top:10px"><b>📜 조업 · 판매 기록 (수익 로그)</b><div class="rlog">${log}</div></div>
+      <div class="worknote">💡 어획물은 팔 때까지 재고로 쌓여요. 시세가 높을 때 팔아 코인을 버세요. 🧪 샌드박스에서는 코인 변동 없이 체험해요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🎣 가동 중인 수산시장 ${fishmarketN()}곳 · 🪙 보유 ${fmt(S.coins)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
   /* ---- 🔬 연구 — 연구소가 있어야 열린다. 하드: 원자력 발전 / 일반: 원자로 안정성 1→2→3레벨 / 샌드박스: 전부 열림 ---- */
   research(m) {
     const head = `<h2>🔬 연구</h2>`;
@@ -5955,6 +6272,7 @@ const VIEWS = {
         : key === 'sci_offshore' ? '✅ 연구 완료 — 🌊 해상 풍력 단지 건설 해금 (3구역 바닷가 전용 · 에너지 +30 · 오염 0 · 여름·겨울 +25%)'
         : key === 'sci_ai' ? '✅ 연구 완료 — 🧠 AI 운영 센터 건설 해금 (자동 세율 최적화 · 자동 적금 재예치 · 예방 방재 모드 · AI 활동 피드)'
         : key === 'sci_smartfarm' ? '✅ 연구 완료 — 🧬 스마트 팜 건설 해금 (수입 +8%/곳 최대 +24% · 오염 0 · 12초마다 오염도 -1 · 계절 특수 재해 피해 -10%/곳 최대 -30%)'
+        : key === 'sci_desal' ? '✅ 연구 완료 — 💧 담수화 플랜트 건설 해금 (3구역 바닷가 전용 · 여름 가뭄·폭염 물 부족 피해 -35%/곳 최대 -70% · 😊 행복도 +4/곳)'
         : '✅ 연구 완료 — 🌿 옥상 정원 수리기 건설 해금 (완공·정상 가동 중이면 옥상 정원 잡초 뽑기·수리 미니게임 안 뜸)';
       const costTxt = key => {
         const c = researchCost(key, sp), sec = researchSec(key, sp), sd = SPEED[sp], mul2 = researchMul() === 2;
@@ -5981,7 +6299,7 @@ const VIEWS = {
         }).join('')}</div>` : '';
       return `${head}${tabs}${labWarn}
         <div class="sub">🧪 <b>과학 연구</b> — 연구를 완료하면 <b>과학 시설 건설이 해금</b>되고, 그 시설을 완공·정상 가동하면 효과가 켜져요. 연구는 한 번에 하나씩 진행해요.</div>
-        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span><span class="sci-tag">☢️ 방사능 정화기 — 5초마다 강력 정화 · 원자로 폭발 오염 완화</span><span class="sci-tag">🚀 우주 기지 — 달 탐사 4단계 · 전투력 보너스</span><span class="sci-tag">🤖 로봇 본부 — 자동 수리 · 과부하·도둑 자동 대응</span><span class="sci-tag">♻️ 탄소 재활용 센터 — 오염 정화 · 탄소배출권 판매</span><span class="sci-tag">🌊 해상 풍력 단지 — 3구역 바닷가 · 에너지 +30 · 오염 0 · 여름·겨울 +25%</span><span class="sci-tag">🧠 AI 운영 센터 — 자동 세율 · 자동 적금 · 예방 방재</span><span class="sci-tag">🧬 스마트 팜 — 수입 +8%/곳 · 오염 0 · 계절 재해 -10%/곳</span></div>
+        <div class="sci-note"><span class="sci-tag">🤖 드론 정화소 — 오염 자동 정화</span><span class="sci-tag">📡 경보 레이더 — 재난 방어 · 방어 작전 여유</span><span class="sci-tag">🏗️ 고속 건설소 — 공사 시간 단축</span><span class="sci-tag">🧠 스마트 제어실 — 전력 절감 · 정전 방어</span><span class="sci-tag">🌿 옥상 정원 수리기 — 잡초 뽑기 미니게임 안 뜸</span><span class="sci-tag">☀️ 태양광 세척기 — 태양광 판 닦기 미니게임 안 뜸</span><span class="sci-tag">🛰️ 위성 기상 제어소 — 다음 재난 예보 · 재난 미루기</span><span class="sci-tag">☢️ 방사능 정화기 — 5초마다 강력 정화 · 원자로 폭발 오염 완화</span><span class="sci-tag">🚀 우주 기지 — 달 탐사 4단계 · 전투력 보너스</span><span class="sci-tag">🤖 로봇 본부 — 자동 수리 · 과부하·도둑 자동 대응</span><span class="sci-tag">♻️ 탄소 재활용 센터 — 오염 정화 · 탄소배출권 판매</span><span class="sci-tag">🌊 해상 풍력 단지 — 3구역 바닷가 · 에너지 +30 · 오염 0 · 여름·겨울 +25%</span><span class="sci-tag">🧠 AI 운영 센터 — 자동 세율 · 자동 적금 · 예방 방재</span><span class="sci-tag">🧬 스마트 팜 — 수입 +8%/곳 · 오염 0 · 계절 재해 -10%/곳</span><span class="sci-tag">💧 담수화 플랜트 — 여름 가뭄·폭염 물 부족 피해 -35%/곳 · 행복 +4/곳</span></div>
         ${speedHtml}<div class="reslist">${SCIENCE_KEYS.map(sciItem).join('')}</div>
         <div class="worknote">💡 연구 중에도 게임은 그대로 돌아가고, 남은 시간은 상단에서도 볼 수 있어요. 완료한 과학 연구는 🏗️ <b>짓기</b> 칸에 과학 시설을 열어 줘요 — 시설을 완공·정상 가동하면 효과가 켜져요 (여러 곳은 최대 3곳까지 합산).</div>
         <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🔬 정상 가동 중인 연구소 ${S.map.filter(labOk).length}곳</div><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -6383,8 +6701,8 @@ const VIEWS = {
     const cIds = conqueredIds(), per = tributePerMin();
     const T = (small, big, sub) => `<div class="rptile"><small>${small}</small><b>${big}</b><span>${sub}</span></div>`;
     missionsEnsure();
-    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'offshore', 'aicenter', 'smartfarm'].reduce((n, k) => n + sciFacCount(k), 0);
-    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')} · ☢️ ${sciFacCount('radclean')} · 🚀 ${sciFacCount('spacebase')} · 🤖 로봇 ${sciFacCount('robot')} · ♻️ 탄소 재활용 ${sciFacCount('carbonrecycle')} · 🧬 스마트 팜 ${sciFacCount('smartfarm')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'} · 방사능 정화 ${radcleanN() ? `5초마다 -${radDropOf()}` : 'OFF'} · 달 탐사 ${spaceLv() ? `${spaceCur().e} ${spaceCur().n}` : 'OFF'} · 로봇 본부 ${robotOn() ? `${robotN()}곳 · 자동 대응 ${Math.round(robotInterceptChance() * 100)}%` : 'OFF'} · ♻️ 탄소 재활용 ${carbonOn() ? `${carbonN()}곳 · 6초마다 -${carbonN()} · 배출권 +${carbonRate().toFixed(1)}/12초` : 'OFF'} · 🌊 해상 풍력 ${offshoreN() ? `${offshoreN()}곳 +${offshorePower()} (오염 0 · ${offshoreWindOn() ? '강풍 +25%' : '여름·겨울 +25%'})` : 'OFF'} · 🧠 AI 운영 ${aiOn() ? 'ON' : 'OFF'} · 🧬 스마트 팜 ${smartfarmN() ? `${smartfarmN()}곳 · 수입 +${smartfarmIncomePct()}% · 재해 -${Math.round(smartfarmDisasterCut() * 100)}% · ${SMARTFARM_POLL_EVERY}초마다 -${smartfarmN()}` : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
+    const sciTot = ['drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'offshore', 'aicenter', 'smartfarm', 'desal'].reduce((n, k) => n + sciFacCount(k), 0);
+    const sciTile = T('🧪 과학 시설', sciTot ? `${sciTot}곳 가동` : '없음', `🤖 ${sciFacCount('drone')} · 📡 ${sciFacCount('radar')} · 🏗️ ${sciFacCount('buildcenter')} · 🧠 ${sciFacCount('grid')} · 🌿 ${sciFacCount('roofcare')} · ☀️ ${sciFacCount('solarcare')} · 🛰️ ${sciFacCount('weatherctl')} · ☢️ ${sciFacCount('radclean')} · 🚀 ${sciFacCount('spacebase')} · 🤖 로봇 ${sciFacCount('robot')} · ♻️ 탄소 재활용 ${sciFacCount('carbonrecycle')} · 🧬 스마트 팜 ${sciFacCount('smartfarm')} · 💧 담수화 플랜트 ${sciFacCount('desal')}` + (sciTot ? ` · 공사 -${buildCutPct()}% · 전력 ${gridCutPct() ? '-' + gridCutPct() + '%' : '-0%'} · 방어 +${Math.round(radarBlock() * 100)}% · 옥상 정원 자동 관리 ${roofCareOn() ? 'ON' : 'OFF'} · 태양광 세척 ${solarCareOn() ? 'ON' : 'OFF'} · 기상 예보 ${weatherOn() ? 'ON' : 'OFF'} · 방사능 정화 ${radcleanN() ? `5초마다 -${radDropOf()}` : 'OFF'} · 달 탐사 ${spaceLv() ? `${spaceCur().e} ${spaceCur().n}` : 'OFF'} · 로봇 본부 ${robotOn() ? `${robotN()}곳 · 자동 대응 ${Math.round(robotInterceptChance() * 100)}%` : 'OFF'} · ♻️ 탄소 재활용 ${carbonOn() ? `${carbonN()}곳 · 6초마다 -${carbonN()} · 배출권 +${carbonRate().toFixed(1)}/12초` : 'OFF'} · 🌊 해상 풍력 ${offshoreN() ? `${offshoreN()}곳 +${offshorePower()} (오염 0 · ${offshoreWindOn() ? '강풍 +25%' : '여름·겨울 +25%'})` : 'OFF'} · 🧠 AI 운영 ${aiOn() ? 'ON' : 'OFF'} · 🧬 스마트 팜 ${smartfarmN() ? `${smartfarmN()}곳 · 수입 +${smartfarmIncomePct()}% · 재해 -${Math.round(smartfarmDisasterCut() * 100)}% · ${SMARTFARM_POLL_EVERY}초마다 -${smartfarmN()}` : 'OFF'} · 💧 담수화 플랜트 ${desalN() ? `${desalN()}곳 · 가뭄·폭염 -${Math.round(desalDisasterCut() * 100)}% · 행복 +${desalHappy()}` : 'OFF'}` : ' (최대 3곳까지 합산)') + ` · 📦 오염 -${droneN()}/6초`);
     const wxf = wxForecast();
     const wxNames = wxf.pool.length ? wxf.pool.map(k => `${DIS[k].e} ${DIS[k].n}`).join(' · ') : '없음';
     const rk = rankCur(), rkn = rankNow(), nrk = RANKS[rkn + 1], rst = rankStats();
@@ -6445,7 +6763,7 @@ const VIEWS = {
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       ${lawStripHtml(true)}
       <div class="rptiles">
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
@@ -6495,6 +6813,18 @@ const VIEWS = {
         ${T('🎰 룰렛 · 출석', `${rouletteState().streak || 0}일 연속 · 💎 ${rouletteState().jackpots || 0}회`, `오늘 출석 ${rouletteClaimedToday() ? '✅ 받음' : `🎁 ${ROULETTE_DAYS[rouletteNextIdx()].day}일차 🪙${fmt(ROULETTE_DAYS[rouletteNextIdx()].coins)} 받을 수 있어요`} · 룰렛 ${rouletteState().spins || 0}회 회전 · 쿨다운 ${rouletteCdLeft() > 0 ? mmss(rouletteCdLeft() / 1000) : '가능'} · ${rouletteHappy() ? `😊 행복 부스트 +${ROULETTE_HAPPY} 적용 중` : '행복 부스트 대기'}`)}
         ${T('🏟️ 프로 스포츠 리그', leagueStadiumOk() ? `시즌 ${leagueState().season} · ${leagueState().round}/${LEAGUE_ROUNDS}라운드` : '경기장 없음', leagueStadiumOk() ? `🌿 초록 유나이티드 · 우승 ${leagueState().titles || 0}회 · 🏆 ${leagueState().trophies || 0}개 · ${leagueState().winStreak >= 1 ? `🔥 ${leagueState().winStreak}연승 (😊 +${LEAGUE_HAPPY})` : '연승 없음'} · 다음 경기 ${leagueCdLeft() > 0 ? mmss(leagueCdLeft() / 1000) : '가능'}` : `🏗️ 🏟️ 종합 경기장(🪙${fmt(ST.stadium.cost)})을 완공·가동하면 4팀 프로 리그에 출전해요 (우승 🪙${fmt(LEAGUE_WIN_PRIZE)} + 🏆)`)}
         ${T('🧬 스마트 팜', smartfarmN() ? `${smartfarmN()}/${SMARTFARM_CAP}곳 가동` : '없음', smartfarmN() ? `마을 수입 +${smartfarmIncomePct()}% · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -${smartfarmN()} · 🌦️ 계절 특수 재해 피해 -${Math.round(smartfarmDisasterCut() * 100)}% (최대 -30%)` : `🔬 🧪 과학 연구 🧬 스마트 팜(🪙4,000 · 240초) → 🧬 스마트 팜(🪙${fmt(ST.smartfarm.cost)})을 완공·가동하면 수입 +8%/곳 · 오염 0 · 계절 재해 -10%/곳이 켜져요`)}
+        ${T('🐠 아쿠아리움', aquariumN() ? `${aquariumN()}/${AQUA_CAP}곳 가동 · 도감 ${aquaState().seen.length}/${AQUA_SPECIES.length}` : '없음',
+          aquariumN() ? `입장 수입 +${aquariumIncomePct()}% (곳당 +${aquariumIncomeEach()}% · 오염도 ${gPol} 연동) · 😊 행복도 +${aquariumHappy()} · 지금 전시 ${AQUA_SPECIES.filter(aquaAvailable).length}종 · 🏖️ ${ZONES[2].n} 전용`
+            : `🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 🐠 아쿠아리움(🪙${fmt(ST.aquarium.cost)})을 완공·가동하면 입장 수입 +7%/곳(오염도가 낮을수록 ×2) · 😊 행복도 +${AQUA_HAPPY}/곳 · 희귀 해양생물 5종 전시가 켜져요`)}
+        ${T('🌲 국립공원', natparkN() ? `${natparkN()}/${NATPARK_CAP}곳 가동 · 도감 ${natparkState().seen.length}/${NAT_WILDLIFE.length}` : '없음',
+          natparkN() ? `${NATPARK_POLL_EVERY}초마다 오염도 -${natparkPollDrop()} · 😊 행복도 +${natparkHappy()} · 🐾 생태 관광 수입 +${natparkIncomePct()}% · 지금 관찰 ${NAT_WILDLIFE.filter(wildAvailable).length}종 · 희귀 야생동물 관찰 도감`
+            : `🏗️ 🌲 국립공원(🪙${fmt(ST.natpark.cost)})을 완공·가동하면 ${NATPARK_POLL_EVERY}초마다 오염도 -${NATPARK_POLL_EACH}/곳 · 😊 행복도 +${NATPARK_HAPPY}/곳 · 생태 관광 수입 +${NATPARK_INCOME_PCT}%/곳 · 야생동물 5종 도감이 켜져요`)}
+        ${T('🎣 수산시장 · 원양 어선', fishOn() ? `${fishmarketN()}곳 가동 · 재고 ${fishStockTotal()}마리` : '없음',
+          fishOn() ? `${fishingState().boat && fishingState().boat.endAt > Date.now() ? `🚢 조업 중 (${mmss(fishVoyageLeft())} 남음)` : '⚓ 어선 정박 중'} · ${FISH_GRADES.map(g => `${g.e} 🪙${fmt(fishingState().prices[g.k])}`).join(' · ')} · 시세 ${mmss(Math.max(0, FISH_TICK - (fishingState().t || 0)))} 뒤 갱신 · 출항 ${fishingState().voyages || 0}회 · 누적 판매 🪙${fmt(fishingState().earned || 0)}`
+            : `🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 🎣 수산시장(🪙${fmt(ST.fishmarket.cost)})을 완공·가동하면 원양 어선 조업(30초)과 시세 변동 판매를 할 수 있어요`)}
+        ${T('💧 담수화 플랜트', desalN() ? `${desalN()}/${DESAL_CAP}곳 가동` : (researchDone('sci_desal') ? '연구 완료 · 건설 가능' : '연구 전'),
+          desalN() ? `☀️ 여름 가뭄·폭염 물 부족 피해 -${Math.round(desalDisasterCut() * 100)}% (곳당 -${Math.round(DESAL_DIS_CUT * 100)}% · 최대 -${Math.round(DESAL_DIS_MAX * 100)}%) · 😊 마을 안정 행복도 +${desalHappy()} · 🏖️ ${ZONES[2].n} 전용`
+            : `🔬 🧪 과학 연구 💧 해수 담수화(🪙4,400 · 300초) → 💧 담수화 플랜트(🪙${fmt(ST.desal.cost)})를 완공·가동하면 여름 가뭄·폭염 물 부족 피해 -35%/곳 (최대 2곳 -70%) · 😊 행복도 +${DESAL_HAPPY}/곳이 켜져요`)}
         ${T('👑 명예의 전당', `🏆 ${hallCount(hallRecords()).n} / ${hallCount(hallRecords()).tot}`, `역대 최고 자산 🪙${fmt(hallRecords().coins)} · 전투력 ${fmt(hallRecords().power)} · 우주 웨이브 ${hallRecords().spaceWave} · 전쟁 ${hallRecords().warWins}승 · 금메달 ${hallRecords().olyGold} · 축제 ${hallRecords().festHosted}회 · 화석 ${hallRecords().fossils}/${FOSSILS.length} · 리그 우승 ${hallRecords().leagueTitles}회 · 룰렛 대박 ${hallRecords().jackpots}회`)}
       </div>
       ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
@@ -6506,6 +6836,7 @@ const VIEWS = {
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏅 올림픽 · 📰 마을 신문 · 🦖 화석 박물관</b><span>마을 올림픽 유치 · 실시간 호외 피드 · 8종 화석 도감과 관람료 수익</span><button class="gbtn" data-act="openOlympics">🏅 올림픽</button><button class="gbtn" data-act="openNews">📰 마을 신문</button><button class="gbtn" data-act="openMuseum">🦖 박물관</button></div>
       <div class="wxstrip" style="background:#f3f7ff;border-color:#b9c8ee"><b>🎨 테마 상점 · 🧠 AI 운영 센터 · ♨️ 온천 리조트 · ✈️ 국제공항</b><span>마을 테마 구매·적용 · AI 자동 운영(세율·적금·방재) · 겨울 온천 보너스 · 글로벌 관광 보너스</span><button class="gbtn" data-act="openThemes">🎨 테마 상점</button><button class="gbtn" data-act="openAi">🧠 AI 센터</button></div>
       <div class="wxstrip" style="background:#fffaf0;border-color:#efcb7d"><b>🎰 행운의 룰렛 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당</b><span>일일 출석 보상과 행운의 룰렛 · 4팀 프로 스포츠 리그 · 역대 기록 트로피 진열장 · 🧬 스마트 팜 현황</span><button class="gbtn" data-act="openRoulette">🎰 룰렛 · 출석</button><button class="gbtn" data-act="openLeague">🏟️ 리그</button><button class="gbtn" data-act="openHall">👑 명예의 전당</button></div>
+      <div class="wxstrip" style="background:#eef9f6;border-color:#9fd4c4"><b>🐠 아쿠아리움 · 🌲 국립공원 · 🎣 어선단 & 수산시장</b><span>희귀 해양생물 전시관 · 국립공원 야생동물 보호구역 · 원양 어선 조업과 수산시장 시세 판매 · 💧 담수화 플랜트 가뭄·폭염 대비</span><button class="gbtn" data-act="openAquarium">🐠 아쿠아리움</button><button class="gbtn" data-act="openNatpark">🌲 국립공원</button><button class="gbtn" data-act="openFishing">🎣 수산시장</button></div>
       <div class="rpzones">${[0, 1, 2].map(zoneCard).join('')}</div>
       <div class="worknote">💡 팁은 지금 상태를 바탕으로 자동으로 골라 보여 줘요. 오염도는 마을 전체가 함께 쓰는 값이에요.</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">📍 지금 보는 구역: ${zoneFull(typeof zone === 'number' ? zone : 0)}</div><button class="gbtn ghost" data-act="night">${S.night ? '☀️ 낮 모드로' : '🌙 야경 모드'}</button><button class="gbtn" data-act="close">닫기</button></div>`;
@@ -6799,6 +7130,9 @@ const VIEWS = {
                   : b.k === 'smartfarm'
                     ? (ok ? `✅ 스마트 팜 가동 중 — 마을 수입 <b>+${smartfarmIncomePct()}%</b> (최대 3곳 +24%) · <b>오염 0</b> · ${SMARTFARM_POLL_EVERY}초마다 오염도 <b>-${smartfarmN()}</b> · 🌦️ 계절 특수 재해 피해 부담 <b>-${Math.round(smartfarmDisasterCut() * 100)}%</b> (최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%) · ${ZONES[0].e} 지금 ${smartfarmN()}/${SMARTFARM_CAP}곳 가동`
                           : `완공·정상 가동 중이면 마을 수입 +${SMARTFARM_INCOME_PCT}%/곳 · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -1 · 계절 특수 재해 피해 -${Math.round(SMARTFARM_DIS_CUT * 100)}%/곳 (최대 -30%)이 켜져요`)
+                  : b.k === 'desal'
+                    ? (ok ? `✅ 담수화 플랜트 가동 중 — 🏖️ 3구역 · 바닷가 전용 · ☀️ 여름 가뭄·폭염 물 부족 피해 <b>-${Math.round(desalDisasterCut() * 100)}%</b> (최대 2곳 -${Math.round(DESAL_DIS_MAX * 100)}%) · 😊 마을 안정 행복도 <b>+${desalHappy()}</b> (곳당 +${DESAL_HAPPY}) · 지금 ${desalN()}/${DESAL_CAP}곳 가동`
+                          : `완공·정상 가동 중이면 ☀️ 여름 가뭄·폭염 물 부족 피해 -${Math.round(DESAL_DIS_CUT * 100)}%/곳 (최대 2곳 -${Math.round(DESAL_DIS_MAX * 100)}%) · 😊 행복도 +${DESAL_HAPPY}/곳이 켜져요`)
                   : `모든 건물 전력 사용 -${gridCutPct() || 20}% (1곳 -20% · 2곳 -25% · 3곳 -30% · 지금 ${gridN()}곳 가동) · ⚡ 정전 때 발전이 사용량의 75% 이상(또는 발전 + 비상 예비 전력이 사용량 이상)이면 정전을 막고, 정전 시간을 절반으로 줄여요`;
       return `<div class="msg ${ok ? 'good' : 'info'}">${f.e} <b>${s.n}</b> — 🧪 <b>${RESEARCH[rq].e} ${RESEARCH[rq].n}</b> 연구를 완료해 건설이 열린 과학 시설이에요. ${ok ? '<b>정상 가동 중!</b>' : '완공·정상 가동 중이면 효과가 켜져요.'}<br>${eff}</div>`;
     })();
@@ -6891,6 +7225,38 @@ const VIEWS = {
       return `<div class="msg ${ok ? 'good' : 'info'}">🏟️ <b>종합 경기장</b> — 완공·정상 가동 중인 경기장이 1곳 이상이면 <b>🏟️ 프로 스포츠 리그</b>에 출전해요. 우리 팀 <b>🌿 초록 유나이티드</b>가 3개 팀과 겨루고, 시즌 우승 시 <b>🪙${fmt(LEAGUE_WIN_PRIZE)}</b>와 🏆 트로피를 받아요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 리그에 출전할 수 있어요.'}<br>지금: 경기장 ${leagueStadiumN()}곳 가동 · 시즌 ${lg.season} · ${lg.round}/${LEAGUE_ROUNDS}라운드 · 우승 ${lg.titles || 0}회 · ${lg.winStreak >= 1 ? `🔥 ${lg.winStreak}연승 (😊 +${LEAGUE_HAPPY})` : '연승 없음'}</div>
         <div class="bkbtns"><button class="gbtn rpbtn" data-act="openLeague">🏟️ 프로 스포츠 리그 열기</button></div>`;
     })() : '';
+    /* 🐠 아쿠아리움 · 🌲 국립공원 · 🎣 수산시장 · 💧 담수화 플랜트 (2026-12-24f) */
+    const aquaWinInfo = b.k === 'aquarium' ? (() => {
+      const ok = bldWorks(b), n = aquariumN(), pol = Math.round(S.pollution || 0), seen = aquaState().seen;
+      const live = AQUA_SPECIES.filter(aquaAvailable).length;
+      const species = AQUA_SPECIES.map(sp => `<span class="lawtag" style="opacity:${aquaAvailable(sp) ? 1 : .45}">${aquaAvailable(sp) ? sp.e : '🔒'} ${sp.n}${aquaAvailable(sp) ? '' : ` (오염 ${sp.pol}↓)`}</span>`).join(' ');
+      return `<div class="msg ${ok ? 'good' : 'info'}">🐠 <b>아쿠아리움</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요). 완공·정상 가동 중인 곳 1곳당 입장 수입 <b>+${aquariumIncomeEach()}%</b> (오염도가 낮을수록 커져 오염도 0에서 +${AQUA_INCOME_PCT * 2}%) · 😊 행복도 <b>+${AQUA_HAPPY}</b> · 희귀 해양생물 5종 전시.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>💰 입장 수입</small><b>+${aquariumIncomePct()}%</b><span>곳당 +${aquariumIncomeEach()}% · 오염도 ${pol}</span></div>
+          <div><small>😊 행복도</small><b>+${aquariumHappy()}</b><span>곳당 +${AQUA_HAPPY} · 가동 ${n}/${AQUA_CAP}곳</span></div>
+          <div><small>🐬 해양생물 도감</small><b>${seen.length} / ${AQUA_SPECIES.length}</b><span>지금 전시 ${live}종</span></div>
+        </div>
+        <div style="margin-top:6px">${species}</div></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openAquarium">🐠 아쿠아리움 전시관 열기</button></div>`;
+    })() : '';
+    const natWinInfo = b.k === 'natpark' ? (() => {
+      const ok = bldWorks(b), n = natparkN(), seen = natparkState().seen;
+      const live = NAT_WILDLIFE.filter(wildAvailable).length;
+      const species = NAT_WILDLIFE.map(sp => `<span class="lawtag" style="opacity:${wildAvailable(sp) ? 1 : .45}">${wildAvailable(sp) ? sp.e : '🔒'} ${sp.n}${wildAvailable(sp) ? '' : ` (오염 ${sp.pol}↓)`}</span>`).join(' ');
+      return `<div class="msg ${ok ? 'good' : 'info'}">🌲 <b>국립공원</b> — 구역 제한 없음 (최대 ${NATPARK_CAP}곳 합산). 완공·정상 가동 중이면 <b>${NATPARK_POLL_EVERY}초마다 오염도 -${natparkPollDrop()}</b> (곳당 -${NATPARK_POLL_EACH}) · 😊 행복도 <b>+${natparkHappy()}</b> (곳당 +${NATPARK_HAPPY}) · 🐾 생태 관광 수입 <b>+${natparkIncomePct()}%</b> (곳당 +${NATPARK_INCOME_PCT}%) · 희귀 야생동물 5종 관찰 도감.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>🏭 오염 정화</small><b>${NATPARK_POLL_EVERY}초마다 -${natparkPollDrop()}</b><span>곳당 -${NATPARK_POLL_EACH} · 가동 ${n}/${NATPARK_CAP}곳</span></div>
+          <div><small>🐾 생태 관광 수입</small><b>+${natparkIncomePct()}%</b><span>곳당 +${NATPARK_INCOME_PCT}% (최대 +${NATPARK_INCOME_PCT * NATPARK_CAP}%)</span></div>
+          <div><small>🐻 야생동물 도감</small><b>${seen.length} / ${NAT_WILDLIFE.length}</b><span>지금 관찰 ${live}종</span></div>
+        </div>
+        <div style="margin-top:6px">${species}</div></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openNatpark">🌲 국립공원 · 야생동물 보호구역 열기</button></div>`;
+    })() : '';
+    const fishWinInfo = b.k === 'fishmarket' ? (() => {
+      const ok = bldWorks(b), f = fishingState(), left = fishVoyageLeft(), sailing = !!(f.boat && f.boat.endAt > Date.now());
+      return `<div class="msg ${ok ? 'good' : 'info'}">🎣 <b>수산시장</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요). 완공·정상 가동 중이면 <b>원양 어선</b>을 띄워 고등어·참치·황금 다랑어를 잡고, 시세가 오르내리는 수산시장에서 팔아요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 이용할 수 있어요.'}<br>지금: 수산시장 <b>${fishmarketN()}곳</b> 가동 · ${sailing ? `🚢 조업 중 (${mmss(left)} 남음)` : '⚓ 어선 정박 중'} · 재고 ${fishStockTotal()}마리 · 누적 판매 🪙${fmt(f.earned || 0)}</div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openFishing">🎣 원양 어선단 & 수산시장 열기</button></div>`;
+    })() : '';
     const spaceInfo = b.k === 'spacebase'
       ? (bldWorks(b)
         ? `<div class="spacebox"><div class="sbh"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})</b><span class="sbs">⚔️ 전투력 보너스 +${spacePower()}</span></div>
@@ -6966,6 +7332,9 @@ const VIEWS = {
       ${newsInfo}
       ${rouletteInfo}
       ${stadiumInfo}
+      ${aquaWinInfo}
+      ${natWinInfo}
+      ${fishWinInfo}
       ${bankInfo}
       ${backupInfo}
       ${spaceInfo}
@@ -7359,6 +7728,10 @@ function complete(b, i) {
   else if (b.k === 'drone') m = `🤖 드론 정화소 완공! 6초마다 오염도 -1 정화를 시작해요 (최대 3곳 합산)`;
   else if (b.k === 'stadium') m = `🏟️ 종합 경기장 완공! 정보 창이나 📊 마을 종합 리포트에서 🏟️ 프로 스포츠 리그를 열어 시즌 경기를 치를 수 있어요`;
   else if (b.k === 'smartfarm') m = `🧬 스마트 팜 완공! 수입 +${smartfarmIncomePct()}% (최대 3곳 +24%) · 오염 0 · ${SMARTFARM_POLL_EVERY}초마다 오염도 -${smartfarmN()} · 계절 특수 재해 피해 -${Math.round(smartfarmDisasterCut() * 100)}%`;
+  else if (b.k === 'aquarium') m = `🐠 아쿠아리움 완공! 입장 수입 +${aquariumIncomePct()}% (오염도가 낮을수록 커져 최대 ×2) · 😊 행복도 +${aquariumHappy()} · 희귀 해양생물 5종 전시 — 🏖️ 3구역 바닷가 전용`;
+  else if (b.k === 'natpark') m = `🌲 국립공원 완공! ${NATPARK_POLL_EVERY}초마다 오염도 -${natparkPollDrop()} · 😊 행복도 +${natparkHappy()} · 생태 관광 수입 +${natparkIncomePct()}% · 희귀 야생동물 5종 관찰 도감`;
+  else if (b.k === 'fishmarket') m = `🎣 수산시장 완공! 정보 창이나 📊 마을 종합 리포트에서 🎣 원양 어선단 & 수산시장을 열어 조업하고 시세대로 팔 수 있어요`;
+  else if (b.k === 'desal') m = `💧 담수화 플랜트 완공! ☀️ 여름 가뭄·폭염 물 부족 피해 -${Math.round(desalDisasterCut() * 100)}% · 😊 행복도 +${desalHappy()} — 🏖️ 3구역 바닷가 전용`;
   else if (b.k === 'radar') m = `📡 경보 레이더 완공! 재난 방어 +10% · 방어 작전 제한 시간 ×1.25 (최대 3곳 합산)`;
   else if (b.k === 'buildcenter') m = `🏗️ 고속 건설소 완공! 모든 건물 공사 시간 -${buildCutPct()}%`;
   else if (b.k === 'grid') m = `🧠 스마트 제어실 완공! 모든 건물 전력 사용 -${gridCutPct()}% · 정전 방어`;
@@ -7750,6 +8123,8 @@ function applyDis(good, rescue) {
   const fd = fireDefense(), hd = hospitalDefense();
   let fireSaved = 0, hospSaved = 0, onsenSaved = 0, smartSaved = 0;
   const smartSeasonCut = SEASONAL_DIS.includes(k) ? smartfarmDisasterCut() : 0;   // 🧬 스마트 팜 — 계절 특수 재해 피해 부담 -10%/곳 (최대 -30%)
+  const desalCut = desalDisasterCut();                                         // 💧 담수화 플랜트 — 여름 가뭄·폭염 물 부족 피해 -35%/곳 (최대 -70%)
+  const desalWater = (d.kind === 'heat' || k === 'drought') ? desalCut : 0;
   // 🚒 소방서 — 관할 구역은 강하게, 다른 구역은 약하게 건물 피해를 막는다
   // 🏥 병원 — 관할 구역의 주택·아파트는 주민 피해를 막는다
   const guardRoll = (b, i) => {
@@ -7794,11 +8169,11 @@ function applyDis(good, rescue) {
     // 다치지는 않는다 — 대신 손으로 해야 할 일이 한꺼번에 생긴다
     const ty = d.chore, spots = [];
     S.map.forEach((b, i) => { if (b && b.done && !b.hurt && evFits(EV[ty], b, i) && !S.events.some(e => e.at === i)) spots.push(i); });
-    const hits = Math.max(1, d.hits * dm - (radarOn ? 1 : 0));
+    const hits = Math.max(1, d.hits * dm - (radarOn ? 1 : 0) - (d.flag === 'dryOff' && desalCut > 0 ? 1 : 0));   // 💧 담수화 플랜트 — 가뭄 수도 점검 할 일 -1
     const want = good ? Math.max(1, hits - 1) : hits;
     const got = shuffle(spots).slice(0, want);
     got.forEach(i => S.events.push({ id: Date.now() + Math.random(), type: ty, at: i, urgent: true }));
-    if (d.flag && d.mins) S[d.flag] = now + Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * radarDur);
+    if (d.flag && d.mins) S[d.flag] = now + Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * radarDur * (d.flag === 'dryOff' ? (1 - desalCut) : 1));
     if (d.note) rp.notes.push(d.note);
     if (got.length) rp.notes.push(`🧰 <b>${EV[ty].n}</b> — ${got.length}곳에 할 일이 생겼어요.`
       + (EV[ty].work ? ' 이건 골라서 넘어가는 게 아니라 <b>직접 손으로</b> 해야 해요.' : ' 할 일 칸에서 하나씩 해 주세요.'));
@@ -7820,7 +8195,7 @@ function applyDis(good, rescue) {
       rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
     }
   } else if (d.kind === 'heat') {
-    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp) * (1 - smartSeasonCut)));
+    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp) * (1 - smartSeasonCut) * (1 - desalCut)));
     const safeN = S.map.filter(b => b && b.done && ST[b.k].use && d.safe(b)).length;
     rp.notes.push('더위를 식히느라 마을이 쓰는 에너지가 <b>확 늘었어요.</b>');
     if (safeN) rp.notes.push('🌿 그래도 ' + safeN + '곳은 ' + d.safeSay);
@@ -7853,6 +8228,13 @@ function applyDis(good, rescue) {
     rp.notes.push(d.kind === 'heat'
       ? `🧬 <b>스마트 팜</b> — 오염 없이 기른 작물과 그늘이 더위를 식혀 폭염 지속 시간 <b>-${Math.round(smartSeasonCut * 100)}%</b> (${smartfarmN()}곳 · 최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%)`
       : `🧬 <b>스마트 팜</b> — 계절 특수 재해 피해 부담 <b>-${Math.round(smartSeasonCut * 100)}%</b> (${smartfarmN()}곳 · 최대 -${Math.round(SMARTFARM_DIS_MAX * 100)}%)${smartSaved > 0 ? ` · 건물 피해 ${smartSaved}곳 감소` : ''}`);
+  }
+  // 💧 해수 담수화 플랜트 — 여름 가뭄·폭염 물 부족 피해 감소
+  if (desalWater > 0) {
+    rp.desalCut = desalWater;
+    rp.notes.push(d.kind === 'heat'
+      ? `💧 <b>담수화 플랜트</b> — 바닷물을 민물로 바꿔 물 부족을 메워 폭염 지속 시간 <b>-${Math.round(desalWater * 100)}%</b> (${desalN()}곳 · 최대 -${Math.round(DESAL_DIS_MAX * 100)}%)`
+      : `💧 <b>담수화 플랜트</b> — 바닷물을 민물로 바꿔 가뭄 물 부족 피해 <b>-${Math.round(desalWater * 100)}%</b> (${desalN()}곳 · 최대 -${Math.round(DESAL_DIS_MAX * 100)}%) · 가뭄 지속 시간·수도 점검 감소`);
   }
   // 🚒 소방서 출동 — 방어에 성공하면 알림을 띄우고 방어 횟수를 센다
   if (fireSaved > 0) {
@@ -8214,6 +8596,22 @@ function tick() {
       if (M && (M.view === 'olympics' || M.view === 'report')) drawModal();
     }
   }
+  // 🎣 원양 어선단 & 수산시장 — 20초마다 시세 변동 · 어선 조업 완료
+  {
+    const f = fishingState();
+    if (f.boat && now >= f.boat.endAt) {
+      const r = fishingFinish(now);
+      if (r) {
+        changed = true; SND.ding();
+        toast(`🚢 원양 어선 귀항! ${r.txt}${r.golden ? ' · 👑 황금 다랑어!' : ''}`, 4600);
+        if (M && (M.view === 'fishing' || M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    }
+    if (fishOn()) {
+      f.t = (typeof f.t === 'number' && isFinite(f.t) && f.t >= 0 ? f.t : 0) + dt;
+      if (f.t >= FISH_TICK) { fishTick(); changed = true; if (M && M.view === 'fishing') drawModal(); }
+    } else if (f.t) f.t = 0;
+  }
   S.last = now;
   if (needsTick(t, adt)) changed = true;
   // ☢️ 원자로 — 일반 모드에서만 오버클럭 유지 시간이 차면 멜트다운 (하드모드·샌드박스는 자동 멜트다운 없음)
@@ -8284,6 +8682,20 @@ function tick() {
         updateSmog(); changed = true;
       }
     } else if (S.smartT) S.smartT = 0;
+  }
+  // 🌲 국립공원 — 완공·정상 가동 중이면 10초마다 오염도 -2 (곳당 · 최대 3곳 합산)
+  {
+    const np = natparkN();
+    if (np > 0 && S.pollution > 0) {
+      S.natT = (typeof S.natT === 'number' && isFinite(S.natT) && S.natT >= 0 ? S.natT : 0) + dt;
+      const step = Math.floor(S.natT / NATPARK_POLL_EVERY);
+      if (step > 0) {
+        S.natT -= step * NATPARK_POLL_EVERY;
+        S.pollution = Math.max(0, S.pollution - step * np * NATPARK_POLL_EACH);
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (S.natT) S.natT = 0;
   }
   // 📜 친환경 세금 법안 — 15초마다 오염도 -1 (오염도가 있을 때만)
   if (lawOn('eco_tax') && S.pollution > 0) {
@@ -8360,6 +8772,7 @@ function tick() {
   if (checkAch()) changed = true;
   if (checkRank()) changed = true;
   if (hallTick()) changed = true;               // 👑 명예의 전당 — 역대 최고 자산·전투력·우주 웨이브 갱신
+  if (speciesTick()) { changed = true; if (M && (M.view === 'aquarium' || M.view === 'natpark')) drawModal(); }   // 🐠 아쿠아리움 · 🌲 국립공원 — 새로 보이는 생물 도감 등록
   if (changed) { renderMap(); renderPanel(); renderGoal(); save(); }
   renderTop();
   if (!M) {
@@ -8435,6 +8848,8 @@ function tick() {
     updateRouletteLive();            // 🎰 행운의 룰렛 — 회전 쿨다운만 갱신
   } else if (M.view === 'league') {
     updateLeagueLive();              // 🏟️ 프로 스포츠 리그 — 다음 경기 쿨다운만 갱신
+  } else if (M.view === 'fishing') {
+    updateFishingLive();             // 🎣 원양 어선단 & 수산시장 — 조업 진행 막대·버튼·시세 갱신만
   } else if (M.view === 'war') {
     syncWarCd();                       // ⚔️ 전쟁 창의 출전 쿨다운 표시 갱신
   } else if (M.view === 'research') {
@@ -8646,6 +9061,25 @@ function act(name, el) {
     case 'openRoulette': SND.click(); openModal({ view: 'roulette' }); break;
     case 'openLeague': SND.click(); openModal({ view: 'league' }); break;
     case 'openHall': SND.click(); openModal({ view: 'hall' }); break;
+    /* 🐠 아쿠아리움 · 🌲 국립공원 · 🎣 원양 어선단 & 수산시장 (2026-12-24f) */
+    case 'openAquarium': SND.click(); openModal({ view: 'aquarium' }); break;
+    case 'openNatpark': SND.click(); openModal({ view: 'natpark' }); break;
+    case 'openFishing': SND.click(); openModal({ view: 'fishing' }); break;
+    case 'fishingStart': {
+      const r = fishingStart();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      SND.click(); toast(`🚢 원양 어선 출항! ${r.sec}초 뒤 어획물을 싣고 돌아와요`, 3000);
+      renderAll(); if (M && M.view === 'fishing') drawModal();
+      break;
+    }
+    case 'fishSell': {
+      const r = fishSell(el.dataset.k);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.get();
+      toast(`${r.g.e} ${r.g.n} ${r.qty}마리 판매 — 🪙${fmt(r.gain)}${S.mode === 'sandbox' ? ' (🧪 샌드박스)' : ''}`, 3200);
+      renderAll(); if (M && M.view === 'fishing') drawModal();
+      break;
+    }
     case 'rouletteClaim': {
       const r = rouletteClaim();
       if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
@@ -9320,7 +9754,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-24e';
+const BUILD = '2026-12-24f';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -9355,7 +9789,9 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   THEMES, THEME_KEYS, themeOwned, themeApply, themeBuy, themeEquip, onsenN, onsenWinter, onsenIncomePct, onsenHappy, onsenFreezeCut, onsenSeasonTxt, ONSEN_CAP, ONSEN_INCOME_PCT, ONSEN_HAPPY, ONSEN_FREEZE_MAX,
   AIRPORT_INCOME_PCT, AIRPORT_TRADE_PCT, AIRPORT_FEST_PCT, AIRPORT_OLY_PCT, AIRPORT_MUSEUM_PCT, airportOn, airportN, airportReqOk, airportReqTxt,
   AI_NAMES, AI_TAX_EVERY, AI_SAVE_EVERY, AI_GUARD_EVERY, freshAi, fixAi, aiState, aiCenterN, aiOn, aiActive, aiGuardMul, aiGuardWaitMul, aiLog, aiToggle, aiTick,
-  ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick };
+  ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
+  AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
+  FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -9377,7 +9813,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=38', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=39', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
