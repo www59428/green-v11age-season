@@ -1318,6 +1318,107 @@ body.planet-mars #start{background:linear-gradient(#fbe0c4,#d98663)}
 .planetmods{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
 .planetmods span{display:inline-flex; align-items:center; font-size:13.5px; font-weight:800; border-radius:999px; padding:3px 10px; border:1.5px solid #f0c4ad; background:#fff; color:#8a3b12; white-space:nowrap}
 
+/* ---------- 2026-12-25a — 🪐 달·화성 전용 지형 개편 & 🌱 테라포밍 시스템 ---------- */
+#seasonBadge.terra{background:#e8f5e2; color:#2e7a3b; cursor:pointer}
+#seasonBadge.terra.t1{background:#e3f1f8; color:#1f5f85}
+#seasonBadge.terra.t2{background:#d8f0f6; color:#0f6d84}
+#seasonBadge.terra.t3{background:#d9f4d9; color:#1f7a3a}
+#seasonBadge.terra.t4{background:linear-gradient(90deg,#ffe9a8,#d8f6d2); color:#7a5208; box-shadow:0 0 0 1.5px #e2bd4d inset}
+#top #seasonBadge.terra{font-size:13px; padding:4px 8px}
+#top.hard #seasonBadge.terra{font-size:11.5px; padding:3px 6px}
+body.planet-moon #zones button, body.planet-mars #zones button{font-size:12.5px; padding:0 2px; overflow:hidden; text-overflow:ellipsis}
+/* 🌙 달 기지 — 은빛 레골리스 · 분화구 · 얼음 극지 */
+body.planet-moon{--grass:#b6bdc6; --grass2:#a9b1bb; --river:#a7c4da; --hill:#8e97a2; --sky:#d7e1ec}
+body.planet-moon #stage{background:radial-gradient(120% 90% at 50% 0%,#f1f5fa 0%,#bcc7d4 45%,#727d8b 100%)}
+body.planet-moon #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #b9c4d0, 0 8px 20px rgba(30,40,60,.35)}
+body.planet-moon #stage:not(.city) .tile{background-color:#b7bec7; background-image:radial-gradient(circle at 22% 26%, rgba(60,68,78,.42) 0 8%, rgba(240,245,250,.35) 9% 11%, transparent 12%), radial-gradient(circle at 74% 66%, rgba(240,245,250,.4) 0 4%, transparent 5%), radial-gradient(circle at 46% 84%, rgba(70,78,88,.25) 0 5%, transparent 6%)}
+body.planet-moon #stage:not(.city) .tile.g2{background-color:#acb4be}
+body.planet-moon #stage:not(.city) .tile.hill{background-color:#98a1ac}
+body.planet-moon #stage:not(.city) .tile.sand{background-color:#d3dde7}
+body.planet-moon #stage:not(.city) .tile.river{background-color:#a4c2db; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 10px, rgba(150,190,220,.55) 10px 20px)}
+body.planet-moon #stage:not(.city) .tile.river::before{content:'🧊'; left:32px; top:28px; font-size:30px; opacity:.9}
+body.planet-moon #stage:not(.city) .tile.mount{background-color:#78828e; background-image:radial-gradient(ellipse at 50% 52%, #4f5863 0 32%, #68727e 33% 46%, transparent 47%), radial-gradient(circle at 20% 80%, rgba(230,238,246,.35) 0 6%, transparent 7%)}
+body.planet-moon #stage:not(.city) .tile.sea{background-color:#c9dcec; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.6) 0 8px, rgba(180,210,235,.5) 8px 16px)}
+body.planet-moon #stage:not(.city) .tile.sea::before{content:'❄️'; left:30px; top:28px; font-size:32px; opacity:.9}
+body.planet-moon .tile .mountmk{font-size:44px; opacity:.9}
+body.planet-moon #start{background:linear-gradient(#e6edf5,#b3c0cf)}
+/* 🔴 화성 식민지 — 붉은 철 산화물 협곡 · 모래 언덕 · 화산 능선 · 극관 빙하 */
+body.planet-mars{--grass:#c26843; --grass2:#b65e3b; --river:#8f3d27; --hill:#a04a2d; --sky:#f3c3a0}
+body.planet-mars #stage{background:radial-gradient(120% 90% at 50% 0%,#fbe2c6 0%,#e19a72 45%,#a94a30 100%)}
+body.planet-mars #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #e8a583, 0 8px 20px rgba(110,35,15,.3)}
+body.planet-mars #stage:not(.city) .tile{background-color:#c36843; background-image:repeating-linear-gradient(160deg, rgba(255,214,180,.16) 0 14px, transparent 14px 34px), radial-gradient(circle at 24% 30%, rgba(255,220,190,.35) 0 4%, transparent 5%), radial-gradient(circle at 70% 62%, rgba(90,30,15,.28) 0 5%, transparent 6%)}
+body.planet-mars #stage:not(.city) .tile.g2{background-color:#b85e3a}
+body.planet-mars #stage:not(.city) .tile.hill{background-color:#a64c2c}
+body.planet-mars #stage:not(.city) .tile.sand{background-color:#d9926c}
+body.planet-mars #stage:not(.city) .tile.river{background-color:#7e3220; background-image:repeating-linear-gradient(90deg, rgba(60,20,10,.35) 0 12px, rgba(170,80,50,.25) 12px 26px)}
+body.planet-mars #stage:not(.city) .tile.river::before{content:'🪨'; left:34px; top:30px; font-size:28px; opacity:.8}
+body.planet-mars #stage:not(.city) .tile.mount{background-color:#762c1a; background-image:radial-gradient(ellipse at 50% 60%, #4a150a 0 34%, #8a3a22 35% 48%, transparent 49%), radial-gradient(circle at 50% 30%, rgba(255,170,90,.45) 0 8%, transparent 9%)}
+body.planet-mars #stage:not(.city) .tile.sea{background-color:#ddd0cc; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.6) 0 9px, rgba(200,170,170,.5) 9px 18px)}
+body.planet-mars #stage:not(.city) .tile.sea::before{content:'🧊'; left:30px; top:28px; font-size:32px; opacity:.9}
+body.planet-mars #start{background:linear-gradient(#fbe2c6,#cf7a54)}
+/* 🌱 테라포밍 단계별 지형 변화 (body[data-terra]) — 1 대기 · 2 물 · 3 초록 · 4 완전 */
+body.planet-moon[data-terra="1"] #map::after, body.planet-mars[data-terra="1"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(120,185,240,.24), rgba(150,210,245,.06)); box-shadow:inset 0 0 90px rgba(100,170,235,.4)}
+body.planet-moon[data-terra="2"] #map::after, body.planet-mars[data-terra="2"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(120,190,245,.16), rgba(140,215,245,.04)); box-shadow:inset 0 0 70px rgba(100,175,240,.3)}
+body.planet-moon[data-terra="2"] #stage:not(.city) .tile.river, body.planet-mars[data-terra="2"] #stage:not(.city) .tile.river{background-color:#3f96d8; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 8px, rgba(60,150,220,.45) 8px 18px)}
+body.planet-moon[data-terra="2"] #stage:not(.city) .tile.river::before, body.planet-mars[data-terra="2"] #stage:not(.city) .tile.river::before{content:'💧'}
+body.planet-moon[data-terra="2"] #stage:not(.city) .tile.sea, body.planet-mars[data-terra="2"] #stage:not(.city) .tile.sea{background-color:#3d8fd6; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.45) 0 10px, rgba(40,120,200,.4) 10px 20px)}
+body.planet-moon[data-terra="2"] #stage:not(.city) .tile.sea::before, body.planet-mars[data-terra="2"] #stage:not(.city) .tile.sea::before{content:'🌊'}
+body.planet-moon[data-terra="3"] #map::after, body.planet-mars[data-terra="3"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(150,205,245,.12), rgba(120,200,150,.05))}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile, body.planet-mars[data-terra="3"] #stage:not(.city) .tile{background-color:#93bb8a; background-image:radial-gradient(ellipse at 30% 70%, rgba(86,170,90,.75) 0 16%, transparent 17%), radial-gradient(ellipse at 72% 30%, rgba(110,190,100,.6) 0 13%, transparent 14%), radial-gradient(circle at 60% 80%, rgba(120,200,120,.5) 0 10%, transparent 11%)}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.g2, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.g2{background-color:#84b07d}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.hill, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.hill{background-color:#6fa56a}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.mount, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.mount{background-color:#6d8a72; background-image:radial-gradient(ellipse at 50% 52%, #4a6a52 0 32%, #628568 33% 46%, transparent 47%)}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.river, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.river{background-color:#3a94dc; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.5) 0 8px, rgba(50,140,210,.45) 8px 18px)}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.sea, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.sea{background-color:#2f86d2; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.35) 0 10px, rgba(30,110,190,.35) 10px 20px)}
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.sea::before, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.sea::before{content:'🌊'}
+body.planet-moon[data-terra="3"] #stage, body.planet-mars[data-terra="3"] #stage{background:radial-gradient(120% 90% at 50% 0%,#e3f2fb 0%,#b8dcc4 45%,#6aa37f 100%)}
+body.planet-moon[data-terra="4"] #map::after, body.planet-mars[data-terra="4"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(180,225,255,.18), rgba(160,235,180,.05)); box-shadow:inset 0 0 60px rgba(255,255,220,.35)}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile, body.planet-mars[data-terra="4"] #stage:not(.city) .tile{background-color:#7cc67a; background-image:radial-gradient(ellipse at 28% 70%, rgba(60,160,80,.7) 0 18%, transparent 19%), radial-gradient(ellipse at 74% 30%, rgba(95,185,100,.6) 0 14%, transparent 15%), radial-gradient(circle at 55% 82%, rgba(140,215,110,.55) 0 12%, transparent 13%)}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.g2, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.g2{background-color:#6fbd6f}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.hill, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.hill{background-color:#5fae62}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.sand, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.sand{background-color:#c9e6b8}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.mount, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.mount{background-color:#5c9a68; background-image:radial-gradient(ellipse at 50% 52%, #3f7a52 0 32%, #558f62 33% 46%, transparent 47%)}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.river, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.river{background-color:#2f9be6; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 8px, rgba(40,130,215,.45) 8px 18px)}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.river::before, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.river::before{content:'🐟'}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.sea, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.sea{background-color:#2284d8; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.4) 0 10px, rgba(20,100,190,.4) 10px 20px)}
+body.planet-moon[data-terra="4"] #stage:not(.city) .tile.sea::before, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.sea::before{content:'🐬'}
+body.planet-moon[data-terra="4"] #stage, body.planet-mars[data-terra="4"] #stage{background:radial-gradient(120% 90% at 50% 0%,#dff5ff 0%,#a8e2c4 45%,#4f9c78 100%)}
+body.planet-moon[data-terra="4"] #map, body.planet-mars[data-terra="4"] #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #ffd76a, 0 8px 26px rgba(60,130,90,.4)}
+/* 🌱 테라포밍 창 */
+.tfhero{display:flex; align-items:center; gap:16px; margin-top:14px; background:linear-gradient(90deg,#f2fbf1,#eef7ff); border:2px solid #bcd7b5; border-radius:18px; padding:14px 18px}
+.tfhero .tfhe{font-size:62px; line-height:1}
+.tfhero .tfht{flex:1; min-width:0}
+.tfhero .tfht small{display:block; font-size:14px; font-weight:800; color:var(--muted)}
+.tfhero .tfht b{display:block; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; font-size:30px; line-height:1.2}
+.tfhero .tfht span{display:block; font-size:15px; color:var(--muted); line-height:1.45; margin-top:4px; word-break:keep-all}
+.tfbar{height:16px; border-radius:8px; background:#dde6ef; overflow:hidden; margin-top:6px}
+.tfbar i{display:block; height:100%; background:linear-gradient(90deg,#6cc06c,#3f9b4f); transition:width .4s}
+.tfbar.big{height:20px; margin-top:8px}
+.tfproj{margin-top:12px; background:#fffaf0; border:2px solid #efcb7d; border-radius:16px; padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.tfproj .tfpe{font-size:44px; line-height:1}
+.tfproj .tfpt{flex:1; min-width:220px}
+.tfproj .tfpt b{display:block; font-size:20px}
+.tfproj .tfpt small{display:block; font-size:14px; color:var(--muted); line-height:1.45; word-break:keep-all}
+.tfproj .tfpt span{display:block; font-size:14px; font-weight:800; color:#8a5a08; margin-top:3px}
+.tfacc{margin-top:12px; background:#eef7ff; border:2px solid #b7d7f2; border-radius:16px; padding:10px 14px}
+.tfacc b{font-size:16px; color:#1f5a86}
+.tfaccrows{display:flex; flex-wrap:wrap; gap:5px 6px; margin-top:6px}
+.tfaccrows span{font-size:13px; font-weight:800; background:#fff; border:1.5px solid #bcd3ee; border-radius:999px; padding:2px 9px; color:#255a8a}
+.tfstages{margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.tfstage{display:flex; gap:10px; align-items:flex-start; border:2px solid var(--line); border-radius:14px; padding:8px 10px; background:#fff; opacity:.72}
+.tfstage.now{border-color:#3f9b4f; background:#f2f9ee; opacity:1; box-shadow:0 0 0 2px rgba(63,155,79,.15)}
+.tfstage.done{opacity:1; border-color:#b9dcb0}
+.tfstage .tfse{font-size:28px; line-height:1.1; flex:0 0 auto}
+.tfstage .tfst{min-width:0}
+.tfstage .tfst b{display:block; font-size:16px}
+.tfstage .tfst .tfpct{font-size:13px; color:var(--muted); font-weight:800; margin-left:4px}
+.tfstage .tfst small{display:block; font-size:12.5px; color:var(--muted); line-height:1.4; word-break:keep-all}
+.tfdone{text-align:center; padding:14px 10px 4px; background:linear-gradient(180deg,#fffbe8,#fff); border:3px solid #e6c55a; border-radius:22px}
+.tfdone .tfdonee{font-size:74px; line-height:1}
+.tfdone h2{color:#8a5a08}
+.tfdone .tfds{font-size:18px; color:#6b5a2a; line-height:1.6; margin-top:8px; word-break:keep-all}
+.tfrtile{background:linear-gradient(180deg,#f2fbf1,#eef7ff) !important; border-color:#bcd7b5 !important}
+
 /* ---------- 2026-12-24j — 📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (최종 10차) ---------- */
 .bgmbox{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:linear-gradient(90deg,#f2fbf1,#f3f0ff); border:2px solid #bcd7b5; border-radius:14px; padding:10px 14px; margin-top:10px}
 .bgmbox .bgminfo{flex:1 1 220px; min-width:0}
@@ -1881,22 +1982,151 @@ const PLANETS = {
     desc: '초록 마을의 오리지널 지구 환경 그대로예요.',
     mods: ['🌿 오리지널 지구 환경', '보정 없음'] },
   moon: { k: 'moon', e: '🌙', n: '달 기지', cls: 'planet-moon', solarMul: 1.25, windFusionMul: 1, incomePct: -8, spaceResearchCut: 0.15,
-    desc: '분화구가 가득한 은빛 달 표면에 밀폐 돔 기지를 세워요.',
-    mods: ['☀️ 태양광 발전 ×1.25', '🔬 우주 연구비 -15%', '🏕️ 밀폐 기지 산소·물 보급 비용 — 마을 수입 -8%'] },
+    desc: '크레이터와 얼음 극지가 펼쳐진 은빛 달 표면 — 계절 없음 · 전용 지형 · 테라포밍 모드로 황무지를 푸른 별로 바꿔요.',
+    mods: ['🚫 계절 없음 · 전용 지형 · 테라포밍 모드', '🌑 고요의 분지 · 크레이터 산맥 · 얼음 극지', '🌱 테라포밍 5단계 (0% → 100%)', '☀️ 태양광 발전 ×1.25', '🔬 우주 연구비 -15%', '🏕️ 밀폐 기지 산소·물 보급 비용 — 마을 수입 -8%'] },
   mars: { k: 'mars', e: '🔴', n: '화성 식민지', cls: 'planet-mars', solarMul: 0.9, windFusionMul: 1.2, incomePct: 20, spaceResearchCut: 0,
-    desc: '붉은 먼지가 날리는 화성에 인류의 두 번째 마을을 세워요.',
-    mods: ['☀️ 태양광 발전 ×0.9 (모래 먼지)', '⚡ 핵융합·🌬️ 풍력 발전 ×1.2', '💡 기술 수입 +20%', '🔴 화성 식민지 개척 미션을 처음부터 진행'] },
+    desc: '붉은 협곡과 모래 언덕의 화성 — 계절 없음 · 전용 지형 · 테라포밍 모드로 붉은 땅을 푸른 낙원으로 바꿔요.',
+    mods: ['🚫 계절 없음 · 전용 지형 · 테라포밍 모드', '🔴 마리네리스 평원 · 올림푸스 능선 · 극관 빙하지대', '🌱 테라포밍 5단계 (0% → 100%)', '☀️ 태양광 발전 ×0.9 (모래 먼지)', '⚡ 핵융합·🌬️ 풍력 발전 ×1.2', '💡 기술 수입 +20%', '🔴 화성 식민지 개척 미션을 처음부터 진행'] },
 };
 const PLANET_KEYS = ['earth', 'moon', 'mars'];
 const planetId = () => (S && PLANETS[S.planet]) ? S.planet : 'earth';
 const planet = () => PLANETS[planetId()];
 const planetIncomePct = () => planet().incomePct || 0;
+/* 🪐 행성 전용 구역 이름 — 달·화성은 지구의 강·산·바다 대신 고유 지형 이름을 쓴다 (zoneIndex 0/1/2 규칙은 그대로) */
+const PLANET_ZONES = {
+  moon: [
+    { e: '🌑', n: '1구역 · 고요의 분지' },
+    { e: '🕳️', n: '2구역 · 크레이터 산맥', price: 1500, grade: 2, gate: 'tunnel', fog: '🚇 왼쪽 크레이터 산맥에 터널을 뚫으면<br>산맥 너머 땅을 쓸 수 있어요', fogX: 250 },
+    { e: '🧊', n: '3구역 · 얼음 극지', price: 2500, grade: 3, gate: 'seawall', fog: '🪨 아래 얼음 극지에 방파제를 쌓으면<br>얼음 땅을 쓸 수 있어요', fogX: 250 },
+  ],
+  mars: [
+    { e: '🌄', n: '1구역 · 마리네리스 평원' },
+    { e: '🌋', n: '2구역 · 올림푸스 능선', price: 1500, grade: 2, gate: 'tunnel', fog: '🚇 왼쪽 올림푸스 능선에 터널을 뚫으면<br>능선 너머 땅을 쓸 수 있어요', fogX: 250 },
+    { e: '❄️', n: '3구역 · 극관 빙하지대', price: 2500, grade: 3, gate: 'seawall', fog: '🪨 아래 극관 빙하지대에 방파제를 쌓으면<br>빙하지대 땅을 쓸 수 있어요', fogX: 250 },
+  ],
+};
+/* =====================================================================
+   🌱 테라포밍 — 달·화성 전용 진행 시스템 (2026-12-25a)
+   달·화성에서는 사계절이 사라지고, 황무지 → 대기 → 물 → 생태계 → 완전 테라포밍 4단계로 발전한다
+   ===================================================================== */
+const TERRA_STAGES = [
+  { n: '황무지', e: '🪨', pct: 0, income: 0, happy: 0, energy: 0, pop: 0, pol: 0, hazard: 1,
+    desc: '대기 없이 메마른 땅 — 우주 먼지·태양 플레어·미세 운석이 수시로 찾아와요. 보너스 없음 (조금 더 힘든 시작).' },
+  { n: '대기 형성', e: '🌫️', pct: 25, income: 8, happy: 0, energy: 10, pop: 0, pol: 0, hazard: 0.68,
+    desc: '옅은 푸른 대기 돔이 지평선에 드리워요 — 에너지 생산 +10% · 모든 수입 +8% · 환경 재해 위험 -32%.' },
+  { n: '수분·얼음 해동', e: '💧', pct: 50, income: 15, happy: 5, energy: 10, pop: 10, pol: 0, hazard: 0.5,
+    desc: '얼음 분지가 녹아 푸른 물이 흘러요 — 수입 +15% · 😊 행복도 +5 · 주민 수용 +10% · 환경 재해 위험 -50%.' },
+  { n: '초기 생태계', e: '🌿', pct: 75, income: 22, happy: 10, energy: 10, pop: 15, pol: 1, hazard: 0.32,
+    desc: '이끼와 풀, 작은 나무가 퍼져요 — 수입 +22% · 😊 +10 · 주민 수용 +15% · 10초마다 오염도 -1 · 환경 재해 위험 -68%.' },
+  { n: '완전 테라포밍', e: '🌍', pct: 100, income: 30, happy: 15, energy: 15, pop: 20, pol: 3, hazard: 0,
+    desc: '살아 숨 쉬는 푸른 별 완성! — 모든 수입 +30% · 😊 행복도 +15 · 10초마다 오염도 -3 · 환경 재해 완전 종료.' },
+];
+const TERRA_PROJECTS = [null,
+  { to: 1, e: '🌫️', n: '대기 형성 프로젝트', cost: 1500, sec: 20, desc: '대기 발생기를 가동해 옅은 푸른 대기를 두릅니다.' },
+  { to: 2, e: '💧', n: '수분·얼음 해동 프로젝트', cost: 3000, sec: 30, desc: '극지와 분지의 얼음을 녹여 푸른 물길을 만듭니다.' },
+  { to: 3, e: '🌿', n: '초기 생태계 프로젝트', cost: 5000, sec: 40, desc: '이끼·풀씨를 뿌려 녹색 생태계를 시작합니다.' },
+  { to: 4, e: '🌍', n: '완전 테라포밍 프로젝트', cost: 8000, sec: 50, desc: '대기·물·숲을 완성해 살아 숨 쉬는 푸른 별로 만듭니다.' },
+];
+/* 생태·과학 건물이 테라포밍을 가속한다 (최대 +60%) */
+const TERRA_ACCEL_DEFS = [
+  ['climatetower', 10, '🌡️ 기후 복원 타워'],
+  ['drone', 8, '🤖 드론 정화소'],
+  ['smartfarm', 7, '🧬 스마트 팜'],
+  ['natpark', 7, '🌲 국립공원'],
+  ['fusion', 10, '⚡ 핵융합 발전소'],
+  ['weatherctl', 6, '🛰️ 위성 기상 제어소'],
+  ['carbonrecycle', 6, '♻️ 탄소 재활용 센터'],
+  ['aicenter', 5, '🧠 AI 운영 센터'],
+  ['lab', 4, '🔬 연구소'],
+  ['university', 4, '🎓 대학교'],
+];
+const TERRA_ACCEL_CAP = 60;
+function freshTerra() { return { stage: 0, work: null, t: 0, done: false }; }
+function fixTerra(x) {
+  const o = freshTerra(); if (!x || typeof x !== 'object') return o;
+  if (typeof x.stage === 'number' && isFinite(x.stage)) o.stage = Math.max(0, Math.min(4, Math.floor(x.stage)));
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  o.done = !!x.done;
+  const w = x.work;
+  if (w && typeof w === 'object' && typeof w.endAt === 'number' && isFinite(w.endAt) && w.endAt > 0) {
+    o.work = { to: Math.max(1, Math.min(4, Math.floor(Number(w.to) || o.stage + 1))), startAt: Number(w.startAt) || 0, endAt: w.endAt, total: Math.max(1000, Number(w.total) || 20000), cost: Math.max(0, Math.floor(Number(w.cost) || 0)) };
+  }
+  if (x.banner) o.banner = true;
+  return o;
+}
+const terraState = () => (S && S.terra && typeof S.terra === 'object') ? S.terra : (S.terra = freshTerra());
+const terraOn = () => planetId() !== 'earth';
+const terraStage = () => terraOn() ? Math.max(0, Math.min(4, Math.floor(terraState().stage || 0))) : 0;
+const terraDef = () => TERRA_STAGES[terraStage()];
+const terraPct = () => terraDef().pct;
+const terraIncomePct = () => terraOn() ? terraDef().income : 0;
+const terraHappy = () => terraOn() ? terraDef().happy : 0;
+const terraEnergyPct = () => terraOn() ? terraDef().energy : 0;
+const terraPopPct = () => terraOn() ? terraDef().pop : 0;
+const terraHazardMul = () => terraOn() ? terraDef().hazard : 1;
+const terraPolDrop = () => terraOn() ? terraDef().pol : 0;
+const terraNextProj = () => terraStage() >= 4 ? null : TERRA_PROJECTS[terraStage() + 1];
+function terraAccelList() {
+  const out = []; let sum = 0;
+  for (const [k, each, label] of TERRA_ACCEL_DEFS) {
+    const n = sciFacCount(k);
+    if (n > 0) { const add = each * n; sum += add; out.push({ k, label, n, each, add }); }
+  }
+  return { out, total: Math.min(TERRA_ACCEL_CAP, sum) };
+}
+const terraAccelPct = () => terraAccelList().total;
+function terraTimeMul() { return Math.max(0.25, 1 - terraAccelPct() / 100) * uniTimeMul() * prestigeResearchMul(); }
+function terraProjSec(proj) { return Math.max(2, Math.round(proj.sec * terraTimeMul())); }
+function terraProjCost(proj) { return S.mode === 'sandbox' ? 0 : Math.round(proj.cost * (S.mode === 'hard' ? 1.3 : 1)); }
+function terraWorkLeft() { const w = terraState().work; return w ? Math.max(0, (w.endAt - Date.now()) / 1000) : 0; }
+function terraStart() {
+  if (!terraOn()) return { ok: false, why: '🌍 지구에서는 사계절이 흐르고, 테라포밍은 달·화성에서만 진행해요' };
+  const st = terraState();
+  if (st.stage >= 4) return { ok: false, why: '🌍 이미 완전 테라포밍을 마쳤어요!' };
+  if (st.work) return { ok: false, why: `🌱 ${TERRA_PROJECTS[st.work.to].n} 진행 중 — ${mmss(terraWorkLeft())} 남았어요` };
+  const proj = terraNextProj(), cost = terraProjCost(proj);
+  if (S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 — ${proj.n} 비용 🪙${fmt(cost)}` };
+  const now = Date.now(), sec = terraProjSec(proj), total = sec * 1000;
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  st.work = { to: proj.to, startAt: now, endAt: now + total, total, cost };
+  save();
+  return { ok: true, proj, cost, sec };
+}
+function terraInstant() {                   // 🧪 샌드박스 전용 — 진행 중인 프로젝트 즉시 완료
+  if (S.mode !== 'sandbox') return { ok: false, why: '즉시 완료는 🧪 샌드박스에서만 쓸 수 있어요' };
+  const st = terraState();
+  if (!st.work) return { ok: false, why: '진행 중인 테라포밍 프로젝트가 없어요' };
+  st.work.endAt = Date.now() - 1;
+  return { ok: true };
+}
+function terraComplete(now) {
+  const st = terraState(), to = st.work ? st.work.to : Math.min(4, st.stage + 1);
+  st.stage = Math.max(st.stage, Math.min(4, to)); st.work = null;
+  const def = TERRA_STAGES[st.stage], p = planet();
+  save(); SND.ok();
+  newsAdd('life', def.e, `${p.e} ${p.n} 테라포밍 ${st.stage}단계 — ${def.n} (${def.pct}%)`, def.desc, 'terra:' + st.stage, 16000);
+  if (st.stage >= 4 && !st.done) { st.done = true; st.banner = true; save(); return { complete: true, def }; }
+  toast(`🌱 테라포밍 ${st.stage}단계 달성! ${def.e} ${def.n} (${def.pct}%) — ${def.desc}`, 5600);
+  return { complete: false, def };
+}
+let ZONES_EARTH = null;
+function planetZonesApply() {
+  if (!ZONES_EARTH) ZONES_EARTH = ZONES.map(z => Object.assign({}, z));
+  const pz = (S.mapId === 'city' ? null : PLANET_ZONES[planetId()]);
+  ZONES.forEach((Z, z) => {
+    const base = ZONES_EARTH[z], ov = pz ? pz[z] : null;
+    Z.e = ov ? ov.e : base.e; Z.n = ov ? ov.n : base.n;
+    Z.price = base.price; Z.grade = base.grade; Z.gate = base.gate; Z.fog = ov ? ov.fog : base.fog; Z.fogX = base.fogX;
+  });
+}
 function planetApply() {
   const body = document.body; if (!body) return;
   for (const k of PLANET_KEYS) { const p = PLANETS[k]; if (p.cls) body.classList.remove(p.cls); }
   const p = planet();
   if (p.cls) body.classList.add(p.cls);
   body.dataset.planet = p.k;
+  if (p.k === 'earth') body.removeAttribute('data-terra'); else body.dataset.terra = String(terraStage());
+  planetZonesApply();
 }
 /* 🔬 행성별 연구비 배수 — 🌙 달 기지는 우주 관련 연구(sci_space · space_fleet · orbital_sat) -15% */
 const SPACE_RESEARCH_KEYS = ['sci_space', 'space_fleet', 'orbital_sat'];
@@ -1974,7 +2204,7 @@ function wxStatusHtml(ok) {
     : cd > 0 ? `재난 미루기는 ${mmss(cd / 1000)} 뒤에 다시 쓸 수 있어요`
     : S.coins < cost ? `🪙${fmt(cost - S.coins)} 모자라요` : '';
   return `<div class="wxbox">
-      <div><small>🌦️ 지금 계절</small><b>${f.season.e} ${f.season.n} · ${mmss(f.seasonLeft)}</b><span>다음 계절 ${f.nextSeason.e} ${f.nextSeason.n}</span></div>
+      <div><small>${terraOn() ? '🌱 테라포밍' : '🌦️ 지금 계절'}</small><b>${terraOn() ? `${terraDef().e} ${terraStage()}단계 · ${terraPct()}%` : `${f.season.e} ${f.season.n} · ${mmss(f.seasonLeft)}`}</b><span>${terraOn() ? `${terraDef().n}${terraStage() >= 4 ? ' — 환경 재해 없음' : ` · 환경 재해 위험 ×${terraHazardMul().toFixed(2)}`}` : `다음 계절 ${f.nextSeason.e} ${f.nextSeason.n}`}</span></div>
       <div><small>⏱ 다음 재난까지</small><b class="wxbig" id="wxLeft">${f.nextAt ? mmss(f.left) : '—'}</b><span>${nextTxt}</span></div>
       <div><small>🌀 예상 재난</small><b>${f.pool.length}종</b><span>${names}</span></div>
     </div>
@@ -2879,6 +3109,7 @@ function festAdmission() {
   return Math.max(1, Math.round(d.base * mul * campTourMul()));
 }
 function festHost() {
+  if (terraOn()) return { ok: false, why: '🌱 달·화성에서는 사계절이 없어 계절 축제를 열지 않아요 — 테라포밍에 집중해요' };
   const cs = curSeason(), d = FESTIVALS[cs.id] || FESTIVALS.spring, f = festState(), now = Date.now();
   if (festOn()) return { ok: false, why: `🎡 ${FESTIVALS[f.season].n} 진행 중 — ${mmss(festLeft() / 1000)} 뒤에 끝나요` };
   const cd = festCdLeft();
@@ -2972,6 +3203,7 @@ function missionBuildList(seasonIdx) {
   return out;
 }
 function missionsEnsure(force) {
+  if (planetId() !== 'earth') return false;      // 🌱 달·화성은 사계절 시즌 도전 과제를 돌리지 않는다 (테라포밍이 목표)
   const ms = missionsState(), si = ((S.seasonIdx || 0) % SEASONS.length + SEASONS.length) % SEASONS.length;
   const badSb = S.mode === 'sandbox' && Array.isArray(ms.list) && ms.list.some(m => m && (m.key === 'research' || m.key === 'coins'));
   if (!force && !badSb && ms.seasonIdx === si && Array.isArray(ms.list) && ms.list.length === 3) return false;
@@ -3968,6 +4200,7 @@ const cinemaCdLeft = () => S.mode === 'sandbox' ? 0 : Math.max(0, (cinemaState()
 const cinemaHappy = () => cinemaN() * CINEMA_HAPPY + (cinemaActive() ? CINEMA_PREM_HAPPY : 0);
 const cinemaTickCoins = () => cinemaN() > 0 ? CINEMA_TICK_COINS * cinemaN() : 0;
 function cinemaPremiereStart() {
+  if (terraOn()) return { ok: false, why: '🌱 달·화성에는 사계절이 없어 계절 신작 개봉이 없어요 — 영화관의 기본 입장 수입·행복도는 그대로예요' };
   const f = cinemaState(), now = Date.now(), cs = curSeason(), film = cinemaFilm();
   if (!cinemaOn()) return { ok: false, why: '완공·정상 가동 중인 🎬 영화관이 있어야 신작을 개봉할 수 있어요' };
   if (cinemaActive()) return { ok: false, why: `🎬 ${film.e} ${film.n} 상영 중 — ${mmss(cinemaLeft() / 1000)} 뒤에 끝나요` };
@@ -4450,7 +4683,10 @@ function seasonMs(idx) {
   const s = SEASONS[(typeof idx === 'number' ? idx : (S.seasonIdx || 0)) % SEASONS.length];
   return HARD_SEASON_MS[s.id] || SEASON_MS;
 }
+/* 🌱 달·화성은 사계절이 없다 — curSeason() 이 테라포밍 가짜 계절을 돌려줘 계절 재해·축제·영화·BGM 계절 변화가 모두 꺼진다 */
+const TERRA_SEASON = { id: 'terra', e: '🌱', n: '테라포밍', msg: '🌱 테라포밍이 진행 중이에요!' };
 function curSeason(now = Date.now()) {
+  if (planetId() !== 'earth') return TERRA_SEASON;
   if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
   if (!S.seasonAt) S.seasonAt = now;
   return SEASONS[S.seasonIdx % SEASONS.length];
@@ -4613,12 +4849,41 @@ const DIS = {
     safeSay: '🪟 단열이 잘 돼 있어서 관이 얼지 않았어요.' },
 };
 const SEASONAL_DIS = ['heatwave', 'bigtyphoon', 'blizzard', 'bigfreeze'];
+/* ---- 2026-12-25a — 🌙 달·🔴 화성 전용 환경 재해 (테라포밍이 오를수록 잦아들고 4단계에서는 완전히 끝난다) ----
+   지구에서는 나오지 않고, 달·화성에서는 지구 재해(태풍·폭염·폭설·지진…)가 나오지 않는다 */
+DIS.meteor = { e: '☄️', n: '미세 운석우', warn: '작은 운석들이 잇달아 지표로 떨어지고 있어요.', space: true, planets: ['moon', 'mars'], minStage: 0, maxStage: 1, need: 2,
+  ask: '미세 운석이 쏟아지기 전, 기지는 무엇을 할까요?', kind: 'break', hits: 1, need: 4, fix: 'crack',
+  opts: [
+    { n: '돔과 지붕을 보강하고 야외 작업을 중단한다', ok: true, why: '돔 안으로 피하고 지붕을 보강하면 작은 운석은 막을 수 있어요.' },
+    { n: '밖에 나가 손으로 운석을 받아낸다', ok: false, why: '초속 수십 km의 작은 돌도 치명적이에요. 반드시 돔 안으로 대피해요.' },
+    { n: '창문을 열어 두고 지켜본다', ok: false, why: '열린 창문으로 운석과 먼지가 그대로 들어와요. 밀폐가 기본이에요.' } ],
+  can: b => ST[b.k].kind === 'bld' || b.k === 'bridge',
+  safe: b => !!(b.d && ((b.d.use || []).includes('insul') || b.d.build === 'rebrick')),
+  safeSay: '🧱 재활용 벽돌 외벽이 미세 운석을 막아 줬어요.' };
+DIS.solarflare = { e: '☀️', n: '태양 플레어', warn: '강한 태양 플레어가 쏟아져 전력망과 통신이 흔들리고 있어요.', space: true, planets: ['moon', 'mars'], minStage: 0, maxStage: 2, need: 3,
+  ask: '태양 플레어가 닥쳤을 때, 기지는 무엇을 먼저 할까요?', kind: 'power', mins: 2,
+  opts: [
+    { n: '전력망을 잠시 내리고 차폐실로 대피한다', ok: true, why: '플레어의 전하 입자는 전선과 회로를 태워요. 잠시 끄고 차폐실에 있으면 고장을 막아요.' },
+    { n: '모든 전자기기를 끝까지 켜 둔다', ok: false, why: '강한 방사선이 들어올 때 켜져 있으면 회로가 탈 수 있어요.' },
+    { n: '돔 밖으로 나가 플레어를 관측한다', ok: false, why: '태양 플레어는 눈과 피부에 해로워요. 돔 밖 관측은 위험해요.' } ],
+  note: '⚡ 태양 플레어로 잠시 전력망이 흔들렸어요.' };
+DIS.duststorm = { e: '🌪️', n: '우주 먼지 폭풍', warn: '대전된 먼지가 태양광 판과 돔 위로 세차게 몰아치고 있어요.', space: true, planets: ['moon', 'mars'], minStage: 0, maxStage: 2, need: 2,
+  ask: '먼지 폭풍이 오기 전, 기지는 무엇을 할까요?', kind: 'break', hits: 1, need: 3, fix: 'break',
+  opts: [
+    { n: '태양광 판을 접고 돔 외벽과 환기구를 밀폐한다', ok: true, why: '전기가 통하는 먼지는 판과 배선에 붙어 고장을 내요. 접고 닫아 두면 피해를 줄여요.' },
+    { n: '돔 창문을 열어 먼지를 밖으로 흘려보낸다', ok: false, why: '바깥은 진공에 가까워 먼지가 그대로 안으로 쏟아져요. 밀폐가 답이에요.' },
+    { n: '아무것도 하지 않고 지켜본다', ok: false, why: '먼지는 판을 덮고 배선을 갉아먹어요. 미리 접어 두는 게 안전해요.' } ],
+  can: b => b.k === 'solar' || ST[b.k].kind === 'bld',
+  safe: b => !!(b.d && ((b.d.use || []).includes('insul') || b.d.build === 'rebrick')),
+  safeSay: '🪟 밀폐형 돔 벽이 먼지를 막아 줬어요.' };
+const SPACE_DIS = ['meteor', 'solarflare', 'duststorm'];
 const DIS_FIRST = 150000, DIS_EVERY = 200000;
 /* 하드모드 — 자연재해가 2배 자주 오고(간격 절반), 한 번에 다치는 건물 수도 2배 */
 const disMul = () => hardMul();
 /* 🧠 AI 예방 방재 모드 — 완공·가동 중인 AI 운영 센터의 예방 방재 모드가 켜져 있으면 재난 간격 +15% (위험 -15%) */
-const disFirstWait = () => Math.round(DIS_FIRST / disMul() * aiGuardWaitMul());
-const disEveryWait = () => Math.round(DIS_EVERY / disMul() * aiGuardWaitMul());
+/* 🌱 테라포밍 — 단계가 오를수록 환경 재해 간격이 길어지고(terraHazardMul), 4단계는 0(재해 없음) */
+const disFirstWait = () => Math.max(1, Math.round(DIS_FIRST / disMul() * aiGuardWaitMul() * terraHazardMul()));
+const disEveryWait = () => Math.max(1, Math.round(DIS_EVERY / disMul() * aiGuardWaitMul() * terraHazardMul()));
 /* 도둑 — 일반·하드모드에서 가끔 들어요. 하드모드는 2배 자주 (첫 도둑 180초 → 90초, 간격 240초 → 120초 안팎)
    2026-12-22: 도둑이 너무 자주 와서 간격을 절반으로 줄였다 (첫 90초→180초 · 간격 120초→240초) */
 const THIEF_FIRST = 180000, THIEF_EVERY = 240000;
@@ -5275,6 +5540,7 @@ function doPrestige() {
   next.hall = keep.hall; next.gallery = keep.gallery;
   next.prestige = { count: (typeof prev.count === 'number' && prev.count > 0 ? Math.floor(prev.count) : 0) + 1, at: Date.now() };
   next.goldSeen = false;
+  next.terra = fixTerra(S && S.terra);     // 🌱 테라포밍 진행도는 환생해도 유지된다
   next.last = Date.now(); next.seasonAt = next.last; next.curZone = 0;
   S = next; zone = 0; placing = null; wiping = false;
   $('placing').hidden = true;
@@ -5313,7 +5579,7 @@ function freshWorld(mapId) {
            pirate: freshPirate(), climateT: 0 };
 }
 function fresh(opts) {
-  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
+  const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), terra: freshTerra(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
     war: { wins: 0, losses: 0, trophies: 0, nextAt: 0, dipUntil: 0, last: null },
     bank: { deposit: 0, loan: 0, depT: 0, loanT: 0, earned: 0 }, space: { level: 0, launch: null },
     ach: {}, catchCount: 0, fireSaves: 0, resDone: 0, maxHappy: 0, cleanReached: false, rank: 0, rankClaimed: {},
@@ -5411,6 +5677,7 @@ function fixSaveFields(s) {
   // 🪐 시작 행성 · 🔴 화성 식민지 개척 (2026-12-24i) — 예전 세이브는 지구('earth')로 기본값을 채운다
   if (!PLANETS[s.planet]) s.planet = 'earth';
   s.mars = fixMars(s.mars);
+  s.terra = fixTerra(s.terra);       // 🌱 테라포밍 (2026-12-25a) — 예전 세이브에는 0단계 황무지로 채운다
   // 📸 마을 사진관 · 🎵 BGM · ✨ 황금 시청 · 🔄 환생 (2026-12-24j) — 예전 세이브에도 기본값을 채운다
   s.audio = fixAudio(s.audio);
   s.prestige = fixPrestige(s.prestige);
@@ -5542,6 +5809,12 @@ const BGM_CHORDS = {
   autumn: [[57, 60, 64, 67], [53, 57, 60, 64], [48, 55, 60, 64], [55, 59, 62, 64]],   // 🍂 가을 — A 마이너 펜타토닉, 차분한 화음
   winter: [[52, 55, 59, 62], [48, 55, 59, 64], [45, 52, 57, 60], [47, 54, 59, 62]],   // ❄️ 겨울 — E 마이너, 차가운 화음
   war:    [[50, 57, 62, 65], [46, 53, 58, 62], [53, 57, 60, 65], [45, 52, 57, 61]],   // ⚔️ 전쟁 — D 마이너, 긴장감
+  /* 🌱 달·화성 테라포밍 무드 — 황무지의 고요한 우주 앰비언트에서 푸른 낙원의 따뜻한 화음으로 */
+  space0: [[45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59], [40, 47, 52, 55]],   // 🪨 황무지 — 낮고 고요한 우주 앰비언트
+  space1: [[48, 55, 60, 64], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]],   // 🌫️ 대기 형성 — 옅은 푸른 기운
+  terra2: [[53, 57, 60, 64], [50, 57, 60, 65], [48, 55, 60, 64], [55, 59, 62, 67]],   // 💧 수분·얼음 해동 — 물소리 같은 청량한 화음
+  terra3: [[57, 61, 64, 67], [53, 57, 60, 65], [55, 60, 64, 67], [48, 55, 60, 64]],   // 🌿 초기 생태계 — 싱그러운 화음
+  lush:   [[60, 64, 67, 72], [57, 60, 64, 69], [53, 57, 60, 65], [55, 59, 62, 67]],   // 🌍 완전 테라포밍 — 따뜻하고 평화로운 화음
 };
 const BGM_WAR_VIEWS = ['war', 'raid', 'spaceRaid', 'pirate'];
 const BGM = {
@@ -5561,9 +5834,16 @@ const BGM = {
   vol() { const a = audioState(); return Math.max(0, Math.min(1, (typeof a.vol === 'number' && isFinite(a.vol)) ? a.vol : 0.5)); },
   want() { return !!(S && S.audio && S.audio.on) && !document.hidden; },
   mood() {
-    const se = curSeason().id;
     const war = !!(M && BGM_WAR_VIEWS.includes(M.view));
     if (war) return { key: 'war', stepMs: 2300, wave: 'sawtooth', cutoff: 900, gain: 0.075, chords: BGM_CHORDS.war, octave: 0 };
+    if (terraOn()) {
+      const stg = terraStage(), key = stg <= 0 ? 'space0' : stg === 1 ? 'space1' : stg === 2 ? 'terra2' : stg === 3 ? 'terra3' : 'lush';
+      const chords = BGM_CHORDS[key];
+      if (S.night) return { key: key + '-night', stepMs: 5600, wave: 'sine', cutoff: 1000, gain: 0.075, chords, octave: -12 };
+      if (stg <= 1) return { key, stepMs: 5700, wave: 'sine', cutoff: 820, gain: 0.07, chords, octave: 0 };   // 🪨🌫️ 고요한 우주 앰비언트
+      return { key, stepMs: 4400, wave: 'triangle', cutoff: 1450, gain: 0.085, chords, octave: 0 };          // 💧🌿🌍 따뜻한 평화 앰비언트
+    }
+    const se = curSeason().id;
     if (S.night) return { key: 'night-' + se, stepMs: 5200, wave: 'sine', cutoff: 1100, gain: 0.08, chords: BGM_CHORDS[se], octave: -12 };
     return { key: se, stepMs: 4300, wave: 'triangle', cutoff: 1500, gain: 0.095, chords: BGM_CHORDS[se], octave: 0 };
   },
@@ -5631,8 +5911,9 @@ const BGM = {
 function bgmBoxHtml() {
   const a = audioState(), on = !!a.on, v = Math.round(((typeof a.vol === 'number' && isFinite(a.vol)) ? a.vol : 0.5) * 100);
   const se = curSeason(), war = !!(M && BGM_WAR_VIEWS.includes(M.view));
+  const moodTxt = terraOn() ? `🌱 테라포밍 ${terraStage()}단계 ${TERRA_STAGES[terraStage()].n}` : `${se.e} ${se.n}`;
   return `<div class="bgmbox">
-    <div class="bgminfo"><b>🎵 계절·전쟁 BGM</b><small>${on ? `재생 중 — ${war ? '⚔️ 전쟁 긴장' : S.night ? '🌙 야경' : `${se.e} ${se.n}`} 무드 · 순수 Web Audio(외부 파일 0 · 오프라인 지원)` : '꺼짐 (기본 OFF — 브라우저 자동재생 오류 없음) · 켜면 계절 · 🌙 야경 · ⚔️ 전쟁 창에 따라 분위기가 바뀌어요'}</small></div>
+    <div class="bgminfo"><b>🎵 계절·전쟁 BGM</b><small>${on ? `재생 중 — ${war ? '⚔️ 전쟁 긴장' : S.night ? '🌙 야경' : moodTxt} 무드 · 순수 Web Audio(외부 파일 0 · 오프라인 지원)` : `꺼짐 (기본 OFF — 브라우저 자동재생 오류 없음) · 켜면 ${terraOn() ? '테라포밍 단계' : '계절'} · 🌙 야경 · ⚔️ 전쟁 창에 따라 분위기가 바뀌어요`}</small></div>
     <button class="bgmsw${on ? ' on' : ''}" data-act="bgmToggle" role="switch" aria-checked="${on}"><i></i>${on ? 'ON' : 'OFF'}</button>
     <label class="bgmvol">🔉 <input type="range" min="0" max="100" value="${v}" data-bgmvol aria-label="BGM 볼륨"> <span id="bgmvolLb">${v}%</span></label>
   </div>`;
@@ -5798,6 +6079,7 @@ function happiness() {
     night: nightmarketHappy(),               // 🍢 야시장 — +5/곳 (🌙 야경 모드 +3/곳 · 최대 2곳)
     camp: campHappy(),                       // 📺 친환경 홍보 캠페인 — +10 (45초)
     gold: goldhallOn() ? 15 : 0,             // ✨ 황금 시청 — 행복도 +15 (2026-12-24j)
+    terra: terraHappy(),                     // 🌱 테라포밍 — 단계별 행복도 +5/+10/+15 (2026-12-25a)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -5806,7 +6088,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -5834,6 +6116,7 @@ function happyReason() {
   if (x.plus.night) bits.push(`🍢 야시장 +${x.plus.night}`);
   if (x.plus.camp) bits.push(`📺 친환경 홍보 +${x.plus.camp}`);
   if (x.plus.gold) bits.push(`✨ 황금 시청 +${x.plus.gold}`);
+  if (x.plus.terra) bits.push(`🌱 테라포밍 +${x.plus.terra}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
   if (x.pollMinus) bits.push(`🏭 오염 ${x.pollMinus}`);
@@ -6070,6 +6353,8 @@ function town() {
   });
   // 떠난 주민 — 집은 그대로인데 사람이 없다
   t.raw = t.res; t.left = Math.min(S.left || 0, t.raw); t.res = t.raw - t.left;
+  // 🌱 테라포밍 단계 보너스 — 주민 수용(수용 인원) 증가 (2단계 +10% · 3단계 +15% · 4단계 +20%)
+  { const tp = terraPopPct(); if (tp) { t.raw = Math.round(t.raw * (1 + tp / 100)); t.left = Math.min(S.left || 0, t.raw); t.res = t.raw - t.left; } }
   // 쓸 사람보다 많이 지은 학교·도서관은 비어 있다 — 수입도 일자리도 없이 에너지만 쓴다
   t.empty = [];
   for (const k in serve) {
@@ -6087,6 +6372,8 @@ function town() {
   t.lack = t.needs.filter(n => n.have < n.want);                 // 모자란 것
   t.stuck = t.lack.filter(n => n.have + n.coming < n.want);      // 짓고 있지도 않은 것 — 이것만 주민을 떠나게 한다
   t.use = Math.max(0, t.use - t.save);
+  // 🌱 테라포밍 단계 보너스 — 에너지 생산 증가 (1단계 +10% · 4단계 +15%)
+  { const te = terraEnergyPct(); if (te) t.prod = Math.round(t.prod * (1 + te / 100)); }
   t.workers = Math.min(t.res, t.jobs);
   t.deficit = Math.max(0, t.use - t.prod);
   // ⚡ 비상 발전기 — 전력이 모자라면 자동으로 가동해 부족분을 비상 예비 전력으로 메운다 (최대 3곳 × 15)
@@ -6113,9 +6400,10 @@ function town() {
   t.campPct = campIncomePct();                      // 📺 홍보 캠페인 — 관광 홍보 +20% · 세수 캠페인 +30%
   t.campTour = campOn('tour') ? CAMPAIGNS.tour.tourBonusPct : 0;   // 📺 관광 홍보 — 축제·공항·박물관 보너스 +15%
   t.planetPct = planetIncomePct();                 // 🪐 시작 행성 — 🔴 화성 기술 수입 +20% · 🌙 달 기지 보급 비용 -8% (지구 0)
+  t.terraPct = terraIncomePct();                   // 🌱 테라포밍 — 단계별 모든 수입 보너스 (0/8/15/22/30%)
   t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
   t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -6202,10 +6490,17 @@ function renderMap() {
     if (b && b.dead) cls += ' dead';
     if (placing && canBuildAt(placing, i)) cls += ' can';
     let inner = '';
-    if (HILLS.has(i) && !b) inner += '<span class="hillmk">⛰️</span>';
-    if (tr === 'mount' && !b) inner += '<span class="mountmk">🏔️</span>';
+    const pl0 = planetId(), tf0 = terraStage();
+    if (HILLS.has(i) && !b) inner += `<span class="hillmk">${pl0 === 'moon' ? '🪨' : pl0 === 'mars' ? (tf0 >= 3 ? '🌿' : '⛰️') : '⛰️'}</span>`;
+    if (tr === 'mount' && !b) inner += `<span class="mountmk">${pl0 === 'moon' ? '🌑' : pl0 === 'mars' ? (tf0 >= 3 ? '🌿' : '🌋') : '🏔️'}</span>`;
     const fl = FLOWERS[(j + z * 5) % ZT];
-    if (!b && fl && tr === 'land' && i !== tSpot) inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼'}</span>`;
+    if (!b && fl && tr === 'land' && i !== tSpot) {
+      let flemo;
+      if (pl0 === 'earth') flemo = z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼';
+      else if (tf0 >= 3) flemo = z === 2 ? '🌺' : z === 1 ? '🌳' : '🌷';        // 🌱 생태계 — 푸른 나무·꽃
+      else flemo = pl0 === 'moon' ? (z === 2 ? '❄️' : z === 1 ? '🪨' : '🌑') : (z === 2 ? '🧊' : z === 1 ? '🪨' : '🌵');
+      inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${flemo}</span>`;
+    }
     if (b) {
       if (!b.done) {
         inner += `<div class="bld cons">${b.re ? '🧱' : '🏗️'}<div class="left" data-left="${i}"></div><div class="bar"><i data-bar="${i}"></i></div></div>`;
@@ -6223,7 +6518,7 @@ function renderMap() {
   }
   if (z === 2 && !S.map[tSpot]) h += tunnelMarkup(tSpot);
   if (!own) h += buyCard(z, t);
-  else if (z === 0 && !bridgeDone() && S.mode !== 'sandbox') h += `<div id="fogMsg">🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요</div>`;
+  else if (z === 0 && !bridgeDone() && S.mode !== 'sandbox') h += `<div id="fogMsg">${planetId() === 'moon' ? '🌉 얼음 분지에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요' : planetId() === 'mars' ? '🌉 붉은 협곡에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요' : '🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요'}</div>`;
   else if (z > 0 && !gateDone(z) && S.mode !== 'sandbox') h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
   $('map').innerHTML = h;
   renderZones(t);
@@ -6318,11 +6613,20 @@ function renderTop() {
   }
   $('modeTag').hidden = S.mode !== 'hard';
   updateSmog(); renderSB();
-  const cs = curSeason();
-  const sLeft = Math.max(0, (S.seasonAt + seasonMs() - Date.now()) / 1000);
   const sb = $('seasonBadge');
-  sb.className = cs.id;
-  sb.textContent = `${cs.e} ${cs.n} · ${mmss(sLeft)}`;
+  if (terraOn()) {                                  // 🌱 달·화성 — 계절 대신 테라포밍 단계 배지 (누르면 테라포밍 창)
+    const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work;
+    sb.className = 'terra t' + stg;
+    sb.textContent = `${td.e} 테라포밍 ${td.pct}%${tw ? ` ⏳${mmss(terraWorkLeft())}` : ''}`;
+    sb.dataset.act = 'openTerra';
+    sb.title = `🌱 테라포밍 ${stg}단계 · ${td.n} — 눌러서 테라포밍 창을 열어요`;
+  } else {
+    const cs = curSeason();
+    const sLeft = Math.max(0, (S.seasonAt + seasonMs() - Date.now()) / 1000);
+    sb.className = cs.id;
+    sb.textContent = `${cs.e} ${cs.n} · ${mmss(sLeft)}`;
+    delete sb.dataset.act; sb.removeAttribute('title');
+  }
   const nw = Date.now(), on = [];
   if (S.powerOff > nw) on.push(['⚡ 정전', S.powerOff]);
   if (S.heatOff > nw) on.push(['🥵 폭염', S.heatOff]);
@@ -6418,7 +6722,7 @@ function polDown(n) {
   } else toast(`🌫️ 오염도 ${before} → ${S.pollution} · ${cityGrade(S.pollution).n}`, 2200);
 }
 /* 초록 마을 ↔ 오염된 도시 — 판 안에서 지금 지도만 바꿔 끼운다 */
-const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space', 'night', 'planet', 'mars', 'audio', 'prestige', 'gallery', 'startedAt', 'goldSeen'];
+const SHARED_KEYS = ['v', 'coins', 'snd', 'mode', 'slot', 'mapId', 'park', 'last', 'research', 'ach', 'catchCount', 'fireSaves', 'resDone', 'maxHappy', 'cleanReached', 'war', 'bank', 'space', 'night', 'planet', 'mars', 'terra', 'audio', 'prestige', 'gallery', 'startedAt', 'goldSeen'];
 function snapWorld() { const o = {}; for (const k in S) if (!SHARED_KEYS.includes(k)) o[k] = S[k]; return o; }
 function applyWorld(w) { for (const k in S) if (!SHARED_KEYS.includes(k)) delete S[k]; Object.assign(S, w); }
 function switchMap(id) {
@@ -6452,9 +6756,17 @@ function renderSB() {
   if (!on) return;
   const city = S.mapId === 'city';
   // 내용이 그대로면 다시 그리지 않는다 — 누르는 순간 단추가 갈려나가지 않게
-  const sig = [S.mapId, (S.seasonIdx || 0), S.sbDis, S.sbFast, Math.round(S.pollution)].join('|');
+  const sig = [S.mapId, (S.seasonIdx || 0), S.sbDis, S.sbFast, Math.round(S.pollution), terraStage()].join('|');
   if (sig === sbSig) return;
   sbSig = sig;
+  if (terraOn()) {                                // 🌱 달·화성 샌드박스 — 계절 단추 대신 테라포밍 체험 단추
+    bar.innerHTML = `<div class="sbrow"><span class="sbt">🧪 샌드박스</span>`
+      + `<button data-act="sbTerraNext" title="다음 테라포밍 단계를 바로 완료">🌱 테라포밍 +1</button>`
+      + `<button data-act="sbTerraReset" title="테라포밍을 0단계로 되돌려요">↩️ 0단계</button>`
+      + `<button data-act="sbDis" class="${S.sbDis ? 'on' : ''}" style="margin-left:auto">재해 ${S.sbDis ? '켜짐' : '꺼짐'}</button></div>`
+      + `<div class="sbrow"><button data-act="sbDisNow">🌪 환경 재해 체험</button><button data-act="sbChore">🧰 할 일 +1</button><button data-act="sbFast" class="${S.sbFast ? 'on' : ''}">⚡ 즉시 완공</button></div>`;
+    return;
+  }
   bar.innerHTML = `<div class="sbrow"><span class="sbt">🧪 샌드박스</span>`
     + SEASONS.map((s, i) => `<button data-act="sbSeason" data-s="${i}" class="${(S.seasonIdx || 0) % 4 === i ? 'on' : ''}" title="${s.n}로">${s.e}</button>`).join('')
     + `<button data-act="sbDis" class="${S.sbDis ? 'on' : ''}" style="margin-left:auto">재난 ${S.sbDis ? '켜짐' : '꺼짐'}</button></div>`
@@ -6943,6 +7255,50 @@ function combatTabHtml(m) {
 }
 
 const VIEWS = {
+  /* ---- 🌱 테라포밍 (달·화성 전용 — 2026-12-25a) ---- */
+  terra() {
+    const p = planet(), st = terraState(), stg = terraStage();
+    if (!terraOn()) return `<h2>🌱 테라포밍</h2><div class="sub">🌍 지구에서는 사계절(봄·여름·가을·겨울)이 그대로 흐르고, 테라포밍은 🌙 달 기지 · 🔴 화성 식민지에서만 진행해요.</div><div class="msg info">달·화성으로 새 마을을 시작하면 황무지 0%에서 시작해 4단계 완전 테라포밍까지 5단계로 발전해요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const td = TERRA_STAGES[stg], proj = terraNextProj(), acc = terraAccelList(), work = st.work, left = terraWorkLeft();
+    const sandbox = S.mode === 'sandbox';
+    const pctNow = work ? Math.max(td.pct, Math.min(100, td.pct + Math.round((1 - left * 1000 / (work.total || 1)) * 25))) : td.pct;
+    const stages = TERRA_STAGES.map((s, i) => `<div class="tfstage${i === stg ? ' now' : i < stg ? ' done' : ''}">
+      <div class="tfse">${i < stg ? '✅' : s.e}</div>
+      <div class="tfst"><b>${i}단계 · ${s.n}<span class="tfpct">${s.pct}%</span></b><small>${s.desc}</small></div></div>`).join('');
+    const accRows = acc.out.length ? acc.out.map(a => `<span>${a.label} ${a.n}곳 +${a.add}%</span>`).join('') : '<span>기여 중인 생태·과학 건물이 없어요 — 🌡️ 기후 복원 타워 · 🤖 드론 정화소 · 🧬 스마트 팜 · ⚡ 핵융합 발전소 · 🌲 국립공원 등을 지으면 가속해요</span>';
+    const cost = proj ? terraProjCost(proj) : 0, sec = proj ? terraProjSec(proj) : 0;
+    const uniCut = uniTimeCutPct(), preCut = Math.round((1 - prestigeResearchMul()) * 100);
+    let projHtml = '';
+    if (stg >= 4) projHtml = `<div class="msg good">🎉 <b>완전 테라포밍 완성!</b> ${p.e} ${p.n}은 살아 숨 쉬는 푸른 별이 되었어요 — 모든 수입 +30% · 😊 행복도 +15 · 10초마다 오염도 -3 · 환경 재해 완전 종료.</div>`;
+    else if (work) {
+      const wp = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / (work.total || 1)) * 100)));
+      projHtml = `<div class="msg info">🌱 <b>${TERRA_PROJECTS[work.to].e} ${TERRA_PROJECTS[work.to].n}</b> 진행 중 — 남은 시간 <b data-tfleft>${mmss(left)}</b>${sandbox ? ' (🧪 샌드박스 — 즉시 완료 가능)' : ''}</div>
+        <div class="tfbar big"><i style="width:${wp}%"></i></div>
+        ${sandbox ? `<button class="gbtn" data-act="terraInstant" style="margin-top:8px">⚡ 즉시 완료 (🧪 샌드박스)</button>` : ''}`;
+    } else if (proj) {
+      const lack = S.coins < cost;
+      const nx = TERRA_STAGES[proj.to];
+      projHtml = `<div class="tfproj"><div class="tfpe">${proj.e}</div><div class="tfpt"><b>다음 프로젝트 — ${proj.n}</b><small>${proj.desc}</small><span>🪙${fmt(cost)}${sandbox ? ' (🧪 무료)' : ''} · ⏱ ${sec}초 · ${proj.to}단계 ${nx.n} (${nx.pct}%)${lack ? ` · 🪙${fmt(cost - S.coins)} 모자라요` : ''}</span></div>
+        <button class="gbtn" data-act="terraStart"${lack ? ' disabled' : ''}>${proj.e} 시작하기${sandbox ? ' (🧪 무료)' : ''}</button></div>
+        <div class="worknote" style="margin-top:6px">⏱ 기본 ${proj.sec}초 → <b>${sec}초</b> (테라포밍 가속 -${acc.total}% · 🎓 대학교 연구 속도 -${uniCut}% · 🔄 환생 연구 속도 -${preCut}%)${sandbox ? ' · 🧪 샌드박스는 비용 무료, 즉시 완료 가능' : ''}</div>`;
+    }
+    return `<h2>🌱 테라포밍 — ${p.e} ${p.n}</h2>
+      <div class="sub">달·화성에는 사계절이 없어요. 대신 <b>테라포밍</b>으로 황무지(0%)를 대기 → 물 → 생태계 → <b>완전 테라포밍(100%)</b>까지 5단계로 바꿔요. 지형 색과 물·숲이 단계마다 눈에 보이게 변해요.</div>
+      <div class="tfhero"><div class="tfhe">${td.e}</div><div class="tfht"><small>${stg}단계 / 4단계 · 진행률 ${pctNow}%</small><b>${td.n} · ${td.pct}%</b><div class="tfbar"><i style="width:${pctNow}%"></i></div><span>${td.desc}</span></div></div>
+      ${projHtml}
+      <div class="tfacc"><b>⚡ 테라포밍 가속 +${acc.total}%</b> <small style="color:var(--muted);font-weight:700">(생태·과학 건물 기여 · 최대 +${TERRA_ACCEL_CAP}% — 프로젝트 시간을 줄여요)</small><div class="tfaccrows">${accRows}</div></div>
+      <div class="tfstages">${stages}</div>
+      <div class="worknote" style="margin-top:10px">💡 테라포밍 4단계를 마치면 🌍 <b>모든 수입 +30% · 😊 행복도 +15 · 10초마다 오염도 -3 · 환경 재해 완전 종료</b>. 단계가 오를수록 🌪️ 우주 먼지 폭풍 · ☀️ 태양 플레어 · ☄️ 미세 운석우 같은 환경 재해도 잦아들어요.${sandbox ? ' 🧪 샌드박스 툴바의 🌱 테라포밍 +1로 단계를 바로 올려 볼 수 있어요.' : ''}</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · ${p.e} ${p.n} · ${stg}단계 ${td.n}</div><button class="gbtn ghost" data-act="openReport">📊 리포트</button><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🌱 완전 테라포밍 완성 황금 배너 ---- */
+  terraDone() {
+    const p = planet(), td = TERRA_STAGES[4];
+    return `<div class="tfdone"><div class="tfdonee">🏆🌍✨</div><h2>황금 테라포밍 완성 — ${p.e} ${p.n}</h2>
+      <div class="tfds">${p.e} <b>${p.n}</b>가 <b>${td.n} (100%)</b>에 도달했어요!<br>모든 수입 <b>+30%</b> · 😊 행복도 <b>+15</b> · 10초마다 오염도 <b>-3</b> · 환경 재해 <b>완전 종료</b></div></div>
+      <div class="msg good" style="text-align:center">🎉 푸른 하늘과 물길, 초록 숲이 살아 숨 쉬는 새 세상이 열렸어요 — 📰 마을 신문에 속보가 실렸어요.</div>
+      <div class="foot"><button class="gbtn" data-act="openTerra">🌱 테라포밍 보기</button><button class="gbtn ghost" data-act="close">닫기</button></div>`;
+  },
   /* ---- 게임 안내 — 시작 화면과 기준 탭에서 연다 ---- */
   guide() {
     return `<h2>📖 마을 등급, 어떻게 올려요?</h2>
@@ -7201,6 +7557,10 @@ const VIEWS = {
   },
   /* ---- 🎬 영화관 & 문화센터 — 개봉작 · 상영관 (2026-12-24g) ---- */
   cinema(m) {
+    if (terraOn()) {
+      const n = cinemaN();
+      return `<h2>🎬 영화관 & 문화센터 — 개봉작 · 상영관</h2><div class="sub">${planet().e} ${planet().n}에는 사계절이 없어 계절 신작 개봉 이벤트가 🚫 꺼져 있어요.</div><div class="msg ${n ? 'good' : 'info'}">${n ? `🎬 영화관 ${n}곳이 가동 중 — 기본 입장 수입 +${cinemaIncomePct()}% · 😊 행복도 +${cinemaHappy()}은 그대로 적용돼요.` : '🏗️ 영화관을 완공·정상 가동하면 기본 입장 수입·행복도가 켜져요 (계절 신작 개봉만 없어요).'}</div><div class="foot"><button class="gbtn" data-act="openTerra">🌱 테라포밍 열기</button><button class="gbtn ghost" data-act="close">닫기</button></div>`;
+    }
     const n = cinemaN(), ok = n > 0, f = cinemaState(), sandbox = S.mode === 'sandbox';
     if (!ok) return `<h2>🎬 영화관 & 문화센터 — 개봉작 · 상영관</h2>
       <div class="sub">완공·정상 가동 중인 🎬 영화관이 없어요.</div>
@@ -7412,6 +7772,7 @@ const VIEWS = {
   },
   /* ---- 🎡 계절 마을 축제 & 관광 ---- */
   festival() {
+    if (terraOn()) return `<h2>🎡 계절 마을 축제 & 관광</h2><div class="sub">${planet().e} ${planet().n}에서는 사계절이 흐르지 않아 지구의 계절 축제가 열리지 않아요.</div><div class="msg info">🌱 계절 축제는 🚫 꺼져 있어요 — 대신 <b>테라포밍</b>으로 지형을 바꾸고 😊 행복도·수입 보너스를 올려요.</div><div class="foot"><button class="gbtn" data-act="openTerra">🌱 테라포밍 열기</button><button class="gbtn ghost" data-act="close">닫기</button></div>`;
     const cs = curSeason(), cur = FESTIVALS[cs.id] || FESTIVALS.spring;
     const f = festState(), on = festOn(), cd = festCdLeft(), cost = festCost();
     const beach = cs.id === 'summer' && beachFestivalBonus();
@@ -7458,6 +7819,7 @@ const VIEWS = {
   },
   /* ---- 🏆 시즌 도전 과제 — 미션 패스 ---- */
   missions() {
+    if (terraOn()) return `<h2>🏆 시즌 도전 과제 — 미션 패스</h2><div class="sub">달·화성에서는 사계절 시즌이 돌지 않아 지구의 계절 도전 과제도 열리지 않아요.</div><div class="msg info">🌱 지금 목표는 <b>테라포밍</b>이에요 — 테라포밍 창에서 단계별 프로젝트를 진행해 보세요.</div><div class="foot"><button class="gbtn" data-act="openTerra">🌱 테라포밍 열기</button><button class="gbtn ghost" data-act="close">닫기</button></div>`;
     missionsEnsure();
     const ms = missionsState(), cs = curSeason();
     const left = Math.max(0, (S.seasonAt + seasonMs() - Date.now()) / 1000);
@@ -7862,13 +8224,14 @@ const VIEWS = {
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       ${lawStripHtml(true)}
       <div class="rptiles">
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${terraOn() ? (() => { const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work, np = terraNextProj(); return `<div class="rptile tfrtile"><small>🌱 테라포밍</small><b>${td.e} ${stg}단계 · ${td.pct}%</b><span>${td.n} · 🪙 수입 +${td.income}% · 😊 +${td.happy} · ⚡ +${td.energy}% · 주민 +${td.pop}% · ${tw ? `진행 중 ⏳${mmss(terraWorkLeft())}` : np ? `다음 ${np.e} ${np.n}` : '🌍 완전 테라포밍 완성!'} · ⚡ 가속 +${terraAccelPct()}%<br><button class="gbtn" data-act="openTerra" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🌱 테라포밍 창 열기</button></span></div>`; })() : ''}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
         ${sciTile}
         ${T('🛰️ 기상 예보', weatherOn() ? (wxf.nextAt ? `재난까지 ${mmss(wxf.left)}` : '예정 없음') : '없음', weatherOn()
-          ? `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`
+          ? (terraOn() ? `🌱 테라포밍 ${terraStage()}단계 ${terraPct()}% · ${terraStage() >= 4 ? '환경 재해 완전 종료' : `환경 재해 위험 ×${terraHazardMul().toFixed(2)}`} · 예상 재난: ${wxNames}` : `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`)
           : '🛰️ 위성 기상 제어소를 완공·가동하면 다음 재난 예보와 재난 미루기를 쓸 수 있어요')}
         ${T('🚀 달 탐사', spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})` : (spaceOn() ? '발사 대기' : '없음'), spaceLv() || spaceOn()
           ? `⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ` · 🚀 발사 중 (${mmss(Math.max(0, (stSpace.launch.endAt - Date.now()) / 1000))} 남음)` : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} 🪙${fmt(spaceNext().cost)} → 보상 🪙${fmt(spaceNext().reward)} · ⚔️ +${spaceNext().power - spaceCur().power}` : ' · 👑 달 제국 달성!'}`
@@ -7884,7 +8247,7 @@ const VIEWS = {
         ${T('🌡️ 기후 복원 타워', climateOn() ? `${climateN()}/${CLIMATE_CAP}곳 가동` : (researchDone('sci_climate') ? '연구 완료 · 건설 가능' : '연구 전'), climateOn()
           ? `🌦️ 계절 특수 재해(☀️ 폭염·🌀 태풍·🌨️ 폭설·🧊 대형 동파) 피해·지속 시간 <b>-${Math.round(climateDisasterCut() * 100)}%</b> (곳당 -${Math.round(CLIMATE_DIS_CUT * 100)}% · 최대 -${Math.round(CLIMATE_DIS_MAX * 100)}%, 하드모드에서 특히 강력) · ${CLIMATE_POLL_EVERY}초마다 오염도 -${climateN() * CLIMATE_POLL_DROP}`
           : `🔬 🧪 과학 연구 🌡️ 기후 복원 (🪙5,400 · 360초) → 🌡️ 기후 복원 타워(🪙${fmt(ST.climatetower.cost)})를 완공·가동하면 계절 특수 재해 -30%/곳 (최대 2곳 -60%) · 10초마다 오염 -2/곳이 켜져요`)}
-        ${T('🪐 시작 행성', `${planet().e} ${planet().n}`, `${planet().desc} · ${planet().mods.join(' · ')}${planetId() === 'moon' ? ` · 🔬 우주 연구비 -15% (${SPACE_RESEARCH_KEYS.map(k => RESEARCH[k].e + RESEARCH[k].n).join(' · ')})` : ''}`)}
+        ${T('🪐 시작 행성', `${planet().e} ${planet().n}${terraOn() ? ` · 🌱 ${terraStage()}단계 ${terraPct()}%` : ''}`, `${planet().desc} · ${planet().mods.join(' · ')}${planetId() === 'moon' ? ` · 🔬 우주 연구비 -15% (${SPACE_RESEARCH_KEYS.map(k => RESEARCH[k].e + RESEARCH[k].n).join(' · ')})` : ''}${terraOn() ? ` · 🌱 테라포밍 ${TERRA_STAGES[terraStage()].n} — 수입 +${terraIncomePct()}% · 😊 +${terraHappy()} · ⚡ +${terraEnergyPct()}% · 환경 재해 위험 ×${terraHazardMul().toFixed(2)}` : ''}`)}
         ${T('🔴 화성 식민지 개척', marsLv() ? `${marsCur().e} ${marsCur().n} (${marsLv()}/${MARS_MAX})` : (marsUnlocked() ? '개척 대기' : '🔒 달 착륙 후'), marsLv() || marsUnlocked()
           ? `⚔️ 전투력 보너스 +${marsPower()}${marsState().work ? ` · 🔴 개척 진행 중 (${mmss(Math.max(0, (marsState().work.endAt - Date.now()) / 1000))} 남음)` : marsNext() ? ` · 다음 ${marsNext().e} ${marsNext().n} 🪙${fmt(marsNext().cost)} → 보상 🪙${fmt(marsNext().reward)} · ⚔️ +${marsNext().power - marsCur().power}` : ' · 👑 화성 제국 달성!'} · ${planetId() === 'mars' ? '🔴 화성 행성 — 처음부터 개척 가능!' : '🌙 달 착륙 후 열림'}`
           : '🔴 화성 식민지 행성에서 시작하거나 🌙 달 착륙(달 탐사 1단계)을 달성하면 화성 개척을 시작해요')}
@@ -7900,9 +8263,9 @@ const VIEWS = {
         ${T('👽 우주 레이드', spaceRaidUnlocked() ? `${spaceWaveNow().e} ${spaceWaveNow().n}` : '🔒 달 착륙 후',
           spaceRaidUnlocked() ? `적 ${spaceWaveNow().power} vs 우리 우주 방어 ${spaceRaidPower().total} · 승률 ${warOdds(spaceRaidPower().total, spaceWaveNow().power)}% · 클리어 ${spaceRaidState().cleared} · 🏆 ${spaceRaidState().trophies} · 다음 ${spaceRaidCdLeft() > 0 ? mmss(spaceRaidCdLeft() / 1000) : '가능'}`
             : '🚀 달 착륙(달 탐사 1단계) 후 열리는 엔드게임 — 🚀 우주 기지를 가동하고 달 탐사 로켓을 발사하세요')}
-        ${T('🎡 계절 축제', festOn() ? `${FESTIVALS[festState().season].e} ${FESTIVALS[festState().season].n} 진행 중` : `${curSeason().e} ${(FESTIVALS[curSeason().id] || FESTIVALS.spring).n} 준비됨`,
+        ${terraOn() ? T('🎡 계절 축제', '🚫 꺼짐 — 사계절 없음', '달·화성에서는 계절 축제가 열리지 않아요 — 대신 🌱 테라포밍으로 행복도·수입을 올려요') : T('🎡 계절 축제', festOn() ? `${FESTIVALS[festState().season].e} ${FESTIVALS[festState().season].n} 진행 중` : `${curSeason().e} ${(FESTIVALS[curSeason().id] || FESTIVALS.spring).n} 준비됨`,
           festOn() ? `남은 ${mmss(festLeft() / 1000)} · 😊 행복도 +${festHappy()} · 입장료 🪙${fmt(festAdmission())}/${FEST_TICK}초 · 누적 수입 🪙${fmt(festState().earned || 0)}` : `개최비 🪙${fmt(festCost())} · 쿨다운 ${festCdLeft() > 0 ? mmss(festCdLeft() / 1000) : '없음'} · 😊 +${(FESTIVALS[curSeason().id] || FESTIVALS.spring).happy} · 누적 수입 🪙${fmt(festState().earned || 0)}`)}
-        ${T('🏆 시즌 도전 과제', `${missionsState().claimed.filter(Boolean).length} / 3 완료`, `🏅 점수 ${missionsState().score || 0} · 배지 ${missionsState().badges || 0}개 · 패스 클리어 ${missionsState().passes || 0}회 · ${curSeason().e} ${curSeason().n} 시즌 · 누적 보상 🪙${fmt(missionsState().earned || 0)}`)}
+        ${terraOn() ? T('🏆 시즌 도전 과제', '🚫 꺼짐 — 테라포밍 모드', '달·화성은 사계절 시즌이 돌지 않아 계절 도전 과제가 열리지 않아요 — 🌱 테라포밍이 목표') : T('🏆 시즌 도전 과제', `${missionsState().claimed.filter(Boolean).length} / 3 완료`, `🏅 점수 ${missionsState().score || 0} · 배지 ${missionsState().badges || 0}개 · 패스 클리어 ${missionsState().passes || 0}회 · ${curSeason().e} ${curSeason().n} 시즌 · 누적 보상 🪙${fmt(missionsState().earned || 0)}`)}
         ${T('♻️ 탄소배출권', carbonOn() ? `${fmt(Math.floor(carbonState().credits || 0))}개 보유` : '센터 없음',
           carbonOn() ? `${carbonN()}/${CARBON_CAP}곳 가동 · ${CARBON_POLL_EVERY}초마다 오염 -${carbonN()} · ${CARBON_EARN_EVERY}초마다 +${carbonRate().toFixed(1)}개 · 시세 🪙${fmt(carbonState().price)} · 누적 판매 🪙${fmt(carbonState().earned || 0)}`
             : '🔬 🧪 과학 연구 ♻️ 재활용·탄소배출권 → ♻️ 탄소 재활용 센터를 완공·가동하면 오염 정화와 배출권 판매를 시작해요')}
@@ -7954,7 +8317,7 @@ const VIEWS = {
         ${T('✨ 황금 시청', goldhallOn() ? `${goldhallN()}곳 가동` : goldUnlocked() ? '해금 — 건설 가능' : '🔒 비밀 조건 달성 시 해금', goldhallOn() ? '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 · 지도 위 금빛 반짝임 — 비밀 이스터에그 건물이 완공됐어요!' : `비밀 이스터에그 건물(🪙${fmt(ST.goldhall.cost)}) — 완공 건물 5개 이상 + 😊 80% 이상 + 🏭 10 이하, 또는 ⚔️ 전쟁 3승, 또는 🎖️ ${RANKS[2].e} ${RANKS[2].n} 이상이면 해금`)}
         ${T('🔄 환생 (프레스티지)', `${prestigeCount()}회차`, `영구 배율 💰 모든 수입 +${PRESTIGE_INCOME * prestigeCount()}% · ⚔️ 전투력 +${PRESTIGE_POWER * prestigeCount()}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH * prestigeCount()}% · ${prestigeEligible() ? '✅ 지금 환생 가능' : `🔒 ${RANKS[PRESTIGE_RANK].e} ${RANKS[PRESTIGE_RANK].n} 이상 또는 🪙${fmt(PRESTIGE_COINS)} 이상 필요`} · 환생해도 🪐 행성 · 🎨 테마 · 👑 명예의 전당 · 📸 사진관은 유지`)}
       </div>
-      ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
+      ${weatherOn() ? `<div class="wxstrip"><b>🛰️ ${wxf.nextAt ? `다음 재난까지 ${mmss(wxf.left)}` : '다음 재난 예정 없음'}</b><span>${terraOn() ? `🌱 테라포밍 ${terraStage()}단계 ${terraPct()}% · ${terraStage() >= 4 ? '환경 재해 완전 종료' : `환경 재해 위험 ×${terraHazardMul().toFixed(2)}`} · 예상 재난: ${wxNames}` : `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`}</span><button class="gbtn" data-act="openWeather">🛰️ 예보 · 재난 미루기</button></div>` : ''}
       ${gridStatusHtml()}
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏦 중앙 은행${bankOk() ? '' : ' · 미가동'}</b><span>${bankOk() ? `적금 🪙${fmt(bankState().deposit)} (분당 +${Math.round(BANK_SAVINGS_RATE * 100)}%) · 대출 🪙${fmt(bankState().loan)} / 한도 🪙${fmt(BANK_LOAN_MAX())} (분당 +${Math.round(BANK_LOAN_RATE * 100)}%)` : '🏦 중앙 은행을 완공·정상 가동하면 적금과 대출을 이용할 수 있어요'}</span><button class="gbtn" data-act="openBank">🏦 은행 열기</button></div>
       ${(spaceOn() || spaceLv() > 0) ? `<div class="wxstrip" style="background:#f4ecff;border-color:#d8c4ea"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n}</b><span>⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ' · 🚀 로켓 발사 중' : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} (🪙${fmt(spaceNext().cost)} · ⚔️ +${spaceNext().power - spaceCur().power})` : ' · 👑 달 제국 달성!'}</span><button class="gbtn" data-act="openSpace">🚀 달 탐사</button></div>` : ''}
@@ -9286,9 +9649,18 @@ function finishEvent(m) {
    재난 — 갑자기 오지만, 고르기 전에는 아무 일도 일어나지 않는다
    ===================================================================== */
 function disPool() {
-  const t = town();
+  const t = town(), pl = planetId(), stg = terraStage();
   return Object.keys(DIS).filter(k => {
     const d = DIS[k];
+    // 🌱 달·화성 — 지구 재해는 나오지 않고 테라포밍 단계에 맞는 환경 재해만 나온다 (4단계 완료 시 완전 종료)
+    if (pl === 'earth') { if (d.space) return false; }
+    else {
+      if (!d.space) return false;
+      if (d.planets && !d.planets.includes(pl)) return false;
+      if (stg >= 4) return false;
+      if (d.minStage != null && stg < d.minStage) return false;
+      if (d.maxStage != null && stg > d.maxStage) return false;
+    }
     if (t.built < d.need) return false;
     if (d.kind === 'break' && !S.map.some((b, i) => b && b.done && !b.hurt && (!d.can || d.can(b, i)))) return false;
     if (d.kind === 'check' && !S.map.some(b => b && b.done && !b.hurt)) return false;
@@ -10129,17 +10501,34 @@ function tick() {
       else { job.endAt = now + 500; changed = true; }
     }
   }
-  if (!S.seasonAt) S.seasonAt = now;
-  if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
-  if (now >= S.seasonAt + seasonMs()) {
-    S.seasonIdx = (S.seasonIdx + 1) % SEASONS.length;
-    S.seasonAt = now;
-    changed = true;
-    const cs = curSeason(now);
-    toast(cs.msg + ' — 🏆 새 시즌 도전 과제 3개가 열렸어요!', 4200);
+  // 🌱 테라포밍 — 달·화성에서는 사계절이 멈추고 테라포밍이 진행된다 (2026-12-25a)
+  if (terraOn()) {
+    const st = terraState();
+    if (st.work && now >= st.work.endAt) { terraComplete(now); changed = true; }
+    const tdrop = terraPolDrop();                    // 3단계 -1/10초 · 4단계 -3/10초
+    if (tdrop > 0 && S.pollution > 0) {
+      st.t = (typeof st.t === 'number' && isFinite(st.t) && st.t >= 0 ? st.t : 0) + dt;
+      const tsteps = Math.floor(st.t / 10);
+      if (tsteps > 0) {
+        st.t -= tsteps * 10;
+        S.pollution = Math.max(0, S.pollution - tsteps * tdrop);
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (st.t) st.t = 0;
+  } else {
+    if (!S.seasonAt) S.seasonAt = now;
+    if (typeof S.seasonIdx !== 'number') S.seasonIdx = 0;
+    if (now >= S.seasonAt + seasonMs()) {
+      S.seasonIdx = (S.seasonIdx + 1) % SEASONS.length;
+      S.seasonAt = now;
+      changed = true;
+      const cs = curSeason(now);
+      toast(cs.msg + ' — 🏆 새 시즌 도전 과제 3개가 열렸어요!', 4200);
+    }
+    // 🏆 시즌 도전 과제 — 시즌이 바뀌면 새 도전 과제 3개를 연다
+    if (missionsEnsure()) changed = true;
   }
-  // 🏆 시즌 도전 과제 — 시즌이 바뀌면 새 도전 과제 3개를 연다
-  if (missionsEnsure()) changed = true;
   // 마을 등급 — 한 번 오르면 내려가지 않는다. 대신 땅을 살 때는 그때 균형이 맞아야 한다(canBuy)
   const ng = GRADES[S.grade + 1];
   if (ng && ng.checks(t).every(c => c[1])) { S.grade++; changed = true; }
@@ -10191,10 +10580,13 @@ function tick() {
     else if (S.dis) { openModal({ view: 'dis' }); }
     else if (warState().raid) { openModal({ view: 'raid' }); }
     else if (pirateState().ship) { openModal({ view: 'pirate' }); }
-    else if (t.built >= 3 && (S.mode !== 'sandbox' || S.sbDis)) {
+    else if (terraOn() && terraState().banner) { terraState().banner = false; save(); SND.get(); openModal({ view: 'terraDone' }); }   // 🌱 완전 테라포밍 황금 배너
+    else if (t.built >= 3 && (S.mode !== 'sandbox' || S.sbDis) && terraHazardMul() > 0) {
       if (!S.nextDis) { S.nextDis = now + disFirstWait(); save(); }
       else if (now >= S.nextDis) startDis(now);
-    }
+    } else if (terraHazardMul() <= 0 && S.nextDis) { S.nextDis = 0; save(); }   // 🌍 완전 테라포밍 — 환경 재해 완전 종료
+    // 🌱 테라포밍 진행 중 — 재해 없는 4단계에서는 예정된 재해를 깨끗하게 지운다
+    if (!M && terraHazardMul() <= 0 && S.dis && DIS[S.dis.k] && DIS[S.dis.k].space) { S.dis = null; save(); }
     // 오버클럭 중인 발전소가 있으면 가끔 과부하 미니게임이 자동으로 뜬다 (일반 모드는 스위치 ON일 때만)
     if (!M) {
       if (ocPool().length) {
@@ -10279,6 +10671,8 @@ function tick() {
   } else if (M.view === 'dis') {
     // 🌦️ 계절 재난 방어 미니게임 — 다시 열렸을 때도 카운트다운이 이어지도록
     if (S.dis && S.dis.phase === 'game' && S.dis.game && !sdT) sdStart();
+  } else if (M.view === 'terra') {
+    if (terraState().work) drawModal();       // 🌱 테라포밍 프로젝트 남은 시간·진행 막대 갱신
   }
 }
 
@@ -10521,6 +10915,35 @@ function act(name, el) {
     case 'openOlympics': SND.click(); openModal({ view: 'olympics' }); break;
     /* 🎨 마을 테마 상점 · 🧠 AI 자동 운영 센터 (2026-12-24d) */
     case 'openReport': SND.click(); openModal({ view: 'report' }); break;
+    /* 🌱 테라포밍 (달·화성 전용 — 2026-12-25a) */
+    case 'openTerra': SND.click(); openModal({ view: 'terra' }); break;
+    case 'terraStart': {
+      const r = terraStart();
+      if (!r.ok) { SND.bad(); toast(r.why, 3600); break; }
+      SND.ok(); toast(`🌱 ${r.proj.e} ${r.proj.n} 시작! ${r.sec}초 뒤 ${r.proj.to}단계 완료${r.cost ? ` (비용 🪙${fmt(r.cost)})` : ' (🧪 무료)'}`, 4200);
+      renderAll(); if (M && (M.view === 'terra' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'terraInstant': {
+      const r = terraInstant();
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.click(); tick(); if (M && M.view === 'terra') drawModal();
+      break;
+    }
+    case 'sbTerraNext': {
+      if (S.mode !== 'sandbox') { SND.bad(); toast('테라포밍 체험은 🧪 샌드박스에서만 쓸 수 있어요', 3000); break; }
+      if (!terraOn()) { SND.bad(); toast('🌍 지구에서는 쓸 수 없어요', 3000); break; }
+      const st = terraState(); st.stage = Math.min(4, st.stage + 1); st.work = null; st.t = 0; if (st.stage >= 4) st.done = true; save();
+      SND.ok(); renderAll(); if (M && (M.view === 'terra' || M.view === 'report')) drawModal();
+      toast(`🌱 테라포밍 ${st.stage}단계 — ${TERRA_STAGES[st.stage].n} (${TERRA_STAGES[st.stage].pct}%)`, 3200);
+      break;
+    }
+    case 'sbTerraReset': {
+      if (S.mode !== 'sandbox' || !terraOn()) { SND.bad(); break; }
+      S.terra = freshTerra(); save(); SND.click(); renderAll(); if (M && (M.view === 'terra' || M.view === 'report')) drawModal();
+      toast('↩️ 테라포밍 0단계 황무지로 되돌렸어요', 2600);
+      break;
+    }
     case 'openThemes': SND.click(); openModal({ view: 'themes' }); break;
     case 'openAi': SND.click(); openModal({ view: 'ai' }); break;
     /* 🎰 행운의 룰렛 & 일일 출석 · 🏟️ 프로 스포츠 리그 · 👑 명예의 전당 (2026-12-24e) */
@@ -11247,8 +11670,8 @@ function startNew(slot, nm) {
   renderAll(); tick();
   toast(mapId === 'city'
     ? `🏭 아주 오염된 도시 — 오염도 ${cityMax()}. 친환경 건물을 지어 도시를 맑게 해 주세요!`
-    : pl === 'moon' ? '🌙 달 기지 시작! ☀️ 태양광 ×1.25 · 🔬 우주 연구비 -15% · 수입 -8%'
-    : pl === 'mars' ? '🔴 화성 식민지 시작! ☀️ 태양광 ×0.9 · ⚡ 핵융합·풍력 ×1.2 · 기술 수입 +20% · 🔴 화성 개척 시작!'
+    : pl === 'moon' ? '🌙 달 기지 시작! 계절 없음 · 🌱 테라포밍 0단계 황무지 — ☀️ 태양광 ×1.25 · 🔬 우주 연구비 -15%'
+    : pl === 'mars' ? '🔴 화성 식민지 시작! 계절 없음 · 🌱 테라포밍 0단계 황무지 — ☀️ 태양광 ×0.9 · ⚡ 핵융합·풍력 ×1.2 · 기술 수입 +20%'
     : S.mode === 'hard' ? '🔥 하드모드 시작! 등급 기준 2배 · 계절 봄 1분/여름 10분/가을 1분/겨울 12분 · 재난 2배' : '새 마을을 시작했어요!', 4200);
 }
 /* =====================================================================
@@ -11315,7 +11738,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-24j';
+const BUILD = '2026-12-25a';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -11353,7 +11776,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
 window.__gv.BUILD = BUILD;
 
 /* QR 크게 보기 */
@@ -11375,7 +11798,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=43', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=44', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
