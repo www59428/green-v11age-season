@@ -7254,6 +7254,15 @@ function combatTabHtml(m) {
     <div class="ctwrap"><div class="cttree">${combatTreeSvg()}${COMBAT_KEYS.map(nodeHtml).join('')}<span class="ctand" style="left:790px;top:984px">🔗 둘 다 완료</span><span class="ctand" style="left:560px;top:1348px">🔗 공군 1 연구 후</span><span class="ctand" style="left:690px;top:1548px">🌙 달 탐사 후 열림</span></div></div>`;
 }
 
+/* 🌱 테라포밍 창 — 진행 중에는 남은 시간·막대만 고친다 (창을 매초 다시 그리지 않아 버튼이 흔들리지 않는다) */
+function updateTerraLive() {
+  if (!M || M.view !== 'terra') return;
+  const w = terraState().work;
+  const el = document.querySelector('#mbox [data-tfleft]');
+  if (el && w) el.textContent = mmss(terraWorkLeft());
+  const bar = document.getElementById('tfworkbar');
+  if (bar && w) bar.style.width = Math.max(0, Math.min(100, Math.round((1 - terraWorkLeft() * 1000 / (w.total || 1)) * 100))) + '%';
+}
 const VIEWS = {
   /* ---- 🌱 테라포밍 (달·화성 전용 — 2026-12-25a) ---- */
   terra() {
@@ -7273,7 +7282,7 @@ const VIEWS = {
     else if (work) {
       const wp = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / (work.total || 1)) * 100)));
       projHtml = `<div class="msg info">🌱 <b>${TERRA_PROJECTS[work.to].e} ${TERRA_PROJECTS[work.to].n}</b> 진행 중 — 남은 시간 <b data-tfleft>${mmss(left)}</b>${sandbox ? ' (🧪 샌드박스 — 즉시 완료 가능)' : ''}</div>
-        <div class="tfbar big"><i style="width:${wp}%"></i></div>
+        <div class="tfbar big"><i id="tfworkbar" style="width:${wp}%"></i></div>
         ${sandbox ? `<button class="gbtn" data-act="terraInstant" style="margin-top:8px">⚡ 즉시 완료 (🧪 샌드박스)</button>` : ''}`;
     } else if (proj) {
       const lack = S.coins < cost;
@@ -10672,7 +10681,8 @@ function tick() {
     // 🌦️ 계절 재난 방어 미니게임 — 다시 열렸을 때도 카운트다운이 이어지도록
     if (S.dis && S.dis.phase === 'game' && S.dis.game && !sdT) sdStart();
   } else if (M.view === 'terra') {
-    if (terraState().work) drawModal();       // 🌱 테라포밍 프로젝트 남은 시간·진행 막대 갱신
+    if (terraState().work) updateTerraLive();       // 🌱 테라포밍 프로젝트 남은 시간·진행 막대만 갱신 (버튼이 매초 새로 그려지지 않게)
+    else if (M._tfStage !== terraStage()) { M._tfStage = terraStage(); drawModal(); }
   }
 }
 
