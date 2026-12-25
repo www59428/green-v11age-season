@@ -1528,6 +1528,91 @@ body.planet-moon[data-terra="4"] #stage:not(.city) .tile.pt3:not(.river):not(.mo
 .tile.goldhall .bld{filter:drop-shadow(0 0 6px rgba(255,205,60,.95)); animation:goldGlow 1.8s ease-in-out infinite}
 @keyframes goldGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,205,60,.75))}50%{filter:drop-shadow(0 0 12px rgba(255,235,140,1))}}
 @keyframes goldShine{0%,100%{box-shadow:inset 0 0 0 3px #f1c232, inset 0 0 10px rgba(255,214,80,.6)}50%{box-shadow:inset 0 0 0 3px #ffe27a, inset 0 0 18px rgba(255,230,140,1)}}
+
+/* ---------- 2026-12-25c — ☁️ 게스트 · Firebase 로그인 · 클라우드 저장 ---------- */
+.acpill{position:absolute; right:24px; top:18px; display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 20px; border-radius:999px; background:#fff; border:2px solid #bcd9b3; box-shadow:0 4px 12px rgba(40,60,30,.12); font-size:18px; font-weight:800; color:var(--green-d); white-space:nowrap; z-index:5}
+.acpill:hover{background:#f4fbf1}
+.acpill:active{transform:scale(.98)}
+.acpill .acsub{font-size:13px; color:var(--muted); font-weight:700}
+.acpill.on{border-color:#86c393; background:#eef9eb}
+.acpill.err{border-color:#f0b0a5; background:#fff4f1; color:#9b2c29}
+.cloudentry{display:flex; align-items:center; gap:12px; margin-top:12px; background:linear-gradient(90deg,#f1f9ee,#f8fcff); border:2px solid #bfdcc4; border-radius:16px; padding:10px 14px}
+.cloudentry.compact{padding:8px 12px; margin-top:8px}
+.cloudentry .ceico{font-size:30px; flex:0 0 auto; line-height:1}
+.cloudentry .cetxt{flex:1; min-width:0}
+.cloudentry .cetxt b{display:block; font-size:17px; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cloudentry .cetxt small{display:block; font-size:13px; color:var(--muted); margin-top:2px; line-height:1.35; word-break:keep-all}
+.cloudentry .gbtn{min-height:44px; height:44px; padding:0 16px; font-size:16px; white-space:nowrap; flex:0 0 auto}
+.acgrid{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:14px; margin-top:14px}
+.acbox{min-width:0; background:#fff; border:2px solid var(--line); border-radius:18px; padding:16px 18px}
+.acbox h3{font-size:21px; font-family:'Jua','Noto Sans KR',sans-serif; font-weight:400; margin-bottom:8px}
+.acbox p{font-size:15.5px; color:var(--muted); line-height:1.55; word-break:keep-all}
+.acnote{font-size:13px; color:var(--muted); line-height:1.45; margin-top:8px; word-break:keep-all}
+.ac-google{display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:52px; border-radius:14px; background:#fff; border:2px solid #cfd8c8; font-size:19px; font-weight:900; box-shadow:0 2px 0 #dce4d6; margin-top:10px}
+.ac-google:hover{background:#f7faf5}
+.ac-google:active{transform:translateY(1px)}
+.ac-google:disabled{opacity:.55}
+.ac-google .g{font-family:Arial,sans-serif; font-weight:900; color:#4285F4; font-size:22px}
+.actabs{display:flex; gap:6px; background:var(--paper); border:1.5px solid var(--line); border-radius:12px; padding:4px}
+.actabs button{flex:1; min-height:40px; border-radius:9px; font-size:15px; font-weight:800; color:var(--muted)}
+.actabs button.on{background:#fff; color:var(--green-d); box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.acfield{display:block; margin-top:10px}
+.acfield span{display:block; font-size:13px; font-weight:800; color:var(--muted); margin-bottom:4px}
+.acfield input{width:100%; min-height:46px; border:2px solid var(--line); border-radius:12px; padding:0 12px; font-family:inherit; font-size:17px; color:var(--ink); background:#fff; user-select:text; -webkit-user-select:text}
+.acfield input:focus{outline:none; border-color:#7fbf8a; box-shadow:0 0 0 3px rgba(127,191,138,.18)}
+.acbtn{width:100%; min-height:48px; border-radius:13px; font-size:18px; font-weight:900; margin-top:12px; background:var(--green); color:#fff; border:2px solid var(--green); padding:0 14px}
+.acbtn:hover{filter:brightness(1.03)}
+.acbtn:active{transform:translateY(1px)}
+.acbtn:disabled{opacity:.5; cursor:default}
+.acbtn.ghost{background:#fff; color:var(--green-d); border-color:#bcd9b3}
+.acbtn.blue{background:#2f6fa8; border-color:#2f6fa8}
+.acbtn.red{background:#fff4f1; color:#9b2c29; border-color:#efb5ab}
+.aclink{display:inline-block; margin-top:8px; font-size:14px; font-weight:800; color:#2f6fa8; text-decoration:underline; min-height:32px; padding:4px 2px}
+.aclink:disabled{opacity:.5}
+.acmsg{margin-top:10px; border-radius:12px; padding:9px 12px; font-size:14.5px; line-height:1.5; word-break:keep-all}
+.acmsg.err{background:#fdeeee; color:#9b2c29; border:1.5px solid #f1c0ba}
+.acmsg.ok{background:var(--leaf); color:var(--green-d); border:1.5px solid #bcd9b3}
+.acmsg.info{background:var(--sky); color:#2f5563; border:1.5px solid #b9d9e5}
+.achero{display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,#eff9ec,#f2f9ff); border:2px solid #bcd9c1; border-radius:18px; padding:14px 16px; margin-top:14px}
+.achero .acav{width:56px; height:56px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:900; flex:0 0 auto}
+.achero .acwho{flex:1; min-width:0}
+.achero .acwho b{display:block; font-size:21px; font-weight:900; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.achero .acwho small{display:block; font-size:14px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.acstat{flex:0 0 auto; text-align:right}
+.acstat b{display:block; font-size:16px; color:var(--green-d); white-space:nowrap}
+.acstat small{display:block; font-size:12.5px; color:var(--muted); margin-top:2px; white-space:nowrap}
+.acstat.off b{color:#b0681a}.acstat.err b{color:#9b2c29}.acstat.sync b{color:#2f6fa8}
+.acslots{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px}
+.acslot{min-width:0; background:var(--paper); border:2px solid var(--line); border-radius:14px; padding:10px 12px}
+.acslot .sn{font-size:12.5px; font-weight:900; color:var(--green-d)}
+.acslot b{display:block; font-size:17px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.acslot small{display:block; font-size:12px; color:var(--muted); line-height:1.4; margin-top:2px}
+.acslot.empty{opacity:.65; border-style:dashed}
+.acslot.cloudonly{border-color:#a9cbe5; background:#f2f9ff}
+.acbtns{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+.acbtns .acbtn{margin-top:0}
+.acconflict{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+.acconflict .acbox{padding:12px 14px; background:var(--paper)}
+.acconflict .acbox h3{font-size:18px; margin-bottom:4px}
+.acconflict .acbox.cloud{background:#f2f9ff; border-color:#a9cbe5}
+.acconflict .acbox.device{background:#f3faf0; border-color:#9dcc92}
+.acslotrow{font-size:14px; line-height:1.5; padding:7px 0; border-bottom:1px dashed var(--line)}
+.acslotrow:last-child{border-bottom:none}
+.acslotrow b{font-size:15px; display:block}
+.acslotrow small{display:block; color:var(--muted); font-size:12.5px; margin-top:1px}
+.acchoice{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px}
+.acchoice .acbtn{min-height:64px; line-height:1.3; padding:8px 12px; font-size:17px; margin-top:0}
+.acspinner{display:inline-block; width:16px; height:16px; border:3px solid #cfe0d2; border-top-color:var(--green); border-radius:50%; animation:acspin .8s linear infinite; vertical-align:-2px; margin-right:6px}
+@keyframes acspin{to{transform:rotate(360deg)}}
+body.theme-cyber .acbox,body.theme-cyber .acslot,body.theme-cyber .cloudentry{background:#101a31; border-color:#27406b; color:#d9f6ff}
+body.theme-cyber .acbox p,body.theme-cyber .acnote,body.theme-cyber .cloudentry small,body.theme-cyber .acslot small,body.theme-cyber .acfield span{color:#8fb6d0}
+body.theme-cyber .acfield input,body.theme-cyber .acbtn.ghost,body.theme-cyber .ac-google{background:#0c1528; border-color:#355488; color:#d9f6ff}
+body.theme-cyber .actabs{background:#0c1528; border-color:#27406b}
+body.theme-cyber .actabs button.on{background:#1a2b4d; color:#d9f6ff}
+body.theme-retro .acbox,body.theme-retro .acslot,body.theme-retro .cloudentry{background:#0d2116; border:2px solid #2c5a3c; border-radius:8px; color:#d8ffe0}
+body.theme-retro .acbox p,body.theme-retro .acnote,body.theme-retro .cloudentry small,body.theme-retro .acslot small{color:#9fceb0}
+body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .ac-google{background:#0a1a11; border:2px solid #2c5a3c; color:#d8ffe0}
+
 </style>
 </head>
 <body>
@@ -1570,6 +1655,7 @@ body.planet-moon[data-terra="4"] #stage:not(.city) .tile.pt3:not(.river):not(.mo
   <div id="smog"></div>
   <div id="toast"></div>
   <div id="start">
+    <button id="startAccountBtn" class="acpill" data-act="openAccount" title="게스트 모드 — 이 기기에만 저장돼요. 로그인하면 여러 기기에서 이어할 수 있어요.">☁️ <span id="startAccountTxt">클라우드 저장 · 로그인</span><span class="acsub">게스트</span></button>
     <div class="scene">🏠🌳☀️🏫🌉</div>
     <h1>초록 마을 건설단</h1>
     <div class="sub" id="startSub">친환경 건물을 설계해 허가를 받고, 짓고, 주민과 함께 마을을 키워요.</div>
@@ -5850,6 +5936,7 @@ function readSlot(n) {
 function saveSlot(n) {
   S.slot = n;
   try { localStorage.setItem(SLOT_KEYS[n - 1], JSON.stringify(S)); } catch (e) { }
+  cloudNotifyLocalChange(n);
 }
 function dropSlot(n) { try { localStorage.removeItem(SLOT_KEYS[n - 1]); } catch (e) { } }
 /* 슬롯 카드에 보일 요약 */
@@ -5870,7 +5957,7 @@ function slotInfo(n) {
   } catch (e) { }
 })();
 let S = fresh(), wiping = false;
-function save() { if (wiping || !S.slot) return; try { localStorage.setItem(SLOT_KEYS[S.slot - 1], JSON.stringify(S)); } catch (e) { } }
+function save() { if (wiping || !S.slot) return; try { localStorage.setItem(SLOT_KEYS[S.slot - 1], JSON.stringify(S)); } catch (e) { } cloudNotifyLocalChange(S.slot); }
 
 /* =====================================================================
    소리 (NOTES-escape-room.md 의 SND)
@@ -6056,6 +6143,7 @@ const fogged = i => {
    일반 모드에서는 친환경 으뜸(상장 awarded)을 이루기 전까지 잠겨 있고, 샌드박스에서는 처음부터 열려 있다. */
 const TUNNEL_ZONE = 2, TUNNEL_J = (ROWS - 2) * COLS + (COLS - 1);
 function tunnelSpot() {
+  if (planetId() !== 'earth') return -1;   // 🚇 달·화성에는 오염된 도시 터널이 없다 (2026-12-25c)
   // 지난 저장에 이 자리에 건물이 있으면 그 옆 모래사장 칸으로 비껴간다
   if (!pterrOf()) {
     for (let j = TUNNEL_J; j >= (ROWS - 2) * COLS; j--) { const i = TUNNEL_ZONE * ZT + j; if (!S.map[i]) return i; }
@@ -6655,7 +6743,7 @@ function renderMap() {
     if (ev) inner += `<div class="evb${ev.type === 'repair' ? ' fix' : ''}">${ev.type === 'repair' ? '🛠️' : EV[ev.type].e}</div>`;
     h += `<div class="${cls}" data-i="${i}" style="left:${c * 100}px;top:${r * 100}px">${inner}</div>`;
   }
-  if (z === 2 && !S.map[tSpot]) h += tunnelMarkup(tSpot);
+  if (z === 2 && tSpot >= 0 && !S.map[tSpot]) h += tunnelMarkup(tSpot);
   if (!own) h += buyCard(z, t);
   else if (z === 0 && !bridgeDone() && S.mode !== 'sandbox') h += `<div id="fogMsg">${planetId() === 'moon' ? '🌉 얼음 분지에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요' : planetId() === 'mars' ? '🌉 붉은 협곡에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요' : '🌉 강에 다리를 놓으면<br>건너편 땅을 쓸 수 있어요'}</div>`;
   else if (z > 0 && !gateDone(z) && S.mode !== 'sandbox') h += `<div id="fogMsg" style="left:${ZONES[z].fogX}px">${ZONES[z].fog}</div>`;
@@ -6667,6 +6755,7 @@ function renderMap() {
 }
 /* 바닷가 터널 — 지도(3구역) 위에 눈에 띄게 그린다 */
 function tunnelMarkup(i) {
+  if (i < 0 || planetId() !== 'earth') return '';
   const j = i - TUNNEL_ZONE * ZT, r = Math.floor(j / COLS), c = j % COLS;
   const city = S.mapId === 'city', open = tunnelOpen();
   const lb = city ? '초록 마을 터널' : '오염된 마을 터널';
@@ -8369,6 +8458,7 @@ const VIEWS = {
     };
     return `<h2>📊 마을 종합 리포트 — ${esc(S.name || MAPTAG[S.mapId] || '우리 마을')}${planet().k !== 'earth' ? ` <span class="endbadge" style="background:#fff1ea;border-color:#f0b79c;color:#8a3b12">${planet().e} ${planet().n}</span>` : ''}${spaceLv() ? ` <span class="endbadge">🚀 ${spCur.e} ${spCur.n}</span>` : ''}${marsLv() ? ` <span class="endbadge" style="background:#ffe9e0;border-color:#f0b79c;color:#b23b2e">🔴 ${marsCur().e} ${marsCur().n}</span>` : ''}</h2>
       <div class="sub">지금 마을의 모든 상태를 한눈에 정리했어요.${S.mode === 'hard' ? ' 🔥 하드모드 기준이에요.' : S.mode === 'sandbox' ? ' 🧪 샌드박스 기준이에요.' : ''}</div>
+      ${cloudEntryHtml(true)}
       <div class="rkbanner"><span class="rkbige">${rk.e}</span><div><small>🎖️ 마을 승급 등급 ${rkn + 1} / ${RANKS.length}${S.mode === 'sandbox' ? ' · 🧪 샌드박스에서는 승급이 열리지 않아요' : ''}</small><b>${rk.n}</b><span>${rkNxtTxt}</span></div><button class="gbtn" data-act="openRank">🎖️ 승급 진행도</button></div>
       ${lawStripHtml(true)}
       <div class="rptiles">
@@ -9316,16 +9406,16 @@ const VIEWS = {
   },
   /* ---- 상장 — 친환경 으뜸을 이루었을 때 ---- */
   award() {
-    const d = new Date();
+    const d = new Date(), earthTunnel = planetId() === 'earth';
     return `<div class="award">
       <div class="awt">상 장</div><div class="awline"></div>
       <div class="awto">제 ${esc(S.name || '초록 마을')} 호</div>
       <p>당신의 노력으로 나무를 가꾸고 맑은 에너지를 세우며 계절의 시련까지 이겨 내,<br>우리 마을이 가장 푸른 <b>'친환경 으뜸'</b> 단계에 도달했습니다.<br>마을을 가꾸는 마음은 건물보다 오래 남을 것입니다.</p>
       <p class="awq">하지만 아주 오염된 도시까지 도와주실 수 있나요?</p>
-      <div class="awdate" style="color:#2e7a3b;font-weight:700">🚇 바닷가에 터널이 열렸어요 — 이제 초록 마을과 오염된 도시를 오갈 수 있어요!</div>
+      ${earthTunnel ? `<div class="awdate" style="color:#2e7a3b;font-weight:700">🚇 바닷가에 터널이 열렸어요 — 이제 초록 마을과 오염된 도시를 오갈 수 있어요!</div>` : ''}
       <div class="awdate">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 · 초록 마을 건설단</div>
       <div class="awseal">🏆<small>으뜸</small></div>
-      <button class="awbtn" data-act="goCity">오염된 도시 도우러 가기</button>
+      ${earthTunnel ? `<button class="awbtn" data-act="goCity">오염된 도시 도우러 가기</button>` : ''}
       <button class="awlink" data-act="stayGreen">지금 마을 계속 가꾸기</button>
     </div>`;
   },
@@ -9353,12 +9443,13 @@ const VIEWS = {
       <div class="slotrow">${[1, 2, 3].map(n => slotCard(n, 'overwrite')).join('')}</div>
       <div class="foot"><button class="gbtn ghost" data-act="close">취소</button></div>`;
   },
+  account() { return cloudAccountViewHtml(); },
   settings() {
     const rows = [1, 2, 3].map(n => (M.armDel === n
-      ? `<div class="slot"><div class="sn">슬롯 ${n}</div><div class="sname">정말 지울까요?</div><div class="smeta">이 슬롯의 마을이 사라져요.<br>되돌릴 수 없어요.</div><div class="sbtns"><button class="arm" data-act="delSlot" data-n="${n}">정말 지우기</button><button data-act="cancelDel">그만</button></div></div>`
+      ? `<div class="slot"><div class="sn">슬롯 ${n}</div><div class="sname">정말 지울까요?</div><div class="smeta">${isCloudSignedIn() ? '이 슬롯의 마을이 기기와 클라우드에서 사라져요.' : '이 슬롯의 마을이 사라져요.'}<br>되돌릴 수 없어요.</div><div class="sbtns"><button class="arm" data-act="delSlot" data-n="${n}">정말 지우기</button><button data-act="cancelDel">그만</button></div></div>`
       : slotCard(n, 'game'))).join('');
-    const city = S.mapId === 'city', open = tunnelOpen();
-    const sw = city
+    const city = S.mapId === 'city', open = tunnelOpen(), earthTunnel = planetId() === 'earth';
+    const sw = !earthTunnel ? '' : city
       ? `<button class="gbtn ghost" data-act="switchMap" data-m="green">🌿 초록 마을로 돌아가기</button>
          <span style="font-size:14px;color:var(--muted);line-height:1.4">바닷가 터널로 초록 마을에 돌아가요. 초록 마을은 그대로 남아 있어요.</span>`
       : open
@@ -9367,8 +9458,9 @@ const VIEWS = {
         : `<span class="lockNote">🔒 🚇 바닷가 터널은 🏆 친환경 으뜸 단계를 달성하면 열려요! <small>(${S.mode === 'sandbox' ? '' : S.mode === 'hard' ? '하드모드' : '일반 모드'})</small></span>`;
     return `<h2>⚙️ 설정 · 세이브 슬롯</h2>
       <div class="sub">슬롯은 세 칸이에요. 지금 마을은 <b>슬롯 ${S.slot || '-'}</b>에 자동으로 저장되고 있어요.</div>
+      ${cloudEntryHtml()}
       <div class="slotrow">${rows}</div>
-      <div class="foot" style="justify-content:flex-start;margin-top:14px">${sw}</div>
+      ${sw ? `<div class="foot" style="justify-content:flex-start;margin-top:14px">${sw}</div>` : ''}
       <div class="exitbox">
         <div class="exlb">🚪 나가기</div>
         <div class="exitbtns">
@@ -11326,13 +11418,13 @@ function act(name, el) {
       S = st; S.slot = n; S.last = Date.now(); wiping = false;
       zone = S.curZone || 0; placing = null; $('placing').hidden = true;
       closeModal(); $('start').hidden = true;
-      SND.ok(); renderAll(); save();
+      SND.ok(); renderAll(); save(); cloudAfterSlotChange();
       toast(`🎒 슬롯 ${n} — ${S.name || '마을'} 불러왔어요`, 3200);
       break;
     }
     case 'doSave': {
       const n = +el.dataset.n;
-      saveSlot(n); SND.ok(); renderSlots();
+      saveSlot(n); SND.ok(); renderSlots(); cloudFlushDirty(false);
       if (M && M.view === 'settings') drawModal();
       toast(`💾 슬롯 ${n}에 저장했어요`, 2600);
       break;
@@ -11351,6 +11443,7 @@ function act(name, el) {
     case 'delSlot': {
       const n = +el.dataset.n, was = S.slot === n;
       dropSlot(n); if (was) S.slot = 0;
+      if (isCloudSignedIn()) cloudDeleteSlot(n);
       delArm = 0;
       if (M) { M.armDel = 0; if (M.view === 'settings') drawModal(); else closeModal(); }
       renderSlots(); SND.bad();
@@ -11735,6 +11828,19 @@ function act(name, el) {
     }
     case 'event': SND.click(); openEvent(+el.dataset.id); break;
     case 'snd': S.snd = !S.snd; save(); SND.init(); SND.click(); drawModal(); break;
+    /* ---- ☁️ 게스트 · Firebase 로그인 · 클라우드 저장 ---- */
+    case 'openAccount': SND.click(); CLOUD.signMsg = ''; CLOUD.signMsgType = 'info'; if (M && M.view === 'settings' && M.armDel) M.armDel = 0; openModal({ view: 'account' }); break;
+    case 'acTabLogin': if (CLOUD.busy) break; SND.click(); { const em = $('acEmail'); if (em) CLOUD.draftEmail = em.value.trim(); } CLOUD.tab = 'login'; CLOUD.signMsg = ''; CLOUD.signMsgType = 'info'; drawModal(); break;
+    case 'acTabSignup': if (CLOUD.busy) break; SND.click(); { const em = $('acEmail'); if (em) CLOUD.draftEmail = em.value.trim(); } CLOUD.tab = 'signup'; CLOUD.signMsg = ''; CLOUD.signMsgType = 'info'; drawModal(); break;
+    case 'acGoogle': SND.click(); cloudGoogleSignIn(); break;
+    case 'acEmailSubmit': SND.click(); cloudEmailSubmit(); break;
+    case 'acReset': SND.click(); cloudSendReset(); break;
+    case 'acRetry': SND.click(); CLOUD.signMsg = ''; initFirebase().then(() => cloudRefreshUIs()); break;
+    case 'acSaveNow': SND.click(); cloudSaveNow(); break;
+    case 'acLoadNow': SND.click(); cloudLoadNow(); break;
+    case 'acLogout': SND.click(); cloudLogout(); break;
+    case 'acConflictLoad': SND.click(); cloudConflictLoad(); break;
+    case 'acConflictOverwrite': SND.click(); cloudConflictOverwrite(); break;
     case 'exitMain': exitToMain(); break;
     case 'exitApp': quitApp(); break;
     case 'armWipe': m.armed = true; drawModal(); break;
@@ -11816,7 +11922,7 @@ function startNew(slot, nm) {
   $('placing').hidden = true;
   planetApply();
   SND.ok(); save(); $('start').hidden = true;
-  renderAll(); tick();
+  renderAll(); tick(); cloudAfterSlotChange();
   toast(mapId === 'city'
     ? `🏭 아주 오염된 도시 — 오염도 ${cityMax()}. 친환경 건물을 지어 도시를 맑게 해 주세요!`
     : pl === 'moon' ? '🌙 달 기지 시작! 계절 없음 · 🌱 테라포밍 0단계 황무지 — ☀️ 태양광 ×1.25 · 🔬 우주 연구비 -15%'
@@ -11878,16 +11984,790 @@ $('bStart').addEventListener('click', e => {
   if (empty) startNew(empty, nm);
   else openModal({ view: 'pickSlot', nm });
 });
+/* =====================================================================
+   ☁️ 게스트 · Firebase 로그인 · 클라우드 저장 (2026-12-25c)
+   - 게스트(로그아웃)는 기존처럼 localStorage(gv.slot1~3)에만 저장한다.
+   - 로그인하면 /users/{uid}/saves/slot1~3 에 자동 동기화한다.
+   - CDN/SDK 로드 실패·오프라인에서도 게임은 게스트로 100% 동작한다.
+   ===================================================================== */
+const FB_VER = '10.14.1';
+const FB_CONFIG = Object.freeze({
+  apiKey: 'AIzaSyD7t3pcEgzABCezcXSy67Qnvr6G4PtqMbU',
+  authDomain: 'green-village-season.firebaseapp.com',
+  projectId: 'green-village-season',
+  storageBucket: 'green-village-season.firebasestorage.app',
+  messagingSenderId: '458080870601',
+  appId: '1:458080870601:web:8eea96d3473f195bb1ad18',
+});
+const CLOUD_AUTOSAVE_MS = 18000;
+const CLOUD_MAX_BYTES = 900000;
+const CLOUD_BASE_KEY = 'gv.cloud.base';
+const CLOUD = {
+  loading: false, ready: false, failed: false, error: '',
+  app: null, auth: null, db: null, A: null, F: null,
+  user: null, uid: '', email: '', name: '',
+  status: 'guest', lastSync: 0,
+  busy: false, checking: false,
+  signMsg: '', signMsgType: 'info',
+  tab: 'login', draftEmail: '',
+  conflict: null, cloudSlots: {}, dirtySlots: new Set(),
+  uploadTimer: null,
+};
+let cloudInitPromise = null;
+let cloudAuthSeq = 0;
+
+const isCloudSignedIn = () => !!(CLOUD.ready && CLOUD.user && CLOUD.uid);
+const cloudDocRef = n => CLOUD.F.doc(CLOUD.db, 'users', CLOUD.uid, 'saves', 'slot' + n);
+
+function sanitizeCloud(v) {
+  if (v === null) return null;
+  const t = typeof v;
+  if (t === 'string' || t === 'boolean') return v;
+  if (t === 'number') return Number.isFinite(v) ? v : 0;
+  if (t !== 'object') return null;
+  if (Array.isArray(v)) return v.map(x => sanitizeCloud(x));
+  const o = {};
+  for (const k of Object.keys(v)) {
+    const x = v[k];
+    if (x === undefined || typeof x === 'function' || typeof x === 'symbol') continue;
+    o[k] = sanitizeCloud(x);
+  }
+  return o;
+}
+function cloudBytes(str) {
+  try { return new TextEncoder().encode(str).length; } catch (e) { return str.length * 3; }
+}
+function cloudHash(str) {
+  let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+  for (let i = 0; i < str.length; i++) {
+    const c = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 16777619);
+    h2 = Math.imul(h2 ^ c, 2246822519);
+  }
+  return (h1 >>> 0).toString(36) + '-' + (h2 >>> 0).toString(36) + '-' + str.length.toString(36);
+}
+function cloudSaveMeta(s) {
+  if (!s || typeof s !== 'object') return { name: '우리 마을', planet: 'earth', planetE: '🌍', planetN: '지구', mode: 'normal', mapId: 'green', day: 1, coins: 0, last: 0 };
+  const p = PLANETS[s.planet] || PLANETS.earth;
+  const st = (typeof s.startedAt === 'number' && isFinite(s.startedAt) && s.startedAt > 0) ? s.startedAt : (Number(s.last) || Date.now());
+  return {
+    name: String(s.name || MAPTAG[s.mapId] || '우리 마을').slice(0, 30),
+    planet: p.k, planetE: p.e, planetN: p.n,
+    mode: s.mode || 'normal', mapId: s.mapId || 'green',
+    day: Math.max(1, Math.floor((Date.now() - st) / 86400000) + 1),
+    coins: Math.floor(Number(s.coins) || 0),
+    last: Number(s.last) || 0,
+  };
+}
+function cloudSig(s) {
+  const o = sanitizeCloud(JSON.parse(JSON.stringify(s || {})));
+  delete o.slot;
+  (function strip(v) {
+    if (Array.isArray(v)) { v.forEach(strip); return; }
+    if (!v || typeof v !== 'object') return;
+    delete v.last;
+    for (const k of Object.keys(v)) strip(v[k]);
+  })(o);
+  return cloudHash(JSON.stringify(o));
+}
+function cloudBuildPayload(n, src) {
+  const raw = JSON.parse(JSON.stringify(src));
+  raw.slot = n;
+  let save = sanitizeCloud(raw);
+  let trimmed = 0;
+  const sizeOf = sv => cloudBytes(JSON.stringify({ slot: n, save: sv, meta: cloudSaveMeta(sv), updatedAt: 1, clientUpdatedAt: 1, trimmedGallery: 0 }));
+  while (sizeOf(save) > CLOUD_MAX_BYTES && Array.isArray(save.gallery) && save.gallery.length) {
+    save.gallery = save.gallery.slice(0, save.gallery.length - 1);
+    trimmed++;
+  }
+  if (sizeOf(save) > CLOUD_MAX_BYTES && Array.isArray(save.gallery)) { save.gallery = []; trimmed++; }
+  if (sizeOf(save) > CLOUD_MAX_BYTES) save.park = {};   // 최후 수단 — 본 마을 데이터는 보존
+  if (sizeOf(save) > CLOUD_MAX_BYTES) throw new Error('cloud-save-too-large');
+  const now = Date.now();
+  return { slot: n, save, meta: cloudSaveMeta(save), updatedAt: now, clientUpdatedAt: now, trimmedGallery: trimmed };
+}
+function cloudTimeText(ts) {
+  const n = Number(ts);
+  if (!n || !isFinite(n)) return '아직 없음';
+  const d = new Date(n);
+  const hh = String(d.getHours()).padStart(2, '0'), mm = String(d.getMinutes()).padStart(2, '0'), ss = String(d.getSeconds()).padStart(2, '0');
+  return `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}. ${hh}:${mm}:${ss}`;
+}
+function cloudBaseAll() {
+  try { const raw = localStorage.getItem(CLOUD_BASE_KEY); const o = raw ? JSON.parse(raw) : {}; return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }
+  catch (e) { return {}; }
+}
+function cloudBaseFor(uid) {
+  if (!uid) return {};
+  const all = cloudBaseAll();
+  return (all[uid] && typeof all[uid] === 'object') ? all[uid] : {};
+}
+function cloudSetBase(uid, n, sig) {
+  if (!uid) return;
+  const all = cloudBaseAll();
+  if (!all[uid] || typeof all[uid] !== 'object') all[uid] = {};
+  if (sig) all[uid]['slot' + n] = sig; else delete all[uid]['slot' + n];
+  try { localStorage.setItem(CLOUD_BASE_KEY, JSON.stringify(all)); } catch (e) { }
+}
+function cloudIsOfflineErr(e) {
+  const c = e && e.code;
+  if (c === 'unavailable' || c === 'deadline-exceeded' || c === 'network-request-failed') return true;
+  return /offline|network|failed to fetch|load failed|internet/i.test(String((e && e.message) || e || ''));
+}
+function cloudFriendlyError(e) {
+  const c = (e && e.code) || '';
+  if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') return '이메일 또는 비밀번호가 맞지 않아요.';
+  if (c === 'auth/invalid-email') return '이메일 주소 형식을 확인해 주세요.';
+  if (c === 'auth/missing-password') return '비밀번호를 입력해 주세요.';
+  if (c === 'auth/weak-password') return '비밀번호는 6자 이상이어야 해요.';
+  if (c === 'auth/email-already-in-use') return '이미 가입된 이메일이에요. 로그인하거나 비밀번호를 재설정해 보세요.';
+  if (c === 'auth/too-many-requests') return '시도가 너무 많아요. 잠시 뒤에 다시 시도해 주세요.';
+  if (c === 'auth/network-request-failed') return '인터넷 연결을 확인해 주세요. 게스트 저장은 그대로 동작해요.';
+  if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') return '로그인 팝업을 열 수 없어요. 같은 창에서 Google 로그인으로 넘어갈게요.';
+  if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' || c === 'auth/user-cancelled') return 'Google 로그인을 취소했어요.';
+  if (c === 'auth/unauthorized-domain') return '이 주소에서는 Google 로그인을 쓸 수 없어요 (승인된 도메인이 아니에요).';
+  if (c === 'auth/account-exists-with-different-credential') return '같은 이메일로 다른 로그인 방식이 이미 있어요. 이메일 로그인을 이용해 주세요.';
+  if (c === 'auth/missing-email') return '이메일 주소를 입력해 주세요.';
+  if (c === 'auth/credential-already-in-use') return '이미 다른 계정에 연결된 로그인 정보예요.';
+  if (c === 'permission-denied') return '클라우드 저장 권한이 없어요. 다시 로그인해 주세요.';
+  if (cloudIsOfflineErr(e)) return '지금은 클라우드에 연결할 수 없어요. 오프라인 저장은 기기에 남아 있어요.';
+  const msg = String((e && e.message) || e || '');
+  if (msg === 'cloud-save-too-large') return '저장 데이터가 너무 커서 클라우드에 올리지 못했어요. 기기 저장은 그대로예요.';
+  if (/dynamically imported module|importing a module script failed|failed to fetch/i.test(msg)) return '클라우드 연결 파일을 불러오지 못했어요. 게스트 저장은 그대로 동작해요.';
+  return '처리 중 문제가 생겼어요. 잠시 뒤 다시 시도해 주세요.';
+}
+function cloudStatusShort() {
+  if (!isCloudSignedIn()) return CLOUD.failed ? '오프라인 · 게스트' : '게스트';
+  if (CLOUD.busy || CLOUD.loading || CLOUD.status === 'syncing') return '동기화 중…';
+  if (CLOUD.status === 'conflict') return '동기화 선택 필요';
+  if (CLOUD.status === 'offline') return '오프라인 · 기기 저장';
+  if (CLOUD.status === 'error') return '동기화 오류';
+  if (CLOUD.status === 'saved') return '방금 저장됨';
+  return CLOUD.lastSync ? '연결됨' : '로그인됨';
+}
+function cloudStatusText() {
+  if (!isCloudSignedIn()) return '게스트 · 이 기기에만 저장';
+  if (CLOUD.busy || CLOUD.loading || CLOUD.status === 'syncing') return '동기화 중…';
+  if (CLOUD.status === 'conflict') return '동기화 선택이 필요해요';
+  if (CLOUD.status === 'offline') return '오프라인 · 기기에 임시 저장됨';
+  if (CLOUD.status === 'error') return '동기화 오류 · 기기에 저장됨';
+  if (CLOUD.status === 'saved') return '방금 저장됨';
+  return '클라우드 연결됨';
+}
+function updateStartAccountPill() {
+  const b = $('startAccountBtn'); if (!b) return;
+  b.classList.remove('on', 'err');
+  if (isCloudSignedIn()) {
+    b.classList.add('on');
+    b.innerHTML = `☁️ <span id="startAccountTxt">${esc(CLOUD.name || CLOUD.email || '내 계정')}</span><span class="acsub">${esc(cloudStatusShort())}</span>`;
+  } else {
+    if (CLOUD.failed) b.classList.add('err');
+    b.innerHTML = `☁️ <span id="startAccountTxt">클라우드 저장 · 로그인</span><span class="acsub">${CLOUD.failed ? '오프라인 · 게스트' : '게스트'}</span>`;
+  }
+}
+function cloudEntryHtml(compact) {
+  let title, sub, btn;
+  if (isCloudSignedIn()) {
+    title = `☁️ ${esc(CLOUD.name || CLOUD.email || '내 계정')}`;
+    sub = `${esc(cloudStatusText())}${CLOUD.lastSync ? ` · ${cloudTimeText(CLOUD.lastSync)}` : ''}`;
+    btn = `<button class="gbtn ghost" data-act="openAccount">☁️ 클라우드 관리</button>`;
+  } else {
+    title = '☁️ 게스트 모드';
+    sub = CLOUD.failed ? '지금은 클라우드에 연결할 수 없지만 게스트 저장은 그대로 동작해요.' : '게스트는 이 기기에만 저장돼요. 로그인하면 여러 기기에서 이어할 수 있어요!';
+    btn = `<button class="gbtn ghost" data-act="openAccount">☁️ 클라우드 저장 · 로그인</button>`;
+  }
+  return `<div class="cloudentry${compact ? ' compact' : ''}" data-cloudentry="${compact ? 'mini' : 'full'}">
+    <div class="ceico">☁️</div>
+    <div class="cetxt"><b>${title}</b><small>${sub}</small></div>
+    ${btn}
+  </div>`;
+}
+function cloudRefreshUIs() {
+  updateStartAccountPill();
+  document.querySelectorAll('[data-cloudentry]').forEach(el => {
+    const compact = el.getAttribute('data-cloudentry') === 'mini';
+    const wrap = document.createElement('div');
+    wrap.innerHTML = cloudEntryHtml(compact);
+    const fresh = wrap.firstElementChild;
+    if (fresh) el.replaceWith(fresh);
+  });
+  if (M && M.view === 'account') {
+    const ae = document.activeElement;
+    const typing = ae && (ae.id === 'acEmail' || ae.id === 'acPw');
+    if (!typing) {
+      const mb = $('mbox'), sc = mb ? mb.scrollTop : 0;
+      drawModal();
+      if (mb) mb.scrollTop = sc;
+    }
+  }
+}
+function cloudSetSignMsg(msg, type) {
+  CLOUD.signMsg = msg || '';
+  CLOUD.signMsgType = type || 'info';
+  if (M && M.view === 'account') drawModal();
+  updateStartAccountPill();
+  if (!(M && M.view === 'account')) {
+    document.querySelectorAll('[data-cloudentry]').forEach(el => {
+      const compact = el.getAttribute('data-cloudentry') === 'mini';
+      const wrap = document.createElement('div');
+      wrap.innerHTML = cloudEntryHtml(compact);
+      const fresh = wrap.firstElementChild;
+      if (fresh) el.replaceWith(fresh);
+    });
+  }
+}
+function cloudNotifyLocalChange(slotArg) {
+  if (wiping || !isCloudSignedIn()) return;
+  if (CLOUD.conflict) return;
+  const slot = Number(slotArg) || (S && S.slot) || 0;
+  if (!slot) return;
+  CLOUD.dirtySlots.add(slot);
+  if (!navigator.onLine) { CLOUD.status = 'offline'; cloudRefreshUIs(); return; }
+  if (CLOUD.status !== 'syncing') CLOUD.status = 'syncing';
+  if (CLOUD.uploadTimer) return;   // 18초마다 최대 한 번 — save()가 10초마다 불러도 타이머를 계속 미루지 않는다
+  CLOUD.uploadTimer = setTimeout(() => {
+    CLOUD.uploadTimer = null;
+    cloudFlushDirty(false);
+  }, CLOUD_AUTOSAVE_MS);
+  cloudRefreshUIs();
+}
+async function cloudUploadSlot(n, saveObj) {
+  if (!isCloudSignedIn()) throw Object.assign(new Error('not-signed-in'), { code: 'not-signed-in' });
+  const payload = cloudBuildPayload(n, saveObj);
+  await CLOUD.F.setDoc(cloudDocRef(n), payload);
+  let norm = null;
+  try { norm = normalize(payload.save); } catch (e) { norm = null; }
+  if (!norm) norm = payload.save;
+  norm.slot = n;
+  const sig = cloudSig(norm);
+  CLOUD.cloudSlots[n] = { save: norm, meta: payload.meta, updatedAt: payload.updatedAt, sig };
+  cloudSetBase(CLOUD.uid, n, sig);
+  return { sig, trimmed: payload.trimmedGallery };
+}
+async function cloudFlushDirty(verbose) {
+  if (!isCloudSignedIn() || CLOUD.conflict || CLOUD.busy) {
+    if (verbose && CLOUD.conflict) toast('☁️ 먼저 클라우드 저장 선택을 완료해 주세요', 3200);
+    return false;
+  }
+  const slots = [...CLOUD.dirtySlots];
+  if (!slots.length) {
+    if (verbose) toast('☁️ 저장할 변경사항이 없어요 — 지금 클라우드와 같아요', 2600);
+    return true;
+  }
+  if (!navigator.onLine) {
+    CLOUD.status = 'offline'; cloudRefreshUIs();
+    if (verbose) toast('📶 오프라인 — 기기에 저장돼 있어요. 연결되면 클라우드에 저장할게요', 3400);
+    return false;
+  }
+  CLOUD.busy = true; CLOUD.status = 'syncing'; cloudRefreshUIs();
+  let ok = 0, failErr = null;
+  for (const n of slots) {
+    const st = readSlot(n);
+    if (!st) { CLOUD.dirtySlots.delete(n); continue; }
+    try { await cloudUploadSlot(n, st); CLOUD.dirtySlots.delete(n); ok++; }
+    catch (e) { failErr = e; break; }
+  }
+  CLOUD.busy = false;
+  if (failErr) {
+    CLOUD.status = cloudIsOfflineErr(failErr) ? 'offline' : 'error';
+    CLOUD.error = cloudFriendlyError(failErr);
+    if (verbose) toast(`☁️ ${CLOUD.error}`, 3800);
+    cloudRefreshUIs();
+    return false;
+  }
+  CLOUD.status = 'saved'; CLOUD.lastSync = Date.now(); CLOUD.error = '';
+  if (verbose) toast(`☁️ 클라우드에 ${ok}개 슬롯을 저장했어요`, 2800);
+  cloudRefreshUIs();
+  return true;
+}
+async function cloudFetchSlots() {
+  if (!isCloudSignedIn()) return {};
+  const entries = await Promise.all([1, 2, 3].map(async n => {
+    const snap = await CLOUD.F.getDoc(cloudDocRef(n));
+    if (!snap.exists()) return [n, null];
+    const data = snap.data() || {};
+    const raw = data.save && typeof data.save === 'object' ? data.save : null;
+    if (!raw) return [n, null];
+    let norm = null;
+    try { norm = normalize(raw); } catch (e) { norm = null; }
+    if (!norm) return [n, null];
+    norm.slot = n;
+    const meta = (data.meta && typeof data.meta === 'object') ? data.meta : cloudSaveMeta(norm);
+    const updatedAt = Number(data.updatedAt || data.clientUpdatedAt || meta.last || 0);
+    return [n, { save: norm, meta, updatedAt, sig: cloudSig(norm) }];
+  }));
+  const out = {};
+  for (const [n, e] of entries) if (e) out[n] = e;
+  return out;
+}
+function cloudAuthChange(user) {
+  if (!user) {
+    if (!CLOUD.user) { CLOUD.status = 'guest'; updateStartAccountPill(); return; }
+    clearTimeout(CLOUD.uploadTimer); CLOUD.uploadTimer = null;
+    CLOUD.user = null; CLOUD.uid = ''; CLOUD.email = ''; CLOUD.name = '';
+    CLOUD.status = 'guest'; CLOUD.busy = false; CLOUD.checking = false;
+    CLOUD.conflict = null; CLOUD.cloudSlots = {}; CLOUD.dirtySlots.clear();
+    CLOUD.error = '';
+    cloudRefreshUIs();
+    return;
+  }
+  CLOUD.user = user; CLOUD.uid = user.uid;
+  CLOUD.email = user.email || '';
+  CLOUD.name = user.displayName || '';
+  CLOUD.conflict = null; CLOUD.signMsg = ''; CLOUD.signMsgType = 'info';
+  CLOUD.status = 'syncing'; CLOUD.busy = true;
+  cloudRefreshUIs();
+  cloudCheckAfterLogin();
+}
+async function cloudCheckAfterLogin() {
+  if (!isCloudSignedIn()) return;
+  const seq = ++cloudAuthSeq;
+  CLOUD.busy = true; CLOUD.status = 'syncing'; CLOUD.conflict = null;
+  cloudRefreshUIs();
+  try {
+    if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+    const cloud = await cloudFetchSlots();
+    if (seq !== cloudAuthSeq || !isCloudSignedIn()) return;
+    CLOUD.cloudSlots = cloud;
+    const local = {}; for (let n = 1; n <= 3; n++) local[n] = readSlot(n);
+    const base = cloudBaseFor(CLOUD.uid);
+    const conflictSlots = [], uploadSlots = [], sameSlots = [];
+    for (let n = 1; n <= 3; n++) {
+      const c = cloud[n], l = local[n], bk = base['slot' + n];
+      if (c && l) {
+        const ls = cloudSig(l);
+        if (c.sig === ls) { sameSlots.push(n); cloudSetBase(CLOUD.uid, n, c.sig); }
+        else if (bk && bk === c.sig) uploadSlots.push(n);   // 클라우드는 그대로, 이 기기만 진행됨 → 안전하게 올림
+        else conflictSlots.push(n);
+      } else if (c && !l) conflictSlots.push(n);
+      else if (!c && l) uploadSlots.push(n);
+    }
+    if (conflictSlots.length) {
+      clearTimeout(CLOUD.uploadTimer); CLOUD.uploadTimer = null;
+      CLOUD.dirtySlots.clear();
+      CLOUD.conflict = { slots: conflictSlots, local, cloud };
+      CLOUD.busy = false; CLOUD.status = 'conflict';
+      cloudRefreshUIs();
+      if (!M || M.view === 'account') openModal({ view: 'account' });
+      else toast('☁️ 클라우드 저장 선택이 필요해요 — 설정의 ☁️ 클라우드 저장에서 골라 주세요', 5200);
+      return;
+    }
+    let uploaded = 0, failErr = null;
+    for (const n of uploadSlots) {
+      try { await cloudUploadSlot(n, local[n]); uploaded++; }
+      catch (e) { failErr = e; break; }
+    }
+    if (seq !== cloudAuthSeq) return;
+    if (failErr) {
+      CLOUD.status = cloudIsOfflineErr(failErr) ? 'offline' : 'error';
+      CLOUD.error = cloudFriendlyError(failErr);
+    } else {
+      CLOUD.status = 'saved'; CLOUD.lastSync = Date.now(); CLOUD.error = ''; CLOUD.dirtySlots.clear();
+      if (uploaded) toast(`☁️ 이 기기의 저장 ${uploaded}개를 클라우드에 올렸어요`, 3200);
+    }
+  } catch (e) {
+    if (seq !== cloudAuthSeq) return;
+    CLOUD.status = cloudIsOfflineErr(e) ? 'offline' : 'error';
+    CLOUD.error = cloudFriendlyError(e);
+  } finally {
+    if (seq === cloudAuthSeq) {
+      CLOUD.busy = false;
+      cloudRefreshUIs();
+    }
+  }
+}
+function initFirebase() {
+  if (CLOUD.ready) return Promise.resolve(true);
+  if (cloudInitPromise) return cloudInitPromise;
+  CLOUD.loading = true; CLOUD.failed = false; CLOUD.error = '';
+  updateStartAccountPill();
+  cloudInitPromise = (async () => {
+    try {
+      const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+      const [appMod, authMod, fsMod] = await Promise.all([
+        import(base + 'firebase-app.js'),
+        import(base + 'firebase-auth.js'),
+        import(base + 'firebase-firestore.js'),
+      ]);
+      if (!appMod.initializeApp || !authMod.getAuth || !fsMod.getFirestore) throw new Error('Firebase SDK unavailable');
+      const app = (appMod.getApps && appMod.getApps().length) ? appMod.getApps()[0] : appMod.initializeApp(FB_CONFIG);
+      const auth = authMod.getAuth(app);
+      const db = fsMod.getFirestore(app);
+      CLOUD.app = app; CLOUD.auth = auth; CLOUD.db = db; CLOUD.A = authMod; CLOUD.F = fsMod;
+      try { await authMod.setPersistence(auth, authMod.browserLocalPersistence); } catch (e) { }
+      CLOUD.ready = true; CLOUD.failed = false; CLOUD.loading = false;
+      authMod.onAuthStateChanged(auth, user => { cloudAuthChange(user); });
+      try {
+        authMod.getRedirectResult(auth).then(res => {
+          if (res && res.user && !CLOUD.user) cloudAuthChange(res.user);
+        }).catch(e => {
+          if (e && e.code && !/no-auth-event/i.test(e.code)) cloudSetSignMsg(cloudFriendlyError(e), 'err');
+        });
+      } catch (e) { }
+      cloudRefreshUIs();
+      return true;
+    } catch (e) {
+      CLOUD.failed = true; CLOUD.ready = false; CLOUD.loading = false;
+      CLOUD.error = cloudFriendlyError(e);
+      console.warn('[gv cloud] Firebase init failed (guest mode still works)', e);
+      cloudRefreshUIs();
+      return false;
+    } finally {
+      CLOUD.loading = false;
+      updateStartAccountPill();
+      if (M && M.view === 'account' && !CLOUD.ready) drawModal();
+    }
+  })();
+  cloudInitPromise.then(ok => { if (!ok) cloudInitPromise = null; });
+  return cloudInitPromise;
+}
+async function cloudEnsureReady() {
+  if (CLOUD.ready) return true;
+  if (!cloudInitPromise) initFirebase();
+  try { await cloudInitPromise; } catch (e) { }
+  return CLOUD.ready;
+}
+async function cloudGoogleSignIn() {
+  if (CLOUD.busy) return;
+  CLOUD.signMsg = ''; CLOUD.signMsgType = 'info';
+  if (!CLOUD.ready) {
+    CLOUD.busy = true; drawModal();
+    const ok = await cloudEnsureReady();
+    CLOUD.busy = false;
+    if (!ok) { cloudSetSignMsg('클라우드에 연결할 수 없어요. 게스트 저장은 그대로 쓸 수 있어요.', 'info'); return; }
+  }
+  CLOUD.busy = true; drawModal();
+  try {
+    const provider = new CLOUD.A.GoogleAuthProvider();
+    await CLOUD.A.signInWithPopup(CLOUD.auth, provider);
+    CLOUD.busy = false;
+  } catch (e) {
+    const c = (e && e.code) || '';
+    if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/cancelled-popup-request') {
+      try {
+        CLOUD.signMsg = '로그인 팝업이 막혀 같은 창에서 Google 로그인으로 이동할게요…';
+        CLOUD.signMsgType = 'info';
+        drawModal();
+        await CLOUD.A.signInWithRedirect(CLOUD.auth, provider);
+        return;
+      } catch (e2) {
+        CLOUD.busy = false;
+        cloudSetSignMsg(cloudFriendlyError(e2), 'err');
+        return;
+      }
+    }
+    CLOUD.busy = false;
+    cloudSetSignMsg(cloudFriendlyError(e), c === 'auth/popup-closed-by-user' ? 'info' : 'err');
+  }
+}
+async function cloudEmailSubmit() {
+  if (CLOUD.busy) return;
+  const emEl = $('acEmail'), pwEl = $('acPw');
+  const email = String((emEl && emEl.value) || CLOUD.draftEmail || '').trim();
+  const pw = String((pwEl && pwEl.value) || '');
+  CLOUD.draftEmail = email;
+  if (!email) { cloudSetSignMsg('이메일 주소를 입력해 주세요.', 'err'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cloudSetSignMsg('이메일 주소 형식을 확인해 주세요.', 'err'); return; }
+  if (!pw) { cloudSetSignMsg('비밀번호를 입력해 주세요.', 'err'); return; }
+  if (CLOUD.tab === 'signup' && pw.length < 6) { cloudSetSignMsg('비밀번호는 6자 이상으로 정해 주세요.', 'err'); return; }
+  CLOUD.busy = true; CLOUD.signMsg = ''; CLOUD.signMsgType = 'info';
+  if (M && M.view === 'account') drawModal();
+  if (!CLOUD.ready) {
+    const ok = await cloudEnsureReady();
+    if (!ok) { CLOUD.busy = false; cloudSetSignMsg('클라우드에 연결할 수 없어요. 게스트 저장은 그대로 쓸 수 있어요.', 'info'); return; }
+  }
+  try {
+    if (CLOUD.tab === 'signup') await CLOUD.A.createUserWithEmailAndPassword(CLOUD.auth, email, pw);
+    else await CLOUD.A.signInWithEmailAndPassword(CLOUD.auth, email, pw);
+    CLOUD.draftEmail = ''; CLOUD.busy = false;
+    cloudRefreshUIs();
+  } catch (e) {
+    CLOUD.busy = false;
+    cloudSetSignMsg(cloudFriendlyError(e), 'err');
+  }
+}
+async function cloudSendReset() {
+  if (CLOUD.busy) return;
+  const emEl = $('acEmail');
+  const email = String((emEl && emEl.value) || CLOUD.draftEmail || '').trim();
+  CLOUD.draftEmail = email;
+  if (!email) { cloudSetSignMsg('이메일 주소를 입력한 뒤 비밀번호 재설정을 눌러 주세요.', 'err'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { cloudSetSignMsg('이메일 주소 형식을 확인해 주세요.', 'err'); return; }
+  CLOUD.busy = true; CLOUD.signMsg = ''; drawModal();
+  if (!CLOUD.ready) {
+    const ok = await cloudEnsureReady();
+    if (!ok) { CLOUD.busy = false; cloudSetSignMsg('클라우드에 연결할 수 없어요. 게스트 저장은 그대로 쓸 수 있어요.', 'info'); return; }
+  }
+  try {
+    await CLOUD.A.sendPasswordResetEmail(CLOUD.auth, email);
+    CLOUD.busy = false;
+    cloudSetSignMsg('비밀번호 재설정 메일을 보냈어요. 받은편지함을 확인해 주세요.', 'ok');
+  } catch (e) {
+    CLOUD.busy = false;
+    cloudSetSignMsg(cloudFriendlyError(e), 'err');
+  }
+}
+function cloudConflictRow(save, side, entry) {
+  if (!save) return `<div class="acslotrow"><b>빈 슬롯</b><small>저장된 마을이 없어요</small></div>`;
+  const n = save.slot || (entry && entry.slot) || '?';
+  const meta = entry ? entry.meta : cloudSaveMeta(save);
+  const ts = entry ? (entry.updatedAt || meta.last) : (save.last || 0);
+  const when = entry ? cloudTimeText(ts) : cloudTimeText(ts);
+  return `<div class="acslotrow"><b>슬롯 ${n} · ${esc(meta.name)}</b><small>${meta.planetE || ''} ${esc(meta.planetN || '')} · ${meta.day || 1}일차 · 🪙${fmt(meta.coins || 0)}<br>${when} ${side === 'cloud' ? '클라우드 저장' : '기기 저장'}</small></div>`;
+}
+function cloudConflictHtml() {
+  const c = CLOUD.conflict; if (!c) return '';
+  const local = c.local || {}, cloud = c.cloud || {};
+  const anyLocal = [1, 2, 3].some(n => !!local[n]);
+  const localRows = [1, 2, 3].map(n => cloudConflictRow(local[n], 'local')).join('');
+  const cloudRows = [1, 2, 3].filter(n => !!cloud[n]).map(n => cloudConflictRow(cloud[n].save, 'cloud', cloud[n])).join('');
+  return `<h2>☁️ 클라우드 저장을 어떻게 할까요?</h2>
+    <div class="sub">로그인한 계정의 클라우드 저장과 이 기기의 저장이 서로 달라요. <b>자동으로 덮어쓰지 않았어요</b> — 어느 쪽을 쓸지 골라 주세요.</div>
+    <div class="acconflict">
+      <div class="acbox device"><h3>📱 현재 기기 데이터</h3><p>${anyLocal ? '이 기기에 저장된 마을이에요.' : '이 기기에는 저장된 마을이 없어요.'}</p>${localRows}</div>
+      <div class="acbox cloud"><h3>☁️ 클라우드 데이터</h3><p>${esc(CLOUD.email || '내 계정')}에 저장된 마을이에요.</p>${cloudRows || '<div class="acslotrow"><small>클라우드에 저장된 슬롯이 없어요</small></div>'}</div>
+    </div>
+    <div class="acchoice">
+      <button class="acbtn blue" data-act="acConflictLoad">☁️ 클라우드 데이터 불러오기</button>
+      <button class="acbtn" data-act="acConflictOverwrite"${anyLocal ? '' : ' disabled'}>📱 현재 기기 데이터를 클라우드에 덮어쓰기</button>
+    </div>
+    <div class="acnote">☁️ 클라우드 불러오기 — 클라우드에 있는 슬롯을 이 기기에 적용하고, 기기에만 있던 슬롯은 클라우드에 올려요.<br>📱 기기 데이터로 덮어쓰기 — 기기에 있는 슬롯을 클라우드에 올리고, 클라우드에만 있던 슬롯은 정리돼요.${anyLocal ? '' : ' (기기에 저장된 마을이 없어 지금은 고를 수 없어요)'}</div>
+    <div class="foot"><button class="gbtn ghost" data-act="close">나중에 고르기</button></div>`;
+}
+function cloudAccountGuestHtml() {
+  const busy = CLOUD.busy;
+  const tab = CLOUD.tab === 'signup' ? 'signup' : 'login';
+  const msg = CLOUD.signMsg ? `<div class="acmsg ${CLOUD.signMsgType || 'info'}">${esc(CLOUD.signMsg)}</div>` : '';
+  const loadingNote = (!CLOUD.ready && CLOUD.loading) ? `<div class="acmsg info"><span class="acspinner"></span>☁️ 클라우드 연결을 준비하고 있어요… 게스트 저장은 그대로 쓸 수 있어요.</div>` : '';
+  const failNote = (!CLOUD.ready && CLOUD.failed) ? `<div class="acmsg info">📶 이 환경에서는 클라우드에 연결할 수 없어요 — <b>게스트 저장은 그대로 동작해요.</b><br>브라우저(PWA)이거나 인터넷이 연결된 곳에서 다시 열면 로그인할 수 있어요.<br><button class="aclink" data-act="acRetry">🔄 연결 다시 시도</button></div>` : '';
+  return `<h2>☁️ 클라우드 저장 · 로그인</h2>
+    <div class="sub">게스트는 이 기기에만 저장돼요. 로그인하면 여러 기기에서 이어할 수 있어요!</div>
+    ${msg}${loadingNote}${failNote}
+    <div class="acgrid">
+      <div class="acbox">
+        <h3>☁️ 로그인하고 이어하기</h3>
+        <p>로그인하면 슬롯 1~3의 마을이 <b>클라우드에 자동 저장</b>돼요. 달·화성 테라포밍, 사진관, BGM 설정까지 그대로 이어져요.</p>
+        <button class="ac-google" data-act="acGoogle"${busy ? ' disabled' : ''}><span class="g">G</span> Google로 계속하기</button>
+        <div class="acnote">Google 로그인 팝업이 막히면 자동으로 같은 창에서 로그인으로 넘어가요. 게스트로 계속 놀아도 괜찮아요.</div>
+      </div>
+      <div class="acbox">
+        <h3>✉️ 이메일 로그인 / 회원가입</h3>
+        <div class="actabs">
+          <button class="${tab === 'login' ? 'on' : ''}" data-act="acTabLogin">로그인</button>
+          <button class="${tab === 'signup' ? 'on' : ''}" data-act="acTabSignup">회원가입</button>
+        </div>
+        <label class="acfield"><span>이메일</span><input id="acEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" value="${esc(CLOUD.draftEmail || '')}"${busy ? ' disabled' : ''}></label>
+        <label class="acfield"><span>비밀번호${tab === 'signup' ? ' (6자 이상)' : ''}</span><input id="acPw" type="password" autocomplete="${tab === 'signup' ? 'new-password' : 'current-password'}" placeholder="••••••"${busy ? ' disabled' : ''}></label>
+        <button class="acbtn" data-act="acEmailSubmit"${busy ? ' disabled' : ''}>${busy ? '<span class="acspinner"></span>처리 중…' : (tab === 'signup' ? '✉️ 회원가입하고 클라우드 시작' : '✉️ 로그인')}</button>
+        <div><button class="aclink" data-act="acReset"${busy ? ' disabled' : ''}>비밀번호 재설정</button></div>
+      </div>
+    </div>
+    <div class="foot"><div class="grow" style="color:var(--muted);font-size:14px">🔒 클라우드에는 내 계정의 저장만 보관되고 보안 규칙으로 보호돼요. 게스트 저장은 로그인 없이도 그대로 유지돼요.</div><button class="gbtn ghost" data-act="close">닫기</button></div>`;
+}
+function cloudAccountSignedHtml() {
+  const who = CLOUD.name || CLOUD.email || '내 계정';
+  const initial = String(who.trim()[0] || '☁').toUpperCase();
+  const st = cloudStatusText();
+  const cls = CLOUD.status === 'error' ? 'err' : CLOUD.status === 'offline' ? 'off' : (CLOUD.busy || CLOUD.status === 'syncing') ? 'sync' : '';
+  const slots = [1, 2, 3].map(n => {
+    const c = CLOUD.cloudSlots && CLOUD.cloudSlots[n];
+    const l = readSlot(n);
+    const show = c ? c.save : l;
+    if (!show) return `<div class="acslot empty"><div class="sn">슬롯 ${n}</div><b>빈 슬롯</b><small>저장된 마을이 없어요</small></div>`;
+    const m = c ? c.meta : cloudSaveMeta(show);
+    const when = cloudTimeText(c ? (c.updatedAt || m.last) : m.last);
+    return `<div class="acslot${c ? '' : ' cloudonly'}"><div class="sn">슬롯 ${n}${c ? ' · ☁️' : ''}</div><b>${esc(m.name)}</b><small>${m.planetE || ''} ${esc(m.planetN || '')} · ${m.day || 1}일차 · 🪙${fmt(m.coins || 0)}<br>${when} 저장</small></div>`;
+  }).join('');
+  const msg = CLOUD.signMsg ? `<div class="acmsg ${CLOUD.signMsgType || 'info'}">${esc(CLOUD.signMsg)}</div>` : '';
+  const err = (CLOUD.error && (CLOUD.status === 'error' || CLOUD.status === 'offline')) ? `<div class="acmsg err">${esc(CLOUD.error)}</div>` : '';
+  return `<h2>☁️ 클라우드 저장 · 내 계정</h2>
+    <div class="sub">로그인한 계정의 저장을 슬롯 1~3과 자동으로 동기화하고 있어요. 게임 중에 바뀐 내용은 잠시 뒤 클라우드에 저장돼요.</div>
+    <div class="achero">
+      <div class="acav">${esc(initial)}</div>
+      <div class="acwho"><b>${esc(who)}</b><small>${esc(CLOUD.email || '이메일 계정')}</small></div>
+      <div class="acstat ${cls}"><b>${(CLOUD.busy || CLOUD.status === 'syncing') ? '<span class="acspinner"></span>동기화 중…' : esc(st)}</b><small>${CLOUD.lastSync ? `마지막 동기화 ${cloudTimeText(CLOUD.lastSync)}` : '아직 동기화 전'}</small></div>
+    </div>
+    ${msg}${err}
+    <div class="acslots">${slots}</div>
+    <div class="acbtns">
+      <button class="acbtn ghost" data-act="acSaveNow"${CLOUD.busy ? ' disabled' : ''}>☁️ 지금 클라우드에 저장</button>
+      <button class="acbtn ghost" data-act="acLoadNow"${CLOUD.busy ? ' disabled' : ''}>⬇️ 클라우드에서 불러오기</button>
+      <button class="acbtn red" data-act="acLogout"${CLOUD.busy ? ' disabled' : ''}>로그아웃</button>
+    </div>
+    <div class="acnote">로그아웃해도 이 기기의 저장은 게스트 저장으로 그대로 남고, 클라우드에 저장된 데이터는 지워지지 않아요. 다시 로그인하면 그대로 이어할 수 있어요.</div>
+    <div class="foot"><div class="grow" style="color:var(--muted);font-size:14px">마지막 동기화: ${esc(cloudTimeText(CLOUD.lastSync))}</div><button class="gbtn ghost" data-act="close">닫기</button></div>`;
+}
+function cloudAccountViewHtml() {
+  if (CLOUD.conflict) return cloudConflictHtml();
+  if (isCloudSignedIn()) return cloudAccountSignedHtml();
+  return cloudAccountGuestHtml();
+}
+async function cloudSaveNow() {
+  if (!isCloudSignedIn()) return;
+  if (CLOUD.conflict) { if (M && M.view === 'account') drawModal(); return; }
+  if ($('start').hidden && S && S.slot) {
+    save();
+    CLOUD.dirtySlots.add(S.slot);
+  } else {
+    for (let n = 1; n <= 3; n++) if (readSlot(n)) CLOUD.dirtySlots.add(n);
+  }
+  if (!CLOUD.dirtySlots.size) { cloudSetSignMsg('이 기기에는 아직 저장된 마을이 없어요.', 'info'); return; }
+  CLOUD.status = 'syncing'; cloudRefreshUIs();
+  const ok = await cloudFlushDirty(true);
+  if (M && M.view === 'account') drawModal();
+  return ok;
+}
+async function cloudConflictLoad() {
+  if (!isCloudSignedIn() || !CLOUD.conflict) return;
+  CLOUD.busy = true; cloudRefreshUIs();
+  try {
+    if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+    const cloud = await cloudFetchSlots();
+    let loaded = 0; const localOnly = [];
+    for (let n = 1; n <= 3; n++) {
+      const c = cloud[n];
+      if (c) {
+        const sv = JSON.parse(JSON.stringify(c.save)); sv.slot = n;
+        try { localStorage.setItem(SLOT_KEYS[n - 1], JSON.stringify(sv)); } catch (e) { }
+        cloudSetBase(CLOUD.uid, n, c.sig);
+        loaded++;
+      } else if (readSlot(n)) localOnly.push(n);
+    }
+    const activeSlot = $('start').hidden ? (S && S.slot) : 0;
+    if (activeSlot && cloud[activeSlot]) {
+      const ns = normalize(cloud[activeSlot].save);
+      if (ns) {
+        S = ns; S.slot = activeSlot; S.last = Date.now(); wiping = false; zone = S.curZone || 0;
+        placing = null; $('placing').hidden = true; renderAll();
+      }
+    }
+    CLOUD.cloudSlots = cloud; CLOUD.conflict = null; CLOUD.dirtySlots.clear();
+    let uploaded = 0;
+    for (const n of localOnly) {
+      const st = readSlot(n); if (!st) continue;
+      try { await cloudUploadSlot(n, st); uploaded++; } catch (e) { }
+    }
+    CLOUD.busy = false; CLOUD.lastSync = Date.now(); CLOUD.status = 'saved'; CLOUD.error = '';
+    renderSlots();
+    cloudSetSignMsg(`☁️ 클라우드 데이터 ${loaded}개 슬롯을 불러왔어요${uploaded ? ` · 기기에만 있던 ${uploaded}개는 클라우드에 올렸어요` : ''}`, 'ok');
+  } catch (e) {
+    CLOUD.busy = false; CLOUD.status = cloudIsOfflineErr(e) ? 'offline' : 'error'; CLOUD.error = cloudFriendlyError(e);
+    cloudSetSignMsg(CLOUD.error, 'err');
+  }
+}
+async function cloudConflictOverwrite() {
+  if (!isCloudSignedIn() || !CLOUD.conflict) return;
+  const local = {}; for (let n = 1; n <= 3; n++) local[n] = readSlot(n);
+  if (![1, 2, 3].some(n => !!local[n])) { cloudSetSignMsg('이 기기에 저장된 마을이 없어 클라우드에 덮어쓸 수 없어요. 클라우드 데이터를 불러와 주세요.', 'err'); return; }
+  CLOUD.busy = true; cloudRefreshUIs();
+  try {
+    if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+    const cloud = await cloudFetchSlots();
+    let uploaded = 0, deleted = 0;
+    for (let n = 1; n <= 3; n++) {
+      if (local[n]) {
+        await cloudUploadSlot(n, local[n]); uploaded++;
+      } else if (cloud[n]) {
+        await CLOUD.F.deleteDoc(cloudDocRef(n));
+        delete CLOUD.cloudSlots[n];
+        cloudSetBase(CLOUD.uid, n, null); deleted++;
+      }
+    }
+    CLOUD.conflict = null; CLOUD.dirtySlots.clear();
+    CLOUD.busy = false; CLOUD.lastSync = Date.now(); CLOUD.status = 'saved'; CLOUD.error = '';
+    renderSlots();
+    cloudSetSignMsg(`📱 이 기기의 저장 ${uploaded}개를 클라우드에 덮어썼어요${deleted ? ` · 클라우드에만 있던 ${deleted}개 슬롯은 정리했어요` : ''}`, 'ok');
+  } catch (e) {
+    CLOUD.busy = false; CLOUD.status = cloudIsOfflineErr(e) ? 'offline' : 'error'; CLOUD.error = cloudFriendlyError(e);
+    cloudSetSignMsg(CLOUD.error, 'err');
+  }
+}
+async function cloudLoadNow() {
+  if (!isCloudSignedIn() || CLOUD.busy) return;
+  CLOUD.busy = true; CLOUD.status = 'syncing'; CLOUD.signMsg = ''; cloudRefreshUIs();
+  try {
+    if (!navigator.onLine) throw Object.assign(new Error('offline'), { code: 'unavailable' });
+    const cloud = await cloudFetchSlots();
+    CLOUD.cloudSlots = cloud;
+    const cloudN = [1, 2, 3].filter(n => !!cloud[n]);
+    if (!cloudN.length) {
+      CLOUD.busy = false; CLOUD.lastSync = Date.now(); CLOUD.status = 'saved';
+      cloudSetSignMsg('☁️ 클라우드에 저장된 마을이 없어요.', 'info'); return;
+    }
+    const local = {}; for (let n = 1; n <= 3; n++) local[n] = readSlot(n);
+    const diff = cloudN.some(n => !local[n] || cloudSig(local[n]) !== cloud[n].sig) || [1, 2, 3].some(n => local[n] && !cloud[n]);
+    if (!diff) {
+      CLOUD.busy = false; CLOUD.lastSync = Date.now(); CLOUD.status = 'saved';
+      cloudSetSignMsg('✅ 이 기기와 클라우드가 이미 똑같아요.', 'ok'); return;
+    }
+    CLOUD.busy = false;
+    CLOUD.conflict = { slots: cloudN, local, cloud };
+    cloudRefreshUIs();
+  } catch (e) {
+    CLOUD.busy = false; CLOUD.status = cloudIsOfflineErr(e) ? 'offline' : 'error'; CLOUD.error = cloudFriendlyError(e);
+    cloudSetSignMsg(CLOUD.error, 'err');
+  }
+}
+async function cloudLogout() {
+  if (!isCloudSignedIn() || CLOUD.busy) return;
+  clearTimeout(CLOUD.uploadTimer); CLOUD.uploadTimer = null;
+  CLOUD.busy = true; cloudRefreshUIs();
+  try {
+    await CLOUD.A.signOut(CLOUD.auth);
+    CLOUD.busy = false;
+    CLOUD.signMsg = '로그아웃했어요. 이 기기의 저장은 게스트 저장으로 그대로 남고, 클라우드에 저장된 데이터는 지워지지 않아요.';
+    CLOUD.signMsgType = 'ok';
+    if (M && M.view === 'account') drawModal();
+    cloudRefreshUIs();
+  } catch (e) {
+    CLOUD.busy = false;
+    cloudSetSignMsg(cloudFriendlyError(e), 'err');
+  }
+}
+async function cloudDeleteSlot(n) {
+  if (!isCloudSignedIn() || CLOUD.conflict) return;
+  try {
+    await CLOUD.F.deleteDoc(cloudDocRef(n));
+    delete CLOUD.cloudSlots[n];
+    cloudSetBase(CLOUD.uid, n, null);
+    CLOUD.lastSync = Date.now(); CLOUD.status = 'saved';
+  } catch (e) {
+    CLOUD.status = cloudIsOfflineErr(e) ? 'offline' : 'error';
+    CLOUD.error = cloudFriendlyError(e);
+  }
+  cloudRefreshUIs();
+}
+function cloudAfterSlotChange() {
+  if (!isCloudSignedIn()) { cloudRefreshUIs(); return; }
+  if (CLOUD.conflict) return;
+  if (CLOUD.uploadTimer) { clearTimeout(CLOUD.uploadTimer); CLOUD.uploadTimer = null; }
+  cloudFlushDirty(false);
+}
+window.addEventListener('online', () => {
+  if (isCloudSignedIn()) cloudCheckAfterLogin();
+  else if (!CLOUD.ready) initFirebase();
+  cloudRefreshUIs();
+});
+window.addEventListener('offline', () => {
+  if (!isCloudSignedIn()) return;
+  clearTimeout(CLOUD.uploadTimer); CLOUD.uploadTimer = null;
+  CLOUD.status = 'offline';
+  cloudRefreshUIs();
+});
+window.addEventListener('pagehide', () => { cloudFlushDirty(false); });
+
 renderSlots(); updatePickUI(); renderAll();
+updateStartAccountPill();
+setTimeout(() => { initFirebase(); }, 0);
 setInterval(() => { if ($('start').hidden && !inExit) tick(); }, 1000);
 setInterval(() => { if (!inExit) save(); }, 10000);
-document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.hidden) { if (!inExit) save(); } else { if ($('start').hidden && !inExit) tick(); checkBuild(); } });
+document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.hidden) { if (!inExit) save(); cloudFlushDirty(false); } else { if ($('start').hidden && !inExit) tick(); checkBuild(); } });
 
 /* 새 판 알아채기 — 깃허브에 고친 판을 올리면, 이미 열어 둔 태블릿도 스스로 새로고침한다.
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-25b';
+const BUILD = '2026-12-25c';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -11909,6 +12789,7 @@ setInterval(() => {
 }, 2000);
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
+addEventListener('pagehide', () => { cloudFlushDirty(false); });
 window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS, WAR_MIN_RES, warState, warPower, warOdds, warCdLeft, warDipLeft, resolveWar, fixWar, syncWarCd, needsTick, ruinOne, NEEDS, priceOf, ST, EV, DIS, FIX, WORK, GOALS, tick, act, onTile, openEvent, openModal, closeModal, startDis, applyDis, disPool, doneFix, effOf, spawnEvents, openWork, workDone, shufQ, chores, reward, VIEWS, switchMap, polDown, updateSmog, readSlot, saveSlot, dropSlot, fresh, renderAll, renderSlots, cityGrade, CITY_GRADES, tunnelOpen, tunnelSpot, cityReachClean, hardMul, resNeed, builtNeed, seasonMs, cityMax, cityMin, disMul, disFirstWait, disEveryWait, OC, ocStart, ocRelease, ocStopTimer, ocPool, ocEligible, ocWorking, isPlantB, startOC, ocFirstWait, ocEveryWait, OC_FIRST, OC_EVERY, startThief, thiefDefense, cityHallCount, cityHallZones, zoneHasCityHall, thiefStealAmount, thiefFirstWait, thiefEveryWait, THIEF_FIRST, THIEF_EVERY, policeCount, policeZones, zoneHasPolice, policeOk, isPolice, explodeReactor, reactorTick, meltLeftOf, MELT_SEC, isReactor, reactorOverclocked, get M() { return M; }, isLab, labOk, hasLab, researchDone, researchOpen, researchCost, researchSec, researchMul, STAB, RESEARCH, SPEED, SPEED_ORDER, STAB_KEYS, stabOf, reactorStabDef, meltSecOf, quakeProbOf, completeResearch, fixResearch, R, happiness, happyReason, thiefHappyMul, HAPPY_THIEF_LOW, HAPPY_THIEF_HIGH, TAX, TAX_ORDER, taxOf, ACH, checkAch, achCount, cleanAchieved, hardConquered, maxWorld, hospitalOk, hospitalZones, hospitalCount, hospitalDefense, hospitalStatsText, zoneHasHospital, isHospital, fireOk, fireZones, fireCount, fireDefense, fireStatsText, zoneHasFire, isFire, purifyActive, PURIFY_EVERY, PURIFY_BONUS, polDropOf, polDropRange, fixWorldFields, fixSaveFields, normalize, canBuildAt, lockReason, checkBuild, combatBonus, COMBAT_KEYS, COMBAT_FAC, FAC_RESEARCH, facLockTxt, COMBAT_POS, combatTreeSvg, combatTabHtml, guardOk, hasGuard, shipyardOk, hasShipyard, airbaseOk, hasAirbase, combatFacOk, isGuard, isShipyard, isAirbase, LOADOUT, LOADOUTM, noUse, loadoutOnly, ecoUse, loadoutList, milLoadInfo, loadoutPower,
   SCIENCE_KEYS, SCI_FAC, FAC_SCI, bldWorks, sciFacCount, droneN, radarN, buildN, gridN, roofN, solarN, weatherN, roofCareOn, solarCareOn, weatherOn, radarBlock, radarDurMul, gridCutPct, buildCutPct, buildMul, buildMs, buildSec, rivalTribute, conqueredIds, tributePerMin, TRADE_INCOME_PER, TRADE_INCOME_CAP, TRADE_BUILD_PER, TRADE_BUILD_CAP, ALLY_POWER_RATE, tradeIncomePct, tradeBuildPct, tradeBuildMul, allyBonusOf, allianceBackup, allianceMaxBonus, startRaid, resolveRaid, RAID_PAUSE_SEC, WX_DELAY_SEC, WX_DELAY_CD, WX_DELAY_COST, wxDelayCost, wxDelayCdLeft, wxForecast, wxDelayDisaster, wxStatusHtml, RANKS, rqNum, rqOr, rankStats, rankNow, rankCur, checkRank, SEASONAL_DIS, disGameCfg, disGameEnd, sdStop,
   BANK_SAVINGS_RATE, BANK_LOAN_RATE, BANK_INT_CAP, BANK_LOAN_CAP, BANK_EVERY, BANK_LOAN_MAX, bankState, bankOk, bankLoanLeft, bankDeposit, bankWithdraw, bankBorrow, bankRepay, BACKUP_CAP, BACKUP_EACH, backupN, backupCap, RADCLEAN_EVERY, RADCLEAN_HI, RADCLEAN_HI_DROP, RADCLEAN_LO_DROP, RADCLEAN_BOOM_CUT, radcleanN, radCleanOn, radDropOf, radBoomMul, SPACE_LEVELS, SPACE_MAX, spaceState, spaceLv, spaceCur, spaceNext, spacePower, spaceN, spaceOn, spaceLaunch, spaceMissionHtml, zonePower, gridStatusHtml,
@@ -11927,6 +12808,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
   RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
 window.__gv.BUILD = BUILD;
+window.__gvCloud = { get state() { return CLOUD; }, initFirebase, cloudEnsureReady, cloudFetchSlots, cloudUploadSlot, cloudFlushDirty, cloudSaveNow, cloudLoadNow, cloudLogout, cloudConflictLoad, cloudConflictOverwrite, cloudCheckAfterLogin, cloudBuildPayload, cloudSig, cloudSaveMeta, cloudFriendlyError };
 
 /* QR 크게 보기 */
 /* #qrBig 은 이 script 뒤에 있어서 누를 때 찾는다 */
@@ -11947,7 +12829,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=45', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=46', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
