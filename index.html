@@ -6771,7 +6771,7 @@ function renderZones(t) {
     const pol = S.map.some((b, i) => b && b.k === 'police' && b.done && zoneOf(i) === z);
     const fir = S.map.some((b, i) => b && b.k === 'fire' && b.done && zoneOf(i) === z);
     const tip = [hall ? '🏛️ 이 구역에 시청이 있어요' : '', pol ? '🚓 이 구역에 경찰서가 있어요' : '', fir ? '🚒 이 구역에 소방서가 있어요' : ''].filter(Boolean).join(' · ');
-    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 ? ' 🚇' : ''}${hall ? ' 🏛️' : ''}${pol ? ' 🚓' : ''}${fir ? ' 🚒' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
+    return `<button data-act="zone" data-z="${z}" class="${z === zone ? 'on' : ''}${S.zones[z] ? '' : ' locked'}"${tip ? ` title="${tip}"` : ''}>${S.zones[z] ? Z.e : '🔒'} ${zoneName(z)}${z === 2 && planetId() === 'earth' ? ' 🚇' : ''}${hall ? ' 🏛️' : ''}${pol ? ' 🚓' : ''}${fir ? ' 🚒' : ''}${n ? `<span class="cnt">${n}</span>` : ''}</button>`;
   }).join('');
 }
 /* 구역 이름 — 오염된 도시에서는 시내·외곽·항구로 부른다 */
