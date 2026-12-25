@@ -1296,18 +1296,6 @@ body.theme-retro .cinebar,body.theme-retro .campbar{background:#0d2116;border:1.
 .piratebox .sub{font-size:15px; color:var(--muted); line-height:1.45; margin-top:2px}
 @media (max-width:760px){ .warcmd{grid-template-columns:1fr} }
 /* ---------- 2026-12-24i — 🪐 시작 행성 : 🌙 달 기지 · 🔴 화성 식민지 (🌍 지구는 오리지널 그대로) ---------- */
-body.planet-moon{--grass:#b9c6d3; --grass2:#a9b8c7; --river:#8ea6bd; --hill:#9eacba; --sky:#dbe7f2}
-body.planet-moon #stage{background:radial-gradient(120% 90% at 50% 0%,#eef4fb 0%,#c7d6e6 45%,#8fa3b8 100%)}
-body.planet-moon #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #cfdbe8, 0 8px 20px rgba(40,60,90,.25)}
-body.planet-moon #stage:not(.city) .tile{background-image:radial-gradient(circle at 24% 30%, rgba(255,255,255,.45) 0 12%, rgba(120,140,160,.35) 13% 16%, transparent 17%), radial-gradient(circle at 72% 68%, rgba(90,110,130,.28) 0 8%, rgba(255,255,255,.35) 9% 12%, transparent 13%)}
-body.planet-moon #stage:not(.city) .tile.river{background-image:none}
-body.planet-moon #start{background:linear-gradient(#dfe9f5,#b9c9da)}
-body.planet-mars{--grass:#c9704d; --grass2:#bb6241; --river:#9c4f38; --hill:#a65436; --sky:#f6c9a8}
-body.planet-mars #stage{background:radial-gradient(120% 90% at 50% 0%,#fbe0c4 0%,#e8a37d 45%,#b6553a 100%)}
-body.planet-mars #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #f0b79c, 0 8px 20px rgba(120,40,20,.28)}
-body.planet-mars #stage:not(.city) .tile{background-image:radial-gradient(circle at 20% 24%, rgba(255,220,190,.35) 0 5%, transparent 6%), radial-gradient(circle at 66% 58%, rgba(90,30,15,.25) 0 7%, transparent 8%), radial-gradient(circle at 40% 82%, rgba(255,210,170,.28) 0 4%, transparent 5%)}
-body.planet-mars #stage:not(.city) .tile.river{background-image:none}
-body.planet-mars #start{background:linear-gradient(#fbe0c4,#d98663)}
 #planetLine .ngbtn[data-planet="moon"].on{background:#5b7a9c; border-color:#5b7a9c}
 #planetLine .ngbtn[data-planet="mars"].on{background:#c24d2f; border-color:#c24d2f}
 .planetbox{margin-top:10px; background:#fff7f2; border:2px solid #f0b79c; border-radius:16px; padding:12px 16px}
@@ -1327,35 +1315,73 @@ body.planet-mars #start{background:linear-gradient(#fbe0c4,#d98663)}
 #top #seasonBadge.terra{font-size:13px; padding:4px 8px}
 #top.hard #seasonBadge.terra{font-size:11.5px; padding:3px 6px}
 body.planet-moon #zones button, body.planet-mars #zones button{font-size:12.5px; padding:0 2px; overflow:hidden; text-overflow:ellipsis}
-/* 🌙 달 기지 — 은빛 레골리스 · 분화구 · 얼음 극지 */
-body.planet-moon{--grass:#b6bdc6; --grass2:#a9b1bb; --river:#a7c4da; --hill:#8e97a2; --sky:#d7e1ec}
-body.planet-moon #stage{background:radial-gradient(120% 90% at 50% 0%,#f1f5fa 0%,#bcc7d4 45%,#727d8b 100%)}
-body.planet-moon #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #b9c4d0, 0 8px 20px rgba(30,40,60,.35)}
-body.planet-moon #stage:not(.city) .tile{background-color:#b7bec7; background-image:radial-gradient(circle at 22% 26%, rgba(60,68,78,.42) 0 8%, rgba(240,245,250,.35) 9% 11%, transparent 12%), radial-gradient(circle at 74% 66%, rgba(240,245,250,.4) 0 4%, transparent 5%), radial-gradient(circle at 46% 84%, rgba(70,78,88,.25) 0 5%, transparent 6%)}
-body.planet-moon #stage:not(.city) .tile.g2{background-color:#acb4be}
-body.planet-moon #stage:not(.city) .tile.hill{background-color:#98a1ac}
-body.planet-moon #stage:not(.city) .tile.sand{background-color:#d3dde7}
-body.planet-moon #stage:not(.city) .tile.river{background-color:#a4c2db; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 10px, rgba(150,190,220,.55) 10px 20px)}
-body.planet-moon #stage:not(.city) .tile.river::before{content:'🧊'; left:32px; top:28px; font-size:30px; opacity:.9}
-body.planet-moon #stage:not(.city) .tile.mount{background-color:#78828e; background-image:radial-gradient(ellipse at 50% 52%, #4f5863 0 32%, #68727e 33% 46%, transparent 47%), radial-gradient(circle at 20% 80%, rgba(230,238,246,.35) 0 6%, transparent 7%)}
-body.planet-moon #stage:not(.city) .tile.sea{background-color:#c9dcec; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.6) 0 8px, rgba(180,210,235,.5) 8px 16px)}
-body.planet-moon #stage:not(.city) .tile.sea::before{content:'❄️'; left:30px; top:28px; font-size:32px; opacity:.9}
-body.planet-moon .tile .mountmk{font-size:44px; opacity:.9}
+
+/* ---------- 2026-12-25b — 🌙 달 · 🔴 화성 지형 '모양' 개편 : 비스듬한 균열 / 고리 능선 / 굽은 극지 + 좌표별 질감 ---------- */
+/* 🌙 달 기지 — 깊은 우주 별빛 액자 · 은빛 레골리스 고지대 · 다중 고리 충돌 분화구 · 어두운 현무암 마레 · 얼음 극지 */
+body.planet-moon{--grass:#b6bdc8; --grass2:#aab2be; --river:#89a6c2; --hill:#8a939f; --sky:#d7e1ec}
+body.planet-moon #stage{
+  background-image:
+    radial-gradient(1.7px 1.7px at 24px 34px, #ffffff 55%, transparent 60%),
+    radial-gradient(1.2px 1.2px at 96px 144px, #cfe1ff 55%, transparent 60%),
+    radial-gradient(1.5px 1.5px at 168px 66px, #ffffff 55%, transparent 60%),
+    radial-gradient(1.1px 1.1px at 214px 180px, #ffe9c4 55%, transparent 60%),
+    radial-gradient(1.2px 1.2px at 58px 212px, #dfeaff 55%, transparent 60%),
+    radial-gradient(130% 100% at 50% 0%, #2a3654 0%, #121c34 46%, #05070f 100%);
+  background-size:180px 180px, 220px 220px, 260px 260px, 320px 320px, 240px 240px, 100% 100%;
+}
+body.planet-moon #map{box-shadow:0 0 0 4px #e8eef7, 0 0 0 8px #7b8ca3, 0 0 40px rgba(150,190,255,.4), 0 10px 26px rgba(0,0,0,.55)}
 body.planet-moon #start{background:linear-gradient(#e6edf5,#b3c0cf)}
-/* 🔴 화성 식민지 — 붉은 철 산화물 협곡 · 모래 언덕 · 화산 능선 · 극관 빙하 */
-body.planet-mars{--grass:#c26843; --grass2:#b65e3b; --river:#8f3d27; --hill:#a04a2d; --sky:#f3c3a0}
-body.planet-mars #stage{background:radial-gradient(120% 90% at 50% 0%,#fbe2c6 0%,#e19a72 45%,#a94a30 100%)}
-body.planet-mars #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #e8a583, 0 8px 20px rgba(110,35,15,.3)}
-body.planet-mars #stage:not(.city) .tile{background-color:#c36843; background-image:repeating-linear-gradient(160deg, rgba(255,214,180,.16) 0 14px, transparent 14px 34px), radial-gradient(circle at 24% 30%, rgba(255,220,190,.35) 0 4%, transparent 5%), radial-gradient(circle at 70% 62%, rgba(90,30,15,.28) 0 5%, transparent 6%)}
-body.planet-mars #stage:not(.city) .tile.g2{background-color:#b85e3a}
+/* 달 땅 — 은빛 고지대. 칸마다 (r*7+c*13)%4 질감이 달라 같은 점무늬가 반복되지 않는다 */
+body.planet-moon #stage:not(.city) .tile{background-color:#b7bec9; background-image:none}
+body.planet-moon #stage:not(.city) .tile.pt0{background-image:radial-gradient(ellipse at 28% 32%, rgba(255,255,255,.34) 0 8%, transparent 9%), radial-gradient(circle at 74% 74%, rgba(66,76,92,.26) 0 4%, transparent 5%), linear-gradient(148deg, transparent 58%, rgba(84,94,110,.2) 59% 63%, transparent 64%)}
+body.planet-moon #stage:not(.city) .tile.pt1{background-image:radial-gradient(ellipse at 68% 26%, rgba(255,255,255,.3) 0 10%, transparent 11%), radial-gradient(circle at 20% 72%, rgba(62,72,88,.24) 0 6%, transparent 7%), linear-gradient(28deg, transparent 62%, rgba(92,102,118,.18) 63% 66%, transparent 67%)}
+body.planet-moon #stage:not(.city) .tile.pt2{background-image:radial-gradient(ellipse at 42% 78%, rgba(255,255,255,.28) 0 9%, transparent 10%), radial-gradient(circle at 80% 36%, rgba(70,80,96,.22) 0 3.5%, transparent 4.5%), radial-gradient(ellipse at 14% 20%, rgba(84,94,110,.2) 0 6%, transparent 7%)}
+body.planet-moon #stage:not(.city) .tile.pt3{background-image:radial-gradient(ellipse at 76% 68%, rgba(255,255,255,.26) 0 7%, transparent 8%), radial-gradient(circle at 26% 38%, rgba(70,80,96,.2) 0 4.5%, transparent 5.5%), linear-gradient(112deg, transparent 54%, rgba(84,94,110,.17) 55% 59%, transparent 60%)}
+body.planet-moon #stage:not(.city) .tile.hill{background-color:#98a1ad}
+body.planet-moon #stage:not(.city) .tile.sand{background-color:#d3dde7}
+/* 마레 — 어두운 현무암 바다 분지 */
+body.planet-moon #stage:not(.city) .tile.mare{background-color:#7d8ca1; background-image:radial-gradient(ellipse at 30% 36%, rgba(190,210,235,.26) 0 12%, transparent 13%), radial-gradient(ellipse at 72% 72%, rgba(30,42,60,.35) 0 16%, transparent 17%), radial-gradient(circle at 18% 78%, rgba(210,225,245,.2) 0 4%, transparent 5%)}
+/* 큰 충돌 분화구 — 여러 겹 고리(테두리·그림자·융기)를 ::before 가 아닌 안쪽 span 으로 그린다. 크기는 칸마다 다른 인라인 크기 */
+body.planet-moon #stage:not(.city) .tile.crater{background-color:#bcc3cd; background-image:radial-gradient(ellipse at 78% 22%, rgba(255,255,255,.28) 0 8%, transparent 9%), radial-gradient(circle at 18% 82%, rgba(70,80,96,.2) 0 6%, transparent 7%)}
+body.planet-moon .tile .cratermk{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle at 48% 44%, #6e7a8b 0 18%, #d7dee8 19% 27%, #8c98a9 28% 43%, #e2e8f0 44% 53%, #788596 54% 64%, #c7d0dc 65% 74%, transparent 75%);
+  box-shadow:inset 0 5px 9px rgba(20,28,42,.4), 0 2px 3px rgba(255,255,255,.3)}
+/* 강 자리 = 얼음 균열 분지 (곧게 뻗지 않은 구불구불한 계단 모양) */
+body.planet-moon #stage:not(.city) .tile.river{background-color:#7f9fbe; background-image:repeating-linear-gradient(128deg, rgba(255,255,255,.5) 0 9px, rgba(112,158,202,.42) 9px 18px), radial-gradient(circle at 70% 30%, rgba(210,235,255,.6) 0 8%, transparent 9%)}
+body.planet-moon #stage:not(.city) .tile.river::before{content:'🧊'; left:32px; top:28px; font-size:30px; opacity:.9}
+/* 산 자리 = 크레이터 산맥 고리 · 바위 */
+body.planet-moon #stage:not(.city) .tile.mount{background-color:#6f7a88; background-image:radial-gradient(ellipse at 50% 52%, #3b4552 0 28%, #5c6776 29% 43%, #8390a1 44% 56%, transparent 57%), radial-gradient(circle at 20% 22%, rgba(235,242,250,.4) 0 6%, transparent 7%), radial-gradient(circle at 80% 80%, rgba(24,32,46,.45) 0 8%, transparent 9%)}
+body.planet-moon .tile .mountmk{font-size:42px; opacity:.9}
+/* 바다 자리 = 극지 얼음 바다 (오른쪽 아래로 굽어 들어오는 얼음판) */
+body.planet-moon #stage:not(.city) .tile.sea{background-color:#cfe2f0; background-image:repeating-linear-gradient(42deg, rgba(255,255,255,.72) 0 10px, rgba(168,204,232,.55) 10px 21px), radial-gradient(ellipse at 30% 30%, rgba(110,160,205,.35) 0 12%, transparent 13%), radial-gradient(circle at 76% 74%, rgba(255,255,255,.5) 0 6%, transparent 7%)}
+body.planet-moon #stage:not(.city) .tile.sea::before{content:'❄️'; left:30px; top:28px; font-size:32px; opacity:.9}
+
+/* 🔴 화성 식민지 — 붉은 먼지 하늘 · 굽이치는 협곡 · 메사 · 모래언덕 · 화산 능선 · 극관 빙하 */
+body.planet-mars{--grass:#c26843; --grass2:#b65e3b; --river:#5c2314; --hill:#a04a2d; --sky:#f3c3a0}
+body.planet-mars #stage{background:radial-gradient(90% 55% at 50% 0%, #ffd9b0 0%, transparent 55%), radial-gradient(120% 95% at 50% 100%, #8a3a20 0%, #46190d 55%, #1f0a05 100%)}
+body.planet-mars #map{box-shadow:0 0 0 4px #ffe6cc, 0 0 0 8px #c8693f, 0 0 36px rgba(255,140,70,.3), 0 10px 26px rgba(40,10,0,.5)}
+body.planet-mars #start{background:linear-gradient(#fbe2c6,#cf7a54)}
+body.planet-mars #stage:not(.city) .tile{background-color:#c36843; background-image:none}
+body.planet-mars #stage:not(.city) .tile.pt0{background-image:repeating-linear-gradient(168deg, rgba(255,214,180,.18) 0 8px, transparent 8px 25px), radial-gradient(ellipse at 24% 30%, rgba(255,222,190,.34) 0 5%, transparent 6%)}
+body.planet-mars #stage:not(.city) .tile.pt1{background-image:repeating-linear-gradient(14deg, rgba(84,26,12,.17) 0 7px, transparent 7px 23px), radial-gradient(ellipse at 72% 66%, rgba(255,205,170,.3) 0 6%, transparent 7%)}
+body.planet-mars #stage:not(.city) .tile.pt2{background-image:radial-gradient(circle at 68% 26%, rgba(255,210,170,.32) 0 4%, transparent 5%), radial-gradient(circle at 22% 72%, rgba(82,24,10,.28) 0 5%, transparent 6%), repeating-linear-gradient(115deg, rgba(255,214,180,.12) 0 9px, transparent 9px 29px)}
+body.planet-mars #stage:not(.city) .tile.pt3{background-image:radial-gradient(ellipse at 38% 78%, rgba(255,205,165,.26) 0 6%, transparent 7%), radial-gradient(circle at 80% 38%, rgba(76,22,10,.26) 0 4%, transparent 5%), repeating-linear-gradient(52deg, rgba(255,214,180,.11) 0 8px, transparent 8px 25px)}
 body.planet-mars #stage:not(.city) .tile.hill{background-color:#a64c2c}
 body.planet-mars #stage:not(.city) .tile.sand{background-color:#d9926c}
-body.planet-mars #stage:not(.city) .tile.river{background-color:#7e3220; background-image:repeating-linear-gradient(90deg, rgba(60,20,10,.35) 0 12px, rgba(170,80,50,.25) 12px 26px)}
-body.planet-mars #stage:not(.city) .tile.river::before{content:'🪨'; left:34px; top:30px; font-size:28px; opacity:.8}
-body.planet-mars #stage:not(.city) .tile.mount{background-color:#762c1a; background-image:radial-gradient(ellipse at 50% 60%, #4a150a 0 34%, #8a3a22 35% 48%, transparent 49%), radial-gradient(circle at 50% 30%, rgba(255,170,90,.45) 0 8%, transparent 9%)}
-body.planet-mars #stage:not(.city) .tile.sea{background-color:#ddd0cc; background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.6) 0 9px, rgba(200,170,170,.5) 9px 18px)}
+/* 모래언덕 — 물결무늬 모래 */
+body.planet-mars #stage:not(.city) .tile.dune{background-color:#d18a5f; background-image:repeating-radial-gradient(ellipse at 50% 118%, rgba(120,55,25,.34) 0 5px, transparent 6px 15px), repeating-radial-gradient(ellipse at 50% -18%, rgba(255,216,172,.36) 0 4px, transparent 5px 14px)}
+/* 메사·바위 — 평평한 윗면이 있는 붉은 절벽 */
+body.planet-mars #stage:not(.city) .tile.mesa{background-color:#b55634; background-image:radial-gradient(ellipse 46% 32% at 50% 40%, #e2a475 0 58%, #8e3a20 60% 78%, transparent 80%), linear-gradient(180deg, transparent 66%, rgba(62,20,8,.36) 67% 78%, transparent 79%), radial-gradient(circle at 80% 22%, rgba(255,220,180,.3) 0 5%, transparent 6%)}
+/* 화산 화구 — 이글거리는 용암 */
+body.planet-mars #stage:not(.city) .tile.vent{background-color:#8a3a22; background-image:radial-gradient(circle at 50% 50%, #ffd36e 0 13%, #ff8a3c 14% 29%, #7e2612 30% 50%, #b85a3a 51% 68%, transparent 69%), radial-gradient(circle at 50% 50%, rgba(255,180,90,.4) 0 54%, transparent 60%)}
+/* 강 자리 = 굽이치는 마리네리스 협곡 (칸마다 다른 깊이의 협곡 벽) */
+body.planet-mars #stage:not(.city) .tile.river{background-color:#5c2314; background-image:repeating-linear-gradient(90deg, rgba(34,10,4,.45) 0 13px, rgba(154,68,40,.32) 13px 28px), linear-gradient(180deg, rgba(18,6,2,.5) 0 10%, transparent 11% 88%, rgba(18,6,2,.5) 89%)}
+body.planet-mars #stage:not(.city) .tile.river::before{content:'🪨'; left:34px; top:30px; font-size:26px; opacity:.85}
+/* 산 자리 = 올림푸스 화산 능선·칼데라 고리 */
+body.planet-mars #stage:not(.city) .tile.mount{background-color:#6d2617; background-image:radial-gradient(ellipse at 50% 58%, #3a1007 0 28%, #8a3a22 29% 42%, #b35a3a 43% 55%, transparent 56%), radial-gradient(circle at 50% 22%, rgba(255,170,90,.55) 0 7%, transparent 8%), radial-gradient(circle at 20% 80%, rgba(36,10,4,.5) 0 8%, transparent 9%)}
+/* 바다 자리 = 극관 건빙(드라이아이스) — 2단계부터 푸른 바다로 녹는다 */
+body.planet-mars #stage:not(.city) .tile.sea{background-color:#e4dad3; background-image:repeating-linear-gradient(46deg, rgba(255,255,255,.78) 0 9px, rgba(202,176,170,.5) 9px 19px), radial-gradient(ellipse at 30% 32%, rgba(140,172,206,.3) 0 12%, transparent 13%), radial-gradient(circle at 76% 76%, rgba(255,255,255,.55) 0 5%, transparent 6%)}
 body.planet-mars #stage:not(.city) .tile.sea::before{content:'🧊'; left:30px; top:28px; font-size:32px; opacity:.9}
-body.planet-mars #start{background:linear-gradient(#fbe2c6,#cf7a54)}
 /* 🌱 테라포밍 단계별 지형 변화 (body[data-terra]) — 1 대기 · 2 물 · 3 초록 · 4 완전 */
 body.planet-moon[data-terra="1"] #map::after, body.planet-mars[data-terra="1"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(120,185,240,.24), rgba(150,210,245,.06)); box-shadow:inset 0 0 90px rgba(100,170,235,.4)}
 body.planet-moon[data-terra="2"] #map::after, body.planet-mars[data-terra="2"] #map::after{content:''; position:absolute; inset:0; pointer-events:none; z-index:4; background:linear-gradient(180deg, rgba(120,190,245,.16), rgba(140,215,245,.04)); box-shadow:inset 0 0 70px rgba(100,175,240,.3)}
@@ -1384,6 +1410,12 @@ body.planet-moon[data-terra="4"] #stage:not(.city) .tile.sea, body.planet-mars[d
 body.planet-moon[data-terra="4"] #stage:not(.city) .tile.sea::before, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.sea::before{content:'🐬'}
 body.planet-moon[data-terra="4"] #stage, body.planet-mars[data-terra="4"] #stage{background:radial-gradient(120% 90% at 50% 0%,#dff5ff 0%,#a8e2c4 45%,#4f9c78 100%)}
 body.planet-moon[data-terra="4"] #map, body.planet-mars[data-terra="4"] #map{box-shadow:0 0 0 4px #fff, 0 0 0 8px #ffd76a, 0 8px 26px rgba(60,130,90,.4)}
+/* 테라포밍 3~4단계 — 달의 충돌 분화구는 푸른 호수로 바뀌고, 화성의 화구 장식은 사라진다 */
+body.planet-moon[data-terra="3"] .tile .cratermk, body.planet-moon[data-terra="4"] .tile .cratermk{background:radial-gradient(circle at 48% 44%, #3f9be6 0 44%, #d9ecd2 45% 60%, rgba(110,170,110,.5) 61% 78%, transparent 79%); box-shadow:inset 0 3px 6px rgba(20,60,110,.4)}
+body.planet-mars[data-terra="3"] .tile .cratermk, body.planet-mars[data-terra="4"] .tile .cratermk{display:none}
+/* 3~4단계에선 새 특수 땅 클래스(마레·모래언덕·메사·화구·분화구)도 초록 들판으로 덮인다 */
+body.planet-moon[data-terra="3"] #stage:not(.city) .tile.mare, body.planet-moon[data-terra="3"] #stage:not(.city) .tile.crater, body.planet-moon[data-terra="4"] #stage:not(.city) .tile.mare, body.planet-moon[data-terra="4"] #stage:not(.city) .tile.crater,
+body.planet-mars[data-terra="3"] #stage:not(.city) .tile.dune, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.mesa, body.planet-mars[data-terra="3"] #stage:not(.city) .tile.vent, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.dune, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.mesa, body.planet-mars[data-terra="4"] #stage:not(.city) .tile.vent{background-image:radial-gradient(ellipse at 30% 70%, rgba(86,170,90,.6) 0 16%, transparent 17%), radial-gradient(ellipse at 72% 30%, rgba(110,190,100,.5) 0 13%, transparent 14%)}
 /* 🌱 테라포밍 창 */
 .tfhero{display:flex; align-items:center; gap:16px; margin-top:14px; background:linear-gradient(90deg,#f2fbf1,#eef7ff); border:2px solid #bcd7b5; border-radius:18px; padding:14px 18px}
 .tfhero .tfhe{font-size:62px; line-height:1}
@@ -1580,6 +1612,69 @@ const COLS = 8, ROWS = 6, RIVER = 4, ZT = COLS * ROWS, TILES = ZT * 3;   // 구�
 // 바람이 센 언덕 — 풍력 발전기가 두 배. 2구역(산 너머)은 언덕이 많다
 const HILLS = new Set([6, 7, 15, 40, 48 + 2, 48 + 3, 48 + 11, 48 + 20, 48 + 29, 48 + 37, 48 + 46, 48 + 47]);
 const FLOWERS = { 1: 20, 10: 60, 19: 40, 26: 70, 33: 20, 44: 55, 13: 30, 30: 65, 37: 15 };
+/* 🪐 달·화성 전용 지형 모양 (2026-12-25b) — 구역마다 8칸 x 6줄 글자 지도. 지구는 기존 규칙 그대로.
+   . 땅 · R 강/협곡/얼음 균열 (다리·둑 자리) · M 산/분화구 능선/화산 능선 (터널 자리) · S 바다/얼음·극관 (방파제 자리)
+   달 전용: c 큰 충돌 분화구 · m 어두운 현무암 바다(마레) / 화성 전용: d 모래언덕 · o 메사·바위 · v 화산 화구 */
+const PLANET_SHAPES = {
+  moon: {
+    z0: ['mmmc.R..', 'mm..RR..', 'm.c.Rcc.', '...RR.c.', '.cRR....', '..R..c..'],
+    z1: ['......M.', '...MMM..', '..MmmmM.', '..MmmmM.', '...MMM..', '.M.....M'],
+    z2: ['........', '........', '.......S', '......SS', '.....SSS', '..SS.SSS'],
+  },
+  mars: {
+    z0: ['d.Ro....', 'd.RRo...', '..dRR...', '...oR.dd', '..d.RR.d', '...d.RRo'],
+    z1: ['MM...M..', '.M..MvM.', '.M...M..', '..M.....', '..M....M', '...M....'],
+    z2: ['........', '........', 'S.......', 'SS......', 'SSS.....', 'SSSSS...'],
+  },
+};
+/* 행성별 바람 언덕 — 지구와 같은 12곳(1구역 4 + 2구역 8)을 새 모양의 땅 위에 둔다 */
+const PLANET_HILLS = {
+  moon: [10, 17, 31, 46, 49, 53, 63, 64, 79, 87, 92, 95],
+  mars: [1, 16, 29, 44, 50, 52, 59, 70, 77, 85, 90, 94],
+};
+const PTERR = (() => {
+  const out = {};
+  const nbrs = (r, c) => { const a = []; if (r > 0) a.push([r - 1, c]); if (r < ROWS - 1) a.push([r + 1, c]); if (c > 0) a.push([r, c - 1]); if (c < COLS - 1) a.push([r, c + 1]); return a; };
+  for (const k of ['moon', 'mars']) {
+    const sh = PLANET_SHAPES[k];
+    const T = { river: new Set(), east: new Set(), mount: new Set(), sea: new Set(), coast: new Set(), hill: new Set(PLANET_HILLS[k]), nearRiver: new Set(), crater: new Set(), mare: new Set(), dune: new Set(), mesa: new Set(), vent: new Set() };
+    const g = (z, r, c) => sh['z' + z][r][c];
+    /* 1구역 — 강/협곡 R 과 그 오른쪽(건너편) 땅 east. 행마다 R 이 끊기지 않아 위에서 아래로 지도가 갈린다 */
+    for (let r = 0; r < ROWS; r++) {
+      let maxR = -1;
+      for (let c = 0; c < COLS; c++) if (g(0, r, c) === 'R') { T.river.add(r * COLS + c); if (c > maxR) maxR = c; }
+      for (let c = maxR + 1; c < COLS; c++) T.east.add(r * COLS + c);
+      for (let c = 0; c < COLS; c++) {
+        const ch = g(0, r, c), j = r * COLS + c;
+        if (ch === 'R') continue;
+        if (ch === 'c') T.crater.add(j); else if (ch === 'm') T.mare.add(j); else if (ch === 'd') T.dune.add(j); else if (ch === 'o') T.mesa.add(j); else if (ch === 'v') T.vent.add(j);
+      }
+    }
+    /* 2구역 — 산맥(mount)과 그 안쪽 바닥(마레·화구) */
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const ch = g(1, r, c), j = ZT + r * COLS + c;
+      if (ch === 'M') T.mount.add(j);
+      else if (ch === 'c') T.crater.add(j); else if (ch === 'm') T.mare.add(j); else if (ch === 'd') T.dune.add(j); else if (ch === 'o') T.mesa.add(j); else if (ch === 'v') T.vent.add(j);
+    }
+    /* 3구역 — 바다/얼음·극관(sea)과 바다에 맞닿은 해안 땅(coast) */
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (g(2, r, c) === 'S') T.sea.add(2 * ZT + r * COLS + c);
+    }
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const j = 2 * ZT + r * COLS + c;
+      if (T.sea.has(j)) continue;
+      if (nbrs(r, c).some(([rr, cc]) => T.sea.has(2 * ZT + rr * COLS + cc))) T.coast.add(j);
+    }
+    /* 강 옆 땅 — 집중 호우 피해 대상 */
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      const j = r * COLS + c;
+      if (T.river.has(j)) continue;
+      if (nbrs(r, c).some(([rr, cc]) => T.river.has(rr * COLS + cc))) T.nearRiver.add(j);
+    }
+    out[k] = T;
+  }
+  return out;
+})();
 
 // kind: bld = 건축(세 단계 설계) / civ = 토목·발전(지을 때만)
 const ST = {
@@ -5926,21 +6021,43 @@ const $ = id => document.getElementById(id);
 const fmt = n => Math.floor(n).toLocaleString('ko-KR');
 const zoneOf = i => Math.floor(i / ZT);
 const rowOf = i => Math.floor((i % ZT) / COLS);
-const isRiver = i => zoneOf(i) === 0 && i % COLS === RIVER;
-const isEast = i => zoneOf(i) === 0 && i % COLS > RIVER;
-const nearRiver = i => { const c = i % COLS; return zoneOf(i) === 0 && (c === RIVER - 1 || c === RIVER + 1); };
-const isMount = i => zoneOf(i) === 1 && i % COLS === 0;     // 2구역 왼쪽 줄 — 터널만 뚫을 수 있다
-const isSea = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 1;  // 3구역 아랫줄 — 방파제·조력 발전만
-const isCoast = i => zoneOf(i) === 2 && rowOf(i) === ROWS - 2;
-const terr = i => isRiver(i) ? 'river' : isMount(i) ? 'mount' : isSea(i) ? 'sea' : 'land';
+/* 🪐 행성별 지형 판정 — 🌍 지구는 2026-12-25a 이전 규칙 그대로, 🌙 달 · 🔴 화성은 PTERR 모양 집합을 쓴다.
+   오염된 도시(city) 지도는 행성과 상관없이 지구 모양 그대로. */
+const pterrOf = () => { if (S && S.mapId === 'city') return null; const k = planetId(); return k === 'earth' ? null : (PTERR[k] || null); };
+const isRiver = i => { const T = pterrOf(); return T ? T.river.has(i) : (zoneOf(i) === 0 && i % COLS === RIVER); };
+const isEast = i => { const T = pterrOf(); return T ? T.east.has(i) : (zoneOf(i) === 0 && i % COLS > RIVER); };
+const nearRiver = i => { const T = pterrOf(); if (T) return T.nearRiver.has(i); const c = i % COLS; return zoneOf(i) === 0 && (c === RIVER - 1 || c === RIVER + 1); };
+const isMount = i => { const T = pterrOf(); return T ? T.mount.has(i) : (zoneOf(i) === 1 && i % COLS === 0); };     // 2구역 — 터널만 뚫을 수 있다
+const isSea = i => { const T = pterrOf(); return T ? T.sea.has(i) : (zoneOf(i) === 2 && rowOf(i) === ROWS - 1); };  // 3구역 — 방파제·조력 발전만
+const isCoast = i => { const T = pterrOf(); if (T) return T.coast.has(i); return zoneOf(i) === 2 && rowOf(i) === ROWS - 2; };
+const isHill = i => { const T = pterrOf(); return T ? T.hill.has(i) : HILLS.has(i); };
+const rawTerr = i => isRiver(i) ? 'river' : isMount(i) ? 'mount' : isSea(i) ? 'sea' : 'land';
+/* 예전 달·화성 세이브에서 새 지형 모양 위로 건물이 남아 있으면, 그 칸은 땅으로 다시 열어 준다 (건물이 지형에 묻히지 않게) */
+const terr = i => {
+  const t = rawTerr(i);
+  if (t === 'land' || planetId() === 'earth' || !S || S.mapId === 'city') return t;
+  const b = Array.isArray(S.map) ? S.map[i] : null;
+  if (b && ST[b.k] && ST[b.k].on !== t) return 'land';
+  return t;
+};
 const gateDone = z => z === 1 ? countDone('tunnel') > 0 : z === 2 ? countDone('seawall') > 0 : true;
-const fogged = i => S.mode === 'sandbox' ? false : ((isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i))));
+const fogged = i => {
+  if (S.mode === 'sandbox') return false;
+  if (planetId() !== 'earth' && S.mapId !== 'city' && S.map && S.map[i]) return false;   // 새 모양에서 이미 지어진 건물은 안개로 가리지 않는다
+  return (isEast(i) && !bridgeDone()) || (terr(i) === 'land' && !gateDone(zoneOf(i)));
+};
 /* 바닷가 터널 — 3구역 모래사장(바닷가) 오른쪽 끝. 초록 마을 ↔ 오염된 도시를 잇는다.
    일반 모드에서는 친환경 으뜸(상장 awarded)을 이루기 전까지 잠겨 있고, 샌드박스에서는 처음부터 열려 있다. */
 const TUNNEL_ZONE = 2, TUNNEL_J = (ROWS - 2) * COLS + (COLS - 1);
 function tunnelSpot() {
   // 지난 저장에 이 자리에 건물이 있으면 그 옆 모래사장 칸으로 비껴간다
-  for (let j = TUNNEL_J; j >= (ROWS - 2) * COLS; j--) { const i = TUNNEL_ZONE * ZT + j; if (!S.map[i]) return i; }
+  if (!pterrOf()) {
+    for (let j = TUNNEL_J; j >= (ROWS - 2) * COLS; j--) { const i = TUNNEL_ZONE * ZT + j; if (!S.map[i]) return i; }
+    return TUNNEL_ZONE * ZT + TUNNEL_J;
+  }
+  // 🪐 달·화성 — 해안 줄(아래에서 두 번째 줄)의 빈 땅. 새 극지·빙하지대 모양은 오른쪽 아래가 바다일 수 있어 땅만 고른다
+  for (let j = TUNNEL_J; j >= (ROWS - 2) * COLS; j--) { const i = TUNNEL_ZONE * ZT + j; if (!S.map[i] && terr(i) === 'land') return i; }
+  for (let j = ZT - 1; j >= 0; j--) { const i = TUNNEL_ZONE * ZT + j; if (terr(i) === 'land') return i; }
   return TUNNEL_ZONE * ZT + TUNNEL_J;
 }
 const tunnelOpen = () => S.mode === 'sandbox' || !!S.awarded || !!(S.park && S.park.green && S.park.green.awarded);
@@ -6318,7 +6435,7 @@ function effOf(b, i) {
   if (b.hurt && !b.hurt.soft) return { use: 0, prod: 0, res: 0, jobs: 0, bonus: 0, save: 0 };
   const now = Date.now();
   let use = s.use || 0, prod = s.prod || 0, solarAdd = 0;
-  if (b.k === 'wind' && HILLS.has(i)) prod *= 2;
+  if (b.k === 'wind' && isHill(i)) prod *= 2;
   if (b.k === 'offshore') prod = Math.round(prod * offshoreWindMul());   // 🌊 해상 풍력 — ☀️ 여름 · ❄️ 겨울 강풍 +25%
   if (b.d) {
     if (b.d.build && OPTM[b.d.build].use) use += OPTM[b.d.build].use;
@@ -6477,12 +6594,23 @@ let placing = null, tab = 'build', zone = 0;   // zone = 지금 보고 있는 �
 function renderMap() {
   const t = town();
   let h = '';
-  const z = zone, own = S.zones[z], tSpot = tunnelSpot();
+  const z = zone, own = S.zones[z], tSpot = tunnelSpot(), pl0 = planetId(), tf0 = terraStage(), T = pterrOf();
   for (let j = 0; j < ZT; j++) {
     const i = z * ZT + j, r = Math.floor(j / COLS), c = j % COLS, b = S.map[i], tr = terr(i);
     let cls = 'tile';
     if (tr === 'river') cls += ' river'; else if (tr === 'mount') cls += ' mount'; else if (tr === 'sea') cls += ' sea';
-    else if (HILLS.has(i)) cls += ' hill'; else if (z === 2 && r === ROWS - 2) cls += ' sand'; else if ((r + c) % 2) cls += ' g2';
+    else if (isHill(i)) cls += ' hill'; else if (isCoast(i)) cls += ' sand'; else if (pl0 === 'earth' && (r + c) % 2) cls += ' g2';
+    /* 🪐 달·화성 — 좌표마다 다른 유기적 질감(pt0~pt3) + 분화구·마레·모래언덕·메사·화구 */
+    if (T) {
+      cls += ' pt' + ((r * 7 + c * 13) % 4);
+      if (tr === 'land') {
+        if (T.crater.has(i)) cls += ' crater';
+        else if (T.mare.has(i)) cls += ' mare';
+        else if (T.dune.has(i)) cls += ' dune';
+        else if (T.mesa.has(i)) cls += ' mesa';
+        else if (T.vent.has(i)) cls += ' vent';
+      }
+    }
     if (fogged(i) || !own) cls += ' fog';
     if (b && b.k === 'cityhall' && b.done) cls += ' hall';
     if (b && b.k === 'goldhall' && b.done && !b.re && !(b.hurt && !b.hurt.soft)) cls += ' goldhall';   // ✨ 황금 시청 — 금빛 반짝임 (2026-12-24j)
@@ -6490,15 +6618,20 @@ function renderMap() {
     if (b && b.dead) cls += ' dead';
     if (placing && canBuildAt(placing, i)) cls += ' can';
     let inner = '';
-    const pl0 = planetId(), tf0 = terraStage();
-    if (HILLS.has(i) && !b) inner += `<span class="hillmk">${pl0 === 'moon' ? '🪨' : pl0 === 'mars' ? (tf0 >= 3 ? '🌿' : '⛰️') : '⛰️'}</span>`;
+    if (isHill(i) && !b) inner += `<span class="hillmk">${pl0 === 'moon' ? '🪨' : pl0 === 'mars' ? (tf0 >= 3 ? '🌿' : '⛰️') : '⛰️'}</span>`;
     if (tr === 'mount' && !b) inner += `<span class="mountmk">${pl0 === 'moon' ? '🌑' : pl0 === 'mars' ? (tf0 >= 3 ? '🌿' : '🌋') : '🏔️'}</span>`;
+    if (T && !b && tr === 'land' && T.crater.has(i)) {
+      const csz = 58 + ((r * 3 + c * 5) % 3) * 15;   // 충돌 분화구 크기를 칸마다 다르게 (58·73·88px)
+      inner += `<span class="cratermk" style="width:${csz}px;height:${csz}px"></span>`;
+    }
     const fl = FLOWERS[(j + z * 5) % ZT];
-    if (!b && fl && tr === 'land' && i !== tSpot) {
+    const flSkip = !!T && (T.crater.has(i) || T.mare.has(i) || T.mesa.has(i) || T.vent.has(i) || T.dune.has(i));
+    if (!b && fl && tr === 'land' && i !== tSpot && !flSkip) {
       let flemo;
       if (pl0 === 'earth') flemo = z === 2 && r === ROWS - 2 ? '🐚' : z === 1 ? '🌲' : '🌼';
       else if (tf0 >= 3) flemo = z === 2 ? '🌺' : z === 1 ? '🌳' : '🌷';        // 🌱 생태계 — 푸른 나무·꽃
-      else flemo = pl0 === 'moon' ? (z === 2 ? '❄️' : z === 1 ? '🪨' : '🌑') : (z === 2 ? '🧊' : z === 1 ? '🪨' : '🌵');
+      else if (pl0 === 'moon') flemo = z === 2 ? '❄️' : '🪨';
+      else flemo = z === 2 ? '🧊' : '🪨';                                        // 🔴 화성 황무지 — 식물(🌵) 없음. 바위·모래·얼음뿐
       inner += `<span class="flower" style="left:${fl}px;top:${(fl * 7) % 60 + 10}px">${flemo}</span>`;
     }
     if (b) {
@@ -11748,7 +11881,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-25a';
+const BUILD = '2026-12-25b';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -11808,7 +11941,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=44', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=45', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
