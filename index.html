@@ -7024,7 +7024,7 @@ function renderPanel() {
   $('pbody').innerHTML = h;
   renderTop();
 }
-function renderAll() { renderMap(); renderPanel(); renderGoal(); renderTop(); }
+function renderAll() { planetApply(); renderMap(); renderPanel(); renderGoal(); renderTop(); }   // 🪐 planetApply 를 먼저 — 구역 이름(ZONES)이 renderMap/renderZones 전에 달·화성 전용으로 바뀐다
 
 /* =====================================================================
    창
