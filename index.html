@@ -1714,6 +1714,21 @@ body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .
   <div class="exNote">다시 들어오고 싶으면 다시 열기를 눌러 주세요.</div>
 </div>
 </div>
+<!-- 🧪 가짜 JS 오류 블루스크린 장난 — 진짜 오류 아님 · HTML 오버레이만 (콘솔 오류 0 · 세이브/상태 영향 0) · 2026-12-26c -->
+<div id="bsod" hidden role="dialog" aria-label="장난 오류 화면">
+  <div class="bsFace">:(</div>
+  <div class="bsTx">Your village ran into a problem and needs to <b>have more fun</b>.<br>마을에 잠시 잡음이 났어요. (걱정 마세요 — <b>장난</b>이에요!)</div>
+  <div class="bsErr"><b>Uncaught BrainOverflowError: TooMuchFunException</b><br>&nbsp;&nbsp;&nbsp;&nbsp;at village.js:9999:42</div>
+  <div class="bsStack">    at buildDreamHouse (village.js:123)
+    at overclockReactor (village.js:404)
+    at rainCandy (village.js:777)
+    at playWithPickle (village.js:9999)
+    at 즐거움_처리기 (fun.js:0)</div>
+  <div class="bsBar"><span>37% 완료</span><span class="bsBarT"><i></i></span></div>
+  <div class="bsQr">마을 복구 코드: M-A-U-L 🍀</div>
+  <button class="bsBack" id="bsBack" type="button">😎 속았지롱! 마을로 돌아가기</button>
+  <div class="bsHint">Esc를 눌러도 돌아가요 · 이 화면은 진짜 오류가 아니에요</div>
+</div>
 
 <script>
 'use strict';
@@ -13908,21 +13923,6 @@ document.getElementById("qr").addEventListener("click", e=>{
   <div id="qrBigIn"></div>
   <div class="u">https://www59428.github.io/green-v11age-season/</div>
   <div class="x">아무 데나 누르면 닫혀요</div>
-</div>
-<!-- 🧪 가짜 JS 오류 블루스크린 장난 — 진짜 오류 아님 · HTML 오버레이만 (콘솔 오류 0 · 세이브/상태 영향 0) · 2026-12-26c -->
-<div id="bsod" hidden role="dialog" aria-label="장난 오류 화면">
-  <div class="bsFace">:(</div>
-  <div class="bsTx">Your village ran into a problem and needs to <b>have more fun</b>.<br>마을에 잠시 잡음이 났어요. (걱정 마세요 — <b>장난</b>이에요!)</div>
-  <div class="bsErr"><b>Uncaught BrainOverflowError: TooMuchFunException</b><br>&nbsp;&nbsp;&nbsp;&nbsp;at village.js:9999:42</div>
-  <div class="bsStack">    at buildDreamHouse (village.js:123)
-    at overclockReactor (village.js:404)
-    at rainCandy (village.js:777)
-    at playWithPickle (village.js:9999)
-    at 즐거움_처리기 (fun.js:0)</div>
-  <div class="bsBar"><span>37% 완료</span><span class="bsBarT"><i></i></span></div>
-  <div class="bsQr">마을 복구 코드: M-A-U-L 🍀</div>
-  <button class="bsBack" id="bsBack" type="button">😎 속았지롱! 마을로 돌아가기</button>
-  <div class="bsHint">Esc를 눌러도 돌아가요 · 이 화면은 진짜 오류가 아니에요</div>
 </div>
 <script>
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
