@@ -1616,34 +1616,25 @@ body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .
 /* 🧪 과학 연구 번호 배지 + 가짜 JS 오류 블루스크린 장난 (2026-12-26d 업그레이드 · 시즌2 4차) */
 .scino{display:inline-block; font-family:'Courier New',monospace; font-size:13px; font-weight:900; color:#6a3d99; background:#f3ecfb; border:1px solid #e2d3f1; border-radius:7px; padding:1px 5px; margin-right:7px; vertical-align:3px}
 /* 윈도우식 가짜 BSOD — 전체 화면 파란색 · 0%→100% 진행 · 😝 힝~ 속았지! 리빌 · 100% 장난 (진짜 오류 아님) */
-#bsod{position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center; background:#0078d7; color:#fff; font-family:'Pretendard','Malgun Gothic','Noto Sans KR','Segoe UI',system-ui,-apple-system,sans-serif; padding:5vh 5vw; text-align:left; box-sizing:border-box; cursor:default; overflow:auto; transition:opacity .32s ease; opacity:1}
+/* 윈도우 11 한국어 BSOD와 99.9% 똑같은 가짜 오류 화면 — #0078d7 · :( · XX% 완료 · QR · 중지 코드 (2026-12-26f 업그레이드 · 진짜 오류 아님 · 100%에서 😝 힝~ 속았지!) */
+#bsod{position:fixed; inset:0; z-index:99999; display:block; background:#0078d7; color:#fff; font-family:'Segoe UI','Malgun Gothic','맑은 고딕','Noto Sans KR',system-ui,-apple-system,sans-serif; padding:0; margin:0; text-align:left; box-sizing:border-box; cursor:none; overflow:hidden; transition:opacity .32s ease; opacity:1; -webkit-user-select:none; user-select:none}
 #bsod[hidden]{display:none}
 #bsod.out{opacity:0}
-#bsod .bsInner{width:100%; max-width:820px; position:relative; z-index:2}
-#bsod .bsFace{font-size:clamp(64px,14vw,112px); line-height:1; font-weight:300; margin-bottom:18px; letter-spacing:1px}
-#bsod .bsTx{font-size:clamp(15px,2.1vw,21px); line-height:1.55; font-weight:400; word-break:keep-all}
-#bsod .bsPct{font-size:clamp(20px,3vw,30px); font-weight:300; margin:22px 0 24px}
-#bsod .bsPct b{font-weight:300}
-#bsod .bsInfo{display:flex; gap:18px; align-items:flex-start}
-#bsod .bsQrBox{flex:0 0 auto; width:112px; height:112px; background:#fff; padding:7px; border-radius:2px; box-sizing:border-box}
-#bsod .bsQrBox svg{display:block}
-#bsod .bsMeta{font-size:clamp(12px,1.5vw,14px); line-height:1.65; opacity:.96}
-#bsod .bsMeta b{display:block; font-size:clamp(13px,1.7vw,16px); margin-bottom:4px}
+#bsod .bsInner{position:absolute; left:clamp(26px,9vw,160px); right:clamp(22px,8vw,140px); top:clamp(38px,19vh,230px); z-index:2}
+#bsod .bsFace{font-size:clamp(90px,14vw,170px); font-weight:300; line-height:1.0; margin:0 0 26px -6px; letter-spacing:0}
+#bsod .bsTx{font-size:clamp(17px,1.9vw,25px); line-height:1.42; font-weight:400; max-width:800px; word-break:keep-all}
+#bsod .bsPct{font-size:clamp(17px,1.9vw,25px); font-weight:400; margin:30px 0 0}
+#bsod .bsPct b{font-weight:400}
+#bsod .bsInfo{display:flex; gap:18px; align-items:flex-start; margin-top:38px; max-width:940px}
+#bsod .bsQrBox{flex:0 0 auto; width:clamp(88px,8.2vw,112px); height:clamp(88px,8.2vw,112px); background:#fff; padding:6px; border-radius:0; box-sizing:border-box}
+#bsod .bsQrBox svg{display:block; width:100%; height:100%}
+#bsod .bsMeta{font-size:clamp(11px,1.15vw,14px); line-height:1.5; opacity:.97}
 #bsod .bsMeta span{display:block}
-#bsod .bsBackRow{margin-top:22px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-#bsod .bsBack{background:#fff; color:#005a9e; border:0; border-radius:6px; font-family:inherit; font-weight:800; font-size:16px; padding:11px 20px; cursor:pointer; box-shadow:0 3px 0 rgba(0,0,0,.28)}
-#bsod .bsBack:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28)}
-#bsod .bsHint{font-size:13px; opacity:.85}
-/* 글리치·스캔라인 연출 */
-#bsod .bsScan{position:absolute; inset:0; pointer-events:none; z-index:1; background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.055) 1px 3px); mix-blend-mode:overlay}
-#bsod.glitch{animation:bsodOpen .42s steps(2,end) both}
-#bsod.glitch .bsInner{animation:bsodJit 2.8s steps(1,end) infinite}
-#bsod.glitch .bsScan{animation:bsodScan 2.2s linear infinite}
-@keyframes bsodOpen{0%{filter:invert(1) hue-rotate(180deg); transform:translateX(-6px) skewX(-1deg)} 25%{filter:brightness(1.9); transform:translateX(5px)} 50%{filter:invert(1); transform:translateX(-3px) scaleY(1.02)} 75%{filter:brightness(1.4); transform:none} 100%{filter:none; transform:none}}
-@keyframes bsodJit{0%,92%,100%{transform:none; opacity:1} 93%{transform:translateX(-2px); opacity:.92} 95%{transform:translateX(2px) skewX(.6deg)} 97%{transform:translateX(-1px); opacity:.96}}
-@keyframes bsodScan{0%{background-position:0 0} 100%{background-position:0 120px}}
+#bsod .bsFoot{position:fixed; right:10px; bottom:8px; z-index:4; font-size:11px; line-height:1.3; opacity:.55; text-align:right; pointer-events:none; cursor:none}
+#bsod .bsScan{display:none}
+#bsod .bsBackRow{display:none}
 /* 😝 힝~ 속았지! 리빌 */
-#bsod .bsReveal{position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s ease; background:radial-gradient(circle at 50% 42%,#fff6b8 0%,#ffd447 34%,#ff9f43 68%,#ff5d8f 100%); color:#3a1c00; text-align:center; overflow:hidden}
+#bsod .bsReveal{position:absolute; inset:0; z-index:3; display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .22s ease; background:radial-gradient(circle at 50% 42%,#fff6b8 0%,#ffd447 34%,#ff9f43 68%,#ff5d8f 100%); color:#3a1c00; text-align:center; overflow:hidden; cursor:pointer}
 #bsod .bsReveal.on{opacity:1; pointer-events:auto; animation:bsodShake .5s cubic-bezier(.36,.07,.19,.97) both}
 #bsod .bsRevealFace{font-size:clamp(84px,20vw,160px); line-height:1; animation:bsodPop .55s cubic-bezier(.2,1.6,.4,1) both}
 #bsod .bsRevealTx{font-family:'Jua','Noto Sans KR',sans-serif; font-size:clamp(36px,8vw,72px); font-weight:800; margin-top:10px; text-shadow:0 4px 0 #fff,0 8px 16px rgba(90,30,0,.35); animation:bsodPop .55s .08s cubic-bezier(.2,1.6,.4,1) both}
@@ -1652,7 +1643,6 @@ body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .
 @keyframes bsodShake{0%,100%{transform:translate(0,0) rotate(0)} 15%{transform:translate(-8px,4px) rotate(-2deg)} 30%{transform:translate(8px,-5px) rotate(2deg)} 45%{transform:translate(-6px,-3px) rotate(-1deg)} 60%{transform:translate(6px,4px) rotate(1deg)} 80%{transform:translate(-3px,2px) rotate(0)}}
 @keyframes bsodPop{0%{transform:scale(.3) rotate(-8deg); opacity:0} 70%{transform:scale(1.12) rotate(3deg); opacity:1} 100%{transform:scale(1) rotate(0); opacity:1}}
 @keyframes bsodFall{0%{transform:translateY(0) rotate(0); opacity:0} 8%{opacity:1} 100%{transform:translateY(118vh) rotate(var(--rot,360deg)); opacity:.95}}
-@media (max-width:640px){#bsod .bsInfo{gap:12px} #bsod .bsQrBox{width:86px; height:86px} #bsod .bsBack{font-size:15px; padding:10px 16px}}
 /* 🎖️ 장군 & 영웅 · 🤝 글로벌 정상회담 · 📡 외계 문명 교신소 (2026-12-26d · 시즌2 4차) */
 .hrolist,.smlist{display:flex; flex-direction:column; gap:10px; margin:12px 0}
 .hrocard,.smcard{display:flex; align-items:center; gap:12px; background:#fffdf6; border:2px solid #ecd28f; border-radius:14px; padding:12px 14px; flex-wrap:wrap}
@@ -1784,27 +1774,22 @@ body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .
 </div>
 </div>
 <!-- 🧪 가짜 JS 오류 블루스크린 장난 (2026-12-26d 업그레이드) — 진짜 오류 아님 · HTML 오버레이만 (콘솔 오류 0 · 세이브/상태 영향 0) -->
+<!-- 🧪 가짜 JS 오류 블루스크린 장난 (2026-12-26f — 윈도우 11 한국어 BSOD와 99.9% 똑같이) — 진짜 오류 아님 · HTML 오버레이만 (콘솔 오류 0 · 세이브/상태 영향 0) -->
 <div id="bsod" hidden role="dialog" aria-label="장난 오류 화면">
-  <div class="bsScan" aria-hidden="true"></div>
   <div class="bsInner">
     <div class="bsFace">:(</div>
-    <div class="bsTx">PC에 문제가 발생하여 다시 시작해야 합니다. 일부 오류 정보를 수집하고 있습니다. 잠시만 기다려 주시면 자동으로 다시 시작합니다.</div>
+    <div class="bsTx">PC에 문제가 발생하여 다시 시작해야 합니다. 일부 오류 정보를 수집하고 있으며, 그런 다음 자동으로 다시 시작합니다.</div>
     <div class="bsPct"><b id="bsPct">0</b>% 완료</div>
     <div class="bsInfo">
       <div class="bsQrBox" id="bsQr" aria-hidden="true"></div>
       <div class="bsMeta">
-        <b>중지 코드: CRITICAL_FUN_OVERFLOW</b>
-        <span>실패한 작업: TooMuchFunException</span>
-        <span>파일: village.js · 9999:42 · 즐거움_처리기</span>
-        <span>이 문제에 대한 자세한 정보는 https://www.windows.com/stopcode 를 방문하세요</span>
-        <span style="opacity:.85">※ 100%가 되면… 뭔가 재미있는 일이 생겨요 😉 (실제 음성 「힝~ 속았지!」 재생 · 장난 화면이에요)</span>
+        <span>이 문제와 가능한 해결 방법에 대한 자세한 내용을 보려면 https://www.windows.com/stopcode를 방문하세요.</span>
+        <span>지원 담당자에게 문의하는 경우 이 정보를 제공하세요.</span>
+        <span>중지 코드: CRITICAL_PROCESS_DIED</span>
       </div>
     </div>
-    <div class="bsBackRow">
-      <button class="bsBack" id="bsBack" type="button">😎 건너뛰고 마을로 돌아가기</button>
-      <span class="bsHint">Esc를 눌러도 바로 돌아가요 · 이 화면은 진짜 오류가 아니에요</span>
-    </div>
   </div>
+  <div class="bsFoot">가짜 장난 화면 · 진짜 오류 아님 · Esc로 닫기</div>
   <div class="bsReveal" id="bsReveal" aria-hidden="true">
     <div class="bsConfetti" id="bsConfetti" aria-hidden="true"></div>
     <div class="bsRevealFace">😝</div>
@@ -2196,7 +2181,28 @@ ST.zoo = { e: '🐾', n: '마을 동물원 & 펫 카페', cat: '건축', kind: '
 ST.michelin = { e: '🍽️', n: '미슐랭 맛집 거리', cat: '건축', kind: 'bld', cost: 1300, time: 150, jobs: 3, use: 3,
   desc: '미식 거리 · 어디든 짓기 (최대 2곳) · 계절별 미식 트렌드 메뉴 순환 (봄 나물 코스 / 여름 냉면 & 빙수 / 가을 송이 스테이크 / 겨울 전골) · 모든 수입 +8%/곳 (최대 +16%) · 😊 행복도 +5/곳 · 일자리 3 · 에너지 3',
   catWhy: '미슐랭 맛집 거리는 요리사와 홀 직원이 그 안에서 일하고 주민과 미식가가 계절 별미를 먹으러 오는 공간이에요. 사람이 머무는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier', 'auction', 'insurance', 'cruise', 'antimatter', 'teleport', 'bioheal', 'elevator', 'turret', 'alien', 'themepark', 'zoo', 'michelin'];
+/* =====================================================================
+   🌿 시즌2 6차 — 자연 & 생태 4종 (2026-12-26f)
+   🐝 도시 양봉장 · 🌿 수직 정원 마천루 · 🦅 철새 보호 습지 · 🌋 지열 발전소
+   ===================================================================== */
+/* 🐝 도시 양봉장 — 구역 제한 없음 · 최대 2곳 · 40초 ÷ 가동 수마다 꿀 수확 🪙+220/곳 (🌸 봄·☀️ 여름 ×1.5 = 🪙+330/곳)
+   😊 행복 +4/곳 (봄·여름 ×1.5 = +6/곳) · 수확은 자동 */
+ST.apiary = { e: '🐝', n: '도시 양봉장', cat: '건축', kind: 'bld', cost: 850, time: 110, jobs: 2, use: 1,
+  desc: '양봉장 · 어디든 짓기 (최대 2곳) · 40초 ÷ 가동 수마다 꿀 수확 🪙+220/곳 (🌸 봄·☀️ 여름 ×1.5) · 😊 행복도 +4/곳 (봄·여름 +6/곳) · 일자리 2 · 에너지 1',
+  catWhy: '도시 양봉장은 양봉가가 벌통을 돌보며 꿀을 거두는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🌿 수직 정원 마천루 — 구역 제한 없음 · 최대 2곳 · 주민 +45명 · 😊 행복 +12/곳 · 10초마다 오염도 -4/곳 (최대 2곳 -8) */
+ST.vertgarden = { e: '🌿', n: '수직 정원 마천루', cat: '건축', kind: 'bld', cost: 1500, time: 170, res: 45, use: 8,
+  desc: '친환경 고밀도 주거 · 어디든 짓기 (최대 2곳) · 주민 45명 · 😊 행복도 +12/곳 · 10초마다 오염도 -4/곳 · 에너지 8',
+  catWhy: '수직 정원 마천루는 주민이 그 안에서 살아가고 정원 관리원이 초록빛 벽과 옥상을 가꾸는 주거 공간이에요. 사람이 생활하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🦅 철새 보호 습지 — 구역 제한 없음 · 최대 2곳 · 철새 관광 수입 +10%/곳 (🌸 봄·🍂 가을) · +6%/곳 (그 외) · 😊 행복 +7/곳 · 12초마다 오염도 -1/곳 */
+ST.wetland = { e: '🦅', n: '철새 보호 습지', cat: '건축', kind: 'bld', cost: 1200, time: 130, jobs: 2, use: 2,
+  desc: '생태 관광 · 어디든 짓기 (최대 2곳) · 철새 관광 수입 +10%/곳 (🌸 봄·🍂 가을) · +6%/곳 (그 외 계절) · 😊 행복도 +7/곳 · 12초마다 오염도 -1/곳 · 일자리 2 · 에너지 2',
+  catWhy: '철새 보호 습지는 탐방객과 관리원이 철새를 지켜보며 머무는 자연 보호 공간이에요. 사람이 머무는 공간을 갖춘 구조물이에요.' };
+/* 🌋 지열 발전소 — ⛰️ 2구역 · 산 너머 전용 (🚇 터널 1곳 필요) · 최대 2곳 · ⚡ +65/곳 · 오염 0 · 날씨 영향 없음 */
+ST.geothermal = { e: '🌋', n: '지열 발전소', cat: '토목', kind: 'civ', cost: 1900, time: 180, prod: 65, zone: 1, need: { tunnel: 1 },
+  desc: '⛰️ 2구역 · 산 너머에만 · 🚇 터널 1곳 필요 · 🌋 땅속 열로 에너지 +65 · 오염 0 · 날씨(폭염·미세먼지·가뭄·한파) 영향 없음 · 최대 2곳',
+  catWhy: '지열 발전소는 사람이 사는 곳이 아니라 땅속 깊은 곳의 뜨거운 열(자연환경)을 끌어와 전기를 만드는 발전 시설이에요. 자연환경을 바꿔 모두를 위해 쓰는 토목 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier', 'auction', 'insurance', 'cruise', 'antimatter', 'teleport', 'bioheal', 'elevator', 'turret', 'alien', 'themepark', 'zoo', 'michelin', 'apiary', 'vertgarden', 'wetland', 'geothermal'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -5597,6 +5603,86 @@ function startFireworksShow() {
   } catch (e) { try { fwStopShow(); } catch (er) { } return false; }
 }
 
+/* ---- 🌿 시즌2 6차 — 자연 & 생태 4종 도우미 (2026-12-26f) ---- */
+/* 🐝 도시 양봉장 — 어디든 · 최대 2곳 · 40초 ÷ 가동 수마다 꿀 수확 🪙+220/곳 (🌸 봄·☀️ 여름 ×1.5 = 🪙+330/곳)
+   😊 행복 +4/곳 (봄·여름 ×1.5 = +6/곳) · 꿀 수확은 자동 (샌드박스는 코인 변동 없음) */
+const APIARY_CAP = 2, APIARY_EVERY = 40, APIARY_COINS = 220, APIARY_HAPPY = 4, APIARY_SEASON_MUL = 1.5;
+function b6SeasonIdx() { const n = SEASONS.length; return (((typeof S.seasonIdx === 'number' && isFinite(S.seasonIdx) ? S.seasonIdx : 0) % n) + n) % n; }
+function b6Season() { return SEASONS[b6SeasonIdx()] || SEASONS[0]; }
+const apiaryN = () => Math.min(APIARY_CAP, sciFacCount('apiary'));
+const apiaryEvery = () => APIARY_EVERY / Math.max(1, apiaryN());
+const apiaryBoom = () => { const id = b6Season().id; return id === 'spring' || id === 'summer'; };
+const apiaryHappy = () => Math.round(apiaryN() * APIARY_HAPPY * (apiaryBoom() ? APIARY_SEASON_MUL : 1));      // +4/곳 · 봄·여름 +6/곳
+const apiaryHarvest = n => Math.round(APIARY_COINS * n * (apiaryBoom() ? APIARY_SEASON_MUL : 1));               // 수확 1회 🪙 +220/곳 · 봄·여름 +330/곳
+function freshApiary() { return { t: 0, harvests: 0, earned: 0 }; }
+function fixApiary(x) {
+  const o = freshApiary();
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return o;
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  ['harvests', 'earned'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  return o;
+}
+const apiaryState = () => { if (!S.apiary || typeof S.apiary !== 'object') S.apiary = freshApiary(); if (typeof S.apiary.t !== 'number' || !isFinite(S.apiary.t) || S.apiary.t < 0) S.apiary.t = 0; return S.apiary; };
+const apiaryWait = () => { const n = apiaryN(); if (n <= 0) return 0; return Math.max(0, apiaryEvery() - (apiaryState().t || 0)); };
+
+/* 🌿 수직 정원 마천루 — 어디든 · 최대 2곳 · 주민 +45명(ST.res) · 😊 행복 +12/곳 · 10초마다 오염도 -4/곳 (최대 2곳 -8) */
+const VERT_CAP = 2, VERT_HAPPY = 12, VERT_POLL_EVERY = 10, VERT_POLL_EACH = 4;
+const vertN = () => Math.min(VERT_CAP, sciFacCount('vertgarden'));
+const vertHappy = () => vertN() * VERT_HAPPY;
+const vertPollDrop = () => vertN() * VERT_POLL_EACH;
+function freshVert() { return { t: 0, cleaned: 0 }; }
+function fixVert(x) {
+  const o = freshVert();
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return o;
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  if (typeof x.cleaned === 'number' && isFinite(x.cleaned) && x.cleaned >= 0) o.cleaned = Math.floor(x.cleaned);
+  return o;
+}
+const vertState = () => { if (!S.vert || typeof S.vert !== 'object') S.vert = freshVert(); if (typeof S.vert.t !== 'number' || !isFinite(S.vert.t) || S.vert.t < 0) S.vert.t = 0; return S.vert; };
+const vertWait = () => { const n = vertN(); if (n <= 0) return 0; return Math.max(0, VERT_POLL_EVERY - (vertState().t || 0)); };
+
+/* 🦅 철새 보호 습지 — 어디든 · 최대 2곳 · 철새 관광 수입 +10%/곳 (🌸 봄·🍂 가을) · +6%/곳 (그 외) · 😊 행복 +7/곳 · 12초마다 오염도 -1/곳 */
+const WETLAND_CAP = 2, WETLAND_INCOME_SEASON = 10, WETLAND_INCOME_BASE = 6, WETLAND_HAPPY = 7, WETLAND_POLL_EVERY = 12, WETLAND_POLL_EACH = 1;
+const wetlandN = () => Math.min(WETLAND_CAP, sciFacCount('wetland'));
+const wetlandBurst = () => { const id = b6Season().id; return id === 'spring' || id === 'autumn'; };
+const wetlandIncomeEach = () => wetlandBurst() ? WETLAND_INCOME_SEASON : WETLAND_INCOME_BASE;
+const wetlandIncomePct = () => wetlandN() * wetlandIncomeEach();          // 봄·가을 +10%/곳 (최대 +20%) · 그 외 +6%/곳 (최대 +12%)
+const wetlandHappy = () => wetlandN() * WETLAND_HAPPY;
+const wetlandPollDrop = () => wetlandN() * WETLAND_POLL_EACH;
+function freshWetland() { return { t: 0, cleaned: 0 }; }
+function fixWetland(x) {
+  const o = freshWetland();
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return o;
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  if (typeof x.cleaned === 'number' && isFinite(x.cleaned) && x.cleaned >= 0) o.cleaned = Math.floor(x.cleaned);
+  return o;
+}
+const wetlandState = () => { if (!S.wetland || typeof S.wetland !== 'object') S.wetland = freshWetland(); if (typeof S.wetland.t !== 'number' || !isFinite(S.wetland.t) || S.wetland.t < 0) S.wetland.t = 0; return S.wetland; };
+const wetlandWait = () => { const n = wetlandN(); if (n <= 0) return 0; return Math.max(0, WETLAND_POLL_EVERY - (wetlandState().t || 0)); };
+
+/* 🌋 지열 발전소 — ⛰️ 2구역 · 산 너머 전용 (🚇 터널 1곳 필요) · 최대 2곳 · ⚡ +65/곳 · 오염 0 · 날씨(폭염·미세먼지·가뭄·한파) 영향 없음 */
+const GEOTHERMAL_CAP = 2, GEOTHERMAL_PROD = 65;
+const geothermalN = () => Math.min(GEOTHERMAL_CAP, sciFacCount('geothermal'));
+const geothermalOn = () => geothermalN() > 0;
+const geothermalPower = () => geothermalN() * GEOTHERMAL_PROD;
+
+/* 시즌2 6차 정보 창 · 리포트 타일 — 남은 시간 · 현재 계절 표시만 1초마다 갱신 */
+function syncB6Live() {
+  if (!M || (M.view !== 'info' && M.view !== 'report')) return;
+  const setAll = (sel, txt) => document.querySelectorAll('#mbox ' + sel).forEach(el => { if (el.textContent !== txt) el.textContent = txt; });
+  const wetTxt = () => { const s = b6Season(); return `${s.e} ${s.n} — 수입 +${wetlandIncomeEach()}%/곳${wetlandBurst() ? ' (철새 관광 성수기!)' : ' (봄·가을이면 +10%/곳)'}`; };
+  if (M.view === 'report') {
+    if (apiaryN() > 0) setAll('[data-apiarycd]', `⏱ 다음 수확까지 ${mmss(apiaryWait())}`);
+    if (vertN() > 0) setAll('[data-vertcd]', `🏭 다음 오염 정화까지 ${mmss(vertWait())}`);
+    if (wetlandN() > 0) setAll('[data-wetsea]', wetTxt());
+    return;
+  }
+  const b = S.map[M.i]; if (!b) return;
+  if (b.k === 'apiary' && apiaryN() > 0) setAll('[data-apiarycd]', `⏱ 다음 수확까지 ${mmss(apiaryWait())}`);
+  else if (b.k === 'vertgarden' && vertN() > 0) setAll('[data-vertcd]', `🏭 다음 오염 정화까지 ${mmss(vertWait())}`);
+  else if (b.k === 'wetland' && wetlandN() > 0) setAll('[data-wetsea]', wetTxt());
+}
+
 /* ---- 🎬 영화관 & 문화센터 · 🍢 야시장 & 푸드트럭 거리 · 🎓 대학교 & 인재 양성소 · 📺 방송국 & 홍보 캠페인 (2026-12-24g) ---- */
 const CINEMA_CAP = 2, CINEMA_INCOME_PCT = 6, CINEMA_HAPPY = 7;
 const CINEMA_MS = 40000, CINEMA_CD = 60000, CINEMA_TICK = 8, CINEMA_TICK_COINS = 120, CINEMA_PREM_HAPPY = 8;
@@ -7041,7 +7127,8 @@ function freshWorld(mapId) {
            aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0, cinema: freshCinema(), uni: freshUni(), broadcast: freshBroadcast(),
            pirate: freshPirate(), climateT: 0, deepsea: freshDeepsea(), glacier: freshGlacier(),
            crypto: freshCrypto(), auction: freshAuction(), insurance: freshInsurance(), cruise: freshCruise(), alien: freshAlien(),
-           themepark: freshThemepark(), zoo: freshZoo(), fireworks: freshFireworks() };
+           themepark: freshThemepark(), zoo: freshZoo(), fireworks: freshFireworks(),
+           apiary: freshApiary(), vert: freshVert(), wetland: freshWetland() };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), terra: freshTerra(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -7148,6 +7235,10 @@ function fixWorldFields(w) {
   w.themepark = fixThemepark(w.themepark);
   w.zoo = fixZoo(w.zoo);
   w.fireworks = fixFireworks(w.fireworks);
+  // 🌿 시즌2 6차 — 도시 양봉장 · 수직 정원 마천루 · 철새 보호 습지 상태 (2026-12-26f) — 예전 세이브에도 기본값을 채운다
+  w.apiary = fixApiary(w.apiary);
+  w.vert = fixVert(w.vert);
+  w.wetland = fixWetland(w.wetland);
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -7597,6 +7688,9 @@ function happiness() {
     zoo: zooHappy(),                         // 🐾 동물원 & 펫 카페 — 마리당 +3 (최대 6마리 +18, 2026-12-26e)
     michelin: michelinHappy(),               // 🍽️ 미슐랭 맛집 거리 — +5/곳 (최대 2곳 +10, 2026-12-26e)
     fw: fireworksHappy(),                    // 🎆 연말 불꽃놀이 — 기념 행복 버프 +15 (120초, 2026-12-26e)
+    apiary: apiaryHappy(),                   // 🐝 도시 양봉장 — 😊 +4/곳 (🌸 봄·☀️ 여름 ×1.5 = +6/곳, 2026-12-26f)
+    vertgarden: vertHappy(),                 // 🌿 수직 정원 마천루 — 😊 +12/곳 (최대 2곳 +24, 2026-12-26f)
+    wetland: wetlandHappy(),                 // 🦅 철새 보호 습지 — 😊 +7/곳 (최대 2곳 +14, 2026-12-26f)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -7605,7 +7699,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.subway + plus.teleport + plus.bio + plus.summit + plus.hero + plus.themepark + plus.zoo + plus.michelin + plus.fw + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + plus.auction + plus.cruise + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.subway + plus.teleport + plus.bio + plus.summit + plus.hero + plus.themepark + plus.zoo + plus.michelin + plus.fw + plus.apiary + plus.vertgarden + plus.wetland + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + plus.auction + plus.cruise + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -7644,6 +7738,9 @@ function happyReason() {
   if (x.plus.zoo) bits.push(`🐾 동물원 +${x.plus.zoo}`);
   if (x.plus.michelin) bits.push(`🍽️ 미슐랭 거리 +${x.plus.michelin}`);
   if (x.plus.fw) bits.push(`🎆 불꽃놀이 +${x.plus.fw}`);
+  if (x.plus.apiary) bits.push(`🐝 양봉장 +${x.plus.apiary}`);
+  if (x.plus.vertgarden) bits.push(`🌿 수직 정원 +${x.plus.vertgarden}`);
+  if (x.plus.wetland) bits.push(`🦅 철새 습지 +${x.plus.wetland}`);
   if (x.plus.terra) bits.push(`🌱 테라포밍 +${x.plus.terra}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
@@ -7855,12 +7952,14 @@ function effOf(b, i) {
   // 🪐 시작 행성 보정 (2026-12-24i) — 🌙 달 기지: 태양광 ×1.25 · 🔴 화성: 태양광 ×0.9 · 핵융합·풍력 ×1.2
   if (solarAdd) { const pl = planetId(); if (pl === 'moon') prod += Math.round(solarAdd * 0.25); else if (pl === 'mars') prod -= Math.round(solarAdd * 0.10); }
   if (b.k === 'wind' || b.k === 'fusion') { const wf = planet().windFusionMul || 1; if (wf !== 1) prod = Math.round(prod * wf); }
+  // 🌋 지열 발전소 — 땅속 열로 발전하므로 날씨(폭염·미세먼지·가뭄·한파) 보정을 받지 않는다 (2026-12-26f)
+  const weatherImmune = b.k === 'geothermal';
   // 폭염 — 단열·옥상 정원·목재로 지은 곳은 냉방을 덜 쓴다
-  if (S.heatOff > now && !DIS.heat.safe(b)) use = Math.round(use * 1.6);
+  if (S.heatOff > now && !weatherImmune && !DIS.heat.safe(b)) use = Math.round(use * 1.6);
   // 미세먼지 — 판이 더러워져 태양광이 줄어든다
-  if (S.smogOff > now && b.d && (b.d.use || []).includes('solar')) prod = Math.max(0, prod - 2);
+  if (S.smogOff > now && !weatherImmune && b.d && (b.d.use || []).includes('solar')) prod = Math.max(0, prod - 2);
   // 가뭄 — 저수지가 낮아져 수력이 줄어든다
-  if (S.dryOff > now && b.k === 'dam') prod = Math.max(0, Math.round(prod * .4));
+  if (S.dryOff > now && !weatherImmune && b.k === 'dam') prod = Math.max(0, Math.round(prod * .4));
   // 하드모드 — 건물 사용 전기 2배 · 발전소(풍력·수력·조력) 상시 오버클럭 1.5배
   // 일반 모드 — 발전소 정보 창의 오버클럭 스위치(b.ocOn)를 켠 발전소만 1.5배
   if (S.mode === 'hard') {
@@ -7926,6 +8025,7 @@ function town() {
   t.themeparkPct = themeparkIncomePct();            // 🎪 초대형 놀이공원 — 관람차·롤러코스터 운행 시 모든 수입 +8%/기 (둘 다 +15%, 2026-12-26e)
   t.zooPct = zooIncomePct();                        // 🐾 동물원 & 펫 카페 — 입양한 동물 1마리당 관광 수입 +1.5% (최대 +9%, 2026-12-26e)
   t.michelinPct = michelinIncomePct();              // 🍽️ 미슐랭 맛집 거리 — 가동 1곳당 모든 수입 +8% (최대 2곳 +16%, 2026-12-26e)
+  t.wetlandPct = wetlandIncomePct();                // 🦅 철새 보호 습지 — 🌸 봄·🍂 가을 +10%/곳 · 그 외 +6%/곳 (최대 2곳 +20% / +12%, 2026-12-26f)
   t.minePct = mineIncomePct();                      // 💎 지하 광산 & 제련소 — 가동 1곳당 제련 수입 +5% (최대 3곳 +15%)
   t.lawPct = lawIncomePct();                        // 📜 법안 — 연구 보조금 -8% · 복지 확대 -10%
   t.towerPct = towerIncomePct();                    // 🗼 전망 타워 — 1곳당 +5% (최대 3곳 +15%)
@@ -7944,7 +8044,7 @@ function town() {
   t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
   t.auctionPct = auctionIncomePct();                // 🏛️ 경매장 소장 유물 — 모든 수입 +% (2026-12-26b)
   t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.teleportPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * (1 + t.elevatorPct / 100) * (1 + t.summitPct / 100) * (1 + t.themeparkPct / 100) * (1 + t.zooPct / 100) * (1 + t.michelinPct / 100) * (1 + t.auctionPct / 100) * prestigeIncomeMul();
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.teleportPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * (1 + t.elevatorPct / 100) * (1 + t.summitPct / 100) * (1 + t.themeparkPct / 100) * (1 + t.zooPct / 100) * (1 + t.michelinPct / 100) * (1 + t.wetlandPct / 100) * (1 + t.auctionPct / 100) * prestigeIncomeMul();
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse + t.glacierUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -7976,6 +8076,10 @@ function lockReason(k) {
   if (k === 'themepark' && countAll('themepark') >= THEMEPARK_CAP) return '🎪 초대형 놀이공원은 1곳만 지을 수 있어요';   // 🎪 초대형 놀이공원 — 1곳 (2026-12-26e)
   if (k === 'zoo' && countAll('zoo') >= ZOO_CAP) return '🐾 마을 동물원 & 펫 카페는 1곳만 지을 수 있어요';   // 🐾 동물원 & 펫 카페 — 1곳 (2026-12-26e)
   if (k === 'michelin' && countAll('michelin') >= MICHELIN_CAP) return `🍽️ 미슐랭 맛집 거리는 최대 ${MICHELIN_CAP}곳까지 지을 수 있어요`;   // 🍽️ 미슐랭 맛집 거리 — 최대 2곳 (2026-12-26e)
+  if (k === 'apiary' && countAll('apiary') >= APIARY_CAP) return `🐝 도시 양봉장은 최대 ${APIARY_CAP}곳까지 지을 수 있어요`;   // 🐝 도시 양봉장 — 최대 2곳 (2026-12-26f)
+  if (k === 'vertgarden' && countAll('vertgarden') >= VERT_CAP) return `🌿 수직 정원 마천루는 최대 ${VERT_CAP}곳까지 지을 수 있어요`;   // 🌿 수직 정원 마천루 — 최대 2곳 (2026-12-26f)
+  if (k === 'wetland' && countAll('wetland') >= WETLAND_CAP) return `🦅 철새 보호 습지는 최대 ${WETLAND_CAP}곳까지 지을 수 있어요`;   // 🦅 철새 보호 습지 — 최대 2곳 (2026-12-26f)
+  if (k === 'geothermal' && countAll('geothermal') >= GEOTHERMAL_CAP) return `🌋 지열 발전소는 최대 ${GEOTHERMAL_CAP}곳까지 지을 수 있어요`;   // 🌋 지열 발전소 — 최대 2곳 (2026-12-26f)
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
   const fl = facLockTxt(k); if (fl) return fl;  // 군사 시설 — 해당 전투 연구를 먼저 마쳐야 한다
   const sl = sciFacLockTxt(k); if (sl) return sl;  // 과학 시설 — 해당 과학 연구를 먼저 마쳐야 한다
@@ -8008,6 +8112,10 @@ function canBuildAt(k, i) {
   if (k === 'themepark' && countAll('themepark') >= THEMEPARK_CAP) return false;        // 🎪 초대형 놀이공원 — 1곳 (2026-12-26e)
   if (k === 'zoo' && countAll('zoo') >= ZOO_CAP) return false;                          // 🐾 동물원 & 펫 카페 — 1곳 (2026-12-26e)
   if (k === 'michelin' && countAll('michelin') >= MICHELIN_CAP) return false;           // 🍽️ 미슐랭 맛집 거리 — 최대 2곳 (2026-12-26e)
+  if (k === 'apiary' && countAll('apiary') >= APIARY_CAP) return false;                  // 🐝 도시 양봉장 — 최대 2곳 (2026-12-26f)
+  if (k === 'vertgarden' && countAll('vertgarden') >= VERT_CAP) return false;            // 🌿 수직 정원 마천루 — 최대 2곳 (2026-12-26f)
+  if (k === 'wetland' && countAll('wetland') >= WETLAND_CAP) return false;               // 🦅 철새 보호 습지 — 최대 2곳 (2026-12-26f)
+  if (k === 'geothermal' && countAll('geothermal') >= GEOTHERMAL_CAP) return false;      // 🌋 지열 발전소 — 최대 2곳 (2026-12-26f)
   if (k === 'elevator' && S.mode !== 'sandbox' && !elevatorReqOk()) return false;     // 🪐 궤도 엘리베이터 — 우주 기지 또는 높은 승급 등급 (샌드박스 자유)
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
@@ -8620,7 +8728,12 @@ function renderPanel() {
     · 🐾 <b>마을 동물원 & 펫 카페</b>(🪙${fmt(ST.zoo.cost)} · 일자리 3 · 에너지 2 · 구역 제한 없음 · 1곳): 판다·펭귄·레서판다·수달·고양이·강아지 <b>6마리</b>를 코인 입양 또는 <b>${ZOO_FREE_EVERY}초 무료 입양</b>(${ZOO_FREE_EVERY_SANDBOX}초 샌드박스)으로 입양 — 마리당 <b>😊 행복도 +${ZOO_HAPPY_EACH}</b> (최대 +${ZOO_HAPPY_EACH * ZOO_ANIMALS.length}) · <b>관광 수입 +${ZOO_INCOME_EACH}%</b> (최대 +${ZOO_INCOME_EACH * ZOO_ANIMALS.length}%). 지금: ${zooN() ? `✅ ${zooOwned()}/${ZOO_ANIMALS.length}마리 · 😊 +${zooHappy()} · 수입 +${zooIncomePct()}%${zooOwned() < ZOO_ANIMALS.length ? ` · 🎁 무료 입양 ${zooFreeReady() ? '준비 완료!' : mmss(zooFreeLeft() / 1000) + ' 남음'}` : ' · 🎉 6마리 완성!'}` : '없음'}<br>
     · 🍽️ <b>미슐랭 맛집 거리</b>(🪙${fmt(ST.michelin.cost)} · 일자리 3 · 에너지 3 · 구역 제한 없음 · 최대 ${MICHELIN_CAP}곳): 계절별 미식 트렌드 메뉴 순환(🌱 봄 나물 코스 / 🍧 여름 냉면 & 빙수 / 🍄 가을 송이 스테이크 / 🍲 겨울 뜨끈한 전골) — 가동 1곳당 <b>모든 수입 +${MICHELIN_INCOME_EACH}%</b> (최대 +${MICHELIN_INCOME_EACH * MICHELIN_CAP}%) · <b>😊 행복도 +${MICHELIN_HAPPY_EACH}/곳</b>. 지금: ${michelinN() ? `✅ ${michelinN()}/${MICHELIN_CAP}곳 · ${michelinDish().e} ${michelinDish().n} · 수입 +${michelinIncomePct()}% · 😊 +${michelinHappy()}` : '없음'}<br>
     · 🎆 <b>연말 불꽃놀이 & 드론쇼</b>(📊 리포트 → 🎆 불꽃놀이 시작 · 🎆 축하 카드): 전체 화면 Canvas <b>불꽃놀이 + 드론쇼</b>(별 → 하트 → 「2026」) 약 7초 — 기념 보상 <b>🪙+${fmt(FIREWORKS_COINS)}</b> · <b>😊 행복도 +${FIREWORKS_HAPPY}</b> (${Math.round(FIREWORKS_HAPPY_MS / 1000)}초) · 쿨다운 ${FIREWORKS_CD}초 (샌드박스 0초). 지금: ${fireworksState().shows ? `${fireworksState().shows}회 · 누적 🪙${fmt(fireworksState().earned || 0)}${fireworksCdLeft() > 0 ? ` · 다음 ${mmss(fireworksCdLeft() / 1000)} 뒤` : ' · 지금 가능'}` : '아직 시작 전'}<br>
-    · 🧪 <b>위험! 누르지 마세요</b>(⚙️ 설정): 장난 버튼 — 윈도우식 <b>가짜 블루스크린</b>이 <b>0% → 100%</b> 진행된 뒤 실제 음성 <b>「힝~ 속았지!」</b>(내장 MP3)가 나오고 음성이 끝나면 <b>저절로 마을로 돌아와요</b>. 진짜 오류·세이브 피해는 0.</div>`;
+    · 🧪 <b>위험! 누르지 마세요</b>(⚙️ 설정): 장난 버튼 — <b>윈도우 11 한국어 BSOD와 똑같은</b> 전체 화면 <b>가짜 블루스크린</b>(#0078d7 · :( · XX% 완료 · QR · 중지 코드, 커서 숨김)이 <b>0% → 100%</b> 진행된 뒤 실제 음성 <b>「힝~ 속았지!」</b>(내장 MP3)가 나오고 음성이 끝나면 <b>전체 화면을 나와 마을로 돌아와요</b>. 진짜 오류·세이브 피해는 0 · <b>Esc</b>로 바로 닫기.</div>`;
+  h += `<div class="rule" style="border-color:#b9dcb0;background:#f6fbf3"><b style="border-color:#8fc47f">🌿 시즌2 6차 — 자연 & 생태 4종 (2026-12-26f)</b><br>
+    · 🐝 <b>도시 양봉장</b>(🪙${fmt(ST.apiary.cost)} · 일자리 2 · 에너지 1 · 구역 제한 없음 · 최대 ${APIARY_CAP}곳): 완공·정상 가동 중이면 <b>${APIARY_EVERY}초 ÷ 가동 수</b>마다 꿀 수확 — <b>🪙${APIARY_COINS}/곳</b> + <b>😊 행복도 +${APIARY_HAPPY}/곳</b>. 🌸 봄·☀️ 여름에는 수확·행복도 <b>×${APIARY_SEASON_MUL}</b> 보너스! 지금: ${apiaryN() ? `✅ ${apiaryN()}/${APIARY_CAP}곳 가동 · 수확 🪙${fmt(apiaryHarvest(apiaryN()))} · 😊 +${apiaryHappy()} · 누적 🪙${fmt(apiaryState().earned || 0)}` : '없음'}<br>
+    · 🌿 <b>수직 정원 마천루</b>(🪙${fmt(ST.vertgarden.cost)} · 에너지 8 · 구역 제한 없음 · 최대 ${VERT_CAP}곳): 고밀도 친환경 주거 — <b>주민 +${ST.vertgarden.res}명/곳</b> · <b>😊 행복도 +${VERT_HAPPY}/곳</b> · <b>${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳</b>. 지금: ${vertN() ? `✅ ${vertN()}/${VERT_CAP}곳 가동 · 주민 +${vertN() * ST.vertgarden.res}명 · 😊 +${vertHappy()} · ${VERT_POLL_EVERY}초마다 오염도 -${vertPollDrop()}` : '없음'}<br>
+    · 🦅 <b>철새 보호 습지</b>(🪙${fmt(ST.wetland.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음 · 최대 ${WETLAND_CAP}곳): 철새 관광 — 가동 1곳당 <b>모든 수입 +${WETLAND_INCOME_SEASON}%</b>(🌸 봄·🍂 가을) / <b>+${WETLAND_INCOME_BASE}%</b>(그 외) · <b>😊 행복도 +${WETLAND_HAPPY}/곳</b> · ${WETLAND_POLL_EVERY}초마다 오염도 -${WETLAND_POLL_EACH}/곳. 지금: ${wetlandN() ? `✅ ${wetlandN()}/${WETLAND_CAP}곳 · ${b6Season().e} ${b6Season().n}${wetlandBurst() ? ' 철새 성수기' : ''} 수입 +${wetlandIncomePct()}% · 😊 +${wetlandHappy()}` : '없음'}<br>
+    · 🌋 <b>지열 발전소</b>(🪙${fmt(ST.geothermal.cost)} · ⛰️ ${ZONES[1].n} 전용 · 🚇 터널 1곳 필요 · 최대 ${GEOTHERMAL_CAP}곳): 가동 1곳당 <b>⚡ +${GEOTHERMAL_PROD}</b> · <b>오염 0</b> · 폭염·미세먼지·가뭄·한파 같은 <b>날씨 영향을 받지 않아요</b>. 지금: ${geothermalN() ? `✅ ${geothermalN()}/${GEOTHERMAL_CAP}곳 가동 · ⚡ +${geothermalPower()}` : '없음'}</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -9858,10 +9971,10 @@ const VIEWS = {
       ${lawStripHtml(true)}
       <div class="rptiles">
         ${terraOn() ? (() => { const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work, np = terraNextProj(); return `<div class="rptile tfrtile"><small>🌱 테라포밍</small><b>${td.e} ${stg}단계 · ${td.pct}%</b><span>${td.n} · 🪙 수입 +${td.income}% · 😊 +${td.happy} · ⚡ +${td.energy}% · 주민 +${td.pop}% · ${tw ? `진행 중 ⏳${mmss(terraWorkLeft())}` : np ? `다음 ${np.e} ${np.n}` : '🌍 완전 테라포밍 완성!'} · ⚡ 가속 +${terraAccelPct()}%<br><button class="gbtn" data-act="openTerra" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🌱 테라포밍 창 열기</button></span></div>`; })() : ''}
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.teleportPct ? ` (🌀 +${t.teleportPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.elevatorPct ? ` (🪐 +${t.elevatorPct}%)` : ''}${t.summitPct ? ` (🤝 +${t.summitPct}%)` : ''}${t.themeparkPct ? ` (🎪 +${t.themeparkPct}%)` : ''}${t.zooPct ? ` (🐾 +${t.zooPct}%)` : ''}${t.michelinPct ? ` (🍽️ +${t.michelinPct}%)` : ''}${t.auctionPct ? ` (🏛️ +${t.auctionPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.teleportPct ? ` (🌀 +${t.teleportPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.elevatorPct ? ` (🪐 +${t.elevatorPct}%)` : ''}${t.summitPct ? ` (🤝 +${t.summitPct}%)` : ''}${t.themeparkPct ? ` (🎪 +${t.themeparkPct}%)` : ''}${t.zooPct ? ` (🐾 +${t.zooPct}%)` : ''}${t.michelinPct ? ` (🍽️ +${t.michelinPct}%)` : ''}${t.wetlandPct ? ` (🦅 +${t.wetlandPct}%)` : ''}${t.auctionPct ? ` (🏛️ +${t.auctionPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
-        ${T('⚡ 전력', `${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.glacierUse ? ` · 🧊빙하 +${t.glacierUse}` : ''}${t.deficit ? (t.backupUse || t.glacierUse ? ` · 부족 ${t.deficit} → 예비 ${t.backupUse + t.glacierUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}${t.glacierCap ? ` · 🧊 빙하 저장고 ${t.glacierReserve || glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'} · ⚛️ 반물질 ${antimatterOn() ? `+${antimatterPower()} (오염 0 · 위험 0)` : 'OFF'}`)}
+        ${T('⚡ 전력', `${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.glacierUse ? ` · 🧊빙하 +${t.glacierUse}` : ''}${t.deficit ? (t.backupUse || t.glacierUse ? ` · 부족 ${t.deficit} → 예비 ${t.backupUse + t.glacierUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}${t.glacierCap ? ` · 🧊 빙하 저장고 ${t.glacierReserve || glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'} · ⚛️ 반물질 ${antimatterOn() ? `+${antimatterPower()} (오염 0 · 위험 0)` : 'OFF'} · 🌋 지열 ${geothermalOn() ? `+${geothermalPower()} (오염 0 · 날씨 영향 없음)` : 'OFF'}`)}
         ${sciTile}
         ${T('🛰️ 기상 예보', weatherOn() ? (wxf.nextAt ? `재난까지 ${mmss(wxf.left)}` : '예정 없음') : '없음', weatherOn()
           ? (terraOn() ? `🌱 테라포밍 ${terraStage()}단계 ${terraPct()}% · ${terraStage() >= 4 ? '환경 재해 완전 종료' : `환경 재해 위험 ×${terraHazardMul().toFixed(2)}`} · 예상 재난: ${wxNames}` : `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`)
@@ -9878,6 +9991,10 @@ const VIEWS = {
         ${(() => { const n = zooN(), o = zooOwned(), st = zooState(); return T('🐾 동물원 & 펫 카페', n ? `${o}/6마리 입양${zooFreeReady() ? ' · 🎁 무료 입양!' : ''}` : (countAll('zoo') ? '공사·중지' : '없음'), n ? `${ZOO_ANIMALS.map(a => `${st.owned.includes(a.k) ? a.e : '🔒'}`).join(' ')} · 😊 행복도 +${zooHappy()} · 관광 수입 +${zooIncomePct()}%${o < ZOO_ANIMALS.length ? ` · 🎁 무료 입양 ${zooFreeReady() ? '준비 완료!' : mmss(zooFreeLeft() / 1000) + ' 남음'}` : ' · 6마리 완성 🎉'} · 1곳` : `🏗️ 🐾 마을 동물원 & 펫 카페(🪙${fmt(ST.zoo.cost)} · 1곳)를 완공·가동하면 판다·펭귄·레서판다·수달·고양이·강아지 6마리를 입양해 😊 +18까지 키워요`); })()}
         ${(() => { const n = michelinN(), d = michelinDish(), s = SEASONS[michelinSeasonIdx()]; return T('🍽️ 미슐랭 맛집 거리', n ? `${n}/${MICHELIN_CAP}곳 · ${d.e} ${d.n}` : (countAll('michelin') ? '공사·중지' : '없음'), n ? `${s.e} ${s.n} 시즌 미식 트렌드 — ${d.desc} · 모든 수입 +${michelinIncomePct()}% (곳당 +${MICHELIN_INCOME_EACH}%) · 😊 행복도 +${michelinHappy()} (곳당 +${MICHELIN_HAPPY_EACH})` : `🏗️ 🍽️ 미슐랭 맛집 거리(🪙${fmt(ST.michelin.cost)} · 최대 ${MICHELIN_CAP}곳)를 완공·가동하면 계절별 미식 트렌드 메뉴로 수입 +8%/곳 (최대 +16%) · 😊 +5/곳이 켜져요`); })()}
         ${(() => { const f = fireworksState(), cd = fireworksCdLeft(), hp = fireworksHappyLeft(); return T('🎆 연말 불꽃놀이 & 드론쇼', `${f.shows || 0}회 · ${cd > 0 ? mmss(cd / 1000) + ' 뒤' : '지금 가능'}`, `기념 보상 🪙+${fmt(FIREWORKS_COINS)} · 😊 +${FIREWORKS_HAPPY} ${Math.round(FIREWORKS_HAPPY_MS / 1000)}초 · 쿨다운 ${FIREWORKS_CD}초 (샌드박스 0초) · <span data-fwcd>${cd > 0 ? `🕒 다음 불꽃놀이까지 ${mmss(cd / 1000)}` : '🎆 지금 불꽃놀이를 시작할 수 있어요!'}</span> · <span data-fwhappy>${hp > 0 ? `😊 +${FIREWORKS_HAPPY} · ${mmss(hp / 1000)} 남음` : '😊 기념 행복 버프 대기 중'}</span><br><button class="gbtn" data-act="openFireworks" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🎆 축하 카드 열기</button>`); })()}
+        ${(() => { const n = apiaryN(), st = apiaryState(); return T('🐝 도시 양봉장', n ? `${n}/${APIARY_CAP}곳 · 다음 수확 ${mmss(apiaryWait())}` : (countAll('apiary') ? '공사·중지' : '없음'), n ? `⏱ ${APIARY_EVERY}초 ÷ ${n}곳 = ${apiaryEvery().toFixed(1)}초마다 🪙+${fmt(apiaryHarvest(n))} (곳당 🪙${apiaryHarvest(1)}${apiaryBoom() ? ' · 🌸☀️ 봄·여름 ×1.5 보너스!' : ' · 봄·여름이면 ×1.5'}) · 😊 행복도 +${apiaryHappy()} · <span data-apiarycd>⏱ 다음 수확까지 ${mmss(apiaryWait())}</span> · 수확 ${st.harvests || 0}회 · 누적 🪙${fmt(st.earned || 0)}` : `🏗️ 🐝 도시 양봉장(🪙${fmt(ST.apiary.cost)} · 최대 ${APIARY_CAP}곳)을 완공·가동하면 ${APIARY_EVERY}초 ÷ 가동 수마다 꿀을 수확해 🪙+${APIARY_COINS}/곳 · 😊 행복도 +${APIARY_HAPPY}/곳이 켜져요 (봄·여름 ×1.5)`); })()}
+        ${(() => { const n = vertN(), st = vertState(); return T('🌿 수직 정원 마천루', n ? `${n}/${VERT_CAP}곳 · 주민 +${n * ST.vertgarden.res}명` : (countAll('vertgarden') ? '공사·중지' : '없음'), n ? `고밀도 친환경 주거 — 주민 +${ST.vertgarden.res}명/곳 · 😊 행복도 +${vertHappy()} (곳당 +${VERT_HAPPY}) · ${VERT_POLL_EVERY}초마다 오염도 -${vertPollDrop()} (곳당 -${VERT_POLL_EACH}) · <span data-vertcd>🏭 다음 오염 정화까지 ${mmss(vertWait())}</span> · 누적 정화 ${fmt(st.cleaned || 0)}` : `🏗️ 🌿 수직 정원 마천루(🪙${fmt(ST.vertgarden.cost)} · 최대 ${VERT_CAP}곳)를 완공·가동하면 주민 +${ST.vertgarden.res}명/곳 · 😊 +${VERT_HAPPY}/곳 · ${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳이 켜져요`); })()}
+        ${(() => { const n = wetlandN(), st = wetlandState(), s = b6Season(), boom = wetlandBurst(); return T('🦅 철새 보호 습지', n ? `${n}/${WETLAND_CAP}곳 · ${s.e} ${s.n} ${boom ? '철새 성수기' : '비수기'}` : (countAll('wetland') ? '공사·중지' : '없음'), n ? `<span data-wetsea>${s.e} ${s.n} — 수입 +${wetlandIncomeEach()}%/곳${boom ? ' (철새 관광 성수기!)' : ' (봄·가을이면 +10%/곳)'}</span> · 모든 수입 +${wetlandIncomePct()}% (곳당 +${wetlandIncomeEach()}%) · 😊 행복도 +${wetlandHappy()} (곳당 +${WETLAND_HAPPY}) · ${WETLAND_POLL_EVERY}초마다 오염도 -${wetlandPollDrop()} · 누적 정화 ${fmt(st.cleaned || 0)}` : `🏗️ 🦅 철새 보호 습지(🪙${fmt(ST.wetland.cost)} · 최대 ${WETLAND_CAP}곳)를 완공·가동하면 봄·가을 수입 +${WETLAND_INCOME_SEASON}%/곳 · 그 외 +${WETLAND_INCOME_BASE}%/곳 · 😊 +${WETLAND_HAPPY}/곳 · 오염 정화가 켜져요`); })()}
+        ${(() => { const n = geothermalN(); return T('🌋 지열 발전소', n ? `${n}/${GEOTHERMAL_CAP}곳 가동 · ⚡ +${geothermalPower()}` : (countAll('geothermal') ? '공사·중지' : '없음'), n ? `⚡ +${GEOTHERMAL_PROD}/곳 (최대 2곳 +${GEOTHERMAL_PROD * GEOTHERMAL_CAP}) · <b>오염 0</b> · <b>날씨(폭염·미세먼지·가뭄·한파) 영향 없음</b> · ⛰️ ${ZONES[1].n} 전용 · 🚇 터널 1곳 필요` : `⛰️ ${ZONES[1].e} ${ZONES[1].n} 전용 🌋 지열 발전소(🪙${fmt(ST.geothermal.cost)} · 🚇 터널 1곳 필요 · 최대 ${GEOTHERMAL_CAP}곳)를 완공·가동하면 ⚡ +${GEOTHERMAL_PROD}/곳 · 오염 0 · 날씨 영향 없는 안정 전력이 켜져요`); })()}
         ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}${lawOn('war_econ') ? ' · 📜 전시 경제 조공 +15%' : ''}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
         ${T('🛰️ 첩보 · 💰 용병 · 🕊️ 평화 협정', `${reconIntelN()} / ${RIVALS.length}곳 정찰 완료`, `<span data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</span> · <span data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</span> · 🛰️ 정찰한 마을은 약점 파악(+${RECON_ODDS_BOOST}% · 전투력 ×1.12) · 💰 용병비 🪙${fmt(mercCost())} · 🕊️ 협정비 🪙${fmt(truceCost())}`)}
         ${T('🏴‍☠️ 해적선 격퇴', `${pirateState().wins || 0}승 ${pirateState().losses || 0}패`, `🏆 해적 트로피 ${pirateState().trophies || 0} · 누적 🪙${fmt(pirateState().earned || 0)} · ${pirateUnlocked() ? (pirateState().ship ? `${esc(pirateState().ship.name)} 출현! (적 ${pirateState().ship.power} vs 우리 해군 ${pirateDefense().total})` : `방어 전투력 ${pirateDefense().total} (마을 ${pw.total} + 해군 보너스 +${pirateDefense().naval}) · ${S.mode === 'sandbox' ? '🧪 ⚔️ 전쟁 창의 체험 버튼으로 출현' : (pirateState().nextAt ? `다음 출현 ${mmss(Math.max(0, (pirateState().nextAt - Date.now()) / 1000))}` : '출현 대기')}`) : `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`}${pirateSlowLeft() > 0 ? ` · 🐌 무역 둔화 ${mmss(pirateSlowLeft() / 1000)}` : ''}`)}
@@ -9986,6 +10103,7 @@ const VIEWS = {
       <div class="wxstrip" style="background:#f5f3ff;border-color:#c5bcf2"><b>⚛️ 반물질 발전소 · 🌀 순간이동 게이트 · 🧬 바이오 치유 연구소 · 🪐 궤도 엘리베이터</b><span>초과학 & SF (시즌2 3차) — 압도적 청정 에너지 · 순간이동 구역 연결 · 인명 피해 무효화 · 우주 보상 ×2</span><button class="gbtn" data-act="openSci">🧪 과학 연구</button></div>
       <div class="wxstrip" style="background:#fff6f2;border-color:#f0b79c"><b>🏰 성벽 & 방어 포탑 · 📡 외계 문명 교신소 · 🎖️ 장군 & 영웅 · 🤝 글로벌 정상회담</b><span>군사 & 외교 (시즌2 4차) — 역습 자동 격퇴·피해 감소 · 외계 교신 선택 · 영웅 영입·파견 · 외교 회담 보상</span><button class="gbtn" data-act="openAlien">📡 외계 교신</button><button class="gbtn" data-act="openHeroes">🎖️ 영웅</button><button class="gbtn" data-act="openSummit">🤝 정상회담</button></div>
       <div class="wxstrip" style="background:#fff3f8;border-color:#f0b3c8"><b>🎪 초대형 놀이공원 · 🐾 동물원 & 펫 카페 · 🍽️ 미슐랭 맛집 거리 · 🎆 연말 불꽃놀이 & 드론쇼</b><span>생활 & 감성 (시즌2 5차) — 놀이기구 운행 토글 · 동물 6종 입양 · 계절 미식 트렌드 · 전체 화면 불꽃놀이 + 드론쇼 기념 보상</span><button class="gbtn" data-act="fireworks" data-fwbtn="1"${fireworksReady() ? '' : ' disabled'}>🎆 불꽃놀이 시작</button></div>
+      <div class="wxstrip" style="background:#f3faf0;border-color:#a9d6a9"><b>🐝 도시 양봉장 · 🌿 수직 정원 마천루 · 🦅 철새 보호 습지 · 🌋 지열 발전소</b><span>자연 & 생태 (시즌2 6차) — 꿀 수확 · 고밀도 친환경 주거·오염 흡수 · 철새 관광 성수기 · 날씨에 강한 청정 지열 발전</span></div>
       <div class="wxstrip" style="background:#fff4f8;border-color:#f0c4d8"><b>🎡 축제 · 🏆 도전 과제 · ♻️ 탄소배출권 · 🚨 지하 벙커</b><span>계절 축제 개최 · 시즌 미션 패스 · 탄소배출권 판매 · 방공호 주민 보호</span><button class="gbtn" data-act="openFestival">🎡 축제</button><button class="gbtn" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="openCarbon">♻️ 탄소배출권</button></div>
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏅 올림픽 · 📰 마을 신문 · 🦖 화석 박물관</b><span>마을 올림픽 유치 · 실시간 호외 피드 · 8종 화석 도감과 관람료 수익</span><button class="gbtn" data-act="openOlympics">🏅 올림픽</button><button class="gbtn" data-act="openNews">📰 마을 신문</button><button class="gbtn" data-act="openMuseum">🦖 박물관</button></div>
       <div class="wxstrip" style="background:#f3f7ff;border-color:#b9c8ee"><b>🎨 테마 상점 · 🧠 AI 운영 센터 · ♨️ 온천 리조트 · ✈️ 국제공항</b><span>마을 테마 구매·적용 · AI 자동 운영(세율·적금·방재) · 겨울 온천 보너스 · 글로벌 관광 보너스</span><button class="gbtn" data-act="openThemes">🎨 테마 상점</button><button class="gbtn" data-act="openAi">🧠 AI 센터</button></div>
@@ -10726,6 +10844,46 @@ const VIEWS = {
           <div><small>다음 계절 메뉴</small><b>${nx.e} ${nd.e} ${nd.n}</b><span>${nx.n}이 되면 자동으로 바뀌어요</span></div>
         </div></div>`;
     })() : '';
+    /* 🐝 도시 양봉장 (2026-12-26f · 시즌2 6차) — 구역 무관 최대 2곳 · 40초 ÷ 가동 수마다 꿀 수확 */
+    const apiaryInfo = b.k === 'apiary' ? (() => {
+      const ok = bldWorks(b), n = apiaryN(), st = apiaryState(), boom = apiaryBoom(), s = b6Season();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🐝 <b>도시 양봉장</b> — 구역 제한 없음 · <b>최대 ${APIARY_CAP}곳</b>. 완공·정상 가동 중이면 <b>${APIARY_EVERY}초 ÷ 가동 수</b>마다 꿀을 수확해요 — <b>🪙${APIARY_COINS}/곳</b> + <b>😊 행복도 +${APIARY_HAPPY}/곳</b>. 🌸 봄·☀️ 여름에는 수확과 행복도가 <b>×${APIARY_SEASON_MUL}</b> 보너스!${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 꿀을 수확해요.'}
+        <div class="mulbox">
+          <div><small>🍯 꿀 수확</small><b>🪙 +${fmt(apiaryHarvest(n || 1))}/수확</b><span>${n ? `${APIARY_EVERY}초 ÷ ${n}곳 = ${apiaryEvery().toFixed(1)}초마다 · ` : ''}곳당 🪙${APIARY_COINS}${boom ? ' · 🌸☀️ 봄·여름 ×1.5 보너스 중!' : ' · 봄·여름이면 ×1.5'}</span></div>
+          <div><small>😊 행복도</small><b>+${apiaryHappy()}</b><span>곳당 +${APIARY_HAPPY} · ${s.e} ${s.n}${boom ? ' 보너스 ×1.5 적용 중!' : ' (봄·여름이면 ×1.5)'}</span></div>
+          <div><small>⏱ 다음 수확</small><b data-apiarycd>${n ? `⏱ 다음 수확까지 ${mmss(apiaryWait())}` : '—'}</b><span>수확 ${st.harvests || 0}회 · 누적 🪙${fmt(st.earned || 0)} · 가동 ${n}/${APIARY_CAP}곳</span></div>
+        </div></div>`;
+    })() : '';
+    /* 🌿 수직 정원 마천루 (2026-12-26f · 시즌2 6차) — 구역 무관 최대 2곳 · 고밀도 친환경 주거 + 오염 흡수 */
+    const vertgardenInfo = b.k === 'vertgarden' ? (() => {
+      const ok = bldWorks(b), n = vertN(), st = vertState();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🌿 <b>수직 정원 마천루</b> — 구역 제한 없음 · <b>최대 ${VERT_CAP}곳</b>. 고밀도 친환경 주거예요 — <b>주민 +${ST.vertgarden.res}명/곳</b> · <b>😊 행복도 +${VERT_HAPPY}/곳</b> · <b>${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳</b>을 스스로 흡수해요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>👥 주민 수용</small><b>+${n * ST.vertgarden.res}명</b><span>곳당 +${ST.vertgarden.res}명 · 가동 ${n}/${VERT_CAP}곳${n ? ` · 지금 총 주민 ${town().res}명` : ''}</span></div>
+          <div><small>😊 행복도</small><b>+${vertHappy()}</b><span>곳당 +${VERT_HAPPY} (최대 +${VERT_HAPPY * VERT_CAP})</span></div>
+          <div><small>🏭 오염 흡수</small><b>${VERT_POLL_EVERY}초마다 -${vertPollDrop()}</b><span>곳당 -${VERT_POLL_EACH} · <span data-vertcd>${n ? `🏭 다음 오염 정화까지 ${mmss(vertWait())}` : '—'}</span> · 누적 정화 ${fmt(st.cleaned || 0)}</span></div>
+        </div></div>`;
+    })() : '';
+    /* 🦅 철새 보호 습지 (2026-12-26f · 시즌2 6차) — 구역 무관 최대 2곳 · 봄·가을 철새 관광 성수기 +10%/곳 · 그 외 +6%/곳 */
+    const wetlandInfo = b.k === 'wetland' ? (() => {
+      const ok = bldWorks(b), n = wetlandN(), st = wetlandState(), s = b6Season(), boom = wetlandBurst(), nx = SEASONS[(b6SeasonIdx() + 1) % SEASONS.length];
+      return `<div class="msg ${ok ? 'good' : 'info'}">🦅 <b>철새 보호 습지</b> — 구역 제한 없음 · <b>최대 ${WETLAND_CAP}곳</b>. 철새가 찾아오는 계절에 관광객이 몰려요 — 가동 1곳당 <b>모든 수입 +${WETLAND_INCOME_SEASON}%</b>(🌸 봄·🍂 가을) / <b>+${WETLAND_INCOME_BASE}%</b>(그 외 계절) · <b>😊 행복도 +${WETLAND_HAPPY}/곳</b> · ${WETLAND_POLL_EVERY}초마다 오염도 -${WETLAND_POLL_EACH}/곳.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>${s.e} ${s.n} 철새 관광</small><b>+${wetlandIncomeEach()}%/곳 · 지금 +${wetlandIncomePct()}%</b><span data-wetsea>${s.e} ${s.n} — 수입 +${wetlandIncomeEach()}%/곳${boom ? ' (철새 관광 성수기!)' : ' (봄·가을이면 +10%/곳)'}</span></div>
+          <div><small>😊 행복도</small><b>+${wetlandHappy()}</b><span>곳당 +${WETLAND_HAPPY} (최대 +${WETLAND_HAPPY * WETLAND_CAP}) · 가동 ${n}/${WETLAND_CAP}곳</span></div>
+          <div><small>🏭 오염 흡수</small><b>${WETLAND_POLL_EVERY}초마다 -${wetlandPollDrop()}</b><span>곳당 -${WETLAND_POLL_EACH} · 다음 계절 ${nx.e} ${nx.n}${(nx.id === 'spring' || nx.id === 'autumn') ? ' (+10%)' : ` (+${WETLAND_INCOME_BASE}%)`} · 누적 정화 ${fmt(st.cleaned || 0)}</span></div>
+        </div></div>`;
+    })() : '';
+    /* 🌋 지열 발전소 (2026-12-26f · 시즌2 6차) — 2구역 · 산 너머 전용 (터널 1곳 필요) · 최대 2곳 · ⚡ +65/곳 · 오염 0 · 날씨 영향 없음 */
+    const geothermalInfo = b.k === 'geothermal' ? (() => {
+      const ok = bldWorks(b), n = geothermalN(), tt = town();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🌋 <b>지열 발전소</b> — <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🚇 터널 1곳 필요 · 최대 ${GEOTHERMAL_CAP}곳). 완공·정상 가동 중이면 땅속 열로 <b>⚡ +${GEOTHERMAL_PROD}/곳</b>을 꾸준히 만들어요 — <b>오염 0</b> · <b>날씨(폭염·미세먼지·가뭄·한파) 영향을 받지 않아요</b>.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 발전을 시작해요.'}
+        <div class="mulbox">
+          <div><small>⚡ 발전량</small><b>+${ok ? e.prod : 0}</b><span>기본 +${GEOTHERMAL_PROD}/곳 · 가동 ${n}/${GEOTHERMAL_CAP}곳${S.mode === 'hard' ? ' · 하드모드 ×1.5 반영' : ''} · 마을 만듦 ${tt.prod}</span></div>
+          <div><small>🌦️ 날씨 영향</small><b>없음</b><span>폭염·미세먼지·가뭄·한파에도 출력이 줄지 않아요 · 오염 0</span></div>
+          <div><small>📍 구역 제한</small><b>${ZONES[1].e} ${ZONES[1].n} 전용</b><span>🚇 터널 1곳 완공 필요 · 최대 ${GEOTHERMAL_CAP}곳 (최대 합산 +${GEOTHERMAL_PROD * GEOTHERMAL_CAP})</span></div>
+        </div></div>`;
+    })() : '';
     /* 🪐 궤도 엘리베이터 (2026-12-26c · 시즌2 3차) — 달·화성 보상 ×2 · ⚔️ +200 · 수입 +10% */
     const elevatorInfo = b.k === 'elevator' ? (() => {
       const ok = bldWorks(b), n = elevatorN(), mul = elevatorRewardMul(), tt = town();
@@ -10809,6 +10967,10 @@ const VIEWS = {
       ${themeparkInfo}
       ${zooInfo}
       ${michelinInfo}
+      ${apiaryInfo}
+      ${vertgardenInfo}
+      ${wetlandInfo}
+      ${geothermalInfo}
       ${defInfo}
       ${lmInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
@@ -11401,6 +11563,10 @@ function complete(b, i) {
   else if (b.k === 'themepark') m = `🎪 초대형 놀이공원 완공! 🎡 관람차·🎢 롤러코스터 둘 다 운행 시 😊 행복도 +${THEMEPARK_HAPPY} · 모든 수입 +${THEMEPARK_INCOME_PCT}% — 정보 창에서 기구를 운행/점검으로 바꿀 수 있어요`;
   else if (b.k === 'zoo') m = `🐾 마을 동물원 & 펫 카페 완공! 동물 6마리를 입양하면 마리당 😊 행복도 +${ZOO_HAPPY_EACH} (최대 +${ZOO_HAPPY_EACH * ZOO_ANIMALS.length}) · 관광 수입 +${ZOO_INCOME_EACH}% (최대 +${ZOO_INCOME_EACH * ZOO_ANIMALS.length}%) — 정보 창에서 입양하세요 (${ZOO_FREE_EVERY}초마다 무료 입양)`;
   else if (b.k === 'michelin') m = `🍽️ 미슐랭 맛집 거리 완공! 지금 ${michelinDish().e} ${michelinDish().n} 트렌드 — 가동 1곳당 모든 수입 +${MICHELIN_INCOME_EACH}% (최대 2곳 +${MICHELIN_INCOME_EACH * MICHELIN_CAP}%) · 😊 행복도 +${MICHELIN_HAPPY_EACH}/곳`;
+  else if (b.k === 'apiary') m = `🐝 도시 양봉장 완공! ${APIARY_EVERY}초 ÷ 가동 수마다 꿀 수확 🪙+${APIARY_COINS}/곳 + 😊 행복도 +${APIARY_HAPPY}/곳 — 🌸 봄·☀️ 여름에는 ×${APIARY_SEASON_MUL} (최대 ${APIARY_CAP}곳)`;
+  else if (b.k === 'vertgarden') m = `🌿 수직 정원 마천루 완공! 주민 +${ST.vertgarden.res}명/곳 · 😊 행복도 +${VERT_HAPPY}/곳 · ${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳 자동 흡수 (최대 ${VERT_CAP}곳)`;
+  else if (b.k === 'wetland') m = `🦅 철새 보호 습지 완공! ${wetlandBurst() ? `지금 철새 성수기 — 수입 +${WETLAND_INCOME_SEASON}%/곳` : `수입 +${WETLAND_INCOME_BASE}%/곳 (🌸 봄·🍂 가을 +${WETLAND_INCOME_SEASON}%/곳)`} · 😊 행복도 +${WETLAND_HAPPY}/곳 · ${WETLAND_POLL_EVERY}초마다 오염도 -${WETLAND_POLL_EACH}/곳 (최대 ${WETLAND_CAP}곳)`;
+  else if (b.k === 'geothermal') m = `🌋 지열 발전소 완공! ⚡ +${effOf(b, i).prod}/곳 (기본 +${GEOTHERMAL_PROD}) · 오염 0 · 날씨(폭염·미세먼지·가뭄·한파) 영향 없음 — ⛰️ 2구역 전용 (최대 ${GEOTHERMAL_CAP}곳)`;
   else if (b.k === 'goldhall') { goldDone = true; m = `✨ 황금 시청 완공! 마을이 금빛으로 반짝여요 — 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0`; newsAdd('life', '✨', '황금 시청 완공 — 전설의 금빛 마을!', '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 — 비밀 이스터에그 건물이 완공됐어요!', 'goldhall', 8000); }
   else if (b.k === 'defense') m = `🛡️ 미사일 방어 기지 완공! 역습 방어 +${DEFENSE_EACH} · 자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% (지금 ${defenseN()}곳 · 방어 +${defenseBonus()} · 요격 ${Math.round(defenseIntercept() * 100)}%)`;
   else if (b.k === 'tower') m = `🗼 전망 타워 완공! 😊 행복도 +${towerHappy()} · 🪙 수입 +${towerIncomePct()}% (지금 ${towerN()}곳)`;
@@ -12462,6 +12628,25 @@ function tick() {
       }
     } else if (cs.t) cs.t = 0;
   }
+  // 🐝 도시 양봉장 — 40초 ÷ 가동 수마다 꿀 수확: 🪙 +220/곳 (🌸 봄·☀️ 여름 ×1.5 = +330/곳) (2026-12-26f)
+  {
+    const an = apiaryN(), as = apiaryState();
+    if (an > 0) {
+      const every = apiaryEvery();
+      as.t = (typeof as.t === 'number' && isFinite(as.t) && as.t >= 0 ? as.t : 0) + dt;
+      let step = Math.floor(as.t / every);
+      if (step > 0) {
+        as.t -= step * every;
+        if (step > 60) step = 60;
+        const got = apiaryHarvest(an) * step;
+        if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + got);
+        as.harvests = (as.harvests || 0) + an * step; as.earned = (as.earned || 0) + got;
+        changed = true; SND.ding();
+        toast(`🐝 꿀 수확! 🍯 🪙+${fmt(got)}${S.mode === 'sandbox' ? ' (🧪 샌드박스 — 코인 변동 없음)' : ''}${apiaryBoom() ? ' · 🌸☀️ 봄·여름 ×1.5 보너스' : ''} · 😊 행복도 +${apiaryHappy()}`, 3800);
+        if (M && (M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else if (as.t) as.t = 0;
+  }
   // 📺 방송국 — 홍보 캠페인 (45초 · 🌿 친환경 홍보는 5초마다 오염도 -2)
   {
     const b2 = broadcastState(), nowB = Date.now();
@@ -12584,6 +12769,38 @@ function tick() {
       }
     } else if (S.climateT) S.climateT = 0;
   }
+  // 🌿 수직 정원 마천루 — 완공·정상 가동 중이면 10초마다 오염도 -4/곳 (최대 2곳 -8) (2026-12-26f)
+  {
+    const vn = vertN(), vs = vertState();
+    if (vn > 0 && S.pollution > 0) {
+      vs.t = (typeof vs.t === 'number' && isFinite(vs.t) && vs.t >= 0 ? vs.t : 0) + dt;
+      const vstep = Math.floor(vs.t / VERT_POLL_EVERY);
+      if (vstep > 0) {
+        vs.t -= vstep * VERT_POLL_EVERY;
+        const drop = vstep * vn * VERT_POLL_EACH;
+        S.pollution = Math.max(0, S.pollution - drop);
+        vs.cleaned = (vs.cleaned || 0) + drop;
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (vs.t) vs.t = 0;
+  }
+  // 🦅 철새 보호 습지 — 완공·정상 가동 중이면 12초마다 오염도 -1/곳 (최대 2곳 -2) (2026-12-26f)
+  {
+    const wn = wetlandN(), ws = wetlandState();
+    if (wn > 0 && S.pollution > 0) {
+      ws.t = (typeof ws.t === 'number' && isFinite(ws.t) && ws.t >= 0 ? ws.t : 0) + dt;
+      const wstep = Math.floor(ws.t / WETLAND_POLL_EVERY);
+      if (wstep > 0) {
+        ws.t -= wstep * WETLAND_POLL_EVERY;
+        const drop = wstep * wn * WETLAND_POLL_EACH;
+        S.pollution = Math.max(0, S.pollution - drop);
+        ws.cleaned = (ws.cleaned || 0) + drop;
+        if (Math.round(S.pollution) <= 0) { S.cleanReached = true; cityReachClean(); }
+        updateSmog(); changed = true;
+      }
+    } else if (ws.t) ws.t = 0;
+  }
   // 📜 친환경 세금 법안 — 15초마다 오염도 -1 (오염도가 있을 때만)
   if (lawOn('eco_tax') && S.pollution > 0) {
     S.lawPollT = (typeof S.lawPollT === 'number' && isFinite(S.lawPollT) && S.lawPollT >= 0 ? S.lawPollT : 0) + dt;
@@ -12704,6 +12921,7 @@ function tick() {
   syncAlienLive();                    // 📡 외계 문명 교신소 — 교신 쿨다운 · 협력 버프 카운트다운 (2026-12-26d)
   syncFireworksLive();                // 🎆 연말 불꽃놀이 — 쿨다운·기념 행복 버프 표시 (2026-12-26e)
   syncZooLive();                      // 🐾 동물원 & 펫 카페 — 무료 입양 타이머 표시 (2026-12-26e)
+  syncB6Live();                       // 🌿 시즌2 6차 — 양봉장 수확 · 수직 정원 정화 · 습지 계절 표시 (2026-12-26f)
   if (!M) {
     if (Array.isArray(S.explodeQueue) && S.explodeQueue.length) {
       const info = S.explodeQueue.shift(); save(); openModal({ view: 'meltdown', info });
@@ -14840,7 +15058,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-26e';
+const BUILD = '2026-12-26f';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -14863,9 +15081,9 @@ setInterval(() => {
 setInterval(checkBuild, 120000); setTimeout(checkBuild, 5000);
 addEventListener('pagehide', save);
 addEventListener('pagehide', () => { cloudFlushDirty(false); });
-/* 🧪 가짜 JS 오류 블루스크린 장난 (2026-12-26e 업그레이드 — 실제 음성) — 진짜 오류 아님.
-   전체 화면 HTML 오버레이 + 진행률 0→100%(약 4초 · 윈도우처럼 듬성듬성) → 😝 힝~ 속았지! + 실제 한국어 음성 MP3 「힝~ 속았지! <웃음> 진짜 놀랐죠?」(base64 내장 · 3.48초) → 음성이 끝나면 자동으로 마을로 복귀.
-   음성 재생이 막히거나 실패하면 Web Audio 징글로 대체. console.error 호출 없음 · 세이브/게임 상태 변경 0 · Esc/건너뛰기 버튼으로 언제든 즉시 복귀 */
+/* 🧪 가짜 JS 오류 블루스크린 장난 (2026-12-26f 업그레이드 — 윈도우 11 한국어 BSOD와 99.9% 똑같이 + 실제 음성) — 진짜 오류 아님.
+   전체 화면(#0078d7 · :( · XX% 완료 · QR · 중지 코드 CRITICAL_PROCESS_DIED · 커서 숨김) + 브라우저 전체 화면 요청 → 진행률 0→100%(약 4초 · 윈도우처럼 듬성듬성) → 😝 힝~ 속았지! + 실제 한국어 음성 MP3 「힝~ 속았지! <웃음> 진짜 놀랐죠?」(base64 내장 · 3.48초) → 음성이 끝나면 전체 화면 해제 후 자동으로 마을로 복귀.
+   음성 재생이 막히거나 실패하면 Web Audio 징글로 대체. console.error 호출 없음 · 세이브/게임 상태 변경 0 · Esc 또는 리빌 화면 클릭으로 언제든 즉시 복귀 */
 const bsodEl = document.getElementById('bsod');
 const BSOD_MS = 4000, BSOD_REVEAL_MS = 3600, BSOD_REVEAL_FALLBACK_MS = 1400, BSOD_FADE_MS = 320;
 /* 🎙️ 실제 음성 — downloads/bsod-hing-sokatji.mp3 (3.48초 · 64kbps 모노 · 28,460B) 를 base64 data URI 로 내장 (오프라인·미니앱 100% 재생) */
@@ -14957,22 +15175,30 @@ function bsodReveal() {
   if (!bsodEl || bsodEl.hidden || bsodRevealed) return;
   bsodRevealed = true; bsodSetPct(100);
   const rv = document.getElementById('bsReveal');
-  if (rv) { rv.classList.add('on'); rv.setAttribute('aria-hidden', 'false'); }
+  if (rv) { rv.classList.add('on'); rv.setAttribute('aria-hidden', 'false'); rv.onclick = () => { try { closeBsod(); } catch (e) { } }; }
   bsodConfetti();
   try { SND.get(); } catch (e) { }
   const realAudio = bsodPlayAudio();
   bsodTimers.push(setTimeout(() => { try { closeBsod(); } catch (e) { } }, realAudio ? BSOD_REVEAL_MS : BSOD_REVEAL_FALLBACK_MS));
 }
+function bsodEnterFullscreen() {
+  // 진짜 운영체제가 멈춘 것처럼 화면 전체를 덮는다 — 클릭 제스처 안에서만 열려요 (실패해도 조용히 넘어감)
+  try { const de = document.documentElement; if (de && typeof de.requestFullscreen === 'function' && !document.fullscreenElement) { const p = de.requestFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => { }); } } catch (e) { }
+}
+function bsodExitFullscreen() {
+  // 마을로 돌아갈 때 전체 화면을 스스로 풀어 준다
+  try { if (document.fullscreenElement && typeof document.exitFullscreen === 'function') { const p = document.exitFullscreen(); if (p && typeof p.catch === 'function') p.catch(() => { }); } } catch (e) { }
+}
 function openBsod() {
   if (!bsodEl) return;
   bsodPrimeAudio();
+  bsodEnterFullscreen();
   bsodClearTimers();
   bsodRevealed = false; bsodRunning = true;
   bsodEl.hidden = false; bsodEl.classList.remove('out');
   const rv = document.getElementById('bsReveal'); if (rv) { rv.classList.remove('on'); rv.setAttribute('aria-hidden', 'true'); }
   const qr = document.getElementById('bsQr'); if (qr) qr.innerHTML = bsodQrSvg();
   const cf = document.getElementById('bsConfetti'); if (cf) cf.innerHTML = '';
-  bsodEl.classList.remove('glitch'); void bsodEl.offsetWidth; bsodEl.classList.add('glitch');
   bsodSetPct(0);
   try { SND.alarm(); } catch (e) { }
   bsodStart = Date.now();
@@ -14981,12 +15207,12 @@ function openBsod() {
     const el = Date.now() - bsodStart, t = Math.min(1, el / BSOD_MS);
     // 실제 윈도우처럼 뚝뚝 구조가 바뀌며 오르는 진행률 — 약 4초에 100% 도달
     const eased = t * t * (3 - 2 * t);
-    const target = Math.min(100, Math.floor(eased * 100 + (Math.random() < 0.35 ? Math.random() * 3 : 0)));
+    const target = Math.min(100, Math.floor(eased * 100));
     if (target > bsodPct) bsodSetPct(target);
     if (t >= 1) { bsodSetPct(100); bsodReveal(); return; }
-    bsodTimers.push(setTimeout(step, 90 + Math.random() * 70));
+    bsodTimers.push(setTimeout(step, 110 + Math.random() * 170));   // 실제 윈도우처럼 뚝뚝 끊기며 5~10%씩 오르는 진행률
   };
-  bsodTimers.push(setTimeout(step, 180));
+  bsodTimers.push(setTimeout(step, 150));
 }
 function closeBsod() {
   if (!bsodEl || bsodEl.hidden) return;
@@ -14997,6 +15223,7 @@ function closeBsod() {
   const id = setTimeout(() => {
     if (!bsodEl) return;
     bsodEl.hidden = true; bsodEl.classList.remove('out', 'glitch');
+    bsodExitFullscreen();
     const rv = document.getElementById('bsReveal'); if (rv) { rv.classList.remove('on'); rv.setAttribute('aria-hidden', 'true'); }
     try { if (M && M.view === 'settings') { closeModal(); renderAll(); } } catch (e) { }   // 설정 창을 닫고 마을로 복귀
     try { SND.click(); } catch (e) { }
@@ -15026,7 +15253,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, CRYPTO_TICK, CRYPTOS, CRYPTOM, freshCrypto, fixCrypto, cryptoState, cryptoWhyTxt, cryptoTarget, cryptoTick, cryptoBuy, cryptoSell, cryptoMood, cryptoPanelHtml, AUCTION_CAP, AUCTION_LOT_MS, AUCTION_BID_STEP, AUCTION_RIVAL_TICK, AUCTION_GAP_MS, AUCTION_BUYOUT_MUL, AUCTION_ITEMS, AUCTIONM, auctionN, freshAuction, fixAuction, auctionState, auctionOwned, auctionPct, auctionIncomePct, auctionPowerPct, auctionResearchPct, auctionHappy, auctionResearchMul, auctionStartLot, auctionWinLot, auctionTick, auctionBid, auctionBuyout, auctionLotHtml, auctionCollectionHtml, INSURANCE_CAP, INSURANCE_EVERY, INSURANCE_BASIC_RATE, INSURANCE_PREMIUM_BONUS, INSURANCE_MAX_RATE, INSURANCE_PREMIUM_COST, INSURANCE_POLICIES, INSURANCE_POLICY_KEYS, insuranceN, freshInsurance, fixInsurance, insuranceState, insuranceRateOf, insuranceRate, insurancePremium, insuranceSetPolicy, insuranceReimburse, CRUISE_CAP, CRUISE_EVERY, CRUISE_COINS, CRUISE_TOURISTS, CRUISE_BOOST_MS, CRUISE_HAPPY, cruiseN, cruiseEvery, freshCruise, fixCruise, cruiseState, cruiseBoostActive, cruiseBoostLeft, cruiseHappy, cruiseNextLeft, ANTIMATTER_CAP, ANTIMATTER_PROD, antimatterN, antimatterOn, antimatterPower, TELEPORT_CAP, teleportOk, teleportCount, teleportZoneSet, teleportLink, teleportZoneRowsHtml, BIOHEAL_CAP, BIOHEAL_CASUALTY_CUT, BIOHEAL_CURE_CUT, BIOHEAL_CURE_MAX, BIOHEAL_HAPPY, biohealN, biohealOn, biohealCut, biohealCureCut, biohealCureMul, biohealHappy, ELEVATOR_CAP, ELEVATOR_REWARD_MUL, ELEVATOR_POWER, ELEVATOR_INCOME_PCT, elevatorN, elevatorOn, elevatorRewardMul, elevatorIncomePct, elevatorReqOk, elevatorReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml, TURRET_CAP, TURRET_POWER, TURRET_RAID_CUT, TURRET_RAID_CUT_MAX, TURRET_REPEL, TURRET_REPEL_MAX, turretN, turretOn, turretPower, turretRaidCut, turretRepelChance, ALIEN_CAP, ALIEN_EVERY, ALIEN_TRADE_COINS, ALIEN_TRADE_BUFF_MS, ALIEN_TRADE_RESEARCH_CUT, ALIEN_BATTLE_POWER, ALIEN_BATTLE_COINS, ALIEN_BATTLE_TROPHIES, ALIEN_BATTLE_LOSS, ALIEN_BATTLE_DIP_MS, alienN, alienOn, freshAlien, fixAlien, alienState, alienCdLeft, alienReady, alienBuffActive, alienBuffLeft, alienResearchMul, alienContact, HEROES, HERO_KEYS, freshHeroes, fixHeroes, heroState, heroOwned, activeHero, heroPowerBonus, heroOddsBoost, heroRaidDef, heroRepelBonus, heroHappy, heroCureMul, raidRepelChance, hireHero, assignHero, unassignHero, SUMMIT_CD, SUMMIT_POINT, SUMMIT_MISSIONS, SUMMIT_KEYS, freshSummit, fixSummit, summitState, summitWorkLeft, summitCdLeft, summitBuff, summitBuffLeft, summitIncomePct, summitHappy, summitResearchMul, summitAllyDef, summitStart, summitComplete, summitInstant, THEMEPARK_CAP, THEMEPARK_HAPPY_EACH, THEMEPARK_HAPPY, THEMEPARK_INCOME_EACH, THEMEPARK_INCOME_PCT, THEMEPARK_RIDES, THEMEPARK_RIDEM, themeparkN, themeparkOn, freshThemepark, fixThemepark, themeparkState, themeparkRiding, themeparkBoostOn, themeparkHappy, themeparkIncomePct, toggleThemeRide, ZOO_CAP, ZOO_HAPPY_EACH, ZOO_INCOME_EACH, ZOO_FREE_EVERY, ZOO_FREE_EVERY_SANDBOX, ZOO_ANIMALS, ZOOM, zooN, zooOn, freshZoo, fixZoo, zooState, zooOwned, zooHappy, zooIncomePct, zooFreeEvery, zooFreeLeft, zooFreeReady, zooTick, adoptAnimal, adoptFreeAnimal, MICHELIN_CAP, MICHELIN_INCOME_EACH, MICHELIN_HAPPY_EACH, MICHELIN_DISHES, michelinN, michelinIncomePct, michelinHappy, michelinDish, FIREWORKS_CD, FIREWORKS_CD_MS, FIREWORKS_COINS, FIREWORKS_HAPPY, FIREWORKS_HAPPY_MS, freshFireworks, fixFireworks, fireworksState, fireworksCdLeft, fireworksReady, fireworksHappy, fireworksHappyLeft, fireworksStart, startFireworksShow, fwStopShow, syncFireworksLive, syncZooLive, BSOD_AUDIO_URI, get bsodAudio() { return bsodAudio; }, openBsod, closeBsod, bsodEl };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, CRYPTO_TICK, CRYPTOS, CRYPTOM, freshCrypto, fixCrypto, cryptoState, cryptoWhyTxt, cryptoTarget, cryptoTick, cryptoBuy, cryptoSell, cryptoMood, cryptoPanelHtml, AUCTION_CAP, AUCTION_LOT_MS, AUCTION_BID_STEP, AUCTION_RIVAL_TICK, AUCTION_GAP_MS, AUCTION_BUYOUT_MUL, AUCTION_ITEMS, AUCTIONM, auctionN, freshAuction, fixAuction, auctionState, auctionOwned, auctionPct, auctionIncomePct, auctionPowerPct, auctionResearchPct, auctionHappy, auctionResearchMul, auctionStartLot, auctionWinLot, auctionTick, auctionBid, auctionBuyout, auctionLotHtml, auctionCollectionHtml, INSURANCE_CAP, INSURANCE_EVERY, INSURANCE_BASIC_RATE, INSURANCE_PREMIUM_BONUS, INSURANCE_MAX_RATE, INSURANCE_PREMIUM_COST, INSURANCE_POLICIES, INSURANCE_POLICY_KEYS, insuranceN, freshInsurance, fixInsurance, insuranceState, insuranceRateOf, insuranceRate, insurancePremium, insuranceSetPolicy, insuranceReimburse, CRUISE_CAP, CRUISE_EVERY, CRUISE_COINS, CRUISE_TOURISTS, CRUISE_BOOST_MS, CRUISE_HAPPY, cruiseN, cruiseEvery, freshCruise, fixCruise, cruiseState, cruiseBoostActive, cruiseBoostLeft, cruiseHappy, cruiseNextLeft, ANTIMATTER_CAP, ANTIMATTER_PROD, antimatterN, antimatterOn, antimatterPower, TELEPORT_CAP, teleportOk, teleportCount, teleportZoneSet, teleportLink, teleportZoneRowsHtml, BIOHEAL_CAP, BIOHEAL_CASUALTY_CUT, BIOHEAL_CURE_CUT, BIOHEAL_CURE_MAX, BIOHEAL_HAPPY, biohealN, biohealOn, biohealCut, biohealCureCut, biohealCureMul, biohealHappy, ELEVATOR_CAP, ELEVATOR_REWARD_MUL, ELEVATOR_POWER, ELEVATOR_INCOME_PCT, elevatorN, elevatorOn, elevatorRewardMul, elevatorIncomePct, elevatorReqOk, elevatorReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml, TURRET_CAP, TURRET_POWER, TURRET_RAID_CUT, TURRET_RAID_CUT_MAX, TURRET_REPEL, TURRET_REPEL_MAX, turretN, turretOn, turretPower, turretRaidCut, turretRepelChance, ALIEN_CAP, ALIEN_EVERY, ALIEN_TRADE_COINS, ALIEN_TRADE_BUFF_MS, ALIEN_TRADE_RESEARCH_CUT, ALIEN_BATTLE_POWER, ALIEN_BATTLE_COINS, ALIEN_BATTLE_TROPHIES, ALIEN_BATTLE_LOSS, ALIEN_BATTLE_DIP_MS, alienN, alienOn, freshAlien, fixAlien, alienState, alienCdLeft, alienReady, alienBuffActive, alienBuffLeft, alienResearchMul, alienContact, HEROES, HERO_KEYS, freshHeroes, fixHeroes, heroState, heroOwned, activeHero, heroPowerBonus, heroOddsBoost, heroRaidDef, heroRepelBonus, heroHappy, heroCureMul, raidRepelChance, hireHero, assignHero, unassignHero, SUMMIT_CD, SUMMIT_POINT, SUMMIT_MISSIONS, SUMMIT_KEYS, freshSummit, fixSummit, summitState, summitWorkLeft, summitCdLeft, summitBuff, summitBuffLeft, summitIncomePct, summitHappy, summitResearchMul, summitAllyDef, summitStart, summitComplete, summitInstant, THEMEPARK_CAP, THEMEPARK_HAPPY_EACH, THEMEPARK_HAPPY, THEMEPARK_INCOME_EACH, THEMEPARK_INCOME_PCT, THEMEPARK_RIDES, THEMEPARK_RIDEM, themeparkN, themeparkOn, freshThemepark, fixThemepark, themeparkState, themeparkRiding, themeparkBoostOn, themeparkHappy, themeparkIncomePct, toggleThemeRide, ZOO_CAP, ZOO_HAPPY_EACH, ZOO_INCOME_EACH, ZOO_FREE_EVERY, ZOO_FREE_EVERY_SANDBOX, ZOO_ANIMALS, ZOOM, zooN, zooOn, freshZoo, fixZoo, zooState, zooOwned, zooHappy, zooIncomePct, zooFreeEvery, zooFreeLeft, zooFreeReady, zooTick, adoptAnimal, adoptFreeAnimal, MICHELIN_CAP, MICHELIN_INCOME_EACH, MICHELIN_HAPPY_EACH, MICHELIN_DISHES, michelinN, michelinIncomePct, michelinHappy, michelinDish, FIREWORKS_CD, FIREWORKS_CD_MS, FIREWORKS_COINS, FIREWORKS_HAPPY, FIREWORKS_HAPPY_MS, freshFireworks, fixFireworks, fireworksState, fireworksCdLeft, fireworksReady, fireworksHappy, fireworksHappyLeft, fireworksStart, startFireworksShow, fwStopShow, syncFireworksLive, syncZooLive, APIARY_CAP, APIARY_EVERY, APIARY_COINS, APIARY_HAPPY, APIARY_SEASON_MUL, b6SeasonIdx, b6Season, apiaryN, apiaryEvery, apiaryBoom, apiaryHappy, apiaryHarvest, freshApiary, fixApiary, apiaryState, apiaryWait, VERT_CAP, VERT_HAPPY, VERT_POLL_EVERY, VERT_POLL_EACH, vertN, vertHappy, vertPollDrop, freshVert, fixVert, vertState, vertWait, WETLAND_CAP, WETLAND_INCOME_SEASON, WETLAND_INCOME_BASE, WETLAND_HAPPY, WETLAND_POLL_EVERY, WETLAND_POLL_EACH, wetlandN, wetlandBurst, wetlandIncomeEach, wetlandIncomePct, wetlandHappy, wetlandPollDrop, freshWetland, fixWetland, wetlandState, wetlandWait, GEOTHERMAL_CAP, GEOTHERMAL_PROD, geothermalN, geothermalOn, geothermalPower, syncB6Live, BSOD_AUDIO_URI, get bsodAudio() { return bsodAudio; }, openBsod, closeBsod, bsodEl };
 window.__gv.BUILD = BUILD;
 window.__gvCloud = { get state() { return CLOUD; }, initFirebase, cloudEnsureReady, cloudFetchSlots, cloudUploadSlot, cloudFlushDirty, cloudSaveNow, cloudLoadNow, cloudLogout, cloudConflictLoad, cloudConflictOverwrite, cloudCheckAfterLogin, cloudBuildPayload, cloudSig, cloudSaveMeta, cloudFriendlyError };
 
@@ -15049,7 +15276,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=51', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=52', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
