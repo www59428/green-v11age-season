@@ -1,7 +1,7 @@
 /* 초록 마을 건설단 — 최소 서비스 워커
    네트워크 우선: 항상 최신 파일을 받고, 오프라인일 때만 캐시를 쓴다.
    index.html(화면 이동)은 캐시를 건너뛰고 바로 네트워크에서 받아 새 BUILD 를 빨리 받는다. */
-const CACHE = 'green-village-v55';
+const CACHE = 'green-village-v56';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
