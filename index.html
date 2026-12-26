@@ -2000,7 +2000,23 @@ ST.mine = { e: '💎', n: '지하 광산 & 제련소', cat: '건축', kind: 'bld
 ST.glacier = { e: '🧊', n: '빙하 에너지 저장고', cat: '건축', kind: 'bld', cost: 1100, time: 120, jobs: 2, use: 2,
   desc: '피크 전력 저장 · 예비 저장 전력 +25/곳 (최대 3곳 +75) · 폭염·한파·정전 지속 시간 -15%/곳 (최대 -45%) · 일자리 2 · 에너지 2',
   catWhy: '빙하 에너지 저장고는 저장 설비를 관리하는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier'];
+/* =====================================================================
+   🪙 시즌2 2차 — 초거대 경제 4종 (2026-12-26b)
+   🏛️ 경매장 · 🛡️ 마을 보험사 · 🚢 크루즈 터미널 (+ 🪙 마을 전용 코인 거래소는 은행·증시 창 탭)
+   ===================================================================== */
+/* 🏛️ 경매장 — 구역 제한 없음 · 1곳 · 35초마다 희귀 유물·장비 경매 (입찰 / 즉시 구매) · 소장 유물 컬렉션 버프(수입·전투력·연구 속도·행복도) */
+ST.auction = { e: '🏛️', n: '경매장', cat: '건축', kind: 'bld', cost: 1250, time: 120, jobs: 3, use: 3,
+  desc: '희귀 유물 경매 (35초마다 새 경매) · 입찰 · 즉시 구매 · 소장 유물 컬렉션 버프 (수입·전투력·연구·행복) · 1곳 · 일자리 3 · 에너지 3',
+  catWhy: '경매장은 경매사가 그 안에서 일하고 주민이 귀한 유물을 사러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🛡️ 마을 보험사 — 구역 제한 없음 · 최대 2곳 · 정책(미가입/기본/프리미엄) · 재난 수리비·전쟁 피해 자동 보전 (기본 40%/곳 · 프리미엄 +15%p · 최대 75%) */
+ST.insurance = { e: '🛡️', n: '마을 보험사', cat: '건축', kind: 'bld', cost: 900, time: 100, jobs: 2, use: 2,
+  desc: '재난 수리비·전쟁 피해 보험 (기본 40%/곳 · 프리미엄 +15%p · 최대 75%) · 정책 미가입/기본/프리미엄 · 최대 2곳 · 일자리 2 · 에너지 2',
+  catWhy: '마을 보험사는 보험 설계사가 그 안에서 일하고 주민이 보험에 가입하러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🚢 크루즈 터미널 — 3구역(바닷가/극지) 전용 · 방파제 1곳 필요 · 최대 2곳 · 50초 ÷ 가동 수마다 입항: 🪙700/곳 + 관광객 120명/곳 + 60초 😊 +8 */
+ST.cruise = { e: '🚢', n: '크루즈 터미널', cat: '건축', kind: 'bld', cost: 1650, time: 150, jobs: 3, use: 3, zone: 2, need: { seawall: 1 },
+  desc: '🏖️ 3구역 · 바닷가 전용 · 50초마다 대형 크루즈선 입항 (🪙700/곳 + 관광객 · 😊 행복도 +8) · 최대 2곳 · 일자리 3 · 에너지 3',
+  catWhy: '크루즈 터미널은 여객 안내원과 항만 직원이 그 안에서 일하고 관광객이 크루즈선을 타러 오는 건물이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier', 'auction', 'insurance', 'cruise'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -2352,7 +2368,7 @@ const SPEED_ORDER = ['slow', 'mid', 'fast'];
 const researchMul = () => (S && S.mode === 'hard') ? 2 : 1;
 /* 🔬 연구 보조금 법안 — 연구비 -15%(기본·추가금 모두) · 연구 시간 -25% */
 const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(), lc = lawResearchCostMul() * uniCostMul() * planetResearchMul(key); const base = Math.round(def.cost * m * lc), add = Math.round(s.add * m * lc); return { base, add, total: base + add }; };
-const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul() * prestigeResearchMul() * deepseaResearchMul()));   // 🔄 환생 — 연구 속도 +10%/회 (2026-12-24j) · 🌊 심해 연구 촉진 — 연구 시간 -15%/곳 (최대 -30%, 2026-12-26a)
+const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul() * prestigeResearchMul() * deepseaResearchMul() * auctionResearchMul()));   // 🔄 환생 — 연구 속도 +10%/회 (2026-12-24j) · 🌊 심해 연구 촉진 — 연구 시간 -15%/곳 (최대 -30%, 2026-12-26a) · 🏛️ 경매장 소장 유물 — 연구 시간 -% (2026-12-26b)
 /* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 (⚔️ 전투 연구 완료 기록 combat · 🧪 과학 연구 science 포함) */
 /* 🧪 과학 시설 가동 — 완공·정상 가동 중(수리·고장·굳는 중 아님)인 과학 시설만 효과가 켜진다. 여러 곳은 합산(최대 3곳) */
 const bldWorks = b => !!(b && b.done && !b.re && !(b.hurt && !b.hurt.soft));
@@ -2753,6 +2769,406 @@ const glacierState = () => (S.glacier && typeof S.glacier === 'object') ? S.glac
 const glacierCharge = () => Math.max(0, Math.min(100, Number(glacierState().charge) || 0));
 const glacierReservePower = () => Math.round(glacierCap() * glacierCharge() / 100);
 const glacierDisasterCut = () => Math.min(GLACIER_DIS_CUT_MAX, glacierN() * GLACIER_DIS_CUT);
+/* =====================================================================
+   🪙 시즌2 2차 — 초거대 경제 4종 도우미 (2026-12-26b)
+   🪙 마을 전용 코인 · 🏛️ 경매장 · 🛡️ 마을 보험사 · 🚢 크루즈 터미널
+   ===================================================================== */
+/* 🪙 마을 전용 코인 / 암호화폐 — 주식과 별개의 고변동성 시장. 10초마다 시세가 바뀐다 */
+const CRYPTO_TICK = 10;
+const CRYPTOS = [
+  { k: 'eco',   e: '🌿', n: '에코코인', base: 80,  vol: 0.30, desc: '오염 정화와 친환경 도시에 반응해요 — 하루에도 몇 번씩 크게 출렁여요.' },
+  { k: 'green', e: '⚡', n: '그린비트', base: 150, vol: 0.38, desc: '전력 생산과 환경 법안에 민감한 고변동성 코인이에요.' },
+  { k: 'star',  e: '🌟', n: '스타토큰', base: 320, vol: 0.45, desc: '우주 기지·달 탐사 소식에 따라 큰 폭으로 움직여요.' },
+];
+const CRYPTOM = {}; for (const c of CRYPTOS) CRYPTOM[c.k] = c;
+function freshCrypto() {
+  const prices = {}, prev = {}, hist = {}, hold = {};
+  for (const c of CRYPTOS) { prices[c.k] = c.base; prev[c.k] = c.base; hist[c.k] = [c.base]; hold[c.k] = { qty: 0, avg: 0 }; }
+  return { prices, prev, hist, hold, t: 0, realized: 0, trades: 0, log: [] };
+}
+function fixCrypto(x) {
+  const o = freshCrypto(); if (!x || typeof x !== 'object') return o;
+  for (const c of CRYPTOS) {
+    const p = Number(x.prices && x.prices[c.k]);
+    if (isFinite(p) && p > 0) o.prices[c.k] = Math.max(Math.round(c.base * 0.2), Math.min(Math.round(c.base * 5), Math.round(p)));
+    const pv = Number(x.prev && x.prev[c.k]);
+    if (isFinite(pv) && pv > 0) o.prev[c.k] = Math.round(pv);
+    if (x.hist && Array.isArray(x.hist[c.k])) o.hist[c.k] = x.hist[c.k].filter(v => typeof v === 'number' && isFinite(v) && v > 0).slice(-20).map(Math.round);
+    if (!o.hist[c.k].length) o.hist[c.k] = [o.prices[c.k]];
+    const h = x.hold && x.hold[c.k];
+    if (h && typeof h === 'object') {
+      const q = Math.max(0, Math.floor(Number(h.qty) || 0)), a = Number(h.avg);
+      if (q > 0) o.hold[c.k] = { qty: q, avg: (isFinite(a) && a > 0) ? Math.round(a * 100) / 100 : o.prices[c.k] };
+    }
+  }
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = Math.min(CRYPTO_TICK, x.t);
+  if (typeof x.realized === 'number' && isFinite(x.realized)) o.realized = Math.round(x.realized);
+  if (typeof x.trades === 'number' && isFinite(x.trades) && x.trades >= 0) o.trades = Math.floor(x.trades);
+  if (Array.isArray(x.log)) o.log = x.log.filter(v => v && typeof v === 'object' && typeof v.at === 'number').slice(0, 8).map(v => ({ at: Math.round(v.at), k: CRYPTOM[v.k] ? v.k : 'eco', txt: String(v.txt || ''), pnl: Math.round(Number(v.pnl) || 0) }));
+  return o;
+}
+const cryptoState = () => { if (!S.crypto || typeof S.crypto !== 'object') S.crypto = freshCrypto(); return S.crypto; };
+function cryptoWhyTxt(k) {
+  if (k === 'eco') { const p = Math.round(Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100))); return p <= 25 ? '🌿 맑은 공기 호재' : p >= 70 ? '🏭 오염 악재' : '🌱 오염 보통'; }
+  if (k === 'green') { const tt = town(); return tt.prod >= tt.use ? '⚡ 에너지 자립 호재' : '🔌 전력 부족 악재'; }
+  return spaceLv() ? `🚀 달 탐사 ${spaceLv()}단계 호재` : marsLv() ? `🔴 화성 개척 ${marsLv()}단계 호재` : '🌌 우주 소식 대기';
+}
+function cryptoTarget(k) {
+  const c = CRYPTOM[k]; let mul = 1;
+  if (k === 'eco') {
+    const p = Math.min(100, Math.max(0, (S.pollution || 0) / cityMax() * 100));
+    mul *= 1.6 - p / 100 * 0.9;
+    if (lawOn('eco_tax')) mul *= 1.12;
+    mul *= 1 + Math.min(3, sciFacCount('drone') + sciFacCount('natpark')) * 0.04;
+  } else if (k === 'green') {
+    const tt = town();
+    mul *= tt.prod >= tt.use ? 1.3 : 0.8;
+    if (lawOn('eco_tax')) mul *= 1.10;
+    if (curSeason().id === 'summer') mul *= 1.08;
+    mul *= 1 + Math.min(3, sciFacCount('wind') + sciFacCount('solarcare')) * 0.03;
+  } else {
+    mul *= 1 + spaceLv() * 0.15 + marsLv() * 0.10;
+    if (researchDone('space_fleet')) mul *= 1.08;
+    if (S.mode === 'hard') mul *= 1.1;
+  }
+  return c.base * mul;
+}
+function cryptoTick(now) {
+  const st = cryptoState();
+  for (const c of CRYPTOS) {
+    const cur = st.prices[c.k] || c.base, target = cryptoTarget(c.k);
+    let p = cur + (target - cur) * 0.22 + (Math.random() * 2 - 1) * c.base * c.vol * 0.6;
+    p = Math.round(Math.max(c.base * 0.2, Math.min(c.base * 5, p)));
+    st.prev[c.k] = cur; st.prices[c.k] = p;
+    st.hist[c.k] = [...(st.hist[c.k] || [c.base]), p].slice(-20);
+    const chg = cur ? (p - cur) / cur * 100 : 0;
+    if (Math.abs(chg) >= 18) newsAdd('econ', chg >= 0 ? '🚀' : '🩸', `코인 ${chg >= 0 ? '급등' : '급락'} — ${c.e} ${c.n} ${chg >= 0 ? '▲' : '▼'} ${Math.abs(chg).toFixed(1)}%`, `🪙${fmt(cur)} → 🪙${fmt(p)} · ${cryptoWhyTxt(c.k)}`, 'crypto:' + c.k, 20000);
+  }
+  st.t = 0; save();
+  return st;
+}
+function cryptoBuy(k, qty) {
+  const c = CRYPTOM[k]; if (!c) return { ok: false, why: '그런 코인이 없어요' };
+  const st = cryptoState(), h = st.hold[k], p = st.prices[k], n = Math.floor(Number(qty) || 0);
+  if (!(n > 0)) return { ok: false, why: '수량이 올바르지 않아요' };
+  const cost = p * n;
+  if (S.mode !== 'sandbox' && S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 (🪙${fmt(cost)} 필요)` };
+  if (S.mode !== 'sandbox') S.coins -= cost;
+  const newQty = h.qty + n;
+  h.avg = Math.round(((h.avg * h.qty + p * n) / newQty) * 100) / 100;
+  h.qty = newQty; st.trades++;
+  save();
+  return { ok: true, k, qty: n, price: p, cost, avg: h.avg, hold: h.qty };
+}
+function cryptoSell(k, qty) {
+  const c = CRYPTOM[k]; if (!c) return { ok: false, why: '그런 코인이 없어요' };
+  const st = cryptoState(), h = st.hold[k], p = st.prices[k];
+  if (h.qty < 1) return { ok: false, why: '가진 코인이 없어요' };
+  const n = qty === 'all' ? h.qty : Math.min(Math.floor(Number(qty) || 0), h.qty);
+  if (!(n > 0)) return { ok: false, why: '수량이 올바르지 않아요' };
+  const pnl = Math.round((p - h.avg) * n);
+  h.qty -= n; if (h.qty <= 0) { h.qty = 0; h.avg = 0; }
+  if (S.mode !== 'sandbox') S.coins = Math.max(0, Math.min(999999, S.coins + p * n));
+  st.realized += pnl; st.trades++;
+  const txt = `🪙 ${c.e} ${c.n} ${n}개 매도 🪙${fmt(p * n)} — ${pnl >= 0 ? '이익' : '손실'} 🪙${fmt(Math.abs(pnl))}`;
+  st.log = [{ at: Date.now(), k, txt, pnl }, ...(Array.isArray(st.log) ? st.log : [])].slice(0, 8);
+  save();
+  return { ok: true, k, qty: n, price: p, pnl, hold: h.qty, txt };
+}
+function cryptoMood() {
+  const st = cryptoState(); let up = 0, dn = 0;
+  for (const c of CRYPTOS) { const p = st.prices[c.k], pv = st.prev[c.k]; if (p > pv) up++; else if (p < pv) dn++; }
+  return { up, dn, txt: up > dn ? '🚀 급등장' : dn > up ? '🩸 급락장' : '➖ 보합' };
+}
+function updateCryptoTick() {
+  const st = cryptoState(), left = Math.max(0, CRYPTO_TICK - (st.t || 0));
+  document.querySelectorAll('#mbox [data-crtick]').forEach(el => { el.textContent = mmss(left); });
+}
+function cryptoPanelHtml() {
+  const st = cryptoState(), md = cryptoMood();
+  const rows = CRYPTOS.map(c => {
+    const p = st.prices[c.k], h = st.hold[c.k], hist = st.hist[c.k] || [p], prev = st.prev[c.k] || (hist.length > 1 ? hist[hist.length - 2] : p);
+    const pct = prev ? (p - prev) / prev * 100 : 0;
+    const pnl = h.qty > 0 ? Math.round((p - h.avg) * h.qty) : 0;
+    const mx = Math.max(...hist), mn = Math.min(...hist), rng = Math.max(1, mx - mn);
+    const spark = hist.map(x => `<i class="${x === mx ? 'hi' : ''}" style="height:${Math.max(12, Math.round((x - mn) / rng * 100))}%"></i>`).join('');
+    const arrow = pct > 0.05 ? `<span class="up">▲ ${pct.toFixed(1)}%</span>` : pct < -0.05 ? `<span class="dn">▼ ${Math.abs(pct).toFixed(1)}%</span>` : '<span style="color:var(--muted)">— 0.0%</span>';
+    return `<div class="stkrow">
+      <div class="ske">${c.e}</div>
+      <div class="skt"><b>${c.n} <span style="font-size:13px;color:var(--muted);font-weight:700">· ${cryptoWhyTxt(c.k)}</span></b>
+        <small>${c.desc}</small>
+        <div class="skspark">${spark}</div>
+        <div class="skpnl ${pnl >= 0 ? 'up' : 'dn'}">보유 ${h.qty}개${h.qty ? ` · 평단 🪙${fmt(h.avg)} · 평가손익 ${pnl >= 0 ? '+' : '-'}🪙${fmt(Math.abs(pnl))}` : ' · 보유 없음'}</div>
+      </div>
+      <div class="skp"><b>🪙${fmt(p)}</b>${arrow}
+        <div class="skact">
+          <div class="skbtns">
+            <button class="gbtn" data-act="cryptoBuy" data-k="${c.k}" data-n="1">1개</button>
+            <button class="gbtn" data-act="cryptoBuy" data-k="${c.k}" data-n="5">5개</button>
+            <button class="gbtn" data-act="cryptoBuy" data-k="${c.k}" data-n="10">10개</button>
+            <button class="gbtn" data-act="cryptoBuy" data-k="${c.k}" data-n="max">최대</button>
+          </div>
+          <div class="skbtns">
+            <button class="gbtn ghost" data-act="cryptoSell" data-k="${c.k}" data-n="1"${h.qty ? '' : ' disabled'}>1개 매도</button>
+            <button class="gbtn ghost" data-act="cryptoSell" data-k="${c.k}" data-n="all"${h.qty ? '' : ' disabled'}>전량 매도</button>
+          </div>
+        </div></div></div>`;
+  }).join('');
+  const totalVal = CRYPTOS.reduce((n, c) => n + st.hold[c.k].qty * st.prices[c.k], 0);
+  const totalCost = CRYPTOS.reduce((n, c) => n + st.hold[c.k].qty * st.hold[c.k].avg, 0);
+  const totalQty = CRYPTOS.reduce((n, c) => n + st.hold[c.k].qty, 0);
+  const unreal = Math.round(totalVal - totalCost);
+  const logs = (st.log || []).length ? st.log.map(x => `<div>${new Date(x.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} · ${x.txt}</div>`).join('') : '<div>아직 매매 기록이 없어요</div>';
+  return `<div class="sub">마을 전용 코인 시장 — 시세가 <b>${CRYPTO_TICK}초마다</b> 크게 출렁여요 (주식과 별개). 🏭 오염·⚡ 전력·🚀 우주 소식에 반응해요. 보유 코인 <b>🪙${fmt(S.coins)}</b>${S.mode === 'sandbox' ? ' · 🧪 샌드박스 — 매매가 무료 체험이에요' : ''} · 다음 시세 <b data-crtick>${mmss(Math.max(0, CRYPTO_TICK - (st.t || 0)))}</b></div>
+    <div class="trbox">
+      <div class="bkcard" style="background:#f3faf0;border-color:#b9dcb0"><small>🪙 보유 코인 평가액</small><b class="big">🪙${fmt(totalVal)}</b><span>보유 ${totalQty}개 · 매입 원금 🪙${fmt(totalCost)} · 평가손익 <b style="color:${unreal >= 0 ? '#2e7a3b' : '#b23b2e'}">${unreal >= 0 ? '+' : '-'}🪙${fmt(Math.abs(unreal))}</b></span></div>
+      <div class="bkcard" style="background:#fff8e8;border-color:#ecd28f"><small>💰 실현 손익</small><b class="big" style="color:${(st.realized || 0) >= 0 ? '#2e7a3b' : '#b23b2e'}">${(st.realized || 0) >= 0 ? '+' : '-'}🪙${fmt(Math.abs(st.realized || 0))}</b><span>지금까지 ${st.trades || 0}번 거래했어요</span></div>
+      <div class="bkcard" style="background:#f4ecff;border-color:#d8c4ea"><small>🌡️ 코인 시장 상태</small><b class="big">${md.txt}</b><span>3종목 중 ${md.up}개 상승 · ${md.dn}개 하락 · 고변동성이라 큰 차익과 큰 손실이 모두 가능해요</span></div>
+    </div>
+    <div class="stkbox">${rows}</div>
+    <div class="trlog"><b>📜 최근 코인 매매</b>${logs}</div>
+    <div class="worknote">💡 1·5·10개 또는 최대 버튼으로 사고, 1개·전량 매도로 팔아요. 평단보다 비싸게 팔면 차익이 코인으로 들어와 <b>실현 손익</b>에 쌓여요. 시세 변동이 주식보다 훨씬 커서 짧게 사고팔수록 위험도 커요.</div>`;
+}
+/* 🏛️ 경매장 — 구역 제한 없음 · 1곳 · 35초마다 희귀 유물·장비 경매 (입찰/즉시 구매) · 소장 유물 컬렉션 버프 */
+const AUCTION_CAP = 1, AUCTION_LOT_MS = 35000, AUCTION_BID_STEP = 0.12, AUCTION_RIVAL_TICK = 6, AUCTION_GAP_MS = 4000, AUCTION_BUYOUT_MUL = 1.75;
+const AUCTION_ITEMS = [
+  { k: 'scale',  e: '⚖️', n: '황금 저울',     rar: '영웅', start: 1400, buff: 'income',   val: 4,  desc: '모든 수입 +4%' },
+  { k: 'helmet', e: '⛑️', n: '고대 전투 투구', rar: '희귀', start: 1200, buff: 'power',    val: 8,  desc: '⚔️ 전투력 +8%' },
+  { k: 'scroll', e: '📜', n: '현자의 두루마리', rar: '영웅', start: 1300, buff: 'research', val: 5,  desc: '🔬 연구 시간 -5%' },
+  { k: 'relic',  e: '🏺', n: '축복의 성물',     rar: '희귀', start: 1100, buff: 'happy',    val: 4,  desc: '😊 행복도 +4' },
+  { k: 'coin',   e: '🪙', n: '고대 황금 화폐', rar: '전설', start: 1800, buff: 'income',   val: 6,  desc: '모든 수입 +6%' },
+  { k: 'shield', e: '🛡️', n: '기사의 방패',    rar: '영웅', start: 1500, buff: 'power',    val: 12, desc: '⚔️ 전투력 +12%' },
+  { k: 'atlas',  e: '🗺️', n: '별자리 지도',    rar: '전설', start: 1900, buff: 'research', val: 8,  desc: '🔬 연구 시간 -8%' },
+  { k: 'mask',   e: '🎭', n: '광대의 가면',     rar: '영웅', start: 1300, buff: 'happy',    val: 6,  desc: '😊 행복도 +6' },
+];
+const AUCTIONM = {}; for (const it of AUCTION_ITEMS) AUCTIONM[it.k] = it;
+const auctionN = () => Math.min(AUCTION_CAP, sciFacCount('auction'));
+function freshAuction() { return { lot: null, nextAt: 0, owned: [], won: 0, spent: 0, log: [] }; }
+function fixAuction(x) {
+  const o = freshAuction(); if (!x || typeof x !== 'object') return o;
+  if (Array.isArray(x.owned)) o.owned = [...new Set(x.owned.filter(k => AUCTIONM[k]))].slice(0, AUCTION_ITEMS.length);
+  ['won', 'spent'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  if (typeof x.nextAt === 'number' && isFinite(x.nextAt) && x.nextAt > 0) o.nextAt = x.nextAt;
+  if (x.lot && typeof x.lot === 'object' && AUCTIONM[x.lot.k]) {
+    const lt = x.lot, cur = Number(lt.cur), buyout = Number(lt.buyout), endAt = Number(lt.endAt);
+    if (isFinite(cur) && cur > 0 && isFinite(buyout) && buyout > 0 && isFinite(endAt) && endAt > 0) {
+      o.lot = { k: lt.k, start: Math.max(1, Math.round(Number(lt.start) || cur)), cur: Math.round(cur), buyout: Math.round(buyout), top: lt.top === 'player' ? 'player' : lt.top === 'rival' ? 'rival' : null, endAt: Math.round(endAt), rivalAt: Math.round(Number(lt.rivalAt) || endAt), dur: Math.max(1000, Math.round(Number(lt.dur) || AUCTION_LOT_MS)) };
+    }
+  }
+  if (Array.isArray(x.log)) o.log = x.log.filter(v => v && typeof v === 'object' && typeof v.at === 'number').slice(0, 8).map(v => ({ at: Math.round(v.at), txt: String(v.txt || ''), price: Math.round(Number(v.price) || 0), k: AUCTIONM[v.k] ? v.k : 'scale' }));
+  return o;
+}
+const auctionState = () => { if (!S.auction || typeof S.auction !== 'object') S.auction = freshAuction(); return S.auction; };
+const auctionOwned = k => auctionState().owned.includes(k);
+function auctionPct(buff) {
+  const st = auctionState(); let n = 0;
+  for (const k of st.owned) { const it = AUCTIONM[k]; if (it && (!buff || it.buff === buff)) n += it.val; }
+  return n;
+}
+const auctionIncomePct = () => auctionPct('income');
+const auctionPowerPct = () => auctionPct('power');
+const auctionResearchPct = () => auctionPct('research');
+const auctionHappy = () => auctionPct('happy');
+const auctionResearchMul = () => 1 - Math.min(0.5, auctionResearchPct() / 100);
+function auctionStartLot(now) {
+  const st = auctionState();
+  const pool = AUCTION_ITEMS.filter(it => !st.owned.includes(it.k));
+  const src = pool.length ? pool : AUCTION_ITEMS;
+  const it = src[Math.floor(Math.random() * src.length)];
+  const start = Math.round(it.start * (S.mode === 'hard' ? 1.5 : 1));
+  st.lot = { k: it.k, start, cur: start, buyout: Math.round(start * AUCTION_BUYOUT_MUL), top: null, endAt: now + AUCTION_LOT_MS, rivalAt: now + AUCTION_RIVAL_TICK * 1000, dur: AUCTION_LOT_MS };
+  save();
+}
+function auctionWinLot(lot, it, now, how) {
+  const st = auctionState();
+  const price = how === '즉시 구매' ? lot.buyout : lot.cur;
+  const sandbox = S.mode === 'sandbox';
+  if (!sandbox) S.coins -= price;
+  st.spent = (st.spent || 0) + price;
+  let dup = false, back = 0;
+  if (!st.owned.includes(lot.k)) st.owned.push(lot.k);
+  else { dup = true; back = Math.round(price * 0.5); if (!sandbox) S.coins = Math.min(999999, S.coins + back); }
+  st.won = (st.won || 0) + 1;
+  st.log = [{ at: now, txt: `🏛️ ${it.e} ${it.n} ${how}! 🪙${fmt(price)}${dup ? ` · 중복 유물 위탁 판매 +🪙${fmt(back)}` : ` · ${it.desc}`}`, price, k: lot.k }, ...(Array.isArray(st.log) ? st.log : [])].slice(0, 8);
+  st.lot = null; st.nextAt = now + AUCTION_GAP_MS + 2000;
+  save();
+  return { it, price, dup, back };
+}
+function auctionTick(now) {
+  const st = auctionState();
+  if (auctionN() <= 0) { if (st.lot || st.nextAt) { st.lot = null; st.nextAt = 0; return 'reset'; } return ''; }
+  if (!st.lot) {
+    if (!st.nextAt) { st.nextAt = now + 2500; return 'wait'; }
+    if (now >= st.nextAt) { st.nextAt = 0; auctionStartLot(now); return 'start'; }
+    return '';
+  }
+  const lot = st.lot, it = AUCTIONM[lot.k];
+  if (!it) { st.lot = null; st.nextAt = now + 2000; return 'reset'; }
+  if (lot.top === 'player' && now >= lot.endAt) {
+    if (S.mode === 'sandbox' || S.coins >= lot.cur) { auctionWinLot(lot, it, now, '낙찰'); return 'win'; }
+    st.lot = null; st.nextAt = now + AUCTION_GAP_MS;
+    st.log = [{ at: now, txt: `🏛️ ${it.e} ${it.n} 낙찰 포기 — 코인이 모자라요 (🪙${fmt(lot.cur)})`, price: 0, k: lot.k }, ...(Array.isArray(st.log) ? st.log : [])].slice(0, 8);
+    save();
+    return 'forfeit';
+  }
+  if (now >= lot.endAt) {
+    st.lot = null; st.nextAt = now + AUCTION_GAP_MS;
+    st.log = [{ at: now, txt: `🏛️ ${it.e} ${it.n} 유찰 — 다음 경매를 준비해요`, price: 0, k: lot.k }, ...(Array.isArray(st.log) ? st.log : [])].slice(0, 8);
+    save();
+    return 'lost';
+  }
+  if (lot.top !== 'rival' && now >= (lot.rivalAt || 0)) {
+    lot.rivalAt = now + AUCTION_RIVAL_TICK * 1000;
+    const next = Math.round(lot.cur * (1 + AUCTION_BID_STEP));
+    if (next < lot.buyout && Math.random() < 0.75) {
+      const was = lot.top;
+      lot.cur = next; lot.top = 'rival';
+      save();
+      return was === 'player' ? 'outbid' : 'rival';
+    }
+  }
+  return '';
+}
+function auctionBid() {
+  const st = auctionState();
+  if (auctionN() <= 0) return { ok: false, why: '완공·정상 가동 중인 🏛️ 경매장이 있어야 입찰할 수 있어요' };
+  const lot = st.lot; if (!lot || !AUCTIONM[lot.k]) return { ok: false, why: '지금 열린 경매가 없어요 — 다음 경매를 기다려 주세요' };
+  if (lot.top === 'player') return { ok: false, why: '이미 내가 최고 입찰자예요 — 낙찰을 기다려 주세요' };
+  const price = lot.cur;
+  if (S.mode !== 'sandbox' && S.coins < price) return { ok: false, why: `🪙${fmt(price - S.coins)} 모자라요 (입찰가 🪙${fmt(price)})` };
+  const now = Date.now();
+  lot.top = 'player';
+  lot.endAt = Math.max(lot.endAt, now + 6000);
+  lot.rivalAt = now + 4500;
+  save();
+  return { ok: true, price, it: AUCTIONM[lot.k] };
+}
+function auctionBuyout() {
+  const st = auctionState();
+  if (auctionN() <= 0) return { ok: false, why: '완공·정상 가동 중인 🏛️ 경매장이 있어야 이용할 수 있어요' };
+  const lot = st.lot; if (!lot || !AUCTIONM[lot.k]) return { ok: false, why: '지금 열린 경매가 없어요 — 다음 경매를 기다려 주세요' };
+  if (S.mode !== 'sandbox' && S.coins < lot.buyout) return { ok: false, why: `🪙${fmt(lot.buyout - S.coins)} 모자라요 (즉시 구매가 🪙${fmt(lot.buyout)})` };
+  const it = AUCTIONM[lot.k], now = Date.now();
+  const r = auctionWinLot(lot, it, now, '즉시 구매');
+  return { ok: true, it, price: r.price, dup: r.dup, back: r.back };
+}
+function updateAuctionLive() {
+  const st = auctionState(), lot = st.lot, now = Date.now();
+  const left = lot ? Math.max(0, (lot.endAt - now) / 1000) : Math.max(0, ((st.nextAt || 0) - now) / 1000);
+  document.querySelectorAll('#mbox [data-auctick]').forEach(el => { el.textContent = mmss(left); });
+  const bar = document.getElementById('aucbar');
+  if (bar && lot) bar.style.width = Math.max(0, Math.min(100, (1 - left / ((lot.dur || AUCTION_LOT_MS) / 1000)) * 100)) + '%';
+}
+function auctionLotHtml() {
+  const st = auctionState(), lot = st.lot, it = lot ? AUCTIONM[lot.k] : null, now = Date.now();
+  if (!lot || !it) {
+    const wait = Math.max(0, ((st.nextAt || 0) - now) / 1000);
+    return `<div class="msg info">🏛️ 다음 경매를 준비하고 있어요 — <b data-auctick>${mmss(wait)}</b> 뒤에 새 유물이 나와요.</div>`;
+  }
+  const left = Math.max(0, (lot.endAt - now) / 1000), pct = Math.max(0, Math.min(100, (1 - left / ((lot.dur || AUCTION_LOT_MS) / 1000)) * 100));
+  const myTop = lot.top === 'player', rivalTop = lot.top === 'rival';
+  const canBid = !myTop && (S.mode === 'sandbox' || S.coins >= lot.cur);
+  const canBuy = S.mode === 'sandbox' || S.coins >= lot.buyout;
+  const rarCol = it.rar === '전설' ? '#b8860b' : it.rar === '영웅' ? '#6a3d99' : '#1f6b8a';
+  return `<div class="sphero" style="background:#fffaf0;border-color:#efcb7d">
+    <span style="font-size:44px;line-height:1">${it.e}</span>
+    <div><small style="color:${rarCol}">${it.rar} 유물 · ${it.n}</small><b>${it.desc}</b><span>${myTop ? `👑 내가 최고 입찰자! 낙찰까지 기다려요 — 낙찰되면 🪙${fmt(lot.cur)} 결제` : rivalTop ? '🔨 다른 입찰자가 최고 입찰자예요 — 더 높게 부르면 최고 입찰자가 돼요' : '🔨 아직 입찰자가 없어요 — 시작가로 바로 최고 입찰자가 될 수 있어요'}</span></div>
+    <div class="spcount" style="border-color:#efcb7d"><small>남은 시간</small><b data-auctick>${mmss(left)}</b></div>
+  </div>
+  <div class="fishbar"><i id="aucbar" style="width:${pct}%"></i></div>
+  <div class="mulbox">
+    <div><small>🔨 현재 입찰가</small><b>🪙${fmt(lot.cur)}</b><span>${myTop ? '👑 내가 최고 입찰자' : rivalTop ? '다른 입찰자가 부른 가격' : '시작가'} · 입찰 시 최소 6초 연장</span></div>
+    <div><small>💰 즉시 구매가</small><b>🪙${fmt(lot.buyout)}</b><span>입찰 경쟁 없이 바로 낙찰 (시작가 × ${AUCTION_BUYOUT_MUL})</span></div>
+    <div><small>🏺 소장 현황</small><b>${st.owned.length} / ${AUCTION_ITEMS.length}</b><span>수입 +${auctionIncomePct()}% · ⚔️ +${auctionPowerPct()}% · 🔬 -${auctionResearchPct()}% · 😊 +${auctionHappy()}</span></div>
+  </div>
+  <div class="bkbtns">
+    <button class="gbtn rpbtn" data-act="aucBid"${canBid ? '' : ' disabled'}>🔨 입찰 🪙${fmt(lot.cur)}${myTop ? ' (최고 입찰자)' : ''}</button>
+    <button class="gbtn rpbtn" data-act="aucBuyout"${canBuy ? '' : ' disabled'}>💰 즉시 구매 🪙${fmt(lot.buyout)}</button>
+  </div>`;
+}
+function auctionCollectionHtml() {
+  const st = auctionState();
+  return `<div class="stkbox">${AUCTION_ITEMS.map(it => { const own = st.owned.includes(it.k); return `<div class="stkrow" style="${own ? 'background:#f3faf0;border-color:#b9dcb0' : 'opacity:.72'}"><div class="ske">${it.e}</div><div class="skt"><b>${it.n} <span style="font-size:13px;color:var(--muted);font-weight:700">· ${it.rar}</span></b><small>${it.desc}</small></div><div class="skp"><b style="font-size:16px">${own ? '✅ 소장' : '— 미소장'}</b></div></div>`; }).join('')}</div>`;
+}
+/* 🛡️ 마을 보험사 — 구역 제한 없음 · 최대 2곳 · 정책(미가입/기본/프리미엄) · 재난 수리비·전쟁 피해 자동 보전 */
+const INSURANCE_CAP = 2, INSURANCE_EVERY = 60, INSURANCE_BASIC_RATE = 0.40, INSURANCE_PREMIUM_BONUS = 0.15, INSURANCE_MAX_RATE = 0.75;
+const INSURANCE_PREMIUM_COST = { off: 0, basic: 20, premium: 45 };
+const INSURANCE_POLICIES = {
+  off:     { e: '🚫', n: '미가입',   desc: '보험료 없음 · 보상 없음' },
+  basic:   { e: '🛡️', n: '기본',     desc: '40%/곳 · 최대 75% · 60초마다 🪙20/곳' },
+  premium: { e: '💎', n: '프리미엄', desc: '40%/곳 + 15%p · 최대 75% · 60초마다 🪙45/곳' },
+};
+const INSURANCE_POLICY_KEYS = ['off', 'basic', 'premium'];
+const insuranceN = () => Math.min(INSURANCE_CAP, sciFacCount('insurance'));
+function freshInsurance() { return { policy: 'off', t: 0, paid: 0, payouts: 0, reimbursed: 0, log: [] }; }
+function fixInsurance(x) {
+  const o = freshInsurance(); if (!x || typeof x !== 'object') return o;
+  if (INSURANCE_POLICY_KEYS.includes(x.policy)) o.policy = x.policy;
+  ['paid', 'payouts', 'reimbursed'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = Math.min(INSURANCE_EVERY, x.t);
+  if (Array.isArray(x.log)) o.log = x.log.filter(v => v && typeof v === 'object' && typeof v.at === 'number').slice(0, 8).map(v => ({ at: Math.round(v.at), txt: String(v.txt || ''), amt: Math.round(Number(v.amt) || 0) }));
+  return o;
+}
+const insuranceState = () => { if (!S.insurance || typeof S.insurance !== 'object') S.insurance = freshInsurance(); return S.insurance; };
+function insuranceRateOf(policy, n) {
+  if (policy === 'off' || n <= 0) return 0;
+  const base = INSURANCE_BASIC_RATE * n + (policy === 'premium' ? INSURANCE_PREMIUM_BONUS : 0);
+  return Math.min(INSURANCE_MAX_RATE, base);
+}
+const insuranceRate = () => insuranceRateOf(insuranceState().policy, insuranceN());
+const insurancePremium = () => (INSURANCE_PREMIUM_COST[insuranceState().policy] || 0) * insuranceN();
+function insuranceSetPolicy(v) {
+  if (!INSURANCE_POLICY_KEYS.includes(v)) return { ok: false, why: '알 수 없는 보험 정책이에요' };
+  if (insuranceN() <= 0) return { ok: false, why: '완공·정상 가동 중인 🛡️ 마을 보험사가 있어야 가입할 수 있어요' };
+  const ins = insuranceState();
+  if (ins.policy === v) return { ok: false, why: '이미 그 정책이에요' };
+  ins.policy = v; ins.t = 0;
+  save();
+  const pol = INSURANCE_POLICIES[v];
+  return { ok: true, msg: v === 'off' ? '🛡️ 보험을 해지했어요' : `🛡️ 마을 보험사 — ${pol.e} ${pol.n} 가입! 보상률 ${Math.round(insuranceRate() * 100)}% · 보험료 60초마다 🪙${fmt(insurancePremium())}` };
+}
+function insuranceReimburse(cost, why) {
+  const c = Math.floor(Number(cost) || 0);
+  if (!(c > 0)) return 0;
+  const rate = insuranceRate(); if (rate <= 0) return 0;
+  const amt = Math.min(c, Math.round(c * rate)); if (amt <= 0) return 0;
+  const ins = insuranceState();
+  S.coins = Math.min(999999, S.coins + amt);
+  ins.reimbursed = (ins.reimbursed || 0) + amt; ins.payouts = (ins.payouts || 0) + 1;
+  ins.log = [{ at: Date.now(), txt: `🛡️ ${why} 보험금 +🪙${fmt(amt)} (청구 🪙${fmt(c)}의 ${Math.round(rate * 100)}%)`, amt }, ...(Array.isArray(ins.log) ? ins.log : [])].slice(0, 8);
+  toast(`🛡️ 마을 보험사 보험금 +🪙${fmt(amt)} — ${why} ${Math.round(rate * 100)}% 보전`, 4200);
+  return amt;
+}
+function updateInsuranceLive() {
+  const ins = insuranceState(), n = insuranceN(), on = n > 0 && ins.policy !== 'off';
+  document.querySelectorAll('#mbox [data-instick]').forEach(el => { el.textContent = on ? mmss(Math.max(0, INSURANCE_EVERY - (ins.t || 0))) : '—'; });
+}
+/* 🚢 크루즈 터미널 — 3구역(바닷가/극지) 전용 · 방파제 1곳 필요 · 최대 2곳
+   50초 ÷ 가동 수마다 대형 크루즈선 입항: 🪙700/곳 + 관광객 120명/곳 + 60초 동안 😊 행복도 +8 */
+const CRUISE_CAP = 2, CRUISE_EVERY = 50, CRUISE_COINS = 700, CRUISE_TOURISTS = 120, CRUISE_BOOST_MS = 60000, CRUISE_HAPPY = 8;
+const cruiseN = () => Math.min(CRUISE_CAP, sciFacCount('cruise'));
+const cruiseEvery = () => CRUISE_EVERY / Math.max(1, cruiseN());
+function freshCruise() { return { t: 0, ships: 0, tourists: 0, earned: 0, boostUntil: 0, log: [] }; }
+function fixCruise(x) {
+  const o = freshCruise(); if (!x || typeof x !== 'object') return o;
+  ['ships', 'tourists', 'earned'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  if (typeof x.boostUntil === 'number' && isFinite(x.boostUntil) && x.boostUntil > 0) o.boostUntil = x.boostUntil;
+  if (Array.isArray(x.log)) o.log = x.log.filter(v => v && typeof v === 'object' && typeof v.at === 'number').slice(0, 6).map(v => ({ at: Math.round(v.at), txt: String(v.txt || ''), coins: Math.round(Number(v.coins) || 0), tourists: Math.round(Number(v.tourists) || 0) }));
+  return o;
+}
+const cruiseState = () => { if (!S.cruise || typeof S.cruise !== 'object') S.cruise = freshCruise(); return S.cruise; };
+const cruiseBoostActive = () => cruiseN() > 0 && cruiseState().boostUntil > Date.now();
+const cruiseBoostLeft = () => cruiseN() > 0 ? Math.max(0, (cruiseState().boostUntil - Date.now()) / 1000) : 0;
+const cruiseHappy = () => cruiseBoostActive() ? CRUISE_HAPPY : 0;
+function cruiseNextLeft() { const cn = cruiseN(); if (cn <= 0) return 0; const cs = cruiseState(); return Math.max(0, cruiseEvery() - ((typeof cs.t === 'number' && isFinite(cs.t)) ? cs.t : 0)); }
+function updateCruiseLive() {
+  const left = cruiseNextLeft();
+  document.querySelectorAll('#mbox [data-cruisetick]').forEach(el => { el.textContent = cruiseN() > 0 ? mmss(left) : '—'; });
+  document.querySelectorAll('#mbox [data-cruiseboost]').forEach(el => { el.textContent = cruiseBoostActive() ? mmss(cruiseBoostLeft()) : '—'; });
+  const bar = document.getElementById('cruisebar');
+  if (bar && cruiseN() > 0) bar.style.width = Math.max(0, Math.min(100, (1 - left / cruiseEvery()) * 100)) + '%';
+}
 /* 🛡️ 미사일 방어 기지 — 완공·정상 가동 중인 곳이 1곳 이상이면 역습 때 방어 +80/곳 · 자동 요격 30%/곳 (최대 3곳 · 요격 최대 75%) */
 const DEFENSE_CAP = 3, DEFENSE_EACH = 80, DEFENSE_INTERCEPT_EACH = 0.30, DEFENSE_INTERCEPT_MAX = 0.75;
 const defenseN = () => Math.min(DEFENSE_CAP, sciFacCount('defense'));
@@ -5259,9 +5675,12 @@ function warPower() {
   const merc = mercActive() ? MERC_POWER : 0;   // 💰 용병 고용 — 120초 / 다음 전투 1회 +200
   const gold = goldhallOn() ? 150 : 0;          // ✨ 황금 시청 — 전투력 +150 (2026-12-24j)
   const raw = res + bld * 2 + pol * 12 + hall * 10 + fire * 8 + combat + load + space + mars + merc + gold;
-  const lawTotal = Math.round(raw * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
-  const total = Math.round(raw * lawWarMul() * prestigePowerMul());   // 🔄 환생 — 전투력 +20%/회
-  return { total, raw, law: lawTotal - raw, prestige: total - lawTotal, prestigeCount: prestigeCount(), res, bld, pol, hall, fire, combat, load, space, mars, merc, gold };
+  const aucPct = auctionPowerPct();             // 🏛️ 경매장 소장 유물 — 전투력 +% (2026-12-26b)
+  const auction = Math.round(raw * aucPct / 100);
+  const raw2 = raw + auction;
+  const lawTotal = Math.round(raw2 * lawWarMul());   // ⚔️ 전시 경제 법안 — 전투력 +15%
+  const total = Math.round(raw2 * lawWarMul() * prestigePowerMul());   // 🔄 환생 — 전투력 +20%/회
+  return { total, raw, law: lawTotal - raw2, prestige: total - lawTotal, prestigeCount: prestigeCount(), res, bld, pol, hall, fire, combat, load, space, mars, merc, gold, auction };
 }
 function warOdds(p, e) { return Math.max(10, Math.min(90, Math.round(p / (p + e) * 100))); }
 function warCdLeft() { return S.mode === 'sandbox' ? 0 : Math.max(0, (warState().nextAt || 0) - Date.now()); }
@@ -5275,7 +5694,7 @@ function resolveWar(rival) {
   const win = Math.random() * 100 < odds;
   const sandbox = S.mode === 'sandbox', before = Math.floor(S.coins);
   let coins = 0, trophies = 0, dip = 0;
-  let firstConq = false;
+  let firstConq = false, reimb = 0;
   if (win) {
     w.wins = (w.wins || 0) + 1;
     trophies = rival.trophies; w.trophies = (w.trophies || 0) + trophies;
@@ -5290,6 +5709,7 @@ function resolveWar(rival) {
     if (!sandbox) {
       coins = Math.min(before, rival.loss);
       S.coins = Math.max(0, S.coins - coins);
+      reimb = insuranceReimburse(coins, '전쟁 패배');   // 🛡️ 마을 보험사 — 전쟁 패배 코인 피해 일부 보전 (2026-12-26b)
       w.dipUntil = now + WAR_DIP_MS; dip = WAR_DIP;
     }
   }
@@ -5300,10 +5720,10 @@ function resolveWar(rival) {
   newsAdd('war', win ? '⚔️' : '💥',
     win ? `전쟁 승리 — ${rival.e} ${rival.n}${firstConq ? ' 점령!' : ' 격파'}` : `전쟁 패배 — ${rival.e} ${rival.n}에게 패배`,
     win ? `승률 ${odds}% · 전투력 ${effPower} · 보상 🪙${fmt(coins)} · 🏆 +${trophies}${firstConq ? ' · 60초마다 조공' : ''}${intel ? ` · 🛰️ 약점 파악 +${RECON_ODDS_BOOST}%` : ''}${mercUsed ? ` · 💰 용병 +${mercUsed}` : ''}`
-        : `승률 ${odds}% · 전투력 ${effPower} · 🪙${fmt(coins)} 피해${dip ? ` · 😊 행복도 -${dip}` : ''}${intel ? ` · 🛰️ 약점 파악 +${RECON_ODDS_BOOST}%` : ''}${mercUsed ? ` · 💰 용병 +${mercUsed}` : ''}`,
+        : `승률 ${odds}% · 전투력 ${effPower} · 🪙${fmt(coins)} 피해${reimb ? ` · 🛡️ 보험금 +🪙${fmt(reimb)}` : ''}${dip ? ` · 😊 행복도 -${dip}` : ''}${intel ? ` · 🛰️ 약점 파악 +${RECON_ODDS_BOOST}%` : ''}${mercUsed ? ` · 💰 용병 +${mercUsed}` : ''}`,
     'war:' + rival.id, 8000);
   save();
-  return { rival: rival.id, win, odds, power: effPower, recon: intel ? RECON_ODDS_BOOST : 0, merc: mercUsed, before, after: Math.floor(S.coins), coins, trophies, dip, at: now,
+  return { rival: rival.id, win, odds, power: effPower, recon: intel ? RECON_ODDS_BOOST : 0, merc: mercUsed, before, after: Math.floor(S.coins), coins, trophies, dip, reimb, at: now,
            first: firstConq, conquered: win, tribute: rivalTribute(rival) };
 }
 /* 🚨 역습 — 점령한 마을이 가끔 반격을 걸어온다. 창이 열려 있는 동안에는 시간이 흐르지 않는다.
@@ -5332,7 +5752,7 @@ function resolveRaid() {
   const sandbox = S.mode === 'sandbox', now = Date.now();
   const bp = bunkerProtect();
   const mercUsed = mercActive() ? MERC_POWER : 0;
-  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, defense: dBonus, defenseN: dN, intercept: iChance, intercepted, odds, win, bonus: 0, loss: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now, protect: Math.round(bp * 100), shelter: bunkerShelter(), merc: mercUsed };
+  const res = { rival: rv.id, attacker: w.raid.power, power: defTotal, base: pw.total, alliance: ab.total, defense: dBonus, defenseN: dN, intercept: iChance, intercepted, odds, win, bonus: 0, loss: 0, reimb: 0, pause: 0, before: Math.floor(S.coins), after: 0, at: now, protect: Math.round(bp * 100), shelter: bunkerShelter(), merc: mercUsed };
   if (win) {
     res.bonus = sandbox ? 0 : Math.max(20, Math.round(rv.power * 0.3));
     if (!sandbox) S.coins = Math.min(999999, S.coins + res.bonus);
@@ -5340,6 +5760,7 @@ function resolveRaid() {
   } else if (!sandbox) {
     res.loss = Math.min(Math.floor(S.coins), Math.round(rv.loss * 0.4 * (1 - bp)));      // 🚨 지하 벙커 — 코인 피해 감소
     S.coins = Math.max(0, S.coins - res.loss);
+    res.reimb = insuranceReimburse(res.loss, '역습 피해');   // 🛡️ 마을 보험사 — 역습 피해 일부 보전 (2026-12-26b)
     res.pause = Math.max(1, Math.round(RAID_PAUSE_SEC * (1 - bp)));                       // 🚨 지하 벙커 — 조공 중단 감소
     if (!w.pause || typeof w.pause !== 'object') w.pause = {};
     w.pause[rv.id] = now + res.pause * 1000;
@@ -5348,7 +5769,7 @@ function resolveRaid() {
   newsAdd('war', win ? '🛡️' : '🚨',
     win ? `역습 방어 성공 — ${rv.e} ${rv.n}의 반격을 막았어요` : `역습 방어 실패 — ${rv.e} ${rv.n}에게 코인을 내줬어요`,
     win ? `${intercepted ? '🛡️ 미사일 요격 성공! ' : ''}방어 승률 ${odds}% · 전투력 ${defTotal} · 방어 포상 🪙${fmt(res.bonus)}`
-        : `공격 ${w.raid.power} vs 방어 ${defTotal} · 🪙${fmt(res.loss)} 피해 · 조공 ${res.pause}초 중단`,
+        : `공격 ${w.raid.power} vs 방어 ${defTotal} · 🪙${fmt(res.loss)} 피해${res.reimb ? ` · 🛡️ 보험금 +🪙${fmt(res.reimb)}` : ''} · 조공 ${res.pause}초 중단`,
     'raid:' + rv.id, 8000);
   if (mercUsed) w.mercUntil = 0;      // 💰 용병 — 이번 역습 방어에 참전하고 소모
   w.raid = null; w.raidResult = res;
@@ -5511,7 +5932,7 @@ function resolvePirate() {
   const sandbox = S.mode === 'sandbox';
   const win = Math.random() * 100 < odds;
   const res = { win, odds, power: d.total, base: d.base, naval: d.naval, enemy: ship.power, name: ship.name,
-    before: Math.floor(S.coins), after: 0, coins: 0, loss: 0, trophies: 0, slow: 0, at: now };
+    before: Math.floor(S.coins), after: 0, coins: 0, loss: 0, reimb: 0, trophies: 0, slow: 0, at: now };
   if (win) {
     const rw = pirateRewardOf(ship.power), tr = PIRATE_TROPHIES;
     if (!sandbox) { const b0 = S.coins; S.coins = Math.min(999999, S.coins + rw); res.coins = Math.floor(S.coins - b0); st.earned = (st.earned || 0) + res.coins; }
@@ -5524,6 +5945,7 @@ function resolvePirate() {
     if (!sandbox) {
       res.loss = Math.min(Math.floor(S.coins), Math.round(ship.power * 1.5));
       S.coins = Math.max(0, S.coins - res.loss);
+      res.reimb = insuranceReimburse(res.loss, '해적선 습격');   // 🛡️ 마을 보험사 — 해적선 습격 피해 일부 보전 (2026-12-26b)
       res.slow = PIRATE_SLOW_SEC; st.slowUntil = now + PIRATE_SLOW_SEC * 1000;
     }
   }
@@ -5533,7 +5955,7 @@ function resolvePirate() {
   newsAdd('war', win ? '🏴‍☠️' : '☠️',
     win ? `해적선 격퇴 성공 — ${ship.name} 격침!` : `해적선 습격 — ${ship.name}에게 당했어요`,
     win ? `방어 전투력 ${d.total} vs 적 ${ship.power} · 승률 ${odds}% · 보상 🪙${fmt(res.coins)} · 🏆 +${res.trophies}`
-        : `방어 전투력 ${d.total} vs 적 ${ship.power} · 승률 ${odds}% · 🪙${fmt(res.loss)} 피해${res.slow ? ` · 무역 둔화 ${res.slow}초` : ''}`,
+        : `방어 전투력 ${d.total} vs 적 ${ship.power} · 승률 ${odds}% · 🪙${fmt(res.loss)} 피해${res.reimb ? ` · 🛡️ 보험금 +🪙${fmt(res.reimb)}` : ''}${res.slow ? ` · 무역 둔화 ${res.slow}초` : ''}`,
     'pirate', 8000);
   save();
   return res;
@@ -5849,7 +6271,8 @@ function freshWorld(mapId) {
            olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi(),
            roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0,
            aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0, cinema: freshCinema(), uni: freshUni(), broadcast: freshBroadcast(),
-           pirate: freshPirate(), climateT: 0, deepsea: freshDeepsea(), glacier: freshGlacier() };
+           pirate: freshPirate(), climateT: 0, deepsea: freshDeepsea(), glacier: freshGlacier(),
+           crypto: freshCrypto(), auction: freshAuction(), insurance: freshInsurance(), cruise: freshCruise() };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), terra: freshTerra(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -5944,6 +6367,11 @@ function fixWorldFields(w) {
   // 🕳️ 시즌2 1차 — 🌊 심해 연구 기지 · 🧊 빙하 에너지 저장고 상태 (2026-12-26a) — 예전 세이브에도 기본값을 채운다
   w.deepsea = fixDeepsea(w.deepsea);
   w.glacier = fixGlacier(w.glacier);
+  // 🪙 시즌2 2차 — 🪙 마을 코인 · 🏛️ 경매장 · 🛡️ 마을 보험사 · 🚢 크루즈 터미널 상태 (2026-12-26b) — 예전 세이브에도 기본값을 채운다
+  w.crypto = fixCrypto(w.crypto);
+  w.auction = fixAuction(w.auction);
+  w.insurance = fixInsurance(w.insurance);
+  w.cruise = fixCruise(w.cruise);
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -6381,6 +6809,8 @@ function happiness() {
     camp: campHappy(),                       // 📺 친환경 홍보 캠페인 — +10 (45초)
     gold: goldhallOn() ? 15 : 0,             // ✨ 황금 시청 — 행복도 +15 (2026-12-24j)
     terra: terraHappy(),                     // 🌱 테라포밍 — 단계별 행복도 +5/+10/+15 (2026-12-25a)
+    auction: auctionHappy(),                 // 🏛️ 경매장 소장 유물 — 행복도 +% (2026-12-26b)
+    cruise: cruiseHappy(),                   // 🚢 크루즈 터미널 — 입항 후 60초 😊 +8 (2026-12-26b)
   };
   const law = lawHappy();                    // 📜 법안 — 전시 경제 -4 · 복지 확대 +10
   let tax = 0;
@@ -6389,7 +6819,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.subway + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.subway + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + plus.auction + plus.cruise + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -6418,6 +6848,8 @@ function happyReason() {
   if (x.plus.night) bits.push(`🍢 야시장 +${x.plus.night}`);
   if (x.plus.camp) bits.push(`📺 친환경 홍보 +${x.plus.camp}`);
   if (x.plus.gold) bits.push(`✨ 황금 시청 +${x.plus.gold}`);
+  if (x.plus.auction) bits.push(`🏛️ 경매장 유물 +${x.plus.auction}`);
+  if (x.plus.cruise) bits.push(`🚢 크루즈 +${x.plus.cruise}`);
   if (x.plus.terra) bits.push(`🌱 테라포밍 +${x.plus.terra}`);
   if (x.law) bits.push(`📜 법안 ${x.law > 0 ? '+' : ''}${x.law}`);
   if (x.tax) bits.push(`📊 세율 ${x.tax > 0 ? '+' : ''}${x.tax}`);
@@ -6710,8 +7142,9 @@ function town() {
   t.planetPct = planetIncomePct();                 // 🪐 시작 행성 — 🔴 화성 기술 수입 +20% · 🌙 달 기지 보급 비용 -8% (지구 0)
   t.terraPct = terraIncomePct();                   // 🌱 테라포밍 — 단계별 모든 수입 보너스 (0/8/15/22/30%)
   t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
+  t.auctionPct = auctionIncomePct();                // 🏛️ 경매장 소장 유물 — 모든 수입 +% (2026-12-26b)
   t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * (1 + t.auctionPct / 100) * prestigeIncomeMul();
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse + t.glacierUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -6734,6 +7167,9 @@ function priceOf(k, d) {
 }
 function lockReason(k) {
   if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return '🔒 비밀 조건 달성 시 해금';   // ✨ 황금 시청 — 비밀 이스터에그 (2026-12-24j)
+  if (k === 'auction' && countAll('auction') >= AUCTION_CAP) return '🏛️ 경매장은 1곳만 지을 수 있어요';   // 🏛️ 경매장 — 1곳 (2026-12-26b)
+  if (k === 'insurance' && countAll('insurance') >= INSURANCE_CAP) return `🛡️ 마을 보험사는 최대 ${INSURANCE_CAP}곳까지 지을 수 있어요`;   // 🛡️ 보험사 — 최대 2곳
+  if (k === 'cruise' && countAll('cruise') >= CRUISE_CAP) return `🚢 크루즈 터미널은 최대 ${CRUISE_CAP}곳까지 지을 수 있어요`;   // 🚢 크루즈 터미널 — 최대 2곳
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
   const fl = facLockTxt(k); if (fl) return fl;  // 군사 시설 — 해당 전투 연구를 먼저 마쳐야 한다
   const sl = sciFacLockTxt(k); if (sl) return sl;  // 과학 시설 — 해당 과학 연구를 먼저 마쳐야 한다
@@ -6756,6 +7192,9 @@ function canBuildAt(k, i) {
   if (k === 'hyperloop' && S.mode !== 'sandbox' && !hyperReqOk()) return false;   // 🚄 자기부상 하이퍼루프 — 고속철도역 또는 연구소 1곳 (샌드박스는 자유)
   if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return false;   // ✨ 황금 시청 — 비밀 조건 달성 시 해금 (2026-12-24j)
   if (k === 'goldhall' && countAll('goldhall') >= 1) return false;                   // ✨ 황금 시청 — 1곳만
+  if (k === 'auction' && countAll('auction') >= AUCTION_CAP) return false;            // 🏛️ 경매장 — 1곳 (2026-12-26b)
+  if (k === 'insurance' && countAll('insurance') >= INSURANCE_CAP) return false;      // 🛡️ 마을 보험사 — 최대 2곳
+  if (k === 'cruise' && countAll('cruise') >= CRUISE_CAP) return false;               // 🚢 크루즈 터미널 — 최대 2곳
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
   if (i === tunnelSpot()) return false;          // 바닷가 터널 자리는 지을 수 없다
@@ -7343,6 +7782,11 @@ function renderPanel() {
     · 🌊 <b>심해 연구 기지</b>(🪙${fmt(ST.deepsea.cost)} · 일자리 3 · 에너지 3 · 🏖️ 3구역 · 바닷가 전용 · 🪨 방파제 1곳 필요 · 최대 ${DEEPSEA_CAP}곳): 완공·정상 가동 중이면 <b>${DEEPSEA_EVERY}초 ÷ 가동 수</b>마다 희귀 심해 자원을 캐내 <b>🪙${DEEPSEA_COINS}/곳</b> + ${Math.round(DEEPSEA_BOOST_MS / 1000)}초 동안 <b>연구 시간 -${Math.round(DEEPSEA_TIME_CUT * 100)}%/곳</b> (최대 -${Math.round(DEEPSEA_TIME_CUT_MAX * 100)}%). 지금: ${deepseaN() ? `✅ ${deepseaN()}/${DEEPSEA_CAP}곳 가동 · 누적 🪙${fmt(deepseaState().earned || 0)} · 연구 촉진 ${deepseaBoostActive() ? `-${Math.round(deepseaTimeCut() * 100)}%` : '대기'}` : '없음'}<br>
     · 💎 <b>지하 광산 & 제련소</b>(🪙${fmt(ST.mine.cost)} · 일자리 3 · 에너지 3 · ⛰️ 2구역 · 산 너머 전용 · 🚇 터널 1곳 필요 · 최대 ${MINE_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>제련 수입 +${MINE_INCOME_PCT}%</b> (최대 +15%) · <b>모든 건설비 -${Math.round(MINE_BUILD_CUT * 100)}%</b> (최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}%). 지금: ${mineN() ? `✅ ${mineN()}/${MINE_CAP}곳 가동 · 수입 +${mineIncomePct()}% · 건설비 -${Math.round(mineCostCut() * 100)}%` : '없음'}<br>
     · 🧊 <b>빙하 에너지 저장고</b>(🪙${fmt(ST.glacier.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음 · 최대 ${GLACIER_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>예비 저장 전력 +${GLACIER_EACH}</b> (최대 +${GLACIER_CAP * GLACIER_EACH}). 남는 전력이 있으면 ${GLACIER_CHARGE_SEC}초 만에 100% 충전되고, 부족하면 충전된 저장 전력만큼 부족분을 메우며 ${GLACIER_DRAIN_SEC}초에 걸쳐 방전돼요. ☀️ 폭염 · 🥶 한파·동파 · ⚡ 정전 지속 시간 <b>-${Math.round(GLACIER_DIS_CUT * 100)}%/곳</b> (최대 -${Math.round(GLACIER_DIS_CUT_MAX * 100)}%). 지금: ${glacierN() ? `✅ ${glacierN()}/${GLACIER_CAP}곳 · 저장 전력 ${glacierReservePower()}/${glacierCap()} · 충전 ${Math.round(glacierCharge())}%` : '없음'}</div>`;
+  h += `<div class="rule" style="border-color:#cfe0f2;background:#f6faff"><b style="border-color:#a9c8e8">🪙 시즌2 2차 — 초거대 경제 4종 (2026-12-26b)</b><br>
+    · 🪙 <b>마을 전용 코인 거래소</b>(🏦 은행 · 📈 증시 창 탭 · 📊 리포트): 주식과 별개의 고변동성 코인 3종(🌿 에코코인 · ⚡ 그린비트 · 🌟 스타토큰). <b>${CRYPTO_TICK}초마다</b> 시세가 크게 출렁이고, 1·5·10개·최대 매수 / 1개·전량 매도, 평단·평가손익·실현 손익을 보여줘요. 오염·전력·우주 소식에 반응해요. 지금: ${cryptoMood().txt} · 🌿 🪙${fmt(cryptoState().prices.eco)} · ⚡ 🪙${fmt(cryptoState().prices.green)} · 🌟 🪙${fmt(cryptoState().prices.star)}<br>
+    · 🏛️ <b>경매장</b>(🪙${fmt(ST.auction.cost)} · 일자리 3 · 에너지 3 · 구역 제한 없음 · 1곳): 완공·정상 가동 중이면 <b>${Math.round(AUCTION_LOT_MS / 1000)}초마다</b> 희귀 유물 8종 중 하나가 경매에 나와요. <b>입찰</b>(현재 입찰가로 최고 입찰자 · 최소 6초 연장 · 낙찰 때 결제) / <b>즉시 구매</b>(시작가 × ${AUCTION_BUYOUT_MUL}). 소장 유물 컬렉션 버프 — 수입 · 전투력 · 연구 속도 · 행복도. 지금: ${auctionState().owned.length}/${AUCTION_ITEMS.length} 소장 · 수입 +${auctionIncomePct()}% · ⚔️ +${auctionPowerPct()}% · 🔬 -${auctionResearchPct()}% · 😊 +${auctionHappy()}<br>
+    · 🛡️ <b>마을 보험사</b>(🪙${fmt(ST.insurance.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음 · 최대 ${INSURANCE_CAP}곳): 정책 <b>미가입 / 기본 / 프리미엄</b>. 보상률 <b>기본 40%/곳 (최대 75%) · 프리미엄 40%/곳 + 15%p (최대 75%)</b>. 보험료 60초마다 기본 🪙20/곳 · 프리미엄 🪙45/곳 (코인이 모자라면 자동 해지). 재난 수리비 · 전쟁 패배 · 역습 실패 · 해적선 습격 피해를 자동 보전해요. 지금: ${INSURANCE_POLICIES[insuranceState().policy].e} ${INSURANCE_POLICIES[insuranceState().policy].n}${insuranceRate() ? ` · ${Math.round(insuranceRate() * 100)}% 보전` : ''} · 누적 보험금 🪙${fmt(insuranceState().reimbursed || 0)} (${insuranceState().payouts || 0}회)<br>
+    · 🚢 <b>크루즈 터미널</b>(🪙${fmt(ST.cruise.cost)} · 일자리 3 · 에너지 3 · 🏖️ 3구역 · 바닷가 전용 · 🪨 방파제 1곳 필요 · 최대 ${CRUISE_CAP}곳): 완공·정상 가동 중이면 <b>${CRUISE_EVERY}초 ÷ 가동 수</b>마다 크루즈선 입항 — <b>🪙${CRUISE_COINS}/곳</b> + 관광객 ${CRUISE_TOURISTS}명/곳 + ${Math.round(CRUISE_BOOST_MS / 1000)}초 동안 <b>😊 행복도 +${CRUISE_HAPPY}</b>. 지금: ${cruiseN() ? `✅ ${cruiseN()}/${CRUISE_CAP}곳 가동 · 누적 🪙${fmt(cruiseState().earned || 0)} · 관광객 ${fmt(cruiseState().tourists || 0)}명` : '없음'}</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -8567,7 +9011,7 @@ const VIEWS = {
       ${lawStripHtml(true)}
       <div class="rptiles">
         ${terraOn() ? (() => { const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work, np = terraNextProj(); return `<div class="rptile tfrtile"><small>🌱 테라포밍</small><b>${td.e} ${stg}단계 · ${td.pct}%</b><span>${td.n} · 🪙 수입 +${td.income}% · 😊 +${td.happy} · ⚡ +${td.energy}% · 주민 +${td.pop}% · ${tw ? `진행 중 ⏳${mmss(terraWorkLeft())}` : np ? `다음 ${np.e} ${np.n}` : '🌍 완전 테라포밍 완성!'} · ⚡ 가속 +${terraAccelPct()}%<br><button class="gbtn" data-act="openTerra" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🌱 테라포밍 창 열기</button></span></div>`; })() : ''}
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.auctionPct ? ` (🏛️ +${t.auctionPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.glacierUse ? ` · 🧊빙하 +${t.glacierUse}` : ''}${t.deficit ? (t.backupUse || t.glacierUse ? ` · 부족 ${t.deficit} → 예비 ${t.backupUse + t.glacierUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}${t.glacierCap ? ` · 🧊 빙하 저장고 ${t.glacierReserve || glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
@@ -8578,7 +9022,7 @@ const VIEWS = {
         ${T('🚀 달 탐사', spaceLv() ? `${spaceCur().e} ${spaceCur().n} (${spaceLv()}/${SPACE_MAX})` : (spaceOn() ? '발사 대기' : '없음'), spaceLv() || spaceOn()
           ? `⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ` · 🚀 발사 중 (${mmss(Math.max(0, (stSpace.launch.endAt - Date.now()) / 1000))} 남음)` : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} 🪙${fmt(spaceNext().cost)} → 보상 🪙${fmt(spaceNext().reward)} · ⚔️ +${spaceNext().power - spaceCur().power}` : ' · 👑 달 제국 달성!'}`
           : '🔬 🧪 과학 연구 <b>🚀 우주 기지 & 달 탐사</b> → 🚀 우주 기지를 완공·가동하면 달 탐사를 시작해요')}
-        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}${pw.mars ? ` + 🔴 화성 ${pw.mars}` : ''}${pw.merc ? ` + 💰 용병 ${pw.merc}` : ''}${pw.law ? ` + 📜 전시 경제 ${pw.law}` : ''}`)}
+        ${T('⚔️ 총 전투력', `${pw.total}`, `주민 ${pw.res} + 건물 ${pw.bld}×2 + 시청 ${pw.hall}×10 + 경찰 ${pw.pol}×12 + 소방 ${pw.fire}×8 + 연구 ${pw.combat} + 장비 ${pw.load} + 🚀 우주 ${pw.space}${pw.mars ? ` + 🔴 화성 ${pw.mars}` : ''}${pw.merc ? ` + 💰 용병 ${pw.merc}` : ''}${pw.law ? ` + 📜 전시 경제 ${pw.law}` : ''}${pw.auction ? ` + 🏛️ 경매장 ${pw.auction}` : ''}`)}
         ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}${lawOn('war_econ') ? ' · 📜 전시 경제 조공 +15%' : ''}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
         ${T('🛰️ 첩보 · 💰 용병 · 🕊️ 평화 협정', `${reconIntelN()} / ${RIVALS.length}곳 정찰 완료`, `<span data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</span> · <span data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</span> · 🛰️ 정찰한 마을은 약점 파악(+${RECON_ODDS_BOOST}% · 전투력 ×1.12) · 💰 용병비 🪙${fmt(mercCost())} · 🕊️ 협정비 🪙${fmt(truceCost())}`)}
         ${T('🏴‍☠️ 해적선 격퇴', `${pirateState().wins || 0}승 ${pirateState().losses || 0}패`, `🏆 해적 트로피 ${pirateState().trophies || 0} · 누적 🪙${fmt(pirateState().earned || 0)} · ${pirateUnlocked() ? (pirateState().ship ? `${esc(pirateState().ship.name)} 출현! (적 ${pirateState().ship.power} vs 우리 해군 ${pirateDefense().total})` : `방어 전투력 ${pirateDefense().total} (마을 ${pw.total} + 해군 보너스 +${pirateDefense().naval}) · ${S.mode === 'sandbox' ? '🧪 ⚔️ 전쟁 창의 체험 버튼으로 출현' : (pirateState().nextAt ? `다음 출현 ${mmss(Math.max(0, (pirateState().nextAt - Date.now()) / 1000))}` : '출현 대기')}`) : `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`}${pirateSlowLeft() > 0 ? ` · 🐌 무역 둔화 ${mmss(pirateSlowLeft() / 1000)}` : ''}`)}
@@ -8587,6 +9031,10 @@ const VIEWS = {
         ${(() => { const ds = deepseaState(), n = deepseaN(), on = deepseaBoostActive(); const wait = Math.max(0, deepseaEvery() - ((typeof ds.t === 'number' && isFinite(ds.t)) ? ds.t : 0)); return T('🌊 심해 연구 기지', n ? `${n}/${DEEPSEA_CAP}곳 가동` : (countAll('deepsea') ? '공사·중지' : '없음'), n ? `⏱ 다음 산출 ${mmss(wait)} · 🪙${DEEPSEA_COINS}/곳 · 🧪 연구 촉진 ${on ? `ON ${mmss(deepseaBoostLeft())} (-${Math.round(deepseaTimeCut() * 100)}%)` : '대기'} · 희귀 자원 ${ds.samples || 0}개 · 누적 🪙${fmt(ds.earned || 0)} · 🏖️ ${ZONES[2].n} 전용` : `🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 🌊 심해 연구 기지(🪙${fmt(ST.deepsea.cost)})를 완공·가동하면 ${DEEPSEA_EVERY}초마다 🪙${DEEPSEA_COINS}/곳 + 연구 촉진이 켜져요`); })()}
         ${(() => { const n = mineN(); return T('💎 지하 광산 & 제련소', n ? `${n}/${MINE_CAP}곳 가동` : (countAll('mine') ? '공사·중지' : '없음'), n ? `제련 수입 +${mineIncomePct()}% · 모든 건설비 -${Math.round(mineCostCut() * 100)}% (곳당 +${MINE_INCOME_PCT}% / -${Math.round(MINE_BUILD_CUT * 100)}% · 최대 +15% / -15%) · ⛰️ ${ZONES[1].n} 전용` : `⛰️ ${ZONES[1].e} ${ZONES[1].n} 전용 💎 지하 광산 & 제련소(🪙${fmt(ST.mine.cost)})를 완공·가동하면 제련 수입 +5%/곳 · 모든 건설비 -5%/곳이 켜져요`); })()}
         ${(() => { const n = glacierN(), ch = glacierCharge(), res = glacierReservePower(), cut = glacierDisasterCut(); return T('🧊 빙하 에너지 저장고', n ? `${n}/${GLACIER_CAP}곳 · 충전 ${Math.round(ch)}%` : (countAll('glacier') ? '공사·중지' : '없음'), n ? `예비 저장 전력 ${res}/${glacierCap()} (곳당 +${GLACIER_EACH}) · 🔋 충전 ${Math.round(ch)}%${t.glacierUse ? ` · 지금 ${t.glacierUse} 공급 중` : ''} · 폭염·한파·정전 지속 시간 -${Math.round(cut * 100)}% (곳당 -15% · 최대 -45%)` : `🏗️ 🧊 빙하 에너지 저장고(🪙${fmt(ST.glacier.cost)})를 완공·가동하면 예비 저장 전력 +25/곳 (최대 +75) · 폭염·한파·정전 지속 시간 -15%/곳이 켜져요`); })()}
+        ${(() => { const cs = cryptoState(), md = cryptoMood(), tq = CRYPTOS.reduce((n, c) => n + cs.hold[c.k].qty, 0), tc = CRYPTOS.reduce((n, c) => n + cs.hold[c.k].qty * cs.hold[c.k].avg, 0), tv = CRYPTOS.reduce((n, c) => n + cs.hold[c.k].qty * cs.prices[c.k], 0), un = Math.round(tv - tc); return T('🪙 마을 코인', `${md.txt} · 🌿 🪙${fmt(cs.prices.eco)}`, `${CRYPTOS.map(c => `${c.e} 🪙${fmt(cs.prices[c.k])}`).join(' · ')} · 보유 ${tq}개 · 평가손익 ${un >= 0 ? '+' : '-'}🪙${fmt(Math.abs(un))} · 실현 손익 ${(cs.realized || 0) >= 0 ? '+' : '-'}🪙${fmt(Math.abs(cs.realized || 0))} · 시세 ${mmss(Math.max(0, CRYPTO_TICK - (cs.t || 0)))} 뒤 갱신<br><button class="gbtn" data-act="openCrypto" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🪙 코인 거래소 열기</button>`); })()}
+        ${(() => { const as = auctionState(), n = auctionN(); return T('🏛️ 경매장', n ? `${as.owned.length}/${AUCTION_ITEMS.length} 유물 소장` : (countAll('auction') ? '공사·중지' : '없음'), n ? (as.lot ? `🔨 ${AUCTIONM[as.lot.k].e} ${AUCTIONM[as.lot.k].n} 경매 중 · 현재가 🪙${fmt(as.lot.cur)} · 즉시 구매 🪙${fmt(as.lot.buyout)} · ${mmss(Math.max(0, (as.lot.endAt - Date.now()) / 1000))} 남음` : `다음 경매 ${mmss(Math.max(0, ((as.nextAt || 0) - Date.now()) / 1000))}`) + ` · 수입 +${auctionIncomePct()}% · ⚔️ +${auctionPowerPct()}% · 🔬 -${auctionResearchPct()}% · 😊 +${auctionHappy()} · 낙찰 ${as.won || 0}회 · 지출 🪙${fmt(as.spent || 0)}` : `🛠️ 🏛️ 경매장(🪙${fmt(ST.auction.cost)})을 완공·가동하면 ${Math.round(AUCTION_LOT_MS / 1000)}초마다 희귀 유물 경매와 소장 컬렉션 버프가 열려요`); })()}
+        ${(() => { const ins = insuranceState(), n = insuranceN(), r = insuranceRate(), cur = ins.policy; return T('🛡️ 마을 보험사', n ? `${INSURANCE_POLICIES[cur].e} ${INSURANCE_POLICIES[cur].n}${r ? ` · ${Math.round(r * 100)}% 보전` : ''}` : (countAll('insurance') ? '공사·중지' : '없음'), n ? `가동 ${n}/${INSURANCE_CAP}곳 · 보험료 60초마다 🪙${fmt(insurancePremium())}${cur !== 'off' ? ` (다음 ${mmss(Math.max(0, INSURANCE_EVERY - (ins.t || 0)))})` : ''} · 누적 납부 🪙${fmt(ins.paid || 0)} · 누적 보험금 🪙${fmt(ins.reimbursed || 0)} (${ins.payouts || 0}회) · 재난 수리비·전쟁 피해 자동 보전` : `🛠️ 🛡️ 마을 보험사(🪙${fmt(ST.insurance.cost)})를 완공·가동하면 재난 수리비·전쟁 피해를 최대 75% 보전받아요`); })()}
+        ${(() => { const n = cruiseN(), cs = cruiseState(), on = cruiseBoostActive(); return T('🚢 크루즈 터미널', n ? `${n}/${CRUISE_CAP}곳 가동 · ${mmss(cruiseNextLeft())}` : (countAll('cruise') ? '공사·중지' : '없음'), n ? `⏱ 다음 입항 ${mmss(cruiseNextLeft())} · 🪙${CRUISE_COINS}/곳 + 관광객 ${CRUISE_TOURISTS}명/곳 · 😊 행복 부스트 ${on ? `ON ${mmss(cruiseBoostLeft())} (+${CRUISE_HAPPY})` : '대기'} · 입항 ${cs.ships || 0}척 · 관광객 ${fmt(cs.tourists || 0)}명 · 누적 🪙${fmt(cs.earned || 0)} · 🏖️ ${ZONES[2].n} 전용` : `🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 🚢 크루즈 터미널(🪙${fmt(ST.cruise.cost)})을 완공·가동하면 ${CRUISE_EVERY}초마다 크루즈선이 입항해 관광 수입과 행복 버스트를 줘요`); })()}
         ${T('⚡ 핵융합 발전소', fusionOn() ? `${fusionN()}/${SCI_CAP}곳 · +${fusionPower()}` : (researchDone('sci_fusion') ? '연구 완료 · 건설 가능' : '연구 전'), fusionOn()
           ? `궁극의 대용량 에너지 +${FUSION_PROD}/곳 (최대 3곳 합산) · <b>오염 0</b> · <b>방사능·멜트다운 위험 0</b> · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2 적용 중' : ''} · 화력·정전 걱정 없이 마을을 돌려요`
           : `🔬 🧪 과학 연구 ⚡ 핵융합 발전 (🪙5,000 · 330초) → ⚡ 핵융합 발전소(🪙${fmt(ST.fusion.cost)})를 완공·가동하면 에너지 +${FUSION_PROD} · 오염 0 · 위험 0이 켜져요`)}
@@ -8668,7 +9116,8 @@ const VIEWS = {
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏦 중앙 은행${bankOk() ? '' : ' · 미가동'}</b><span>${bankOk() ? `적금 🪙${fmt(bankState().deposit)} (분당 +${Math.round(BANK_SAVINGS_RATE * 100)}%) · 대출 🪙${fmt(bankState().loan)} / 한도 🪙${fmt(BANK_LOAN_MAX())} (분당 +${Math.round(BANK_LOAN_RATE * 100)}%)` : '🏦 중앙 은행을 완공·정상 가동하면 적금과 대출을 이용할 수 있어요'}</span><button class="gbtn" data-act="openBank">🏦 은행 열기</button></div>
       ${(spaceOn() || spaceLv() > 0) ? `<div class="wxstrip" style="background:#f4ecff;border-color:#d8c4ea"><b>🚀 달 탐사 — ${spaceCur().e} ${spaceCur().n}</b><span>⚔️ 전투력 보너스 +${spacePower()}${stSpace.launch ? ' · 🚀 로켓 발사 중' : spaceNext() ? ` · 다음 ${spaceNext().e} ${spaceNext().n} (🪙${fmt(spaceNext().cost)} · ⚔️ +${spaceNext().power - spaceCur().power})` : ' · 👑 달 제국 달성!'}</span><button class="gbtn" data-act="openSpace">🚀 달 탐사</button></div>` : ''}
       <div class="wxstrip" style="background:#fff1ea;border-color:#f0b79c"><b>🔴 화성 식민지 개척 — ${marsLv() ? `${marsCur().e} ${marsCur().n} (${marsLv()}/${MARS_MAX})` : marsUnlocked() ? '개척 시작 가능' : '🔒 달 착륙 후 열림'}</b><span>${marsUnlocked() ? `⚔️ 전투력 보너스 +${marsPower()}${marsState().work ? ' · 🔴 화성 개척 진행 중' : marsNext() ? ` · 다음 ${marsNext().e} ${marsNext().n} (🪙${fmt(marsNext().cost)} · ⚔️ +${marsNext().power - marsCur().power})` : ' · 👑 화성 제국 달성!'} · 🌦️ 계절 특수 재해 대비 🌡️ 기후 복원 타워` : '🔴 화성 식민지 행성에서 시작하거나 🌙 달 착륙(달 탐사 1단계)을 달성하면 열려요'}</span><button class="gbtn" data-act="openMars">🔴 화성 개척</button></div>
-      <div class="wxstrip" style="background:#f0f9ff;border-color:#b9d8ee"><b>🚢 무역항 · 📈 증시 · 🤖 로봇 본부 · 👽 우주 레이드</b><span>무역 시장(수출입·무역선) · 주식 거래소 · 로봇 자동 수리·방재 · 우주 침공 엔드게임</span><button class="gbtn" data-act="openTrade">🚢 무역 시장</button><button class="gbtn" data-act="openStock">📈 증시</button><button class="gbtn" data-act="openSpaceRaid">👽 우주 레이드</button></div>
+      <div class="wxstrip" style="background:#f0f9ff;border-color:#b9d8ee"><b>🚢 무역항 · 📈 증시 · 🤖 로봇 본부 · 👽 우주 레이드</b><span>무역 시장(수출입·무역선) · 주식 거래소 · 로봇 자동 수리·방재 · 우주 침공 엔드게임</span><button class="gbtn" data-act="openTrade">🚢 무역 시장</button><button class="gbtn" data-act="openStock">📈 증시</button><button class="gbtn" data-act="openCrypto">🪙 코인</button><button class="gbtn" data-act="openSpaceRaid">👽 우주 레이드</button></div>
+      <div class="wxstrip" style="background:#eef6ff;border-color:#a9c8e8"><b>🪙 마을 코인 · 🏛️ 경매장 · 🛡️ 마을 보험사 · 🚢 크루즈 터미널</b><span>고변동성 코인 거래 · 희귀 유물 입찰 · 재난·전쟁 보험 · 크루즈 관광 버스트 (시즌2 2차)</span><button class="gbtn" data-act="openCrypto">🪙 코인</button><button class="gbtn" data-act="openAuction">🏛️ 경매장</button><button class="gbtn" data-act="openInsurance">🛡️ 보험사</button><button class="gbtn" data-act="openCruise">🚢 크루즈</button></div>
       <div class="wxstrip" style="background:#fff4f8;border-color:#f0c4d8"><b>🎡 축제 · 🏆 도전 과제 · ♻️ 탄소배출권 · 🚨 지하 벙커</b><span>계절 축제 개최 · 시즌 미션 패스 · 탄소배출권 판매 · 방공호 주민 보호</span><button class="gbtn" data-act="openFestival">🎡 축제</button><button class="gbtn" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="openCarbon">♻️ 탄소배출권</button></div>
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏅 올림픽 · 📰 마을 신문 · 🦖 화석 박물관</b><span>마을 올림픽 유치 · 실시간 호외 피드 · 8종 화석 도감과 관람료 수익</span><button class="gbtn" data-act="openOlympics">🏅 올림픽</button><button class="gbtn" data-act="openNews">📰 마을 신문</button><button class="gbtn" data-act="openMuseum">🦖 박물관</button></div>
       <div class="wxstrip" style="background:#f3f7ff;border-color:#b9c8ee"><b>🎨 테마 상점 · 🧠 AI 운영 센터 · ♨️ 온천 리조트 · ✈️ 국제공항</b><span>마을 테마 구매·적용 · AI 자동 운영(세율·적금·방재) · 겨울 온천 보너스 · 글로벌 관광 보너스</span><button class="gbtn" data-act="openThemes">🎨 테마 상점</button><button class="gbtn" data-act="openAi">🧠 AI 센터</button></div>
@@ -8710,12 +9159,12 @@ const VIEWS = {
   },
   /* ---- 🏦 중앙 은행 — 적금 · 대출 ---- */
   bank(m) {
-    if (!bankOk()) return `<h2>🏦 중앙 은행</h2><div class="tablink"><button class="gbtn on" data-act="openBank">🏦 적금 · 대출</button><button class="gbtn ghost" data-act="openStock">📈 증시 · 주식</button></div><div class="sub">완공·정상 가동 중인 🏦 중앙 은행이 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🏦 중앙 은행을 지어 완공하면 적금과 대출을 이용할 수 있어요. 📈 증시는 은행 없이도 이용할 수 있어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    if (!bankOk()) return `<h2>🏦 중앙 은행</h2><div class="tablink"><button class="gbtn on" data-act="openBank">🏦 적금 · 대출</button><button class="gbtn ghost" data-act="openStock">📈 증시 · 주식</button><button class="gbtn ghost" data-act="openCrypto">🪙 코인 거래소</button></div><div class="sub">완공·정상 가동 중인 🏦 중앙 은행이 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🏦 중앙 은행을 지어 완공하면 적금과 대출을 이용할 수 있어요. 📈 증시와 🪙 코인 거래소는 은행 없이도 이용할 수 있어요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
     const bk = bankState(), dep = bk.deposit, loan = bk.loan, left = bankLoanLeft(), maxL = BANK_LOAN_MAX();
     const nxDep = Math.min(BANK_INT_CAP, Math.floor(dep * BANK_SAVINGS_RATE)), nxLoan = Math.min(BANK_LOAN_CAP, Math.ceil(loan * BANK_LOAN_RATE));
     const sandbox = S.mode === 'sandbox', co = Math.floor(S.coins);
     return `<h2>🏦 중앙 은행 — 적금 · 대출</h2>
-      <div class="tablink"><button class="gbtn on" data-act="openBank">🏦 적금 · 대출</button><button class="gbtn ghost" data-act="openStock">📈 증시 · 주식</button></div>
+      <div class="tablink"><button class="gbtn on" data-act="openBank">🏦 적금 · 대출</button><button class="gbtn ghost" data-act="openStock">📈 증시 · 주식</button><button class="gbtn ghost" data-act="openCrypto">🪙 코인 거래소</button></div>
       <div class="sub">가동 중인 은행 <b>${sciFacCount('bank')}곳</b> · 보유 코인 <b>🪙${fmt(S.coins)}</b>${sandbox ? ' · 🧪 샌드박스 — 코인이 고정이라 체험용이에요.' : ''}</div>
       <div class="bkbox">
         <div class="bkcard"><small>💰 적금 잔액</small><b class="big">🪙${fmt(dep)}</b>
@@ -8748,9 +9197,74 @@ const VIEWS = {
   /* ---- 📈 마을 주식 거래소 ---- */
   stock(m) {
     return `<h2>📈 마을 주식 거래소</h2>
-      <div class="tablink"><button class="gbtn ghost" data-act="openBank">🏦 은행 · 적금 · 대출</button><button class="gbtn on" data-act="openStock">📈 증시 · 주식</button></div>
+      <div class="tablink"><button class="gbtn ghost" data-act="openBank">🏦 은행 · 적금 · 대출</button><button class="gbtn on" data-act="openStock">📈 증시 · 주식</button><button class="gbtn ghost" data-act="openCrypto">🪙 코인 거래소</button></div>
       ${stockPanelHtml()}
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)}${bankOk() ? ' · 🏦 은행 가동 중' : ''}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🪙 마을 전용 코인 거래소 (2026-12-26b · 시즌2 2차) ---- */
+  crypto(m) {
+    return `<h2>🪙 마을 코인 거래소 — 초고변동성</h2>
+      <div class="tablink"><button class="gbtn ghost" data-act="openBank">🏦 은행 · 적금 · 대출</button><button class="gbtn ghost" data-act="openStock">📈 증시 · 주식</button><button class="gbtn on" data-act="openCrypto">🪙 코인 거래소</button></div>
+      ${cryptoPanelHtml()}
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 주식과 별개의 코인 시장이에요</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🏛️ 경매장 — 희귀 유물 경매 (2026-12-26b) ---- */
+  auction(m) {
+    const st = auctionState(), n = auctionN();
+    if (n <= 0) return `<h2>🏛️ 경매장 — 희귀 유물 경매</h2><div class="sub">완공·정상 가동 중인 🏛️ 경매장이 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🏛️ 경매장(🪙${fmt(ST.auction.cost)})을 지어 완공·정상 가동하면 ${Math.round(AUCTION_LOT_MS / 1000)}초마다 희귀 유물 경매가 열려요.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const logs = (st.log || []).length ? st.log.map(x => `<div>${new Date(x.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} · ${esc(x.txt)}</div>`).join('') : '<div>아직 경매 기록이 없어요</div>';
+    return `<h2>🏛️ 경매장 — 희귀 유물 경매</h2>
+      <div class="sub">완공·정상 가동 중인 경매장 <b>${n}/${AUCTION_CAP}곳</b> · 보유 코인 <b>🪙${fmt(S.coins)}</b>${S.mode === 'sandbox' ? ' · 🧪 샌드박스 — 낙찰이 무료 체험이에요' : ''} · 경매는 <b>${Math.round(AUCTION_LOT_MS / 1000)}초마다</b> 새 유물로 바뀌어요.</div>
+      ${auctionLotHtml()}
+      <div class="trlog"><b>📜 최근 경매</b>${logs}</div>
+      <div class="worknote">💡 <b>입찰</b>은 현재 입찰가로 최고 입찰자가 되는 것이고, 다른 입찰자가 더 부르지 않은 채 카운트다운이 끝나면 낙찰돼요 (낙찰 때 결제). <b>즉시 구매</b>는 더 비싸지만 바로 낙찰받아요. 소장한 유물은 영구 컬렉션 버프(수입·전투력·연구 속도·행복도)를 줘요 — 이미 가진 유물이 다시 나오면 낙찰 시 절반을 위탁 판매로 돌려받아요.</div>
+      <h2 style="font-size:20px;margin-top:14px">🏺 소장 유물 컬렉션 ${st.owned.length}/${AUCTION_ITEMS.length}</h2>
+      ${auctionCollectionHtml()}
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">낙찰 ${st.won || 0}회 · 지출 🪙${fmt(st.spent || 0)} · 🪙 보유 ${fmt(S.coins)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🛡️ 마을 보험사 — 재난 · 전쟁 보험 (2026-12-26b) ---- */
+  insurance(m) {
+    const st = insuranceState(), n = insuranceN();
+    if (n <= 0) return `<h2>🛡️ 마을 보험사 — 재난 · 전쟁 보험</h2><div class="sub">완공·정상 가동 중인 🛡️ 마을 보험사가 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🛡️ 마을 보험사(🪙${fmt(ST.insurance.cost)})를 지어 완공·정상 가동하면 보험에 가입할 수 있어요 (최대 ${INSURANCE_CAP}곳 · 곳당 보상률 +${Math.round(INSURANCE_BASIC_RATE * 100)}% · 최대 ${Math.round(INSURANCE_MAX_RATE * 100)}%).</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const cur = st.policy, rate = insuranceRate(), prem = insurancePremium(), left = Math.max(0, INSURANCE_EVERY - (st.t || 0));
+    const polys = INSURANCE_POLICY_KEYS.map(k => { const p = INSURANCE_POLICIES[k]; const r = k === 'off' ? 0 : insuranceRateOf(k, n); return `<button class="taxbtn${k === cur ? ' on' : ''}" data-act="insPolicy" data-v="${k}"><b>${p.e} ${p.n}</b><small>${k === 'off' ? '보험료 없음 · 보상 없음' : `보상 ${Math.round(r * 100)}% · 60초마다 🪙${fmt(INSURANCE_PREMIUM_COST[k] * n)}`}</small></button>`; }).join('');
+    const logs = (st.log || []).length ? st.log.map(x => `<div>${new Date(x.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} · ${esc(x.txt)}</div>`).join('') : '<div>아직 보험금을 받은 기록이 없어요</div>';
+    return `<h2>🛡️ 마을 보험사 — 재난 · 전쟁 보험</h2>
+      <div class="sub">가동 중인 보험사 <b>${n}/${INSURANCE_CAP}곳</b> · 보유 코인 <b>🪙${fmt(S.coins)}</b>${S.mode === 'sandbox' ? ' · 🧪 샌드박스 — 보험금 체험용' : ''} · 지금 정책 <b>${INSURANCE_POLICIES[cur].e} ${INSURANCE_POLICIES[cur].n}</b> (보상률 ${Math.round(rate * 100)}%)</div>
+      <div class="bkbox">
+        <div class="bkcard"><small>🛡️ 지금 보장</small><b class="big">${Math.round(rate * 100)}% 보전</b><span>가동 ${n}곳 × ${Math.round(INSURANCE_BASIC_RATE * 100)}%${cur === 'premium' ? ` + 프리미엄 ${Math.round(INSURANCE_PREMIUM_BONUS * 100)}%p` : ''} (최대 ${Math.round(INSURANCE_MAX_RATE * 100)}%)<br>재난 수리비 · 전쟁 패배 · 역습 실패 · 해적선 습격 피해를 자동 보전</span></div>
+        <div class="bkcard"><small>💳 보험료</small><b class="big">🪙${fmt(prem)} / 60초</b><span>${cur === 'off' ? '보험료 없음' : `다음 보험료까지 <b data-instick>${mmss(left)}</b> · 누적 납부 🪙${fmt(st.paid || 0)}${S.mode === 'sandbox' ? ' · 🧪 샌드박스는 무료' : ''}`}</span></div>
+      </div>
+      <div class="taxrow">${polys}</div>
+      <div class="trbox">
+        <div class="bkcard" style="background:#f3faf0;border-color:#b9dcb0"><small>💰 누적 보험금</small><b class="big">🪙${fmt(st.reimbursed || 0)}</b><span>지금까지 ${st.payouts || 0}번 보전받았어요</span></div>
+      </div>
+      <div class="trlog"><b>📜 최근 보험금</b>${logs}</div>
+      <div class="worknote">💡 보험에 가입하면 재난으로 부서진 건물의 <b>수리비</b>(업체에 맡겨 고칠 때)와 <b>전쟁·역습·해적선 패배 코인 피해</b>를 자동으로 보전받아요. 보험료는 60초마다 가동 중인 보험사 수만큼 차감되고, 낼 코인이 모자라면 자동으로 해지돼요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 납부 🪙${fmt(st.paid || 0)} · 받은 보험금 🪙${fmt(st.reimbursed || 0)}</div><button class="gbtn" data-act="close">닫기</button></div>`;
+  },
+  /* ---- 🚢 크루즈 터미널 — 대형 관광선 (2026-12-26b) ---- */
+  cruise(m) {
+    const n = cruiseN();
+    if (n <= 0) return `<h2>🚢 크루즈 터미널 — 대형 관광선</h2><div class="sub">완공·정상 가동 중인 🚢 크루즈 터미널이 없어요.</div><div class="msg info">🏗️ <b>짓기</b>에서 🚢 크루즈 터미널(🪙${fmt(ST.cruise.cost)})을 지어 완공·정상 가동하면 ${CRUISE_EVERY}초 ÷ 가동 수마다 크루즈선이 입항해요 — 🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 · 🪨 방파제 1곳 필요 · 최대 ${CRUISE_CAP}곳.</div><div class="foot"><button class="gbtn" data-act="close">닫기</button></div>`;
+    const cs = cruiseState(), every = cruiseEvery(), left = cruiseNextLeft(), on = cruiseBoostActive();
+    const logs = (cs.log || []).length ? cs.log.map(x => `<div>${new Date(x.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })} · ${esc(x.txt)}</div>`).join('') : '<div>아직 입항 기록이 없어요</div>';
+    return `<h2>🚢 크루즈 터미널 — 대형 관광선</h2>
+      <div class="sub">가동 중인 터미널 <b>${n}/${CRUISE_CAP}곳</b> · 🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 · 🪨 방파제 1곳 필요 · 터미널이 2곳이면 ${CRUISE_EVERY}초를 나눠 ${(CRUISE_EVERY / 2).toFixed(0)}초마다 입항해요.</div>
+      <div class="sphero" style="background:#f0f9ff;border-color:#a9d4ee">
+        <span style="font-size:44px;line-height:1">🚢</span>
+        <div><small>다음 크루즈선 입항</small><b data-cruisetick>${mmss(left)}</b><span>${CRUISE_EVERY}초 ÷ ${n}곳 = ${every.toFixed(1)}초마다 · 관광객 ${fmt(CRUISE_TOURISTS * n)}명 · 🪙${fmt(CRUISE_COINS * n)}</span></div>
+        <div class="spcount"><small>😊 행복 부스트</small><b data-cruiseboost>${on ? mmss(cruiseBoostLeft()) : '—'}</b></div>
+      </div>
+      <div class="fishbar"><i id="cruisebar" style="width:${Math.max(0, Math.min(100, (1 - left / every) * 100))}%"></i></div>
+      <div class="mulbox">
+        <div><small>🪙 입항 수입</small><b>🪙${fmt(CRUISE_COINS)}/곳</b><span>입항 1회당 · 지금 🪙${fmt(CRUISE_COINS * n)} · 누적 🪙${fmt(cs.earned || 0)}</span></div>
+        <div><small>🧳 누적 관광객</small><b>${fmt(cs.tourists || 0)}명</b><span>입항 ${cs.ships || 0}척 · 관광객 ${fmt(CRUISE_TOURISTS)}명/곳</span></div>
+        <div><small>😊 행복도 부스트</small><b>+${CRUISE_HAPPY} · ${Math.round(CRUISE_BOOST_MS / 1000)}초</b><span>${on ? `지금 적용 중 — ${mmss(cruiseBoostLeft())} 남음` : '입항 때마다 갱신'}</span></div>
+      </div>
+      <div class="trlog"><b>📜 최근 입항</b>${logs}</div>
+      <div class="worknote">💡 크루즈선이 입항할 때마다 관광객이 쏟아져 🪙${CRUISE_COINS}/곳과 😊 행복도 +${CRUISE_HAPPY}(${Math.round(CRUISE_BOOST_MS / 1000)}초)가 들어와요. 터미널이 2곳이면 ${CRUISE_EVERY}초를 나눠 ${(CRUISE_EVERY / 2).toFixed(0)}초마다 입항해요.</div>
+      <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">누적 수입 🪙${fmt(cs.earned || 0)} · 관광객 ${fmt(cs.tourists || 0)}명 · 입항 ${cs.ships || 0}척</div><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 👽 우주 침공 레이드 ---- */
   spaceRaid(m) {
@@ -9240,6 +9754,38 @@ const VIEWS = {
           <div><small>🧊 폭염·한파·정전 방어</small><b>-${Math.round(cut * 100)}%</b><span>곳당 -${Math.round(GLACIER_DIS_CUT * 100)}% · 지속 시간 감소</span></div>
         </div></div>`;
     })() : '';
+    /* 🪙 시즌2 2차 — 🏛️ 경매장 · 🛡️ 마을 보험사 · 🚢 크루즈 터미널 (2026-12-26b) */
+    const auctionInfo = b.k === 'auction' ? (() => {
+      const ok = bldWorks(b), st = auctionState(), lot = st.lot, it = lot ? AUCTIONM[lot.k] : null;
+      const wait = lot ? Math.max(0, (lot.endAt - Date.now()) / 1000) : Math.max(0, ((st.nextAt || 0) - Date.now()) / 1000);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🏛️ <b>경매장</b> — 구역 제한 없음 · <b>1곳</b>. 완공·정상 가동 중이면 <b>${Math.round(AUCTION_LOT_MS / 1000)}초마다</b> 희귀 유물·장비 경매가 열려요 — <b>입찰</b>로 최고 입찰자가 되면 카운트다운이 끝날 때 낙찰(낙찰 때 결제), <b>즉시 구매</b>는 바로 낙찰. 소장한 유물은 컬렉션 버프(수입 % · 전투력 % · 연구 속도 % · 행복도)를 줘요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 경매가 열려요.'}
+        <div class="mulbox">
+          <div><small>🔨 지금 경매</small><b>${it ? `${it.e} ${it.n}` : '준비 중'}</b><span>${it ? `${lot.top === 'player' ? '👑 내가 최고 입찰자 · ' : ''}현재가 🪙${fmt(lot.cur)} · ${mmss(wait)} 남음` : `다음 경매 ${mmss(wait)}`}</span></div>
+          <div><small>🏺 소장 유물</small><b>${st.owned.length} / ${AUCTION_ITEMS.length}</b><span>수입 +${auctionIncomePct()}% · ⚔️ +${auctionPowerPct()}% · 🔬 -${auctionResearchPct()}% · 😊 +${auctionHappy()}</span></div>
+          <div><small>💰 누적 낙찰</small><b>${st.won || 0}회</b><span>지출 🪙${fmt(st.spent || 0)}</span></div>
+        </div></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openAuction">🏛️ 경매장 열기 — 입찰 · 즉시 구매 · 컬렉션</button></div>`;
+    })() : '';
+    const insuranceInfo = b.k === 'insurance' ? (() => {
+      const ok = bldWorks(b), n = insuranceN(), st = insuranceState(), rate = insuranceRate(), prem = insurancePremium(), cur = st.policy;
+      return `<div class="msg ${ok ? 'good' : 'info'}">🛡️ <b>마을 보험사</b> — 구역 제한 없음 · 최대 ${INSURANCE_CAP}곳 (곳당 보상률 +${Math.round(INSURANCE_BASIC_RATE * 100)}% · 최대 ${Math.round(INSURANCE_MAX_RATE * 100)}%). 완공·정상 가동 중이면 <b>기본</b>·<b>프리미엄</b> 보험에 가입할 수 있어요. 재난 수리비와 전쟁·역습·해적선 패배 피해를 자동으로 보전해요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 가입할 수 있어요.'}
+        <div class="mulbox">
+          <div><small>🛡️ 지금 정책</small><b>${INSURANCE_POLICIES[cur].e} ${INSURANCE_POLICIES[cur].n}${cur === 'off' ? '' : ` · ${Math.round(rate * 100)}% 보전`}</b><span>가동 ${n}/${INSURANCE_CAP}곳 · 기본 40%/곳 · 프리미엄 +${Math.round(INSURANCE_PREMIUM_BONUS * 100)}%p (최대 75%)</span></div>
+          <div><small>💳 보험료</small><b>${cur === 'off' ? '없음' : `🪙${fmt(prem)} / 60초`}</b><span>${cur === 'off' ? '가입하면 60초마다 차감' : `누적 납부 🪙${fmt(st.paid || 0)}`}</span></div>
+          <div><small>💰 누적 보험금</small><b>🪙${fmt(st.reimbursed || 0)}</b><span>보전 ${st.payouts || 0}회</span></div>
+        </div></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openInsurance">🛡️ 보험 정책 · 보험금 기록 열기</button></div>`;
+    })() : '';
+    const cruiseInfo = b.k === 'cruise' ? (() => {
+      const ok = bldWorks(b), n = cruiseN(), cs = cruiseState(), every = cruiseEvery(), left = cruiseNextLeft(), on = cruiseBoostActive();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🚢 <b>크루즈 터미널</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요 · 최대 ${CRUISE_CAP}곳). 완공·정상 가동 중이면 <b>${CRUISE_EVERY}초 ÷ 가동 수</b>마다 대형 크루즈선이 입항해요 — 🪙${CRUISE_COINS}/곳 + 관광객 ${CRUISE_TOURISTS}명/곳 + ${Math.round(CRUISE_BOOST_MS / 1000)}초 동안 😊 행복도 +${CRUISE_HAPPY}.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 입항이 시작돼요.'}
+        <div class="mulbox">
+          <div><small>⏱ 다음 입항까지</small><b>${n > 0 ? mmss(left) : '—'}</b><span>${n > 0 ? `${CRUISE_EVERY}초 ÷ ${n}곳 = ${every.toFixed(1)}초마다` : `🏗️ ${ZONES[2].e} 3구역에 완공하면 시작`}</span></div>
+          <div><small>😊 행복도 부스트</small><b>${on ? `+${CRUISE_HAPPY} · ${mmss(cruiseBoostLeft())} 남음` : '대기 중'}</b><span>입항 때마다 ${Math.round(CRUISE_BOOST_MS / 1000)}초 지속</span></div>
+          <div><small>🧳 누적 관광객</small><b>${fmt(cs.tourists || 0)}명</b><span>입항 ${cs.ships || 0}척 · 누적 수입 🪙${fmt(cs.earned || 0)}</span></div>
+        </div></div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="openCruise">🚢 크루즈 터미널 열기</button></div>`;
+    })() : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
       ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
@@ -9303,6 +9849,9 @@ const VIEWS = {
       ${deepseaInfo}
       ${mineInfo}
       ${glacierInfo}
+      ${auctionInfo}
+      ${insuranceInfo}
+      ${cruiseInfo}
       ${defInfo}
       ${lmInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
@@ -9791,6 +10340,9 @@ function complete(b, i) {
   else if (b.k === 'deepsea') m = `🌊 심해 연구 기지 완공! ${DEEPSEA_EVERY}초 ÷ 가동 수마다 🪙${DEEPSEA_COINS}/곳 + 연구 촉진 (-${Math.round(deepseaTimeCut() * 100)}% · ${Math.round(DEEPSEA_BOOST_MS / 1000)}초) — 🏖️ 3구역 · 바닷가 전용 (최대 ${DEEPSEA_CAP}곳)`;
   else if (b.k === 'mine') m = `💎 지하 광산 & 제련소 완공! 제련 수입 +${mineIncomePct()}% · 모든 건설비 -${Math.round(mineCostCut() * 100)}% (최대 3곳 -15%) — ⛰️ 2구역 · 산 너머 전용`;
   else if (b.k === 'glacier') m = `🧊 빙하 에너지 저장고 완공! 예비 저장 전력 +${GLACIER_EACH} (지금 ${glacierReservePower()}/${glacierCap()}) · 폭염·한파·정전 지속 시간 -${Math.round(glacierDisasterCut() * 100)}% — 남는 전력으로 ${GLACIER_CHARGE_SEC}초 만에 충전돼요`;
+  else if (b.k === 'auction') m = `🏛️ 경매장 완공! ${Math.round(AUCTION_LOT_MS / 1000)}초마다 희귀 유물 경매가 열려요 — 입찰·즉시 구매로 낙찰받고 소장 유물 버프(수입·전투력·연구·행복)를 받아요 (1곳)`;
+  else if (b.k === 'insurance') m = `🛡️ 마을 보험사 완공! 정보 창에서 기본·프리미엄 보험에 가입하면 재난 수리비와 전쟁 피해를 최대 ${Math.round(INSURANCE_MAX_RATE * 100)}% 보전해요 (최대 ${INSURANCE_CAP}곳)`;
+  else if (b.k === 'cruise') m = `🚢 크루즈 터미널 완공! ${CRUISE_EVERY}초 ÷ 가동 수마다 크루즈선이 입항해 🪙${CRUISE_COINS}/곳 + 관광객 ${CRUISE_TOURISTS}명/곳 · 😊 행복도 +${CRUISE_HAPPY} (${Math.round(CRUISE_BOOST_MS / 1000)}초) — 🏖️ 3구역 · 바닷가 전용 (최대 ${CRUISE_CAP}곳)`;
   else if (b.k === 'fusion') m = `⚡ 핵융합 발전소 완공! 궁극의 대용량 에너지 +${effOf(b, i).prod} — 오염 0 · 방사능·멜트다운 위험 0 · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2' : ''}`;
   else if (b.k === 'climatetower') m = `🌡️ 기후 복원 타워 완공! 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해·지속 시간 -${Math.round(climateDisasterCut() * 100)}% (최대 2곳 -${Math.round(CLIMATE_DIS_MAX * 100)}%) · ${CLIMATE_POLL_EVERY}초마다 오염도 -${climateN() * CLIMATE_POLL_DROP}`;
   else if (b.k === 'goldhall') { goldDone = true; m = `✨ 황금 시청 완공! 마을이 금빛으로 반짝여요 — 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0`; newsAdd('life', '✨', '황금 시청 완공 — 전설의 금빛 마을!', '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 — 비밀 이스터에그 건물이 완공됐어요!', 'goldhall', 8000); }
@@ -10761,6 +11313,67 @@ function tick() {
       }
     } else if (ds.t) ds.t = 0;
   }
+  // 🪙 마을 전용 코인 — 10초마다 시세 갱신 (주식과 별개, 고변동성) (2026-12-26b)
+  {
+    const cs = cryptoState();
+    cs.t = (typeof cs.t === 'number' && isFinite(cs.t) && cs.t >= 0 ? cs.t : 0) + dt;
+    if (cs.t >= CRYPTO_TICK) {
+      cryptoTick(now); changed = true;
+      if (M && (M.view === 'crypto' || M.view === 'bank' || M.view === 'stock')) drawModal();
+    }
+  }
+  // 🏛️ 경매장 — 입찰·유찰·낙찰·다음 경매 (2026-12-26b)
+  {
+    if (auctionN() > 0) {
+      const ev = auctionTick(now);
+      if (ev) {
+        changed = true;
+        const as = auctionState(), topLog = (as.log || [])[0];
+        if (ev === 'win') { SND.get(); if (topLog && topLog.at === now) toast(topLog.txt, 4600); }
+        else if (ev === 'outbid') { toast(`🏛️ 방금 입찰이 밀렸어요! 다른 입찰자가 🪙${fmt(as.lot.cur)} 불렀어요`, 3600); }
+        else if (ev === 'lost' && topLog && topLog.at === now) toast(topLog.txt, 3600);
+        else if (ev === 'forfeit' && topLog && topLog.at === now) { SND.bad(); toast(topLog.txt, 4400); }
+        if (M && (M.view === 'auction' || M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else { const as = auctionState(); if (as.lot || as.nextAt) { as.lot = null; as.nextAt = 0; changed = true; } }
+  }
+  // 🛡️ 마을 보험사 — 60초마다 보험료 차감 (2026-12-26b)
+  {
+    const ins = insuranceState(), n = insuranceN();
+    if (n > 0 && ins.policy !== 'off') {
+      ins.t = (typeof ins.t === 'number' && isFinite(ins.t) && ins.t >= 0 ? ins.t : 0) + dt;
+      const step = Math.floor(ins.t / INSURANCE_EVERY);
+      if (step > 0) {
+        ins.t -= step * INSURANCE_EVERY;
+        const prem = insurancePremium() * Math.min(step, 10);
+        if (S.mode === 'sandbox') { changed = true; }
+        else if (S.coins >= prem) { S.coins -= prem; ins.paid = (ins.paid || 0) + prem; changed = true; }
+        else { ins.policy = 'off'; ins.t = 0; changed = true; toast('🛡️ 보험료를 낼 코인이 모자라 보험이 자동 해지됐어요', 4200); }
+        if (M && (M.view === 'insurance' || M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else if (ins.t) ins.t = 0;
+  }
+  // 🚢 크루즈 터미널 — 50초 ÷ 가동 수마다 크루즈선 입항: 관광 수입 + 일시 행복 부스트 (2026-12-26b)
+  {
+    const cn = cruiseN(), cs = cruiseState();
+    if (cn > 0) {
+      const every = cruiseEvery();
+      cs.t = (typeof cs.t === 'number' && isFinite(cs.t) && cs.t >= 0 ? cs.t : 0) + dt;
+      let step = Math.floor(cs.t / every);
+      if (step > 0) {
+        cs.t -= step * every;
+        if (step > 60) step = 60;
+        const got = CRUISE_COINS * cn * step, tour = CRUISE_TOURISTS * cn * step;
+        if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + got);
+        cs.ships = (cs.ships || 0) + cn * step; cs.tourists = (cs.tourists || 0) + tour; cs.earned = (cs.earned || 0) + got;
+        cs.boostUntil = now + CRUISE_BOOST_MS;
+        cs.log = [{ at: now, txt: `🚢 크루즈선 ${cn}척 입항 — 관광객 ${fmt(tour)}명 · 🪙${fmt(got)} · 😊 +${CRUISE_HAPPY} (${Math.round(CRUISE_BOOST_MS / 1000)}초)`, coins: got, tourists: tour }, ...(Array.isArray(cs.log) ? cs.log : [])].slice(0, 6);
+        changed = true; SND.ding();
+        toast(`🚢 크루즈선 입항! 관광객 ${fmt(tour)}명 — 🪙+${fmt(got)} · 😊 행복도 +${CRUISE_HAPPY} (${Math.round(CRUISE_BOOST_MS / 1000)}초)`, 4400);
+        if (M && (M.view === 'cruise' || M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else if (cs.t) cs.t = 0;
+  }
   // 📺 방송국 — 홍보 캠페인 (45초 · 🌿 친환경 홍보는 5초마다 오염도 -2)
   {
     const b2 = broadcastState(), nowB = Date.now();
@@ -11072,6 +11685,14 @@ function tick() {
     updateTradeBar(); updateTradeTick();   // 🚢 무역 시장 — 시세 갱신 카운트다운 · 무역선 진행 막대만 갱신
   } else if (M.view === 'stock') {
     updateStockTick();                 // 📈 증시 — 다음 시세 카운트다운만 갱신
+  } else if (M.view === 'crypto') {
+    updateCryptoTick();                // 🪙 코인 거래소 — 다음 시세 카운트다운만 갱신
+  } else if (M.view === 'auction') {
+    updateAuctionLive();               // 🏛️ 경매장 — 남은 시간·진행 막대만 갱신
+  } else if (M.view === 'insurance') {
+    updateInsuranceLive();             // 🛡️ 보험사 — 다음 보험료 남은 시간만 갱신
+  } else if (M.view === 'cruise') {
+    updateCruiseLive();                // 🚢 크루즈 터미널 — 다음 입항·행복 부스트 남은 시간만 갱신
   } else if (M.view === 'spaceRaid') {
     syncSpaceRaidCd();                 // 👽 우주 레이드 — 쿨다운 표시만 갱신
   } else if (M.view === 'festival') {
@@ -11342,6 +11963,52 @@ function act(name, el) {
       renderAll(); if (M && M.view === 'stock') drawModal();
       break;
     }
+    /* 🪙 마을 전용 코인 거래소 (2026-12-26b · 시즌2 2차) */
+    case 'openCrypto': SND.click(); openModal({ view: 'crypto' }); break;
+    case 'cryptoBuy': {
+      const k = el.dataset.k, cs = cryptoState(), p = cs.prices[k] || 1;
+      const q = el.dataset.n === 'max' ? Math.max(1, Math.min(999, Math.floor(S.coins / Math.max(1, p)))) : +el.dataset.n;
+      const r = cryptoBuy(k, q);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      SND.click(); toast(`🪙 ${CRYPTOM[k].e} ${CRYPTOM[k].n} ${r.qty}개 매수 — 🪙${fmt(r.cost)} · 평단 🪙${fmt(r.avg)} · 보유 ${r.hold}개`, 3000);
+      renderAll(); if (M && M.view === 'crypto') drawModal();
+      break;
+    }
+    case 'cryptoSell': {
+      const r = cryptoSell(el.dataset.k, el.dataset.n === 'all' ? 'all' : +el.dataset.n);
+      if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
+      if (r.pnl >= 0) SND.get(); else SND.bad();
+      toast(`${r.txt} · 보유 ${r.hold}개`, 3600);
+      renderAll(); if (M && M.view === 'crypto') drawModal();
+      break;
+    }
+    /* 🏛️ 경매장 */
+    case 'openAuction': SND.click(); openModal({ view: 'auction' }); break;
+    case 'aucBid': {
+      const r = auctionBid();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      SND.click(); toast(`🔨 ${r.it.e} ${r.it.n} 입찰! 현재 입찰가 🪙${fmt(r.price)} — 최고 입찰자예요 (낙찰 때 결제)`, 3800);
+      renderAll(); if (M && (M.view === 'auction' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    case 'aucBuyout': {
+      const r = auctionBuyout();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      SND.ok(); toast(`🏛️ ${r.it.e} ${r.it.n} 즉시 구매 낙찰! 🪙${fmt(r.price)} — ${r.it.desc}${r.dup ? ` · 중복 유물 위탁 판매 +🪙${fmt(r.back)}` : ''}`, 4600);
+      renderAll(); if (M && (M.view === 'auction' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    /* 🛡️ 마을 보험사 */
+    case 'openInsurance': SND.click(); openModal({ view: 'insurance' }); break;
+    case 'insPolicy': {
+      const r = insuranceSetPolicy(el.dataset.v);
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      SND.click(); toast(r.msg, 3800);
+      renderAll(); if (M && (M.view === 'insurance' || M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
+    /* 🚢 크루즈 터미널 */
+    case 'openCruise': SND.click(); openModal({ view: 'cruise' }); break;
     /* 👽 우주 침공 레이드 */
     case 'openSpaceRaid': SND.click(); openModal({ view: 'spaceRaid' }); break;
     /* 🎡 계절 마을 축제 · 🏆 시즌 도전 과제 · ♻️ 탄소배출권 · 🚨 지하 벙커 */
@@ -11924,6 +12591,7 @@ function act(name, el) {
       const b = S.map[m.i]; if (!b || !b.hurt || S.coins < b.hurt.cost) return;
       const f = FIX[b.hurt.fix] || FIX.break;
       if (S.mode !== 'sandbox') S.coins -= b.hurt.cost;
+      insuranceReimburse(b.hurt.cost, '재난 수리비');   // 🛡️ 마을 보험사 — 수리비 자동 일부 보전 (2026-12-26b)
       // 맡겨도 굳는 시간은 있다 — 다만 빠른 재료를 써서 3분의 1이다
       doneFix(m.i, m.ev, '🚚 업체가 와서 고쳤어요', Math.round((f.cure || 0) / 3));
       break;
@@ -12978,7 +13646,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-26a';
+const BUILD = '2026-12-26b';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -13017,7 +13685,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, CRYPTO_TICK, CRYPTOS, CRYPTOM, freshCrypto, fixCrypto, cryptoState, cryptoWhyTxt, cryptoTarget, cryptoTick, cryptoBuy, cryptoSell, cryptoMood, cryptoPanelHtml, AUCTION_CAP, AUCTION_LOT_MS, AUCTION_BID_STEP, AUCTION_RIVAL_TICK, AUCTION_GAP_MS, AUCTION_BUYOUT_MUL, AUCTION_ITEMS, AUCTIONM, auctionN, freshAuction, fixAuction, auctionState, auctionOwned, auctionPct, auctionIncomePct, auctionPowerPct, auctionResearchPct, auctionHappy, auctionResearchMul, auctionStartLot, auctionWinLot, auctionTick, auctionBid, auctionBuyout, auctionLotHtml, auctionCollectionHtml, INSURANCE_CAP, INSURANCE_EVERY, INSURANCE_BASIC_RATE, INSURANCE_PREMIUM_BONUS, INSURANCE_MAX_RATE, INSURANCE_PREMIUM_COST, INSURANCE_POLICIES, INSURANCE_POLICY_KEYS, insuranceN, freshInsurance, fixInsurance, insuranceState, insuranceRateOf, insuranceRate, insurancePremium, insuranceSetPolicy, insuranceReimburse, CRUISE_CAP, CRUISE_EVERY, CRUISE_COINS, CRUISE_TOURISTS, CRUISE_BOOST_MS, CRUISE_HAPPY, cruiseN, cruiseEvery, freshCruise, fixCruise, cruiseState, cruiseBoostActive, cruiseBoostLeft, cruiseHappy, cruiseNextLeft, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
 window.__gv.BUILD = BUILD;
 window.__gvCloud = { get state() { return CLOUD; }, initFirebase, cloudEnsureReady, cloudFetchSlots, cloudUploadSlot, cloudFlushDirty, cloudSaveNow, cloudLoadNow, cloudLogout, cloudConflictLoad, cloudConflictOverwrite, cloudCheckAfterLogin, cloudBuildPayload, cloudSig, cloudSaveMeta, cloudFriendlyError };
 
@@ -13040,7 +13708,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=47', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=48', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
