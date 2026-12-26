@@ -2202,7 +2202,27 @@ ST.wetland = { e: '🦅', n: '철새 보호 습지', cat: '건축', kind: 'bld',
 ST.geothermal = { e: '🌋', n: '지열 발전소', cat: '토목', kind: 'civ', cost: 1900, time: 180, prod: 65, zone: 1, need: { tunnel: 1 },
   desc: '⛰️ 2구역 · 산 너머에만 · 🚇 터널 1곳 필요 · 🌋 땅속 열로 에너지 +65 · 오염 0 · 날씨(폭염·미세먼지·가뭄·한파) 영향 없음 · 최대 2곳',
   catWhy: '지열 발전소는 사람이 사는 곳이 아니라 땅속 깊은 곳의 뜨거운 열(자연환경)을 끌어와 전기를 만드는 발전 시설이에요. 자연환경을 바꿔 모두를 위해 쓰는 토목 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier', 'auction', 'insurance', 'cruise', 'antimatter', 'teleport', 'bioheal', 'elevator', 'turret', 'alien', 'themepark', 'zoo', 'michelin', 'apiary', 'vertgarden', 'wetland', 'geothermal'];
+/* =====================================================================
+   🚚 시즌2 7차 — 무역 & 물류 4종 (2026-12-26g)
+   🚚 스마트 물류 허브 · 🛢️ 해저 파이프라인 · 🏦 국제 환전소 · 🏗️ 자동 항만 크레인
+   ===================================================================== */
+/* 🚚 스마트 물류 허브 — 구역 제한 없음 · 최대 2곳 · 가동 1곳당 모든 수입 +10% (최대 +20%) · 모든 건설비 -4% (최대 -8%) */
+ST.logistics = { e: '🚚', n: '스마트 물류 허브', cat: '건축', kind: 'bld', cost: 1100, time: 140, jobs: 3, use: 2,
+  desc: '물류 허브 · 어디든 짓기 (최대 2곳) · 가동 1곳당 모든 수입 +10% (최대 +20%) · 모든 건설비 -4% (최대 -8%) · 일자리 3 · 에너지 2',
+  catWhy: '스마트 물류 허브는 물류 관리사와 배송 기사가 그 안에서 일하며 마을의 물자를 나르는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🛢️ 해저 파이프라인 — 🏖️ 3구역(바닷가/극지) 전용 (🪨 방파제 1곳 필요 · 샌드박스 예외) · 최대 2곳 · 40초 ÷ 가동 수마다 대량 자원 수송 🪙+450/곳 */
+ST.pipeline = { e: '🛢️', n: '해저 파이프라인', cat: '토목', kind: 'civ', cost: 1600, time: 160, jobs: 2, use: 2, zone: 2, need: { seawall: 1 },
+  desc: '해저 파이프라인 · 🏖️ 3구역 · 바닷가(극지)에만 · 🪨 방파제 1곳 필요 · 최대 2곳 · 40초 ÷ 가동 수마다 대량 자원 수송 🪙+450/곳 · 일자리 2 · 에너지 2',
+  catWhy: '해저 파이프라인은 바다 밑 관로를 점검하고 대량 자원을 실어 나르는 기술자와 항만 노동자가 함께 일하는 토목 시설이에요. 사람이 일하는 공간을 갖춘 구조물이에요.' };
+/* 🏦 국제 환전소 — 구역 제한 없음 · 1곳 · 20초마다 환율 변동 (0.95× ~ 1.35×) · 무역항·크루즈·철새 습지·국제공항 수익에 환율 배율 적용 · 💱 환전 보너스 */
+ST.forex = { e: '🏦', n: '국제 환전소', cat: '건축', kind: 'bld', cost: 1400, time: 150, jobs: 3, use: 3,
+  desc: '국제 환전소 · 어디든 짓기 (1곳) · 20초마다 환율 변동 (0.95×~1.35×) · 무역항 수출·크루즈 입항·철새 습지 수입·국제공항 수입에 환율 배율 · 💱 환전 보너스 · 일자리 3 · 에너지 3',
+  catWhy: '국제 환전소는 환전사와 외환 딜러가 그 안에서 일하며 외화를 바꾸고 환율을 살피는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🏗️ 자동 항만 크레인 — 🏖️ 3구역(바닷가/극지) 전용 · 최대 2곳 · 무역항 무역선 항해 시간 -30%/곳 (최대 ×2 빠르게) · 무역항 수출 보상 +15%/곳 (최대 +30%) */
+ST.crane = { e: '🏗️', n: '자동 항만 크레인', cat: '건축', kind: 'bld', cost: 1300, time: 140, jobs: 2, use: 2, zone: 2,
+  desc: '자동 항만 크레인 · 🏖️ 3구역 · 바닷가(극지)에만 · 최대 2곳 · 🚢 무역항 무역선 항해 시간 -30%/곳 (최대 ×2 빠르게) · 🚢 무역항 수출 보상 +15%/곳 (최대 +30%) · 일자리 2 · 에너지 2',
+  catWhy: '자동 항만 크레인은 화물을 싣고 내리는 항만 노동자와 자동화 장비가 함께 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier', 'auction', 'insurance', 'cruise', 'antimatter', 'teleport', 'bioheal', 'elevator', 'turret', 'alien', 'themepark', 'zoo', 'michelin', 'apiary', 'vertgarden', 'wetland', 'geothermal', 'logistics', 'pipeline', 'forex', 'crane'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -3532,7 +3552,7 @@ function tradeSell(k, qty) {
 /* 해상 무역선 — 보유 물건을 최대 10개 싣고 35초 뒤 수출 대금으로 돌아온다. 점령지 1곳당 +3% (최대 +30%) */
 const tradeExportPct = () => Math.min(TRADE_EXPORT_CAP, conqueredIds().length * TRADE_EXPORT_PER_CONQ);
 /* ✈️ 국제공항이 가동 중이면 무역항 수출 보상 +15% */
-const tradeExportMul = () => (TRADE_EXPORT_BASE + tradeExportPct()) * (1 + (airportOn() ? (AIRPORT_TRADE_PCT / 100) * campTourMul() : 0)) * (pirateSlowOn() ? (1 - PIRATE_SLOW_CUT) : 1);
+const tradeExportMul = () => (TRADE_EXPORT_BASE + tradeExportPct()) * craneProfitMul() * forexMul() * (1 + (airportOn() ? (AIRPORT_TRADE_PCT / 100) * campTourMul() : 0)) * (pirateSlowOn() ? (1 - PIRATE_SLOW_CUT) : 1);   // 🏗️ 자동 항만 크레인 수출 보상 · 🏦 국제 환전소 환율 배율 (2026-12-26g)
 function tradeVoyageLeft() { const v = tradeState().voy; return v ? Math.max(0, (v.endAt - Date.now()) / 1000) : 0; }
 function tradeVoyageStart(k) {
   const g = TRADE_GOODM[k]; if (!g) return { ok: false, why: '그런 품목이 없어요' };
@@ -3543,7 +3563,7 @@ function tradeVoyageStart(k) {
   const qty = Math.min(10, tr.hold[k]), price = tr.prices[k];
   const ret = Math.round(qty * price * tradeExportMul());
   tr.hold[k] -= qty;
-  const now = Date.now(), ms = TRADE_VOYAGE_SEC * 1000;
+  const now = Date.now(), ms = craneVoyageMs();   // 🏗️ 자동 항만 크레인 — 항해 시간 -30%/곳 · 최대 ×2 빠르게 (2026-12-26g)
   tr.voy = { k, qty, price, invest: qty * price, ret, startAt: now, endAt: now + ms, total: ms };
   save();
   return { ok: true, k, qty, price, ret, ms, mul: tradeExportMul() };
@@ -3582,7 +3602,7 @@ function tradePriceArrow(k) {
 function tradeVoyNoHold(tr) {
   return TRADE_GOODS.every(g => tr.hold[g.k] < 1)
     ? '아직 실을 물건이 없어요 — 위에서 물건을 먼저 매수해 주세요.'
-    : `아래 버튼으로 가진 물건을 최대 10개 실어 수출해요 — 항해 약 ${TRADE_VOYAGE_SEC}초 뒤 수출 대금이 들어와요.`;
+    : `아래 버튼으로 가진 물건을 최대 10개 실어 수출해요 — 항해 약 ${craneVoyageSec()}초 뒤 수출 대금이 들어와요.${craneN() > 0 ? ` (🏗️ 자동 항만 크레인 ×${craneSpeedMul().toFixed(2)} 빠르게)` : ''}`;
 }
 function tradePanelHtml() {
   const tr = tradeState(), on = tradeOn(), now = Date.now(), v = tr.voy, cs = curSeason(now);
@@ -3607,7 +3627,7 @@ function tradePanelHtml() {
     const pct = Math.max(0, Math.min(100, Math.round((1 - left * 1000 / Math.max(1, v.total)) * 100)));
     voyHtml = `<div class="trvoy"><div class="trvhead"><b>🚢 무역선 항해 중 — ${g.e} ${g.n} ${v.qty}개</b><span>돌아오기까지 <b id="trvleft">${mmss(left)}</b></span></div>
       <div class="trvbar"><i id="trvfill" style="width:${pct}%"></i></div>
-      <div class="trvnote">매입 🪙${fmt(v.invest)} → 수출 대금 <b>🪙${fmt(v.ret)}</b> (수출 배수 ×${tradeExportMul().toFixed(2)} · 점령지 보너스 +${Math.round(tradeExportPct() * 100)}%${airportOn() ? ` · ✈️ 국제공항 +${AIRPORT_TRADE_PCT}%` : ''})</div></div>`;
+      <div class="trvnote">매입 🪙${fmt(v.invest)} → 수출 대금 <b>🪙${fmt(v.ret)}</b> (수출 배수 ×${tradeExportMul().toFixed(2)} · 점령지 보너스 +${Math.round(tradeExportPct() * 100)}%${airportOn() ? ` · ✈️ 국제공항 +${AIRPORT_TRADE_PCT}%` : ''}${craneN() > 0 ? ` · 🏗️ 크레인 +${craneProfitPct()}% (${craneVoyageSec()}초)` : ''}${forexOn() ? ` · 🏦 환전소 ×${forexRate().toFixed(2)}` : ''})</div></div>`;
   } else {
     voyHtml = `<div class="trvoy"><div class="trvhead"><b>🚢 해상 무역선</b><span>대기 중 — 보유한 물건을 최대 10개 실어 수출해요</span></div>
       <div class="trvnote">${tradeVoyNoHold(tr)}</div>
@@ -3618,7 +3638,7 @@ function tradePanelHtml() {
     ${S.mode === 'sandbox' ? '<div class="msg info">🧪 샌드박스 — 매매·수출이 무료 체험이에요 (코인 변동 없음 · 🚢 무역항만 지으면 돼요).</div>' : ''}
     <div class="trbox">${goods}</div>
     ${voyHtml}
-    <div class="trvnote" style="margin-top:10px"><b>수출 배수</b> ×${TRADE_EXPORT_BASE.toFixed(2)} + 🤝 점령지 1곳당 +${Math.round(TRADE_EXPORT_PER_CONQ * 100)}% (최대 +${Math.round(TRADE_EXPORT_CAP * 100)}%) · 지금 ×${tradeExportMul().toFixed(2)} · 누적 수출 🪙${fmt(tr.earned || 0)}</div>
+    <div class="trvnote" style="margin-top:10px"><b>수출 배수</b> ×${TRADE_EXPORT_BASE.toFixed(2)} + 🤝 점령지 1곳당 +${Math.round(TRADE_EXPORT_PER_CONQ * 100)}% (최대 +${Math.round(TRADE_EXPORT_CAP * 100)}%) · 🏗️ 크레인 수출 보상 +${craneProfitPct()}% (항해 ${craneVoyageSec()}초${craneN() ? ` · ×${craneSpeedMul().toFixed(2)} 빠르게` : ''}) · 🏦 환전소 ×${forexRate().toFixed(2)} · 지금 ×${tradeExportMul().toFixed(2)} · 누적 수출 🪙${fmt(tr.earned || 0)}</div>
     <div class="trlog"><b>📜 수출 기록</b>${logs}</div>`;
 }
 
@@ -5646,7 +5666,7 @@ const WETLAND_CAP = 2, WETLAND_INCOME_SEASON = 10, WETLAND_INCOME_BASE = 6, WETL
 const wetlandN = () => Math.min(WETLAND_CAP, sciFacCount('wetland'));
 const wetlandBurst = () => { const id = b6Season().id; return id === 'spring' || id === 'autumn'; };
 const wetlandIncomeEach = () => wetlandBurst() ? WETLAND_INCOME_SEASON : WETLAND_INCOME_BASE;
-const wetlandIncomePct = () => wetlandN() * wetlandIncomeEach();          // 봄·가을 +10%/곳 (최대 +20%) · 그 외 +6%/곳 (최대 +12%)
+const wetlandIncomePct = () => Math.round(wetlandN() * wetlandIncomeEach() * forexMul() * 10) / 10;   // 🏦 국제 환전소 환율 배율 적용 (2026-12-26g)          // 봄·가을 +10%/곳 (최대 +20%) · 그 외 +6%/곳 (최대 +12%)
 const wetlandHappy = () => wetlandN() * WETLAND_HAPPY;
 const wetlandPollDrop = () => wetlandN() * WETLAND_POLL_EACH;
 function freshWetland() { return { t: 0, cleaned: 0 }; }
@@ -5681,6 +5701,134 @@ function syncB6Live() {
   if (b.k === 'apiary' && apiaryN() > 0) setAll('[data-apiarycd]', `⏱ 다음 수확까지 ${mmss(apiaryWait())}`);
   else if (b.k === 'vertgarden' && vertN() > 0) setAll('[data-vertcd]', `🏭 다음 오염 정화까지 ${mmss(vertWait())}`);
   else if (b.k === 'wetland' && wetlandN() > 0) setAll('[data-wetsea]', wetTxt());
+}
+
+/* ---- 🚚 시즌2 7차 — 무역 & 물류 4종 도우미 (2026-12-26g) ---- */
+/* 🚚 스마트 물류 허브 — 어디든 · 최대 2곳 · 가동 1곳당 모든 수입 +10% (최대 +20%) · 모든 건설비 -4% (최대 -8%) */
+const LOGISTICS_CAP = 2, LOGISTICS_INCOME = 10, LOGISTICS_BUILD = 4;
+const logisticsN = () => Math.min(LOGISTICS_CAP, sciFacCount('logistics'));
+const logisticsIncomePct = () => logisticsN() * LOGISTICS_INCOME;              // 곳당 +10% (최대 +20%)
+const logisticsCostCut = () => logisticsN() * LOGISTICS_BUILD / 100;           // 곳당 -4% (최대 -8%)
+const logisticsCostMul = () => 1 - logisticsCostCut();
+
+/* 🛢️ 해저 파이프라인 — 🏖️ 3구역(바닷가/극지) 전용 (🪨 방파제 1곳 필요 · 샌드박스 예외) · 최대 2곳
+   40초 ÷ 가동 수마다 대량 자원 수송: 🪙 +450/곳 (샌드박스는 코인 변동 없음) */
+const PIPELINE_CAP = 2, PIPELINE_EVERY = 40, PIPELINE_COINS = 450;
+const pipelineN = () => Math.min(PIPELINE_CAP, sciFacCount('pipeline'));
+const pipelineEvery = () => PIPELINE_EVERY / Math.max(1, pipelineN());
+function freshPipeline() { return { t: 0, runs: 0, earned: 0 }; }
+function fixPipeline(x) {
+  const o = freshPipeline();
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return o;
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = x.t;
+  ['runs', 'earned'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = Math.floor(x[k]); });
+  return o;
+}
+const pipelineState = () => { if (!S.pipeline || typeof S.pipeline !== 'object') S.pipeline = freshPipeline(); if (typeof S.pipeline.t !== 'number' || !isFinite(S.pipeline.t) || S.pipeline.t < 0) S.pipeline.t = 0; return S.pipeline; };
+const pipelineWait = () => { const n = pipelineN(); if (n <= 0) return 0; return Math.max(0, pipelineEvery() - (pipelineState().t || 0)); };
+
+/* 🏦 국제 환전소 — 어디든 · 1곳 · 20초마다 환율 변동 (0.95× ~ 1.35×)
+   무역항 수출 · 크루즈 입항 · 철새 보호 습지 수입 · 국제공항(마을 수입)에 환율 배율 적용
+   💱 환전 보너스: 🪙250을 현재 환율로 환전 → 🪙 round(250 × 환율) (30초마다 1회 · 샌드박스 코인 변동 없음) */
+const FOREX_CAP = 1, FOREX_TICK = 20, FOREX_MIN = 0.95, FOREX_MAX = 1.35, FOREX_BONUS_COST = 250, FOREX_BONUS_CD = 30;
+const forexN = () => Math.min(FOREX_CAP, sciFacCount('forex'));
+const forexOn = () => forexN() > 0;
+function freshForex() { return { rate: 1.00, prev: 1.00, hist: [1.00], t: 0, exchanges: 0, bonus: 0, lastBonusAt: 0 }; }
+function fixForex(x) {
+  const o = freshForex();
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return o;
+  const clampRate = v => Math.round(Math.max(FOREX_MIN, Math.min(FOREX_MAX, Number(v) || 1)) * 100) / 100;
+  if (typeof x.rate === 'number' && isFinite(x.rate) && x.rate > 0) o.rate = clampRate(x.rate);
+  if (typeof x.prev === 'number' && isFinite(x.prev) && x.prev > 0) o.prev = clampRate(x.prev); else o.prev = o.rate;
+  if (Array.isArray(x.hist)) { const h = x.hist.filter(v => typeof v === 'number' && isFinite(v) && v > 0).slice(-12).map(clampRate); if (h.length) o.hist = h; }
+  if (o.hist[o.hist.length - 1] !== o.rate) o.hist = [...o.hist, o.rate].slice(-12);
+  if (typeof x.t === 'number' && isFinite(x.t) && x.t >= 0) o.t = Math.min(FOREX_TICK, x.t);
+  if (typeof x.exchanges === 'number' && isFinite(x.exchanges) && x.exchanges >= 0) o.exchanges = Math.floor(x.exchanges);
+  if (typeof x.bonus === 'number' && isFinite(x.bonus)) o.bonus = Math.round(x.bonus);
+  if (typeof x.lastBonusAt === 'number' && isFinite(x.lastBonusAt) && x.lastBonusAt > 0) o.lastBonusAt = x.lastBonusAt;
+  return o;
+}
+const forexState = () => {
+  if (!S.forex || typeof S.forex !== 'object') S.forex = freshForex();
+  const st = S.forex;
+  if (typeof st.rate !== 'number' || !isFinite(st.rate) || st.rate <= 0) st.rate = 1;
+  if (typeof st.t !== 'number' || !isFinite(st.t) || st.t < 0) st.t = 0;
+  return st;
+};
+const forexRate = () => forexOn() ? (forexState().rate || 1) : 1;
+const forexMul = () => forexRate();
+const forexTickLeft = () => Math.max(0, FOREX_TICK - (forexState().t || 0));
+function forexTrend() {
+  const st = forexState();
+  const cur = st.rate || 1, prev = (typeof st.prev === 'number' && isFinite(st.prev) && st.prev > 0) ? st.prev : cur;
+  if (cur > prev) return { dir: 1, pct: (cur - prev) / prev * 100 };
+  if (cur < prev) return { dir: -1, pct: (cur - prev) / prev * 100 };
+  return { dir: 0, pct: 0 };
+}
+/* 환율 한 번 변동 — 완만한 평균 회귀(1.12 근처) + 무작위 변동, 0.95~1.35 범위 고정 */
+function forexRoll(st) {
+  st = st || forexState();
+  const cur = (typeof st.rate === 'number' && isFinite(st.rate)) ? st.rate : 1;
+  let r = cur + (1.12 - cur) * 0.22 + (Math.random() * 2 - 1) * 0.16;
+  r = Math.round(Math.max(FOREX_MIN, Math.min(FOREX_MAX, r)) * 100) / 100;
+  if (r === Math.round(cur * 100) / 100) r = Math.round(Math.max(FOREX_MIN, Math.min(FOREX_MAX, r + (Math.random() < 0.5 ? -0.02 : 0.02))) * 100) / 100;
+  st.prev = cur; st.rate = r;
+  st.hist = [...(Array.isArray(st.hist) ? st.hist : []), r].slice(-12);
+  return r;
+}
+function forexBonusExchange() {
+  if (!forexOn()) return { ok: false, why: '완공·정상 가동 중인 🏦 국제 환전소가 있어야 환전할 수 있어요' };
+  const st = forexState(), now = Date.now();
+  const cd = Math.max(0, ((st.lastBonusAt || 0) + FOREX_BONUS_CD * 1000 - now) / 1000);
+  if (cd > 0) return { ok: false, why: `아직 환전할 수 없어요 — ${mmss(cd)} 뒤에 다시 시도해 주세요` };
+  const cost = FOREX_BONUS_COST;
+  if (S.mode !== 'sandbox' && S.coins < cost) return { ok: false, why: `🪙${fmt(cost - S.coins)} 모자라요 (환전 보너스에는 🪙${fmt(cost)}이 필요해요)` };
+  const rate = forexRate(), ret = Math.round(cost * rate), gain = ret - cost;
+  if (S.mode !== 'sandbox') S.coins = Math.min(999999, Math.max(0, S.coins - cost + ret));
+  st.lastBonusAt = now; st.exchanges = (st.exchanges || 0) + 1;
+  st.bonus = (st.bonus || 0) + gain; st.lastGain = gain;
+  save();
+  return { ok: true, cost, ret, gain, rate };
+}
+
+/* 🏗️ 자동 항만 크레인 — 🏖️ 3구역(바닷가/극지) 전용 · 최대 2곳
+   🚢 무역항 무역선 항해 시간 -30%/곳 (최대 ×2 빠르게 = -50%) · 무역항 수출 보상 +15%/곳 (최대 +30%) */
+const CRANE_CAP = 2, CRANE_TIME_CUT = 0.30, CRANE_SPEED_MAX = 2, CRANE_PROFIT_EACH = 15, CRANE_PROFIT_MAX = 30;
+const craneN = () => Math.min(CRANE_CAP, sciFacCount('crane'));
+const craneTimeMul = () => Math.max(1 / CRANE_SPEED_MAX, 1 - CRANE_TIME_CUT * craneN());   // 1곳 0.7 · 2곳 0.5 (2.5배 → ×2 상한)
+const craneSpeedMul = () => 1 / craneTimeMul();                                              // 1곳 ×1.43 · 2곳 ×2.00
+const craneTimeCutPct = () => Math.round((1 - craneTimeMul()) * 100);                        // 1곳 -30% · 2곳 -50%
+const craneProfitPct = () => Math.min(CRANE_PROFIT_MAX, craneN() * CRANE_PROFIT_EACH);       // 1곳 +15% · 2곳 +30%
+const craneProfitMul = () => 1 + craneProfitPct() / 100;
+const craneVoyageMs = () => Math.round(TRADE_VOYAGE_SEC * 1000 * craneTimeMul());
+const craneVoyageSec = () => Math.round(TRADE_VOYAGE_SEC * craneTimeMul() * 10) / 10;        // 35초 → 24.5초 → 17.5초
+
+/* 시즌2 7차 정보 창 · 리포트 타일 — 파이프라인 카운트다운 · 환전소 환율/추세/버튼만 1초마다 갱신 */
+function syncB7Live() {
+  if (!M || (M.view !== 'info' && M.view !== 'report')) return;
+  const setAll = (sel, txt) => document.querySelectorAll('#mbox ' + sel).forEach(el => { if (el.textContent !== txt) el.textContent = txt; });
+  if (pipelineN() > 0) setAll('[data-pipecd]', `⏱ 다음 수송까지 ${mmss(pipelineWait())}`);
+  if (forexOn()) {
+    const st = forexState(), tr = forexTrend(), r = forexRate();
+    setAll('[data-forexrate]', '×' + r.toFixed(2));
+    setAll('[data-forextrend]', tr.dir > 0 ? `▲ ${tr.pct.toFixed(1)}%` : tr.dir < 0 ? `▼ ${Math.abs(tr.pct).toFixed(1)}%` : '— 0.0%');
+    setAll('[data-forexcd]', mmss(forexTickLeft()));
+    setAll('[data-forexmul]', `무역·관광 ×${r.toFixed(2)}`);
+    const btn = document.querySelector('#mbox [data-forexbtn]');
+    if (btn) {
+      const cd = Math.max(0, ((st.lastBonusAt || 0) + FOREX_BONUS_CD * 1000 - Date.now()) / 1000);
+      if (cd <= 0) {
+        if (btn.disabled) btn.disabled = false;
+        const txt = `💱 환전 보너스 (🪙${FOREX_BONUS_COST} → 🪙${Math.round(FOREX_BONUS_COST * r)})`;
+        if (btn.textContent !== txt) btn.textContent = txt;
+      } else {
+        if (!btn.disabled) btn.disabled = true;
+        const txt = `💱 환전 보너스 — ${mmss(cd)}`;
+        if (btn.textContent !== txt) btn.textContent = txt;
+      }
+      setAll('[data-forexbtncd]', cd > 0 ? `⏱ 다음 환전까지 ${mmss(cd)}` : `환율 ×${r.toFixed(2)} 적용`);
+    }
+  }
 }
 
 /* ---- 🎬 영화관 & 문화센터 · 🍢 야시장 & 푸드트럭 거리 · 🎓 대학교 & 인재 양성소 · 📺 방송국 & 홍보 캠페인 (2026-12-24g) ---- */
@@ -7128,7 +7276,8 @@ function freshWorld(mapId) {
            pirate: freshPirate(), climateT: 0, deepsea: freshDeepsea(), glacier: freshGlacier(),
            crypto: freshCrypto(), auction: freshAuction(), insurance: freshInsurance(), cruise: freshCruise(), alien: freshAlien(),
            themepark: freshThemepark(), zoo: freshZoo(), fireworks: freshFireworks(),
-           apiary: freshApiary(), vert: freshVert(), wetland: freshWetland() };
+           apiary: freshApiary(), vert: freshVert(), wetland: freshWetland(),
+           pipeline: freshPipeline(), forex: freshForex() };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), terra: freshTerra(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -7239,6 +7388,9 @@ function fixWorldFields(w) {
   w.apiary = fixApiary(w.apiary);
   w.vert = fixVert(w.vert);
   w.wetland = fixWetland(w.wetland);
+  // 🚚 시즌2 7차 — 해저 파이프라인 · 국제 환전소 상태 (2026-12-26g) — 예전 세이브에도 기본값을 채운다
+  w.pipeline = fixPipeline(w.pipeline);
+  w.forex = fixForex(w.forex);
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -8025,13 +8177,14 @@ function town() {
   t.themeparkPct = themeparkIncomePct();            // 🎪 초대형 놀이공원 — 관람차·롤러코스터 운행 시 모든 수입 +8%/기 (둘 다 +15%, 2026-12-26e)
   t.zooPct = zooIncomePct();                        // 🐾 동물원 & 펫 카페 — 입양한 동물 1마리당 관광 수입 +1.5% (최대 +9%, 2026-12-26e)
   t.michelinPct = michelinIncomePct();              // 🍽️ 미슐랭 맛집 거리 — 가동 1곳당 모든 수입 +8% (최대 2곳 +16%, 2026-12-26e)
+  t.logisticsPct = logisticsIncomePct();            // 🚚 스마트 물류 허브 — 가동 1곳당 모든 수입 +10% (최대 2곳 +20%, 2026-12-26g)
   t.wetlandPct = wetlandIncomePct();                // 🦅 철새 보호 습지 — 🌸 봄·🍂 가을 +10%/곳 · 그 외 +6%/곳 (최대 2곳 +20% / +12%, 2026-12-26f)
   t.minePct = mineIncomePct();                      // 💎 지하 광산 & 제련소 — 가동 1곳당 제련 수입 +5% (최대 3곳 +15%)
   t.lawPct = lawIncomePct();                        // 📜 법안 — 연구 보조금 -8% · 복지 확대 -10%
   t.towerPct = towerIncomePct();                    // 🗼 전망 타워 — 1곳당 +5% (최대 3곳 +15%)
   t.museumPct = museumIncomePct();                  // 🦖 화석 박물관 — 찾은 화석 관람료 수익 (발굴지 가동 중 · ✈️ 국제공항 +20%)
   t.onsenPct = onsenIncomePct();                    // ♨️ 온천 리조트 — 입장 수입 +6%/곳 (❄️ 겨울 ×2 · 최대 3곳)
-  t.airportPct = airportOn() ? Math.round(AIRPORT_INCOME_PCT * campTourMul() * 100) / 100 : 0;   // ✈️ 국제공항 — 마을 수입 +15% (📺 관광 홍보 +15%)
+  t.airportPct = airportOn() ? Math.round(AIRPORT_INCOME_PCT * campTourMul() * forexMul() * 100) / 100 : 0;   // 🏦 국제 환전소 환율 배율 (2026-12-26g)   // ✈️ 국제공항 — 마을 수입 +15% (📺 관광 홍보 +15%)
   t.smartfarmPct = smartfarmIncomePct();            // 🧬 스마트 팜 — 오염 없는 수입 +8%/곳 (최대 3곳 +24%)
   t.aquaPct = aquariumIncomePct();                  // 🐠 아쿠아리움 — 입장 수입 +7%/곳 (오염도가 낮을수록 최대 ×2)
   t.natparkPct = natparkIncomePct();                // 🌲 국립공원 — 생태 관광 수입 +4%/곳 (최대 3곳 +12%)
@@ -8044,7 +8197,7 @@ function town() {
   t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
   t.auctionPct = auctionIncomePct();                // 🏛️ 경매장 소장 유물 — 모든 수입 +% (2026-12-26b)
   t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.teleportPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * (1 + t.elevatorPct / 100) * (1 + t.summitPct / 100) * (1 + t.themeparkPct / 100) * (1 + t.zooPct / 100) * (1 + t.michelinPct / 100) * (1 + t.wetlandPct / 100) * (1 + t.auctionPct / 100) * prestigeIncomeMul();
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.teleportPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * (1 + t.elevatorPct / 100) * (1 + t.summitPct / 100) * (1 + t.themeparkPct / 100) * (1 + t.zooPct / 100) * (1 + t.michelinPct / 100) * (1 + t.wetlandPct / 100) * (1 + t.logisticsPct / 100) * (1 + t.auctionPct / 100) * prestigeIncomeMul();
   if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse + t.glacierUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
@@ -8063,7 +8216,7 @@ function priceOf(k, d) {
     if (d.end) p += s.cost * OPTM[d.end].rate;
     for (const u of d.use || []) p += OPTM[u].add;
   }
-  return Math.round(p * tradeBuildMul() * lawCostMul() * mineCostMul());       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10% · 💎 지하 광산 & 제련소 — 건설비 할인 (최대 -15%)
+  return Math.round(p * tradeBuildMul() * lawCostMul() * mineCostMul() * logisticsCostMul());       // 🚚 스마트 물류 허브 — 건설비 할인 (최대 -8%, 2026-12-26g)       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10% · 💎 지하 광산 & 제련소 — 건설비 할인 (최대 -15%)
 }
 function lockReason(k) {
   if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return '🔒 비밀 조건 달성 시 해금';   // ✨ 황금 시청 — 비밀 이스터에그 (2026-12-24j)
@@ -8080,6 +8233,10 @@ function lockReason(k) {
   if (k === 'vertgarden' && countAll('vertgarden') >= VERT_CAP) return `🌿 수직 정원 마천루는 최대 ${VERT_CAP}곳까지 지을 수 있어요`;   // 🌿 수직 정원 마천루 — 최대 2곳 (2026-12-26f)
   if (k === 'wetland' && countAll('wetland') >= WETLAND_CAP) return `🦅 철새 보호 습지는 최대 ${WETLAND_CAP}곳까지 지을 수 있어요`;   // 🦅 철새 보호 습지 — 최대 2곳 (2026-12-26f)
   if (k === 'geothermal' && countAll('geothermal') >= GEOTHERMAL_CAP) return `🌋 지열 발전소는 최대 ${GEOTHERMAL_CAP}곳까지 지을 수 있어요`;   // 🌋 지열 발전소 — 최대 2곳 (2026-12-26f)
+  if (k === 'logistics' && countAll('logistics') >= LOGISTICS_CAP) return `🚚 스마트 물류 허브는 최대 ${LOGISTICS_CAP}곳까지 지을 수 있어요`;   // 🚚 스마트 물류 허브 — 최대 2곳 (2026-12-26g)
+  if (k === 'pipeline' && countAll('pipeline') >= PIPELINE_CAP) return `🛢️ 해저 파이프라인은 최대 ${PIPELINE_CAP}곳까지 지을 수 있어요`;   // 🛢️ 해저 파이프라인 — 최대 2곳 (2026-12-26g)
+  if (k === 'forex' && countAll('forex') >= FOREX_CAP) return '🏦 국제 환전소는 1곳만 지을 수 있어요';   // 🏦 국제 환전소 — 1곳 (2026-12-26g)
+  if (k === 'crane' && countAll('crane') >= CRANE_CAP) return `🏗️ 자동 항만 크레인은 최대 ${CRANE_CAP}곳까지 지을 수 있어요`;   // 🏗️ 자동 항만 크레인 — 최대 2곳 (2026-12-26g)
   if (S.mode === 'sandbox') return '';          // 샌드박스 — 다 열려 있다 (군사 시설 구역 제한은 canBuildAt 에서 지킨다)
   const fl = facLockTxt(k); if (fl) return fl;  // 군사 시설 — 해당 전투 연구를 먼저 마쳐야 한다
   const sl = sciFacLockTxt(k); if (sl) return sl;  // 과학 시설 — 해당 과학 연구를 먼저 마쳐야 한다
@@ -8116,6 +8273,10 @@ function canBuildAt(k, i) {
   if (k === 'vertgarden' && countAll('vertgarden') >= VERT_CAP) return false;            // 🌿 수직 정원 마천루 — 최대 2곳 (2026-12-26f)
   if (k === 'wetland' && countAll('wetland') >= WETLAND_CAP) return false;               // 🦅 철새 보호 습지 — 최대 2곳 (2026-12-26f)
   if (k === 'geothermal' && countAll('geothermal') >= GEOTHERMAL_CAP) return false;      // 🌋 지열 발전소 — 최대 2곳 (2026-12-26f)
+  if (k === 'logistics' && countAll('logistics') >= LOGISTICS_CAP) return false;         // 🚚 스마트 물류 허브 — 최대 2곳 (2026-12-26g)
+  if (k === 'pipeline' && countAll('pipeline') >= PIPELINE_CAP) return false;            // 🛢️ 해저 파이프라인 — 최대 2곳 (2026-12-26g)
+  if (k === 'forex' && countAll('forex') >= FOREX_CAP) return false;                     // 🏦 국제 환전소 — 1곳 (2026-12-26g)
+  if (k === 'crane' && countAll('crane') >= CRANE_CAP) return false;                     // 🏗️ 자동 항만 크레인 — 최대 2곳 (2026-12-26g)
   if (k === 'elevator' && S.mode !== 'sandbox' && !elevatorReqOk()) return false;     // 🪐 궤도 엘리베이터 — 우주 기지 또는 높은 승급 등급 (샌드박스 자유)
   const rz = ST[k].zone;
   if (typeof rz === 'number' && zoneOf(i) !== rz) return false;        // 구역 전용 건물(조선소=3구역·바닷가, 공군기지=2구역·산 너머, 방파제·조력=바다, 터널=산) — 샌드박스에서도 지킨다
@@ -8547,8 +8708,9 @@ function renderPanel() {
       const goldPd = k === 'goldhall' ? (goldUnlocked() ? `<em class="pd" style="background:#fff4c9;color:#8a5a00" title="비밀 이스터에그 건물 — 완공·정상 가동 중이면 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0">✨ 황금 시청 — 수입 +15% · 행복 +15 · 전투력 +150</em>` : `<em class="pd" style="background:#f3ecfb;color:#6a3d99">🔒 비밀 조건 달성 시 해금</em>`) : '';
       const tradePd = tradeBuildPct() ? `<em class="pd" style="background:#fff4d8;color:#7a4b12" title="🤝 점령지 무역 — 점령지 1곳당 건설비 -${TRADE_BUILD_PER}% (최대 -${TRADE_BUILD_CAP}%) · 지금 -${tradeBuildPct()}%">🤝 건설비 -${tradeBuildPct()}%</em>` : '';
       const minePd = mineCostCut() > 0 ? `<em class="pd" style="background:#eaf3f6;color:#1f5a6e" title="💎 지하 광산 & 제련소 — 가동 1곳당 모든 건설비 -${Math.round(MINE_BUILD_CUT * 100)}% (최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}%) · 지금 -${Math.round(mineCostCut() * 100)}%">💎 건설비 -${Math.round(mineCostCut() * 100)}%</em>` : '';
-      const badges = `${pd}${tradePd}${minePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}${goldPd}`;
-      const ccCost = Math.round(s.cost * tradeBuildMul() * mineCostMul());
+      const logPd = logisticsCostCut() > 0 ? `<em class="pd" style="background:#eaf6e6;color:#2e7a3b" title="🚚 스마트 물류 허브 — 가동 1곳당 모든 건설비 -${LOGISTICS_BUILD}% (최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}%) · 지금 -${Math.round(logisticsCostCut() * 100)}%">🚚 건설비 -${Math.round(logisticsCostCut() * 100)}%</em>` : '';
+      const badges = `${pd}${tradePd}${minePd}${logPd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}${goldPd}`;
+      const ccCost = Math.round(s.cost * tradeBuildMul() * lawCostMul() * mineCostMul() * logisticsCostMul());
       if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🔒 ${lock}</div></div>`;
       else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${ccCost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🪙${fmt(ccCost)}~<small>⏱ ${mmss(buildSec(k))}</small></div></button>`;
     }
@@ -8734,6 +8896,11 @@ function renderPanel() {
     · 🌿 <b>수직 정원 마천루</b>(🪙${fmt(ST.vertgarden.cost)} · 에너지 8 · 구역 제한 없음 · 최대 ${VERT_CAP}곳): 고밀도 친환경 주거 — <b>주민 +${ST.vertgarden.res}명/곳</b> · <b>😊 행복도 +${VERT_HAPPY}/곳</b> · <b>${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳</b>. 지금: ${vertN() ? `✅ ${vertN()}/${VERT_CAP}곳 가동 · 주민 +${vertN() * ST.vertgarden.res}명 · 😊 +${vertHappy()} · ${VERT_POLL_EVERY}초마다 오염도 -${vertPollDrop()}` : '없음'}<br>
     · 🦅 <b>철새 보호 습지</b>(🪙${fmt(ST.wetland.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음 · 최대 ${WETLAND_CAP}곳): 철새 관광 — 가동 1곳당 <b>모든 수입 +${WETLAND_INCOME_SEASON}%</b>(🌸 봄·🍂 가을) / <b>+${WETLAND_INCOME_BASE}%</b>(그 외) · <b>😊 행복도 +${WETLAND_HAPPY}/곳</b> · ${WETLAND_POLL_EVERY}초마다 오염도 -${WETLAND_POLL_EACH}/곳. 지금: ${wetlandN() ? `✅ ${wetlandN()}/${WETLAND_CAP}곳 · ${b6Season().e} ${b6Season().n}${wetlandBurst() ? ' 철새 성수기' : ''} 수입 +${wetlandIncomePct()}% · 😊 +${wetlandHappy()}` : '없음'}<br>
     · 🌋 <b>지열 발전소</b>(🪙${fmt(ST.geothermal.cost)} · ⛰️ ${ZONES[1].n} 전용 · 🚇 터널 1곳 필요 · 최대 ${GEOTHERMAL_CAP}곳): 가동 1곳당 <b>⚡ +${GEOTHERMAL_PROD}</b> · <b>오염 0</b> · 폭염·미세먼지·가뭄·한파 같은 <b>날씨 영향을 받지 않아요</b>. 지금: ${geothermalN() ? `✅ ${geothermalN()}/${GEOTHERMAL_CAP}곳 가동 · ⚡ +${geothermalPower()}` : '없음'}</div>`;
+  h += `<div class="rule" style="border-color:#b7d3e8;background:#f4faff"><b style="border-color:#8fb6d4">🚚 시즌2 7차 — 무역 & 물류 4종 (2026-12-26g)</b><br>
+    · 🚚 <b>스마트 물류 허브</b>(🪙${fmt(ST.logistics.cost)} · 일자리 3 · 에너지 2 · 구역 제한 없음 · 최대 ${LOGISTICS_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>모든 수입 +${LOGISTICS_INCOME}%</b> (최대 +${LOGISTICS_INCOME * LOGISTICS_CAP}%) · <b>모든 건설비 -${LOGISTICS_BUILD}%</b> (최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}%). 지금: ${logisticsN() ? `✅ ${logisticsN()}/${LOGISTICS_CAP}곳 가동 · 수입 +${logisticsIncomePct()}% · 건설비 -${Math.round(logisticsCostCut() * 100)}%` : '없음'}<br>
+    · 🛢️ <b>해저 파이프라인</b>(🪙${fmt(ST.pipeline.cost)} · 일자리 2 · 에너지 2 · 🏖️ ${ZONES[2].n} 전용 · 🪨 방파제 1곳 필요 · 최대 ${PIPELINE_CAP}곳): 완공·정상 가동 중이면 <b>${PIPELINE_EVERY}초 ÷ 가동 수</b>마다 대량 자원 수송 — <b>🪙${PIPELINE_COINS}/곳</b>. 지금: ${pipelineN() ? `✅ ${pipelineN()}/${PIPELINE_CAP}곳 가동 · 수송 ${pipelineState().runs || 0}회 · 누적 🪙${fmt(pipelineState().earned || 0)}` : '없음'}<br>
+    · 🏦 <b>국제 환전소</b>(🪙${fmt(ST.forex.cost)} · 일자리 3 · 에너지 3 · 구역 제한 없음 · ${FOREX_CAP}곳): <b>${FOREX_TICK}초마다 환율 변동</b> (<b>${FOREX_MIN}× ~ ${FOREX_MAX}×</b>) — 무역항 수출 · 크루즈 입항 · 철새 보호 습지 수입 · 국제공항 마을 수입에 환율 배율 적용 · 정보 창의 <b>💱 환전 보너스</b>(🪙${FOREX_BONUS_COST} → 환율만큼 · ${FOREX_BONUS_CD}초마다). 지금: ${forexOn() ? `✅ 환율 ×${forexRate().toFixed(2)} · 환전 ${forexState().exchanges || 0}회 · 누적 환차익 🪙${fmt(forexState().bonus || 0)}` : '없음'}<br>
+    · 🏗️ <b>자동 항만 크레인</b>(🪙${fmt(ST.crane.cost)} · 일자리 2 · 에너지 2 · 🏖️ ${ZONES[2].n} 전용 · 최대 ${CRANE_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>🚢 무역항 무역선 항해 시간 -${Math.round(CRANE_TIME_CUT * 100)}%</b> (최대 ×${CRANE_SPEED_MAX} 빠르게 = -${Math.round((1 - 1 / CRANE_SPEED_MAX) * 100)}%) · <b>무역항 수출 보상 +${CRANE_PROFIT_EACH}%</b> (최대 +${CRANE_PROFIT_MAX}%). 지금: ${craneN() ? `✅ ${craneN()}/${CRANE_CAP}곳 가동 · 항해 ${TRADE_VOYAGE_SEC}초 → ${craneVoyageSec()}초 (×${craneSpeedMul().toFixed(2)}) · 수출 보상 +${craneProfitPct()}%` : '없음'}</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -9971,7 +10138,7 @@ const VIEWS = {
       ${lawStripHtml(true)}
       <div class="rptiles">
         ${terraOn() ? (() => { const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work, np = terraNextProj(); return `<div class="rptile tfrtile"><small>🌱 테라포밍</small><b>${td.e} ${stg}단계 · ${td.pct}%</b><span>${td.n} · 🪙 수입 +${td.income}% · 😊 +${td.happy} · ⚡ +${td.energy}% · 주민 +${td.pop}% · ${tw ? `진행 중 ⏳${mmss(terraWorkLeft())}` : np ? `다음 ${np.e} ${np.n}` : '🌍 완전 테라포밍 완성!'} · ⚡ 가속 +${terraAccelPct()}%<br><button class="gbtn" data-act="openTerra" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🌱 테라포밍 창 열기</button></span></div>`; })() : ''}
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.teleportPct ? ` (🌀 +${t.teleportPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.elevatorPct ? ` (🪐 +${t.elevatorPct}%)` : ''}${t.summitPct ? ` (🤝 +${t.summitPct}%)` : ''}${t.themeparkPct ? ` (🎪 +${t.themeparkPct}%)` : ''}${t.zooPct ? ` (🐾 +${t.zooPct}%)` : ''}${t.michelinPct ? ` (🍽️ +${t.michelinPct}%)` : ''}${t.wetlandPct ? ` (🦅 +${t.wetlandPct}%)` : ''}${t.auctionPct ? ` (🏛️ +${t.auctionPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.teleportPct ? ` (🌀 +${t.teleportPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.elevatorPct ? ` (🪐 +${t.elevatorPct}%)` : ''}${t.summitPct ? ` (🤝 +${t.summitPct}%)` : ''}${t.themeparkPct ? ` (🎪 +${t.themeparkPct}%)` : ''}${t.zooPct ? ` (🐾 +${t.zooPct}%)` : ''}${t.michelinPct ? ` (🍽️ +${t.michelinPct}%)` : ''}${t.wetlandPct ? ` (🦅 +${t.wetlandPct}%)` : ''}${t.logisticsPct ? ` (🚚 +${t.logisticsPct}%)` : ''}${t.auctionPct ? ` (🏛️ +${t.auctionPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
         ${T('⚡ 전력', `${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.glacierUse ? ` · 🧊빙하 +${t.glacierUse}` : ''}${t.deficit ? (t.backupUse || t.glacierUse ? ` · 부족 ${t.deficit} → 예비 ${t.backupUse + t.glacierUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}${t.glacierCap ? ` · 🧊 빙하 저장고 ${t.glacierReserve || glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'} · ⚛️ 반물질 ${antimatterOn() ? `+${antimatterPower()} (오염 0 · 위험 0)` : 'OFF'} · 🌋 지열 ${geothermalOn() ? `+${geothermalPower()} (오염 0 · 날씨 영향 없음)` : 'OFF'}`)}
@@ -9995,6 +10162,10 @@ const VIEWS = {
         ${(() => { const n = vertN(), st = vertState(); return T('🌿 수직 정원 마천루', n ? `${n}/${VERT_CAP}곳 · 주민 +${n * ST.vertgarden.res}명` : (countAll('vertgarden') ? '공사·중지' : '없음'), n ? `고밀도 친환경 주거 — 주민 +${ST.vertgarden.res}명/곳 · 😊 행복도 +${vertHappy()} (곳당 +${VERT_HAPPY}) · ${VERT_POLL_EVERY}초마다 오염도 -${vertPollDrop()} (곳당 -${VERT_POLL_EACH}) · <span data-vertcd>🏭 다음 오염 정화까지 ${mmss(vertWait())}</span> · 누적 정화 ${fmt(st.cleaned || 0)}` : `🏗️ 🌿 수직 정원 마천루(🪙${fmt(ST.vertgarden.cost)} · 최대 ${VERT_CAP}곳)를 완공·가동하면 주민 +${ST.vertgarden.res}명/곳 · 😊 +${VERT_HAPPY}/곳 · ${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳이 켜져요`); })()}
         ${(() => { const n = wetlandN(), st = wetlandState(), s = b6Season(), boom = wetlandBurst(); return T('🦅 철새 보호 습지', n ? `${n}/${WETLAND_CAP}곳 · ${s.e} ${s.n} ${boom ? '철새 성수기' : '비수기'}` : (countAll('wetland') ? '공사·중지' : '없음'), n ? `<span data-wetsea>${s.e} ${s.n} — 수입 +${wetlandIncomeEach()}%/곳${boom ? ' (철새 관광 성수기!)' : ' (봄·가을이면 +10%/곳)'}</span> · 모든 수입 +${wetlandIncomePct()}% (곳당 +${wetlandIncomeEach()}%) · 😊 행복도 +${wetlandHappy()} (곳당 +${WETLAND_HAPPY}) · ${WETLAND_POLL_EVERY}초마다 오염도 -${wetlandPollDrop()} · 누적 정화 ${fmt(st.cleaned || 0)}` : `🏗️ 🦅 철새 보호 습지(🪙${fmt(ST.wetland.cost)} · 최대 ${WETLAND_CAP}곳)를 완공·가동하면 봄·가을 수입 +${WETLAND_INCOME_SEASON}%/곳 · 그 외 +${WETLAND_INCOME_BASE}%/곳 · 😊 +${WETLAND_HAPPY}/곳 · 오염 정화가 켜져요`); })()}
         ${(() => { const n = geothermalN(); return T('🌋 지열 발전소', n ? `${n}/${GEOTHERMAL_CAP}곳 가동 · ⚡ +${geothermalPower()}` : (countAll('geothermal') ? '공사·중지' : '없음'), n ? `⚡ +${GEOTHERMAL_PROD}/곳 (최대 2곳 +${GEOTHERMAL_PROD * GEOTHERMAL_CAP}) · <b>오염 0</b> · <b>날씨(폭염·미세먼지·가뭄·한파) 영향 없음</b> · ⛰️ ${ZONES[1].n} 전용 · 🚇 터널 1곳 필요` : `⛰️ ${ZONES[1].e} ${ZONES[1].n} 전용 🌋 지열 발전소(🪙${fmt(ST.geothermal.cost)} · 🚇 터널 1곳 필요 · 최대 ${GEOTHERMAL_CAP}곳)를 완공·가동하면 ⚡ +${GEOTHERMAL_PROD}/곳 · 오염 0 · 날씨 영향 없는 안정 전력이 켜져요`); })()}
+        ${(() => { const n = logisticsN(); return T('🚚 스마트 물류 허브', n ? `${n}/${LOGISTICS_CAP}곳 가동` : (countAll('logistics') ? '공사·중지' : '없음'), n ? `모든 수입 +${logisticsIncomePct()}% (곳당 +${LOGISTICS_INCOME}% · 최대 +${LOGISTICS_INCOME * LOGISTICS_CAP}%) · 모든 건설비 -${Math.round(logisticsCostCut() * 100)}% (곳당 -${LOGISTICS_BUILD}% · 최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}%)` : `🏗️ 🚚 스마트 물류 허브(🪙${fmt(ST.logistics.cost)} · 최대 ${LOGISTICS_CAP}곳)를 완공·가동하면 모든 수입 +${LOGISTICS_INCOME}% · 모든 건설비 -${LOGISTICS_BUILD}%/곳이 켜져요`); })()}
+        ${(() => { const n = pipelineN(), st = pipelineState(); return T('🛢️ 해저 파이프라인', n ? `${n}/${PIPELINE_CAP}곳 · 다음 수송 ${mmss(pipelineWait())}` : (countAll('pipeline') ? '공사·중지' : '없음'), n ? `⏱ ${PIPELINE_EVERY}초 ÷ ${n}곳 = ${pipelineEvery().toFixed(1)}초마다 🪙+${fmt(PIPELINE_COINS * n)} (곳당 🪙${PIPELINE_COINS}) · <span data-pipecd>⏱ 다음 수송까지 ${mmss(pipelineWait())}</span> · 수송 ${st.runs || 0}회 · 누적 🪙${fmt(st.earned || 0)} · 🏖️ ${ZONES[2].n} 전용` : `🏖️ 3구역 전용 🛢️ 해저 파이프라인(🪙${fmt(ST.pipeline.cost)} · 🪨 방파제 1곳 · 최대 ${PIPELINE_CAP}곳)을 완공·가동하면 ${PIPELINE_EVERY}초 ÷ 가동 수마다 🪙+${PIPELINE_COINS}/곳을 실어 나르게 돼요`); })()}
+        ${(() => { const n = forexN(), st = forexState(), tr = forexTrend(), r = forexRate(); return T('🏦 국제 환전소', n ? `환율 <span data-forexrate>×${r.toFixed(2)}</span>` : (countAll('forex') ? '공사·중지' : '없음'), n ? `<span data-forextrend>${tr.dir > 0 ? `▲ ${tr.pct.toFixed(1)}%` : tr.dir < 0 ? `▼ ${Math.abs(tr.pct).toFixed(1)}%` : '— 0.0%'}</span> · 다음 변동 <span data-forexcd>${mmss(forexTickLeft())}</span> · 무역항 수출·크루즈 입항·철새 습지 수입·국제공항 수입 ×${r.toFixed(2)} · 💱 환전 보너스 ${st.exchanges || 0}회 (누적 환차익 🪙${fmt(st.bonus || 0)})` : `🏗️ 🏦 국제 환전소(🪙${fmt(ST.forex.cost)} · 1곳)를 완공·가동하면 ${FOREX_TICK}초마다 환율(${FOREX_MIN}×~${FOREX_MAX}×)이 움직이고 무역·관광 수익에 적용돼요`); })()}
+        ${(() => { const n = craneN(); return T('🏗️ 자동 항만 크레인', n ? `${n}/${CRANE_CAP}곳 가동 · 항해 -${craneTimeCutPct()}%` : (countAll('crane') ? '공사·중지' : '없음'), n ? `🚢 무역항 무역선 항해 ${TRADE_VOYAGE_SEC}초 → <b>${craneVoyageSec()}초</b> (×${craneSpeedMul().toFixed(2)} 빠르게 · 최대 ×${CRANE_SPEED_MAX}) · 무역항 수출 보상 +${craneProfitPct()}% (곳당 +${CRANE_PROFIT_EACH}% · 최대 +${CRANE_PROFIT_MAX}%) · 🏖️ ${ZONES[2].n} 전용` : `🏖️ 3구역 전용 🏗️ 자동 항만 크레인(🪙${fmt(ST.crane.cost)} · 최대 ${CRANE_CAP}곳)을 완공·가동하면 무역선 항해 시간 -${Math.round(CRANE_TIME_CUT * 100)}%/곳 · 무역항 수출 보상 +${CRANE_PROFIT_EACH}%/곳이 켜져요`); })()}
         ${T('🏳️ 점령지 · 조공', `${cIds.length}곳 · 🪙${fmt(per)}/분`, cIds.length ? `${cIds.map(r => r.e + r.n).join(' · ')} · 🤝 수입 +${tradeIncomePct()}% · 건설비 -${tradeBuildPct()}% · 역습 동맹 최대 +${fmt(allyMax)}${lawOn('war_econ') ? ' · 📜 전시 경제 조공 +15%' : ''}` : '이웃 마을을 이기면 점령돼 60초마다 조공이 들어와요')}
         ${T('🛰️ 첩보 · 💰 용병 · 🕊️ 평화 협정', `${reconIntelN()} / ${RIVALS.length}곳 정찰 완료`, `<span data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</span> · <span data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</span> · 🛰️ 정찰한 마을은 약점 파악(+${RECON_ODDS_BOOST}% · 전투력 ×1.12) · 💰 용병비 🪙${fmt(mercCost())} · 🕊️ 협정비 🪙${fmt(truceCost())}`)}
         ${T('🏴‍☠️ 해적선 격퇴', `${pirateState().wins || 0}승 ${pirateState().losses || 0}패`, `🏆 해적 트로피 ${pirateState().trophies || 0} · 누적 🪙${fmt(pirateState().earned || 0)} · ${pirateUnlocked() ? (pirateState().ship ? `${esc(pirateState().ship.name)} 출현! (적 ${pirateState().ship.power} vs 우리 해군 ${pirateDefense().total})` : `방어 전투력 ${pirateDefense().total} (마을 ${pw.total} + 해군 보너스 +${pirateDefense().naval}) · ${S.mode === 'sandbox' ? '🧪 ⚔️ 전쟁 창의 체험 버튼으로 출현' : (pirateState().nextAt ? `다음 출현 ${mmss(Math.max(0, (pirateState().nextAt - Date.now()) / 1000))}` : '출현 대기')}`) : `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`}${pirateSlowLeft() > 0 ? ` · 🐌 무역 둔화 ${mmss(pirateSlowLeft() / 1000)}` : ''}`)}
@@ -10103,6 +10274,7 @@ const VIEWS = {
       <div class="wxstrip" style="background:#f5f3ff;border-color:#c5bcf2"><b>⚛️ 반물질 발전소 · 🌀 순간이동 게이트 · 🧬 바이오 치유 연구소 · 🪐 궤도 엘리베이터</b><span>초과학 & SF (시즌2 3차) — 압도적 청정 에너지 · 순간이동 구역 연결 · 인명 피해 무효화 · 우주 보상 ×2</span><button class="gbtn" data-act="openSci">🧪 과학 연구</button></div>
       <div class="wxstrip" style="background:#fff6f2;border-color:#f0b79c"><b>🏰 성벽 & 방어 포탑 · 📡 외계 문명 교신소 · 🎖️ 장군 & 영웅 · 🤝 글로벌 정상회담</b><span>군사 & 외교 (시즌2 4차) — 역습 자동 격퇴·피해 감소 · 외계 교신 선택 · 영웅 영입·파견 · 외교 회담 보상</span><button class="gbtn" data-act="openAlien">📡 외계 교신</button><button class="gbtn" data-act="openHeroes">🎖️ 영웅</button><button class="gbtn" data-act="openSummit">🤝 정상회담</button></div>
       <div class="wxstrip" style="background:#fff3f8;border-color:#f0b3c8"><b>🎪 초대형 놀이공원 · 🐾 동물원 & 펫 카페 · 🍽️ 미슐랭 맛집 거리 · 🎆 연말 불꽃놀이 & 드론쇼</b><span>생활 & 감성 (시즌2 5차) — 놀이기구 운행 토글 · 동물 6종 입양 · 계절 미식 트렌드 · 전체 화면 불꽃놀이 + 드론쇼 기념 보상</span><button class="gbtn" data-act="fireworks" data-fwbtn="1"${fireworksReady() ? '' : ' disabled'}>🎆 불꽃놀이 시작</button></div>
+      <div class="wxstrip" style="background:#eef6fb;border-color:#a9cfe2"><b>🚚 스마트 물류 허브 · 🛢️ 해저 파이프라인 · 🏦 국제 환전소 · 🏗️ 자동 항만 크레인</b><span>무역 & 물류 (시즌2 7차) — 전체 수입·건설비 시너지 · 해저 대량 자원 수송 · 환율 변동 무역/관광 배율 · 무역선 항해 가속</span></div>
       <div class="wxstrip" style="background:#f3faf0;border-color:#a9d6a9"><b>🐝 도시 양봉장 · 🌿 수직 정원 마천루 · 🦅 철새 보호 습지 · 🌋 지열 발전소</b><span>자연 & 생태 (시즌2 6차) — 꿀 수확 · 고밀도 친환경 주거·오염 흡수 · 철새 관광 성수기 · 날씨에 강한 청정 지열 발전</span></div>
       <div class="wxstrip" style="background:#fff4f8;border-color:#f0c4d8"><b>🎡 축제 · 🏆 도전 과제 · ♻️ 탄소배출권 · 🚨 지하 벙커</b><span>계절 축제 개최 · 시즌 미션 패스 · 탄소배출권 판매 · 방공호 주민 보호</span><button class="gbtn" data-act="openFestival">🎡 축제</button><button class="gbtn" data-act="openMissions">🏆 도전 과제</button><button class="gbtn" data-act="openCarbon">♻️ 탄소배출권</button></div>
       <div class="wxstrip" style="background:#fff8e8;border-color:#ecd28f"><b>🏅 올림픽 · 📰 마을 신문 · 🦖 화석 박물관</b><span>마을 올림픽 유치 · 실시간 호외 피드 · 8종 화석 도감과 관람료 수익</span><button class="gbtn" data-act="openOlympics">🏅 올림픽</button><button class="gbtn" data-act="openNews">📰 마을 신문</button><button class="gbtn" data-act="openMuseum">🦖 박물관</button></div>
@@ -10550,7 +10722,7 @@ const VIEWS = {
     })() : '';
     const airportInfo = b.k === 'airport' ? (() => {
       const ok = bldWorks(b), on = airportOn(), n = airportN();
-      return `<div class="msg ${ok ? 'good' : 'info'}">✈️ <b>국제공항</b> — 완공·정상 가동 중인 공항이 1곳 이상이면 전 세계 관광객이 찾아와 아래 보너스가 모두 켜져요 (여러 곳을 지어도 효과는 1곳분).${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+      return `<div class="msg ${ok ? 'good' : 'info'}">✈️ <b>국제공항</b> — 완공·정상 가동 중인 공항이 1곳 이상이면 전 세계 관광객이 찾아와 아래 보너스가 모두 켜져요 (여러 곳을 지어도 효과는 1곳분).${forexOn() ? ` <b>🏦 환전소 환율 ×${forexRate().toFixed(2)} 적용 중!</b>` : ''}${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
         <div class="mulbox">
           <div><small>💰 마을 수입</small><b>${on ? '+' : ''}${on ? AIRPORT_INCOME_PCT : 0}%</b><span>주민·일자리 수입</span></div>
           <div><small>🚢 무역항 수출 보상</small><b>${on ? '+' : ''}${on ? AIRPORT_TRADE_PCT : 0}%</b><span>무역선 수출 대금</span></div>
@@ -10773,7 +10945,7 @@ const VIEWS = {
     })() : '';
     const cruiseInfo = b.k === 'cruise' ? (() => {
       const ok = bldWorks(b), n = cruiseN(), cs = cruiseState(), every = cruiseEvery(), left = cruiseNextLeft(), on = cruiseBoostActive();
-      return `<div class="msg ${ok ? 'good' : 'info'}">🚢 <b>크루즈 터미널</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요 · 최대 ${CRUISE_CAP}곳). 완공·정상 가동 중이면 <b>${CRUISE_EVERY}초 ÷ 가동 수</b>마다 대형 크루즈선이 입항해요 — 🪙${CRUISE_COINS}/곳 + 관광객 ${CRUISE_TOURISTS}명/곳 + ${Math.round(CRUISE_BOOST_MS / 1000)}초 동안 😊 행복도 +${CRUISE_HAPPY}.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 입항이 시작돼요.'}
+      return `<div class="msg ${ok ? 'good' : 'info'}">🚢 <b>크루즈 터미널</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요 · 최대 ${CRUISE_CAP}곳). 완공·정상 가동 중이면 <b>${CRUISE_EVERY}초 ÷ 가동 수</b>마다 대형 크루즈선이 입항해요 — 🪙${CRUISE_COINS}/곳 + 관광객 ${CRUISE_TOURISTS}명/곳 + ${Math.round(CRUISE_BOOST_MS / 1000)}초 동안 😊 행복도 +${CRUISE_HAPPY}.${forexOn() ? ` <b>🏦 환전소 환율 ×${forexRate().toFixed(2)} 적용 중!</b>` : ''}${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 입항이 시작돼요.'}
         <div class="mulbox">
           <div><small>⏱ 다음 입항까지</small><b>${n > 0 ? mmss(left) : '—'}</b><span>${n > 0 ? `${CRUISE_EVERY}초 ÷ ${n}곳 = ${every.toFixed(1)}초마다` : `🏗️ ${ZONES[2].e} 3구역에 완공하면 시작`}</span></div>
           <div><small>😊 행복도 부스트</small><b>${on ? `+${CRUISE_HAPPY} · ${mmss(cruiseBoostLeft())} 남음` : '대기 중'}</b><span>입항 때마다 ${Math.round(CRUISE_BOOST_MS / 1000)}초 지속</span></div>
@@ -10884,6 +11056,50 @@ const VIEWS = {
           <div><small>📍 구역 제한</small><b>${ZONES[1].e} ${ZONES[1].n} 전용</b><span>🚇 터널 1곳 완공 필요 · 최대 ${GEOTHERMAL_CAP}곳 (최대 합산 +${GEOTHERMAL_PROD * GEOTHERMAL_CAP})</span></div>
         </div></div>`;
     })() : '';
+    /* 🚚 스마트 물류 허브 (2026-12-26g · 시즌2 7차) — 구역 무관 최대 2곳 · 가동 1곳당 모든 수입 +10% · 건설비 -4% */
+    const logisticsInfo = b.k === 'logistics' ? (() => {
+      const ok = bldWorks(b), n = logisticsN();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🚚 <b>스마트 물류 허브</b> — 구역 제한 없음 · <b>최대 ${LOGISTICS_CAP}곳</b>. 완공·정상 가동 중이면 가동 1곳당 <b>모든 수입 +${LOGISTICS_INCOME}%</b> (최대 +${LOGISTICS_INCOME * LOGISTICS_CAP}%)와 <b>모든 건설비 -${LOGISTICS_BUILD}%</b> (최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}%)가 켜져요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>💰 모든 수입</small><b>+${logisticsIncomePct()}%</b><span>곳당 +${LOGISTICS_INCOME}% · 가동 ${n}/${LOGISTICS_CAP}곳 · 최대 +${LOGISTICS_INCOME * LOGISTICS_CAP}%</span></div>
+          <div><small>🏗️ 모든 건설비</small><b>-${Math.round(logisticsCostCut() * 100)}%</b><span>곳당 -${LOGISTICS_BUILD}% · 최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}% · 모든 건설 공사비</span></div>
+          <div><small>📦 가동 현황</small><b>${n}/${LOGISTICS_CAP}곳</b><span>${ok ? '물류 허브가 마을 수입과 건설비를 함께 도와요' : '정상 가동되면 효과가 켜져요'}</span></div>
+        </div></div>`;
+    })() : '';
+    /* 🛢️ 해저 파이프라인 (2026-12-26g · 시즌2 7차) — 🏖️ 3구역 전용 · 방파제 1곳 필요 · 최대 2곳 · 40초 ÷ 가동 수마다 🪙+450/곳 */
+    const pipelineInfo = b.k === 'pipeline' ? (() => {
+      const ok = bldWorks(b), n = pipelineN(), st = pipelineState(), every = pipelineEvery();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🛢️ <b>해저 파이프라인</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요 · 최대 ${PIPELINE_CAP}곳). 완공·정상 가동 중이면 <b>${PIPELINE_EVERY}초 ÷ 가동 수</b>마다 바다 밑으로 대량 자원을 실어 나르며 <b>🪙${PIPELINE_COINS}/곳</b>을 벌어요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 수송을 시작해요.'}
+        <div class="mulbox">
+          <div><small>📦 대량 자원 수송</small><b>🪙 +${fmt(PIPELINE_COINS * (n || 1))}/회</b><span>${n ? `${PIPELINE_EVERY}초 ÷ ${n}곳 = ${every.toFixed(1)}초마다 · ` : ''}곳당 🪙${PIPELINE_COINS}</span></div>
+          <div><small>⏱ 다음 수송</small><b data-pipecd>${n ? `⏱ 다음 수송까지 ${mmss(pipelineWait())}` : '—'}</b><span>수송 ${st.runs || 0}회 · 누적 🪙${fmt(st.earned || 0)} · 가동 ${n}/${PIPELINE_CAP}곳</span></div>
+          <div><small>📍 구역 제한</small><b>${ZONES[2].e} ${ZONES[2].n} 전용</b><span>🪨 방파제 1곳 완공 필요 (샌드박스 예외) · 최대 ${PIPELINE_CAP}곳 (최대 합산 🪙${fmt(PIPELINE_COINS * PIPELINE_CAP)}/회)</span></div>
+        </div></div>`;
+    })() : '';
+    /* 🏦 국제 환전소 (2026-12-26g · 시즌2 7차) — 구역 무관 1곳 · 20초마다 환율 변동(0.95×~1.35×) · 무역/관광 수익 배율 · 💱 환전 보너스 */
+    const forexInfo = b.k === 'forex' ? (() => {
+      const ok = bldWorks(b), n = forexN(), st = forexState(), tr = forexTrend(), r = forexRate();
+      const bonusOut = Math.round(FOREX_BONUS_COST * r), gain = bonusOut - FOREX_BONUS_COST;
+      const cdLeft = Math.max(0, ((st.lastBonusAt || 0) + FOREX_BONUS_CD * 1000 - Date.now()) / 1000);
+      const trTxt = tr.dir > 0 ? `▲ ${tr.pct.toFixed(1)}%` : tr.dir < 0 ? `▼ ${Math.abs(tr.pct).toFixed(1)}%` : '— 0.0%';
+      return `<div class="msg ${ok ? 'good' : 'info'}">🏦 <b>국제 환전소</b> — 구역 제한 없음 · <b>${FOREX_CAP}곳만</b>. 환율이 <b>${FOREX_TICK}초마다</b> 바뀌며(<b>${FOREX_MIN}× ~ ${FOREX_MAX}×</b>) <b>무역항 수출 · 크루즈 입항 · 철새 보호 습지 수입 · 국제공항</b> 수익에 환율 배율이 붙어요. 환율이 높을 때 <b>💱 환전 보너스</b>로 바로 환전할 수 있어요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 환율이 움직여요.'}
+        <div class="mulbox">
+          <div><small>💱 현재 환율</small><b data-forexrate>×${r.toFixed(2)}</b><span><span data-forextrend>${trTxt}</span> · 다음 갱신까지 <span data-forexcd>${mmss(forexTickLeft())}</span> · ${FOREX_MIN}× ~ ${FOREX_MAX}×</span></div>
+          <div><small>📈 적용 대상</small><b data-forexmul>${ok ? `무역·관광 ×${r.toFixed(2)}` : '—'}</b><span>🚢 무역항 수출 · 🚢 크루즈 입항 · 🦅 철새 습지 수입 · ✈️ 국제공항 마을 수입</span></div>
+          <div><small>💱 환전 보너스</small><b>🪙${FOREX_BONUS_COST} → 🪙${fmt(bonusOut)} (${gain >= 0 ? '+' : ''}${fmt(gain)})</b><span>환율이 1.00×보다 높을 때 환전하면 이득 · ${FOREX_BONUS_CD}초마다 1회 · 누적 환차익 🪙${fmt(st.bonus || 0)} (${st.exchanges || 0}회)</span></div>
+        </div>
+        <div class="bkbtns"><button class="gbtn rpbtn" data-act="forexBonus" data-forexbtn${(!ok || cdLeft > 0) ? ' disabled' : ''}>💱 환전 보너스${cdLeft > 0 ? ` — ${mmss(cdLeft)}` : ` (🪙${FOREX_BONUS_COST} → 🪙${fmt(bonusOut)})`}</button><span data-forexbtncd style="font-size:12px;font-weight:800;color:var(--muted);align-self:center">${cdLeft > 0 ? `⏱ 다음 환전까지 ${mmss(cdLeft)}` : `환율 ×${r.toFixed(2)} 적용`}</span></div></div>`;
+    })() : '';
+    /* 🏗️ 자동 항만 크레인 (2026-12-26g · 시즌2 7차) — 🏖️ 3구역 전용 · 최대 2곳 · 무역선 항해 -30%/곳 (최대 ×2) · 수출 보상 +15%/곳 (최대 +30%) */
+    const craneInfo = b.k === 'crane' ? (() => {
+      const ok = bldWorks(b), n = craneN(), cut = craneTimeCutPct(), sp = craneSpeedMul(), prof = craneProfitPct(), vsec = craneVoyageSec();
+      return `<div class="msg ${ok ? 'good' : 'info'}">🏗️ <b>자동 항만 크레인</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 최대 ${CRANE_CAP}곳). 완공·정상 가동 중이면 <b>🚢 무역항</b>의 무역선 항해 시간을 가동 1곳당 <b>-${Math.round(CRANE_TIME_CUT * 100)}%</b> (최대 <b>×${CRANE_SPEED_MAX} 빠르게</b>) 줄이고, <b>무역항 수출 보상 +${CRANE_PROFIT_EACH}%/곳</b> (최대 +${CRANE_PROFIT_MAX}%)을 더해요.${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>⏱ 무역선 항해 시간</small><b>-${cut}% (×${sp.toFixed(2)} 빠르게)</b><span>기본 ${TRADE_VOYAGE_SEC}초 → <b>${vsec}초</b> · 곳당 -${Math.round(CRANE_TIME_CUT * 100)}% · 최대 ×${CRANE_SPEED_MAX} 빠르게 (${Math.round((1 - 1 / CRANE_SPEED_MAX) * 100)}% 단축) · 가동 ${n}/${CRANE_CAP}곳</span></div>
+          <div><small>💰 무역항 수출 보상</small><b>+${prof}%</b><span>곳당 +${CRANE_PROFIT_EACH}% · 최대 +${CRANE_PROFIT_MAX}% · 무역선 수출 대금에 합산</span></div>
+          <div><small>📍 구역 제한</small><b>${ZONES[2].e} ${ZONES[2].n} 전용</b><span>🚢 무역항과 같은 3구역 · 최대 ${CRANE_CAP}곳 (2곳이면 ×${CRANE_SPEED_MAX} 상한)</span></div>
+        </div></div>`;
+    })() : '';
     /* 🪐 궤도 엘리베이터 (2026-12-26c · 시즌2 3차) — 달·화성 보상 ×2 · ⚔️ +200 · 수입 +10% */
     const elevatorInfo = b.k === 'elevator' ? (() => {
       const ok = bldWorks(b), n = elevatorN(), mul = elevatorRewardMul(), tt = town();
@@ -10971,6 +11187,10 @@ const VIEWS = {
       ${vertgardenInfo}
       ${wetlandInfo}
       ${geothermalInfo}
+      ${logisticsInfo}
+      ${pipelineInfo}
+      ${forexInfo}
+      ${craneInfo}
       ${defInfo}
       ${lmInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
@@ -11567,6 +11787,10 @@ function complete(b, i) {
   else if (b.k === 'vertgarden') m = `🌿 수직 정원 마천루 완공! 주민 +${ST.vertgarden.res}명/곳 · 😊 행복도 +${VERT_HAPPY}/곳 · ${VERT_POLL_EVERY}초마다 오염도 -${VERT_POLL_EACH}/곳 자동 흡수 (최대 ${VERT_CAP}곳)`;
   else if (b.k === 'wetland') m = `🦅 철새 보호 습지 완공! ${wetlandBurst() ? `지금 철새 성수기 — 수입 +${WETLAND_INCOME_SEASON}%/곳` : `수입 +${WETLAND_INCOME_BASE}%/곳 (🌸 봄·🍂 가을 +${WETLAND_INCOME_SEASON}%/곳)`} · 😊 행복도 +${WETLAND_HAPPY}/곳 · ${WETLAND_POLL_EVERY}초마다 오염도 -${WETLAND_POLL_EACH}/곳 (최대 ${WETLAND_CAP}곳)`;
   else if (b.k === 'geothermal') m = `🌋 지열 발전소 완공! ⚡ +${effOf(b, i).prod}/곳 (기본 +${GEOTHERMAL_PROD}) · 오염 0 · 날씨(폭염·미세먼지·가뭄·한파) 영향 없음 — ⛰️ 2구역 전용 (최대 ${GEOTHERMAL_CAP}곳)`;
+  else if (b.k === 'logistics') m = `🚚 스마트 물류 허브 완공! 가동 1곳당 모든 수입 +${LOGISTICS_INCOME}% (최대 +${LOGISTICS_INCOME * LOGISTICS_CAP}%) · 모든 건설비 -${LOGISTICS_BUILD}% (최대 -${LOGISTICS_BUILD * LOGISTICS_CAP}%)`;
+  else if (b.k === 'pipeline') m = `🛢️ 해저 파이프라인 완공! ${PIPELINE_EVERY}초 ÷ 가동 수마다 대량 자원 수송 🪙+${PIPELINE_COINS}/곳 — 🏖️ 3구역 전용 (최대 ${PIPELINE_CAP}곳)`;
+  else if (b.k === 'forex') m = `🏦 국제 환전소 완공! ${FOREX_TICK}초마다 환율이 변동(${FOREX_MIN}×~${FOREX_MAX}×) — 무역항 수출·크루즈 입항·철새 습지 수입·국제공항 수입에 환율 배율이 붙고, 정보 창에서 💱 환전 보너스를 쓸 수 있어요`;
+  else if (b.k === 'crane') m = `🏗️ 자동 항만 크레인 완공! 🚢 무역항 무역선 항해 시간 -${Math.round(CRANE_TIME_CUT * 100)}%/곳 (최대 ×${CRANE_SPEED_MAX} 빠르게) · 무역항 수출 보상 +${CRANE_PROFIT_EACH}%/곳 (최대 +${CRANE_PROFIT_MAX}%) — 🏖️ 3구역 전용 (최대 ${CRANE_CAP}곳)`;
   else if (b.k === 'goldhall') { goldDone = true; m = `✨ 황금 시청 완공! 마을이 금빛으로 반짝여요 — 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0`; newsAdd('life', '✨', '황금 시청 완공 — 전설의 금빛 마을!', '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 — 비밀 이스터에그 건물이 완공됐어요!', 'goldhall', 8000); }
   else if (b.k === 'defense') m = `🛡️ 미사일 방어 기지 완공! 역습 방어 +${DEFENSE_EACH} · 자동 요격 ${Math.round(DEFENSE_INTERCEPT_EACH * 100)}% (지금 ${defenseN()}곳 · 방어 +${defenseBonus()} · 요격 ${Math.round(defenseIntercept() * 100)}%)`;
   else if (b.k === 'tower') m = `🗼 전망 타워 완공! 😊 행복도 +${towerHappy()} · 🪙 수입 +${towerIncomePct()}% (지금 ${towerN()}곳)`;
@@ -12617,7 +12841,7 @@ function tick() {
       if (step > 0) {
         cs.t -= step * every;
         if (step > 60) step = 60;
-        const got = CRUISE_COINS * cn * step, tour = CRUISE_TOURISTS * cn * step;
+        const got = Math.round(CRUISE_COINS * cn * step * forexMul()), tour = CRUISE_TOURISTS * cn * step;   // 🏦 국제 환전소 환율 배율 (2026-12-26g)
         if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + got);
         cs.ships = (cs.ships || 0) + cn * step; cs.tourists = (cs.tourists || 0) + tour; cs.earned = (cs.earned || 0) + got;
         cs.boostUntil = now + CRUISE_BOOST_MS;
@@ -12646,6 +12870,40 @@ function tick() {
         if (M && (M.view === 'info' || M.view === 'report')) drawModal();
       }
     } else if (as.t) as.t = 0;
+  }
+  // 🛢️ 해저 파이프라인 — 40초 ÷ 가동 수마다 대량 자원 수송: 🪙 +450/곳 (2026-12-26g)
+  {
+    const pn = pipelineN(), ps = pipelineState();
+    if (pn > 0) {
+      const every = pipelineEvery();
+      ps.t = (typeof ps.t === 'number' && isFinite(ps.t) && ps.t >= 0 ? ps.t : 0) + dt;
+      let step = Math.floor(ps.t / every);
+      if (step > 0) {
+        ps.t -= step * every;
+        if (step > 60) step = 60;
+        const got = PIPELINE_COINS * pn * step;
+        if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + got);
+        ps.runs = (ps.runs || 0) + pn * step; ps.earned = (ps.earned || 0) + got;
+        changed = true; SND.ding();
+        toast(`🛢️ 해저 파이프라인 대량 자원 수송! 🪙+${fmt(got)}${S.mode === 'sandbox' ? ' (🧪 샌드박스 — 코인 변동 없음)' : ''} · 누적 🪙${fmt(ps.earned)}`, 3800);
+        if (M && (M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else if (ps.t) ps.t = 0;
+  }
+  // 🏦 국제 환전소 — 20초마다 환율 변동 (0.95× ~ 1.35×) (2026-12-26g)
+  {
+    const fn = forexN(), fs = forexState();
+    if (fn > 0) {
+      fs.t = (typeof fs.t === 'number' && isFinite(fs.t) && fs.t >= 0 ? fs.t : 0) + dt;
+      if (fs.t >= FOREX_TICK) {
+        let steps = Math.floor(fs.t / FOREX_TICK);
+        fs.t -= steps * FOREX_TICK;
+        if (steps > 20) steps = 20;
+        for (let i = 0; i < steps; i++) forexRoll(fs);
+        changed = true;
+        if (M && (M.view === 'info' || M.view === 'report')) drawModal();
+      }
+    } else if (fs.t) fs.t = 0;
   }
   // 📺 방송국 — 홍보 캠페인 (45초 · 🌿 친환경 홍보는 5초마다 오염도 -2)
   {
@@ -12922,6 +13180,7 @@ function tick() {
   syncFireworksLive();                // 🎆 연말 불꽃놀이 — 쿨다운·기념 행복 버프 표시 (2026-12-26e)
   syncZooLive();                      // 🐾 동물원 & 펫 카페 — 무료 입양 타이머 표시 (2026-12-26e)
   syncB6Live();                       // 🌿 시즌2 6차 — 양봉장 수확 · 수직 정원 정화 · 습지 계절 표시 (2026-12-26f)
+  syncB7Live();                       // 🚚 시즌2 7차 — 해저 파이프라인 수송 · 국제 환전소 환율/버튼 표시 (2026-12-26g)
   if (!M) {
     if (Array.isArray(S.explodeQueue) && S.explodeQueue.length) {
       const info = S.explodeQueue.shift(); save(); openModal({ view: 'meltdown', info });
@@ -13328,6 +13587,15 @@ function act(name, el) {
     case 'openBank': SND.click(); openModal({ view: 'bank' }); break;
     /* 🚢 무역항 — 해외 수출입 · 해상 무역선 */
     case 'openTrade': SND.click(); openModal({ view: 'trade' }); break;
+    /* 🏦 국제 환전소 — 💱 환전 보너스 (2026-12-26g) */
+    case 'forexBonus': {
+      const r = forexBonusExchange();
+      if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
+      if (r.gain >= 0) SND.get(); else SND.bad();
+      toast(`💱 환전 보너스! 🪙${fmt(r.cost)} → 🪙${fmt(r.ret)} (환율 ×${r.rate.toFixed(2)} · ${r.gain >= 0 ? '+' : ''}${fmt(r.gain)})${S.mode === 'sandbox' ? ' (🧪 샌드박스 — 코인 변동 없음)' : ''}`, 4000);
+      renderAll(); if (M && (M.view === 'info' || M.view === 'report')) drawModal();
+      break;
+    }
     case 'tradeBuy': {
       const r = tradeBuy(el.dataset.k, +el.dataset.n);
       if (!r.ok) { SND.bad(); toast(r.why, 3200); break; }
@@ -13345,7 +13613,7 @@ function act(name, el) {
     case 'tradeVoyage': {
       const r = tradeVoyageStart(el.dataset.k);
       if (!r.ok) { SND.bad(); toast(r.why, 3400); break; }
-      SND.ok(); toast(`🚢 무역선 출항! ${TRADE_GOODM[r.k].e} ${TRADE_GOODM[r.k].n} ${r.qty}개 — ${TRADE_VOYAGE_SEC}초 뒤 수출 대금 🪙${fmt(r.ret)} (×${r.mul.toFixed(2)})`, 4200);
+      SND.ok(); toast(`🚢 무역선 출항! ${TRADE_GOODM[r.k].e} ${TRADE_GOODM[r.k].n} ${r.qty}개 — ${Math.round(r.ms / 1000)}초 뒤 수출 대금 🪙${fmt(r.ret)} (×${r.mul.toFixed(2)})${craneN() > 0 ? ` · 🏗️ 크레인 항해 ×${craneSpeedMul().toFixed(2)}` : ''}`, 4200);
       renderAll(); if (M && M.view === 'trade') drawModal();
       break;
     }
@@ -15058,7 +15326,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-26f';
+const BUILD = '2026-12-26g';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -15253,7 +15521,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, CRYPTO_TICK, CRYPTOS, CRYPTOM, freshCrypto, fixCrypto, cryptoState, cryptoWhyTxt, cryptoTarget, cryptoTick, cryptoBuy, cryptoSell, cryptoMood, cryptoPanelHtml, AUCTION_CAP, AUCTION_LOT_MS, AUCTION_BID_STEP, AUCTION_RIVAL_TICK, AUCTION_GAP_MS, AUCTION_BUYOUT_MUL, AUCTION_ITEMS, AUCTIONM, auctionN, freshAuction, fixAuction, auctionState, auctionOwned, auctionPct, auctionIncomePct, auctionPowerPct, auctionResearchPct, auctionHappy, auctionResearchMul, auctionStartLot, auctionWinLot, auctionTick, auctionBid, auctionBuyout, auctionLotHtml, auctionCollectionHtml, INSURANCE_CAP, INSURANCE_EVERY, INSURANCE_BASIC_RATE, INSURANCE_PREMIUM_BONUS, INSURANCE_MAX_RATE, INSURANCE_PREMIUM_COST, INSURANCE_POLICIES, INSURANCE_POLICY_KEYS, insuranceN, freshInsurance, fixInsurance, insuranceState, insuranceRateOf, insuranceRate, insurancePremium, insuranceSetPolicy, insuranceReimburse, CRUISE_CAP, CRUISE_EVERY, CRUISE_COINS, CRUISE_TOURISTS, CRUISE_BOOST_MS, CRUISE_HAPPY, cruiseN, cruiseEvery, freshCruise, fixCruise, cruiseState, cruiseBoostActive, cruiseBoostLeft, cruiseHappy, cruiseNextLeft, ANTIMATTER_CAP, ANTIMATTER_PROD, antimatterN, antimatterOn, antimatterPower, TELEPORT_CAP, teleportOk, teleportCount, teleportZoneSet, teleportLink, teleportZoneRowsHtml, BIOHEAL_CAP, BIOHEAL_CASUALTY_CUT, BIOHEAL_CURE_CUT, BIOHEAL_CURE_MAX, BIOHEAL_HAPPY, biohealN, biohealOn, biohealCut, biohealCureCut, biohealCureMul, biohealHappy, ELEVATOR_CAP, ELEVATOR_REWARD_MUL, ELEVATOR_POWER, ELEVATOR_INCOME_PCT, elevatorN, elevatorOn, elevatorRewardMul, elevatorIncomePct, elevatorReqOk, elevatorReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml, TURRET_CAP, TURRET_POWER, TURRET_RAID_CUT, TURRET_RAID_CUT_MAX, TURRET_REPEL, TURRET_REPEL_MAX, turretN, turretOn, turretPower, turretRaidCut, turretRepelChance, ALIEN_CAP, ALIEN_EVERY, ALIEN_TRADE_COINS, ALIEN_TRADE_BUFF_MS, ALIEN_TRADE_RESEARCH_CUT, ALIEN_BATTLE_POWER, ALIEN_BATTLE_COINS, ALIEN_BATTLE_TROPHIES, ALIEN_BATTLE_LOSS, ALIEN_BATTLE_DIP_MS, alienN, alienOn, freshAlien, fixAlien, alienState, alienCdLeft, alienReady, alienBuffActive, alienBuffLeft, alienResearchMul, alienContact, HEROES, HERO_KEYS, freshHeroes, fixHeroes, heroState, heroOwned, activeHero, heroPowerBonus, heroOddsBoost, heroRaidDef, heroRepelBonus, heroHappy, heroCureMul, raidRepelChance, hireHero, assignHero, unassignHero, SUMMIT_CD, SUMMIT_POINT, SUMMIT_MISSIONS, SUMMIT_KEYS, freshSummit, fixSummit, summitState, summitWorkLeft, summitCdLeft, summitBuff, summitBuffLeft, summitIncomePct, summitHappy, summitResearchMul, summitAllyDef, summitStart, summitComplete, summitInstant, THEMEPARK_CAP, THEMEPARK_HAPPY_EACH, THEMEPARK_HAPPY, THEMEPARK_INCOME_EACH, THEMEPARK_INCOME_PCT, THEMEPARK_RIDES, THEMEPARK_RIDEM, themeparkN, themeparkOn, freshThemepark, fixThemepark, themeparkState, themeparkRiding, themeparkBoostOn, themeparkHappy, themeparkIncomePct, toggleThemeRide, ZOO_CAP, ZOO_HAPPY_EACH, ZOO_INCOME_EACH, ZOO_FREE_EVERY, ZOO_FREE_EVERY_SANDBOX, ZOO_ANIMALS, ZOOM, zooN, zooOn, freshZoo, fixZoo, zooState, zooOwned, zooHappy, zooIncomePct, zooFreeEvery, zooFreeLeft, zooFreeReady, zooTick, adoptAnimal, adoptFreeAnimal, MICHELIN_CAP, MICHELIN_INCOME_EACH, MICHELIN_HAPPY_EACH, MICHELIN_DISHES, michelinN, michelinIncomePct, michelinHappy, michelinDish, FIREWORKS_CD, FIREWORKS_CD_MS, FIREWORKS_COINS, FIREWORKS_HAPPY, FIREWORKS_HAPPY_MS, freshFireworks, fixFireworks, fireworksState, fireworksCdLeft, fireworksReady, fireworksHappy, fireworksHappyLeft, fireworksStart, startFireworksShow, fwStopShow, syncFireworksLive, syncZooLive, APIARY_CAP, APIARY_EVERY, APIARY_COINS, APIARY_HAPPY, APIARY_SEASON_MUL, b6SeasonIdx, b6Season, apiaryN, apiaryEvery, apiaryBoom, apiaryHappy, apiaryHarvest, freshApiary, fixApiary, apiaryState, apiaryWait, VERT_CAP, VERT_HAPPY, VERT_POLL_EVERY, VERT_POLL_EACH, vertN, vertHappy, vertPollDrop, freshVert, fixVert, vertState, vertWait, WETLAND_CAP, WETLAND_INCOME_SEASON, WETLAND_INCOME_BASE, WETLAND_HAPPY, WETLAND_POLL_EVERY, WETLAND_POLL_EACH, wetlandN, wetlandBurst, wetlandIncomeEach, wetlandIncomePct, wetlandHappy, wetlandPollDrop, freshWetland, fixWetland, wetlandState, wetlandWait, GEOTHERMAL_CAP, GEOTHERMAL_PROD, geothermalN, geothermalOn, geothermalPower, syncB6Live, BSOD_AUDIO_URI, get bsodAudio() { return bsodAudio; }, openBsod, closeBsod, bsodEl };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, CRYPTO_TICK, CRYPTOS, CRYPTOM, freshCrypto, fixCrypto, cryptoState, cryptoWhyTxt, cryptoTarget, cryptoTick, cryptoBuy, cryptoSell, cryptoMood, cryptoPanelHtml, AUCTION_CAP, AUCTION_LOT_MS, AUCTION_BID_STEP, AUCTION_RIVAL_TICK, AUCTION_GAP_MS, AUCTION_BUYOUT_MUL, AUCTION_ITEMS, AUCTIONM, auctionN, freshAuction, fixAuction, auctionState, auctionOwned, auctionPct, auctionIncomePct, auctionPowerPct, auctionResearchPct, auctionHappy, auctionResearchMul, auctionStartLot, auctionWinLot, auctionTick, auctionBid, auctionBuyout, auctionLotHtml, auctionCollectionHtml, INSURANCE_CAP, INSURANCE_EVERY, INSURANCE_BASIC_RATE, INSURANCE_PREMIUM_BONUS, INSURANCE_MAX_RATE, INSURANCE_PREMIUM_COST, INSURANCE_POLICIES, INSURANCE_POLICY_KEYS, insuranceN, freshInsurance, fixInsurance, insuranceState, insuranceRateOf, insuranceRate, insurancePremium, insuranceSetPolicy, insuranceReimburse, CRUISE_CAP, CRUISE_EVERY, CRUISE_COINS, CRUISE_TOURISTS, CRUISE_BOOST_MS, CRUISE_HAPPY, cruiseN, cruiseEvery, freshCruise, fixCruise, cruiseState, cruiseBoostActive, cruiseBoostLeft, cruiseHappy, cruiseNextLeft, ANTIMATTER_CAP, ANTIMATTER_PROD, antimatterN, antimatterOn, antimatterPower, TELEPORT_CAP, teleportOk, teleportCount, teleportZoneSet, teleportLink, teleportZoneRowsHtml, BIOHEAL_CAP, BIOHEAL_CASUALTY_CUT, BIOHEAL_CURE_CUT, BIOHEAL_CURE_MAX, BIOHEAL_HAPPY, biohealN, biohealOn, biohealCut, biohealCureCut, biohealCureMul, biohealHappy, ELEVATOR_CAP, ELEVATOR_REWARD_MUL, ELEVATOR_POWER, ELEVATOR_INCOME_PCT, elevatorN, elevatorOn, elevatorRewardMul, elevatorIncomePct, elevatorReqOk, elevatorReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml, TURRET_CAP, TURRET_POWER, TURRET_RAID_CUT, TURRET_RAID_CUT_MAX, TURRET_REPEL, TURRET_REPEL_MAX, turretN, turretOn, turretPower, turretRaidCut, turretRepelChance, ALIEN_CAP, ALIEN_EVERY, ALIEN_TRADE_COINS, ALIEN_TRADE_BUFF_MS, ALIEN_TRADE_RESEARCH_CUT, ALIEN_BATTLE_POWER, ALIEN_BATTLE_COINS, ALIEN_BATTLE_TROPHIES, ALIEN_BATTLE_LOSS, ALIEN_BATTLE_DIP_MS, alienN, alienOn, freshAlien, fixAlien, alienState, alienCdLeft, alienReady, alienBuffActive, alienBuffLeft, alienResearchMul, alienContact, HEROES, HERO_KEYS, freshHeroes, fixHeroes, heroState, heroOwned, activeHero, heroPowerBonus, heroOddsBoost, heroRaidDef, heroRepelBonus, heroHappy, heroCureMul, raidRepelChance, hireHero, assignHero, unassignHero, SUMMIT_CD, SUMMIT_POINT, SUMMIT_MISSIONS, SUMMIT_KEYS, freshSummit, fixSummit, summitState, summitWorkLeft, summitCdLeft, summitBuff, summitBuffLeft, summitIncomePct, summitHappy, summitResearchMul, summitAllyDef, summitStart, summitComplete, summitInstant, THEMEPARK_CAP, THEMEPARK_HAPPY_EACH, THEMEPARK_HAPPY, THEMEPARK_INCOME_EACH, THEMEPARK_INCOME_PCT, THEMEPARK_RIDES, THEMEPARK_RIDEM, themeparkN, themeparkOn, freshThemepark, fixThemepark, themeparkState, themeparkRiding, themeparkBoostOn, themeparkHappy, themeparkIncomePct, toggleThemeRide, ZOO_CAP, ZOO_HAPPY_EACH, ZOO_INCOME_EACH, ZOO_FREE_EVERY, ZOO_FREE_EVERY_SANDBOX, ZOO_ANIMALS, ZOOM, zooN, zooOn, freshZoo, fixZoo, zooState, zooOwned, zooHappy, zooIncomePct, zooFreeEvery, zooFreeLeft, zooFreeReady, zooTick, adoptAnimal, adoptFreeAnimal, MICHELIN_CAP, MICHELIN_INCOME_EACH, MICHELIN_HAPPY_EACH, MICHELIN_DISHES, michelinN, michelinIncomePct, michelinHappy, michelinDish, FIREWORKS_CD, FIREWORKS_CD_MS, FIREWORKS_COINS, FIREWORKS_HAPPY, FIREWORKS_HAPPY_MS, freshFireworks, fixFireworks, fireworksState, fireworksCdLeft, fireworksReady, fireworksHappy, fireworksHappyLeft, fireworksStart, startFireworksShow, fwStopShow, syncFireworksLive, syncZooLive, LOGISTICS_CAP, LOGISTICS_INCOME, LOGISTICS_BUILD, logisticsN, logisticsIncomePct, logisticsCostCut, logisticsCostMul, PIPELINE_CAP, PIPELINE_EVERY, PIPELINE_COINS, pipelineN, pipelineEvery, pipelineWait, freshPipeline, fixPipeline, pipelineState, FOREX_CAP, FOREX_TICK, FOREX_MIN, FOREX_MAX, FOREX_BONUS_COST, FOREX_BONUS_CD, forexN, forexOn, forexRate, forexMul, forexState, forexTickLeft, forexTrend, forexRoll, forexBonusExchange, freshForex, fixForex, CRANE_CAP, CRANE_TIME_CUT, CRANE_SPEED_MAX, CRANE_PROFIT_EACH, CRANE_PROFIT_MAX, craneN, craneTimeMul, craneSpeedMul, craneTimeCutPct, craneProfitPct, craneProfitMul, craneVoyageMs, craneVoyageSec, syncB7Live, APIARY_CAP, APIARY_EVERY, APIARY_COINS, APIARY_HAPPY, APIARY_SEASON_MUL, b6SeasonIdx, b6Season, apiaryN, apiaryEvery, apiaryBoom, apiaryHappy, apiaryHarvest, freshApiary, fixApiary, apiaryState, apiaryWait, VERT_CAP, VERT_HAPPY, VERT_POLL_EVERY, VERT_POLL_EACH, vertN, vertHappy, vertPollDrop, freshVert, fixVert, vertState, vertWait, WETLAND_CAP, WETLAND_INCOME_SEASON, WETLAND_INCOME_BASE, WETLAND_HAPPY, WETLAND_POLL_EVERY, WETLAND_POLL_EACH, wetlandN, wetlandBurst, wetlandIncomeEach, wetlandIncomePct, wetlandHappy, wetlandPollDrop, freshWetland, fixWetland, wetlandState, wetlandWait, GEOTHERMAL_CAP, GEOTHERMAL_PROD, geothermalN, geothermalOn, geothermalPower, syncB6Live, BSOD_AUDIO_URI, get bsodAudio() { return bsodAudio; }, openBsod, closeBsod, bsodEl };
 window.__gv.BUILD = BUILD;
 window.__gvCloud = { get state() { return CLOUD; }, initFirebase, cloudEnsureReady, cloudFetchSlots, cloudUploadSlot, cloudFlushDirty, cloudSaveNow, cloudLoadNow, cloudLogout, cloudConflictLoad, cloudConflictOverwrite, cloudCheckAfterLogin, cloudBuildPayload, cloudSig, cloudSaveMeta, cloudFriendlyError };
 
@@ -15276,7 +15544,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=52', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=53', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
