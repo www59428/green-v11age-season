@@ -8792,6 +8792,8 @@ function renderPanel() {
         ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="핵융합 발전소 — 오염 0 · 방사능·멜트다운 위험 0 · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2' : ''}">⚡ +${s.prod} · 오염 0 · 위험 0</em>`
         : k === 'antimatter'
         ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="반물질 발전소 — 오염 0 · 방사능·멜트다운 위험 0 · 과부하 없음 · 최대 2곳">⚛️ +${s.prod} · 오염 0 · 위험 0</em>`
+        : k === 'battery'
+        ? `<em class="pd" style="background:#eaf6e4;color:#2e7a3b" title="🔋 초대형 배터리 공장 — 꾸준한 +10 전력(과부하 없음) · 예비 저장 전력 +50/곳 (최대 +100) · ⚡ 정전 확률·페널티 절반">⚡ +${s.prod} · 예비 저장 전력 +${BATTERY_RESERVE} · 정전 방어</em>`
         : S.mode === 'hard'
         ? (s.prod ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 만듦 ${Math.round(s.prod * 1.5)} · 상시 오버클럭</em>` : s.use ? `<em class="pd" style="background:#fde8e4;color:#b23b2e">⚡ 씀 ${s.use * 2}</em>` : '')
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
