@@ -1976,7 +1976,31 @@ ST.university = { e: '🎓', n: '대학교', cat: '건축', kind: 'bld', cost: 1
 ST.broadcast = { e: '📺', n: '방송국', cat: '건축', kind: 'bld', cost: 1500, time: 150, jobs: 3, use: 3,
   desc: '홍보 캠페인 3종 (45초) · 🏙️ 관광 홍보 (마을 수입 +20% · 축제·공항·박물관 보너스 +15%) · 💰 세수 캠페인 (수입 +30%) · 🌿 친환경 홍보 (😊 +10 · 5초마다 오염 -2) · 일자리 3 · 에너지 3',
   catWhy: '방송국은 방송인과 제작진이 스튜디오에서 방송을 만들고 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
-const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall'];
+/* =====================================================================
+   🕳️ 시즌2 1차 — 지하 & 심해 4종 (2026-12-26a)
+   🕳️ 지하철 노선망 · 🌊 심해 연구 기지 · 💎 지하 광산 & 제련소 · 🧊 빙하 에너지 저장고
+   ===================================================================== */
+/* 🕳️ 지하철 노선망 — 구역 제한 없음. 완공·정상 가동 중인 역이 있는 구역을 이어요 (KTX·하이퍼루프와 별개의 버프)
+   2구역 연결: 수입 +6% · 😊 행복 +5 / 3구역 전부 연결: 수입 +15% · 😊 행복 +12 · 정보 창에서 연결 구역로 빠른 이동 */
+ST.subway = { e: '🕳️', n: '지하철 노선망', cat: '건축', kind: 'bld', cost: 850, time: 100, jobs: 2, use: 2,
+  desc: '구역 연결 · 2구역 연결 시 수입 +6% · 😊 행복 +5 / 3구역 연결 시 수입 +15% · 😊 행복 +12 · 정보 창에서 구역 빠른 이동 · 일자리 2 · 에너지 2',
+  catWhy: '지하철 노선망은 역무원이 그 안에서 일하고 주민이 지하철을 타러 오는 건물이에요. 사람이 일하고 오가는 공간을 갖춘 건축 구조물이에요.' };
+/* 🌊 심해 연구 기지 — 🏖️ 3구역(바닷가/극지) 전용 · 🪨 방파제 1곳 필요 · 최대 2곳
+   45초 ÷ 가동 수마다 희귀 심해 자원 산출: 코인 +250/곳 + 90초 동안 연구 시간 -15%/곳 (최대 -30%) */
+ST.deepsea = { e: '🌊', n: '심해 연구 기지', cat: '건축', kind: 'bld', cost: 1550, time: 160, jobs: 3, use: 3, zone: 2, need: { seawall: 1 },
+  desc: '🏖️ 3구역 · 바닷가 전용 · 45초마다 희귀 심해 자원 산출 (🪙250/곳 + 연구 촉진) · 연구 시간 -15%/곳 (최대 2곳 -30%) · 일자리 3 · 에너지 3',
+  catWhy: '심해 연구 기지는 연구원이 그 안에서 일하며 심해 자원을 살피고 연구하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 💎 지하 광산 & 제련소 — ⛰️ 2구역(산 너머/화산) 전용 · 🚇 터널 1곳 필요 · 최대 3곳
+   가동 1곳당 제련 수입 +5% (최대 +15%) · 모든 건설비 -5%/곳 (최대 -15%) */
+ST.mine = { e: '💎', n: '지하 광산 & 제련소', cat: '건축', kind: 'bld', cost: 950, time: 130, jobs: 3, use: 3, zone: 1, need: { tunnel: 1 },
+  desc: '⛰️ 2구역 · 산 너머 전용 · 제련 수입 +5%/곳 (최대 3곳 +15%) · 모든 건설비 -5%/곳 (최대 -15%) · 일자리 3 · 에너지 3',
+  catWhy: '지하 광산 & 제련소는 광부와 제련 기술자가 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+/* 🧊 빙하 에너지 저장고 — 구역 제한 없음 · 최대 3곳
+   예비 저장 전력 +25/곳 (최대 +75) · 폭염·한파·정전 지속 시간 -15%/곳 (최대 -45%) */
+ST.glacier = { e: '🧊', n: '빙하 에너지 저장고', cat: '건축', kind: 'bld', cost: 1100, time: 120, jobs: 2, use: 2,
+  desc: '피크 전력 저장 · 예비 저장 전력 +25/곳 (최대 3곳 +75) · 폭염·한파·정전 지속 시간 -15%/곳 (최대 -45%) · 일자리 2 · 에너지 2',
+  catWhy: '빙하 에너지 저장고는 저장 설비를 관리하는 직원이 그 안에서 일하는 공간이에요. 사람이 일하는 공간을 갖춘 건축 구조물이에요.' };
+const ORDER = ['house', 'shop', 'water', 'bridge', 'bike', 'wind', 'clinic', 'fire', 'school', 'recycle', 'dam', 'library', 'cityhall', 'police', 'apt', 'bank', 'backupgen', 'bunker', 'tradeport', 'ktx', 'hyperloop', 'tower', 'statue', 'defense', 'onsen', 'airport', 'stadium', 'aquarium', 'natpark', 'fishmarket', 'cinema', 'nightmarket', 'university', 'broadcast', 'tunnel', 'seawall', 'tidal', 'lab', 'reactor', 'guard', 'shipyard', 'airbase', 'drone', 'radar', 'buildcenter', 'grid', 'roofcare', 'solarcare', 'weatherctl', 'radclean', 'spacebase', 'robot', 'carbonrecycle', 'fossil', 'offshore', 'aicenter', 'smartfarm', 'desal', 'fusion', 'climatetower', 'goldhall', 'subway', 'deepsea', 'mine', 'glacier'];
 
 /* 🔬 연구 — 원자로 안정성(일반) · 원자력 발전(하드)
    0단계(연구 전 기본)는 멜트다운 10분 · 지진 0.1%. 1~3레벨은 멜트다운 시간이 늘고 지진 폭발 확률이 줄어든다 */
@@ -2328,7 +2352,7 @@ const SPEED_ORDER = ['slow', 'mid', 'fast'];
 const researchMul = () => (S && S.mode === 'hard') ? 2 : 1;
 /* 🔬 연구 보조금 법안 — 연구비 -15%(기본·추가금 모두) · 연구 시간 -25% */
 const researchCost = (key, sp) => { const def = RESEARCH[key], s = SPEED[sp] || SPEED.slow, m = researchMul(), lc = lawResearchCostMul() * uniCostMul() * planetResearchMul(key); const base = Math.round(def.cost * m * lc), add = Math.round(s.add * m * lc); return { base, add, total: base + add }; };
-const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul() * prestigeResearchMul()));   // 🔄 환생 — 연구 속도 +10%/회 (2026-12-24j)
+const researchSec = (key, sp) => Math.max(3, Math.round(RESEARCH[key].sec * (SPEED[sp] || SPEED.slow).factor * lawResearchSecMul() * uniTimeMul() * prestigeResearchMul() * deepseaResearchMul()));   // 🔄 환생 — 연구 속도 +10%/회 (2026-12-24j) · 🌊 심해 연구 촉진 — 연구 시간 -15%/곳 (최대 -30%, 2026-12-26a)
 /* 저장 보정 — 예전 세이브에 연구 상태가 없어도 기본값으로 채운다 (⚔️ 전투 연구 완료 기록 combat · 🧪 과학 연구 science 포함) */
 /* 🧪 과학 시설 가동 — 완공·정상 가동 중(수리·고장·굳는 중 아님)인 과학 시설만 효과가 켜진다. 여러 곳은 합산(최대 3곳) */
 const bldWorks = b => !!(b && b.done && !b.re && !(b.hurt && !b.hurt.soft));
@@ -2673,6 +2697,62 @@ function ktxLink() {
     label: n >= 3 ? '3/3 구역 완전 개통!' : `${n}/3 구역 연결`,
   };
 }
+/* =====================================================================
+   🕳️ 시즌2 1차 — 지하 & 심해 4종 도우미 (2026-12-26a)
+   🕳️ 지하철 노선망 · 🌊 심해 연구 기지 · 💎 지하 광산 & 제련소 · 🧊 빙하 에너지 저장고
+   ===================================================================== */
+/* 🕳️ 지하철 노선망 — 구역 제한 없음. 완공·정상 가동 중인 역이 있는 구역을 이어요 (KTX·하이퍼루프 버프와 별개로 따로 합산)
+   2구역 연결: 수입 +6% · 행복 +5 / 3구역 연결: 수입 +15% · 행복 +12 */
+const SUBWAY_ZONES = 3;
+const subwayOk = b => !!(b && b.k === 'subway' && bldWorks(b));
+const subwayCount = () => (S && Array.isArray(S.map)) ? S.map.filter(subwayOk).length : 0;
+function subwayZoneSet() { const zs = new Set(); if (S && Array.isArray(S.map)) S.map.forEach((b, i) => { if (subwayOk(b)) zs.add(zoneOf(i)); }); return zs; }
+function subwayLink() {
+  const zones = subwayZoneSet(), n = zones.size;
+  return { n, zones, zonesMax: SUBWAY_ZONES, stations: subwayCount(),
+    pct: n >= 3 ? 15 : n >= 2 ? 6 : 0,
+    happy: n >= 3 ? 12 : n >= 2 ? 5 : 0,
+    label: n >= 3 ? '🕳️ 지하철 3/3 구역 완전 연결!' : n >= 2 ? `🕳️ 지하철 ${n}/3 구역 연결` : '🕳️ 지하철 1구역 — 2개 구역을 이으면 효과가 켜져요' };
+}
+function subwayZoneRowsHtml() {
+  const sl = subwayLink();
+  return `<div class="ktxz">${[0, 1, 2].map(z => `<div class="${sl.zones.has(z) ? 'ok' : ''}"><small>${ZONES[z].e} ${ZONES[z].n.split(' · ')[1]}</small><b>${sl.zones.has(z) ? '🕳️ 연결됨' : '— 미연결'}</b>${sl.zones.has(z) ? `<button class="gbtn rpbtn" data-act="subJump" data-z="${z}" style="min-height:34px;height:34px;margin-top:4px;padding:0 10px;font-size:13px">${z === zone ? '📍 지금 보는 구역' : '🏃 빠른 이동'}</button>` : ''}</div>`).join('')}</div>`;
+}
+/* 🌊 심해 연구 기지 — 3구역(바닷가/극지) 전용 · 최대 2곳
+   45초 ÷ 가동 수마다 희귀 심해 자원: 코인 +250/곳 + 90초 동안 연구 시간 -15%/곳 (최대 -30%) */
+const DEEPSEA_CAP = 2, DEEPSEA_EVERY = 45, DEEPSEA_COINS = 250, DEEPSEA_BOOST_MS = 90000, DEEPSEA_TIME_CUT = 0.15, DEEPSEA_TIME_CUT_MAX = 0.30;
+const deepseaN = () => Math.min(DEEPSEA_CAP, sciFacCount('deepsea'));
+const deepseaEvery = () => DEEPSEA_EVERY / Math.max(1, deepseaN());
+function freshDeepsea() { return { t: 0, samples: 0, earned: 0, boostUntil: 0 }; }
+function fixDeepsea(x) {
+  const o = freshDeepsea(); if (!x || typeof x !== 'object') return o;
+  ['t', 'samples', 'earned', 'boostUntil'].forEach(k => { if (typeof x[k] === 'number' && isFinite(x[k]) && x[k] >= 0) o[k] = x[k]; });
+  return o;
+}
+const deepseaState = () => (S.deepsea && typeof S.deepsea === 'object') ? S.deepsea : (S.deepsea = freshDeepsea());
+const deepseaBoostActive = () => deepseaN() > 0 && deepseaState().boostUntil > Date.now();
+const deepseaBoostLeft = () => deepseaN() > 0 ? Math.max(0, (deepseaState().boostUntil - Date.now()) / 1000) : 0;
+const deepseaTimeCut = () => deepseaBoostActive() ? Math.min(DEEPSEA_TIME_CUT_MAX, DEEPSEA_TIME_CUT * deepseaN()) : 0;
+const deepseaResearchMul = () => 1 - deepseaTimeCut();
+/* 💎 지하 광산 & 제련소 — 2구역(산 너머/화산) 전용 · 최대 3곳
+   가동 1곳당 제련 수입 +5% (최대 +15%) · 모든 건설비 -5%/곳 (최대 -15%) */
+const MINE_CAP = 3, MINE_INCOME_PCT = 5, MINE_BUILD_CUT = 0.05, MINE_BUILD_CUT_MAX = 0.15;
+const mineN = () => Math.min(MINE_CAP, sciFacCount('mine'));
+const mineIncomePct = () => mineN() * MINE_INCOME_PCT;
+const mineCostCut = () => Math.min(MINE_BUILD_CUT_MAX, mineN() * MINE_BUILD_CUT);
+const mineCostMul = () => 1 - mineCostCut();
+/* 🧊 빙하 에너지 저장고 — 구역 제한 없음 · 최대 3곳
+   예비 저장 전력 +25/곳 (최대 +75) · 폭염·한파·정전 지속 시간 -15%/곳 (최대 -45%)
+   남는 전력(만듦 > 씀)이 있으면 10초 만에 100% 충전, 부족분을 메우면 40초에 걸쳐 방전 */
+const GLACIER_CAP = 3, GLACIER_EACH = 25, GLACIER_DIS_CUT = 0.15, GLACIER_DIS_CUT_MAX = 0.45, GLACIER_CHARGE_SEC = 10, GLACIER_DRAIN_SEC = 40;
+const glacierN = () => Math.min(GLACIER_CAP, sciFacCount('glacier'));
+const glacierCap = () => glacierN() * GLACIER_EACH;
+function freshGlacier() { return { charge: 0 }; }
+function fixGlacier(x) { const o = freshGlacier(); if (x && typeof x === 'object' && typeof x.charge === 'number' && isFinite(x.charge) && x.charge >= 0) o.charge = Math.min(100, x.charge); return o; }
+const glacierState = () => (S.glacier && typeof S.glacier === 'object') ? S.glacier : (S.glacier = freshGlacier());
+const glacierCharge = () => Math.max(0, Math.min(100, Number(glacierState().charge) || 0));
+const glacierReservePower = () => Math.round(glacierCap() * glacierCharge() / 100);
+const glacierDisasterCut = () => Math.min(GLACIER_DIS_CUT_MAX, glacierN() * GLACIER_DIS_CUT);
 /* 🛡️ 미사일 방어 기지 — 완공·정상 가동 중인 곳이 1곳 이상이면 역습 때 방어 +80/곳 · 자동 요격 30%/곳 (최대 3곳 · 요격 최대 75%) */
 const DEFENSE_CAP = 3, DEFENSE_EACH = 80, DEFENSE_INTERCEPT_EACH = 0.30, DEFENSE_INTERCEPT_MAX = 0.75;
 const defenseN = () => Math.min(DEFENSE_CAP, sciFacCount('defense'));
@@ -2713,15 +2793,21 @@ function gridStatusHtml() {
       : o.net < 0 ? (shared > 0 ? `부족 ${o.net} · 구역 간 송전으로 보충` : `부족 ${o.net}`) : '균형';
     return `<div class="${cls}"><small>${ZONES[z].e} ${zoneName(z)}${S.zones[z] ? '' : ' 🔒'}</small><b>${o.net >= 0 ? '+' : ''}${o.net}</b><span>만듦 ${o.prod} · 씀 ${o.use}${o.save ? ` · 절약 -${o.save}` : ''}<br>${shareTxt}</span></div>`;
   }).join('');
-  const deficit = Math.max(0, t.use - t.prod), used = Math.min(deficit, bc), after = Math.max(0, deficit - used);
+  const gRes = glacierReservePower(), glCap = glacierCap();
+  const deficit = Math.max(0, t.use - t.prod), used = Math.min(deficit, bc), glUsed = Math.min(Math.max(0, deficit - used), gRes), after = Math.max(0, deficit - used - glUsed);
   const state = t.prod >= t.use
-    ? `✅ 합산 균형 — 남는 전력 <b>+${t.prod - t.use}</b>${shared ? ` (구역 간 송전으로 여유 ${shared}를 부족한 구역에 공급)` : ''}`
+    ? `✅ 합산 균형 — 남는 전력 <b>+${t.prod - t.use}</b>${shared ? ` (구역 간 송전으로 여유 ${shared}를 부족한 구역에 공급)` : ''}${glCap ? ` · 🧊 빙하 저장고 충전 중 (${Math.round(glacierCharge())}%)` : ''}`
     : bc > 0 ? (used >= deficit
       ? `⚡ <b>비상 발전기 자동 가동 중!</b> 부족분 ${deficit}을 비상 예비 전력 ${used}이 모두 메워요`
-      : `⚡ <b>비상 발전기 가동</b> — 부족분 ${deficit} 중 ${used}을 메우고, 남은 ${after}은 전력 구입`)
-    : `⚠️ 전력 부족 ${deficit} — ⚡ 비상 발전기를 지으면 부족분을 자동으로 메워요`;
+      : glUsed > 0 && used + glUsed >= deficit
+        ? `⚡ <b>비상 발전기 + 🧊 빙하 저장고 가동!</b> 부족분 ${deficit}을 예비 전력 ${used} + 저장 전력 ${glUsed}이 모두 메워요`
+        : `⚡ <b>비상 발전기 가동</b> — 부족분 ${deficit} 중 ${used}을 메우고${glUsed ? `, 🧊 빙하 저장고 ${glUsed}을 더해` : ''}, 남은 ${after}은 전력 구입`)
+    : gRes > 0 ? (glUsed >= deficit
+      ? `🧊 <b>빙하 에너지 저장고 가동!</b> 충전된 저장 전력 ${glUsed}이 부족분 ${deficit}을 모두 메워요`
+      : `🧊 <b>빙하 저장고 방전 중</b> — 부족분 ${deficit} 중 ${glUsed}을 메우고, 남은 ${after}은 전력 구입`)
+    : `⚠️ 전력 부족 ${deficit} — ⚡ 비상 발전기·🧊 빙하 저장고를 지으면 부족분을 자동으로 메워요`;
   return `<div class="gridbox">
-      <div class="gbh"><b>⚡ 전력망 · 구역 송전 · 비상 예비 전력</b><span class="gbt">만듦 ${t.prod} · 씀 ${t.use} · 구역 간 여유 공유 +${shared} · 비상 예비 전력 <b>+${bc}</b> (비상 발전기 ${bn}곳${bn >= BACKUP_CAP ? ' · 최대' : `/${BACKUP_CAP}곳`}) · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()} (오염 0)` : 'OFF'} · ⚡ 핵융합 ${fusionOn() ? `+${fusionPower()} (오염 0 · 위험 0)` : 'OFF'}</span></div>
+      <div class="gbh"><b>⚡ 전력망 · 구역 송전 · 비상 예비 전력</b><span class="gbt">만듦 ${t.prod} · 씀 ${t.use} · 구역 간 여유 공유 +${shared} · 비상 예비 전력 <b>+${bc}</b> (비상 발전기 ${bn}곳${bn >= BACKUP_CAP ? ' · 최대' : `/${BACKUP_CAP}곳`})${glCap ? ` · 🧊 빙하 저장고 <b>+${gRes}/${glCap}</b> (충전 ${Math.round(glacierCharge())}%${glacierN() >= GLACIER_CAP ? ' · 최대' : ` · ${glacierN()}/${GLACIER_CAP}곳`})` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()} (오염 0)` : 'OFF'} · ⚡ 핵융합 ${fusionOn() ? `+${fusionPower()} (오염 0 · 위험 0)` : 'OFF'}</span></div>
       <div class="gzrow">${rows}</div>
       <div class="gbfoot">${state}</div>
     </div>`;
@@ -5763,7 +5849,7 @@ function freshWorld(mapId) {
            olympics: freshOlympics(), news: freshNews(), museum: freshMuseum(), ai: freshAi(),
            roulette: freshRoulette(), league: freshLeague(), hall: freshHall(), smartT: 0,
            aquarium: freshAqua(), natpark: freshNatpark(), fishing: freshFishing(), natT: 0, cinema: freshCinema(), uni: freshUni(), broadcast: freshBroadcast(),
-           pirate: freshPirate(), climateT: 0 };
+           pirate: freshPirate(), climateT: 0, deepsea: freshDeepsea(), glacier: freshGlacier() };
 }
 function fresh(opts) {
   const o = { v: 1, coins: 400, snd: true, mode: 'normal', mapId: 'green', slot: 0, last: Date.now(), park: {}, planet: 'earth', mars: freshMars(), terra: freshTerra(), audio: freshAudio(), startedAt: Date.now(), goldSeen: false, prestige: freshPrestige(), gallery: freshGallery(), research: { nuclear: false, purify: false, stability: 0, combat: {}, science: {}, job: null },
@@ -5855,6 +5941,9 @@ function fixWorldFields(w) {
   w.broadcast = fixBroadcast(w.broadcast);
   // 🛰️ 첩보 위성 · 💰 용병 · 🕊️ 평화 협정 · 🏴‍☠️ 해적선 격퇴 (2026-12-24h) — 예전 세이브에도 기본값을 채운다
   w.pirate = fixPirate(w.pirate);
+  // 🕳️ 시즌2 1차 — 🌊 심해 연구 기지 · 🧊 빙하 에너지 저장고 상태 (2026-12-26a) — 예전 세이브에도 기본값을 채운다
+  w.deepsea = fixDeepsea(w.deepsea);
+  w.glacier = fixGlacier(w.glacier);
 }
 function fixSaveFields(s) {
   if (!s.ach || typeof s.ach !== 'object' || Array.isArray(s.ach)) s.ach = {};
@@ -6278,6 +6367,7 @@ function happiness() {
     tower: towerHappy(),                     // 🗼 전망 타워 — 1곳당 +6 (최대 3곳 = +18)
     statue: statueHappy(),                   // 🗽 평화 동상 — 1곳당 +8 (최대 3곳 = +24)
     ktx: ktxLink().happy,                    // 🚄 고속철도 — 2구역 연결 +4 · 3구역 완전 개통 +10
+    subway: subwayLink().happy,              // 🕳️ 지하철 노선망 — 2구역 연결 +5 · 3구역 완전 연결 +12 (2026-12-26a)
     fest: festHappy(),                       // 🎡 계절 마을 축제 — 진행 중 +12~+18
     oly: olyHappy(),                         // 🏅 마을 올림픽 — 개최 중 +20
     onsen: onsenHappy(),                     // ♨️ 온천 리조트 — +6/곳 (❄️ 겨울 ×2 · 최대 3곳)
@@ -6299,7 +6389,7 @@ function happiness() {
   const pollMinus = -Math.round(pct * 0.30);
   const boomMinus = (S.explodeCount || 0) > 0 ? -10 : 0;
   const warDip = (S.war && S.mode !== 'sandbox' && S.war.dipUntil > Date.now()) ? -WAR_DIP : 0;   // ⚔️ 전쟁 패배 여파 (90초)
-  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + law + pollMinus + boomMinus + warDip;
+  h += plus.hall + plus.hosp + plus.pol + plus.fire + plus.park + plus.tower + plus.statue + plus.ktx + plus.subway + plus.fest + plus.oly + plus.onsen + plus.roul + plus.league + plus.aqua + plus.nat + plus.desal + plus.cinema + plus.night + plus.camp + plus.gold + plus.terra + law + pollMinus + boomMinus + warDip;
   h = Math.max(0, Math.min(100, Math.round(h)));
   h = Math.max(0, Math.min(100, h + tax));      // 세율은 기본 행복도(0~100) 위에 반영 — 시설이 꽉 차도 세금의影响이 보인다
   return { h, c, plus, law, tax, pct: Math.round(pct), pollMinus, boomMinus, warDip };
@@ -6315,6 +6405,7 @@ function happyReason() {
   if (x.plus.tower) bits.push(`🗼 전망 타워 +${x.plus.tower}`);
   if (x.plus.statue) bits.push(`🗽 평화 동상 +${x.plus.statue}`);
   if (x.plus.ktx) bits.push(`🚄 고속철도 +${x.plus.ktx}`);
+  if (x.plus.subway) bits.push(`🕳️ 지하철 +${x.plus.subway}`);
   if (x.plus.fest) bits.push(`🎡 축제 +${x.plus.fest}`);
   if (x.plus.oly) bits.push(`🏅 올림픽 +${x.plus.oly}`);
   if (x.plus.onsen) bits.push(`♨️ 온천 리조트 +${x.plus.onsen}`);
@@ -6592,12 +6683,18 @@ function town() {
   t.backupUse = Math.min(t.deficit, t.backupCap);
   t.deficitAfter = Math.max(0, t.deficit - t.backupUse);
   t.backupOn = t.backupUse > 0;
+  // 🧊 빙하 에너지 저장고 — 충전된 예비 저장 전력만큼 남은 부족분을 메운다 (2026-12-26a)
+  t.glacierCap = glacierCap();
+  t.glacierUse = Math.min(t.deficitAfter, glacierReservePower());
+  t.deficitAfter = Math.max(0, t.deficitAfter - t.glacierUse);
   t.baseIncome = 10 + t.workers * 5 * (1 + t.bonus);
   let taxSum = 0, taxN = 0;                         // 📊 구역별 세율 — 땅을 산 구역의 세율을 평균 내 수입에 반영한다
   for (let z = 0; z < 3; z++) if (S.zones && S.zones[z]) { taxN++; taxSum += TAX[taxOf(z)].income; }
   t.taxMul = taxN ? 1 + taxSum / taxN : 1;
   t.tradePct = tradeIncomePct();                    // 🤝 점령지 무역 — 점령지 1곳당 +3% (최대 +30%)
   t.ktxPct = ktxLink().pct;                         // 🚄 고속철도 — 2개 구역 연결 +8% · 3개 구역 완전 개통 +20%
+  t.subwayPct = subwayLink().pct;                   // 🕳️ 지하철 노선망 — 2개 구역 연결 +6% · 3개 구역 완전 연결 +15% (KTX와 별개로 합산)
+  t.minePct = mineIncomePct();                      // 💎 지하 광산 & 제련소 — 가동 1곳당 제련 수입 +5% (최대 3곳 +15%)
   t.lawPct = lawIncomePct();                        // 📜 법안 — 연구 보조금 -8% · 복지 확대 -10%
   t.towerPct = towerIncomePct();                    // 🗼 전망 타워 — 1곳당 +5% (최대 3곳 +15%)
   t.museumPct = museumIncomePct();                  // 🦖 화석 박물관 — 찾은 화석 관람료 수익 (발굴지 가동 중 · ✈️ 국제공항 +20%)
@@ -6614,8 +6711,8 @@ function town() {
   t.terraPct = terraIncomePct();                   // 🌱 테라포밍 — 단계별 모든 수입 보너스 (0/8/15/22/30%)
   t.goldPct = goldhallOn() ? 15 : 0;                // ✨ 황금 시청 — 모든 수입 +15% (2026-12-24j)
   t.prestigePct = PRESTIGE_INCOME * prestigeCount(); // 🔄 환생 — 모든 수입 +25%/회 (2026-12-24j)
-  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
-  if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse) / t.use) : 1)); }
+  t.income = t.baseIncome * t.taxMul * (1 + t.tradePct / 100) * (1 + t.ktxPct / 100) * (1 + t.subwayPct / 100) * (1 + t.minePct / 100) * (1 + t.lawPct / 100) * (1 + t.towerPct / 100) * (1 + t.museumPct / 100) * (1 + t.onsenPct / 100) * (1 + t.airportPct / 100) * (1 + t.smartfarmPct / 100) * (1 + t.aquaPct / 100) * (1 + t.natparkPct / 100) * (1 + t.cinemaPct / 100) * (1 + t.nightmarketPct / 100) * (1 + t.campPct / 100) * (1 + t.planetPct / 100) * (1 + t.terraPct / 100) * (1 + t.goldPct / 100) * prestigeIncomeMul();
+  if (S.powerOff > Date.now()) { t.dark = true; t.income = Math.round(t.income * (t.use ? Math.min(1, (t.prod + t.backupUse + t.glacierUse) / t.use) : 1)); }
   t.buy = t.deficitAfter * 2;                       // 모자란 에너지는 화력 발전소에서 사 온다 (비상 발전기가 메운 만큼은 뺀다)
   t.net = Math.max(0, t.income - t.buy);       // 돈이 줄지는 않는다 — 벌이 아니다
   t.happy = happiness().h;
@@ -6633,7 +6730,7 @@ function priceOf(k, d) {
     if (d.end) p += s.cost * OPTM[d.end].rate;
     for (const u of d.use || []) p += OPTM[u].add;
   }
-  return Math.round(p * tradeBuildMul() * lawCostMul());       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10%
+  return Math.round(p * tradeBuildMul() * lawCostMul() * mineCostMul());       // 🤝 점령지 무역 — 건설비 할인 · 📜 친환경 세금 법안 — 건설비 +10% · 💎 지하 광산 & 제련소 — 건설비 할인 (최대 -15%)
 }
 function lockReason(k) {
   if (k === 'goldhall' && S.mode !== 'sandbox' && !goldUnlocked()) return '🔒 비밀 조건 달성 시 해금';   // ✨ 황금 시청 — 비밀 이스터에그 (2026-12-24j)
@@ -6811,7 +6908,7 @@ function renderTop() {
   $('vRes').textContent = t.res;
   $('vJobs').innerHTML = `일자리 ${t.jobs}${t.left ? ` <b style="color:var(--red)">🧳−${t.left}</b>` : ''}`;
   renderCrisis(t);
-  const tE = t.prod + t.backupUse - t.use;
+  const tE = t.prod + t.backupUse + t.glacierUse - t.use;
   $('vEnergy').textContent = tE >= 0 ? '+' + tE : tE;
   // 상단 전력 칸은 한 줄을 꽉 채우므로 글자를 늘리지 않는다 — 비상 발전기 공급은 툴팁·📊 리포트·정보 창에 보여 준다
   $('vEnergySub').textContent = `만듦 ${t.prod} · 씀 ${t.use}`;
@@ -6896,7 +6993,8 @@ function renderTop() {
     : S.mode === 'normal'
       ? (ocN ? `일반 모드 — 오버클럭 스위치를 켠 발전소 ${ocN}곳이 1.5배로 생산해요` : '일반 모드 — 발전소 오버클럭 스위치는 꺼져 있어요 (기본 생산량)')
       : '')
-    + (t.backupUse ? ` · ⚡ 비상 발전기 자동 가동 — 부족분 ${t.deficit} 중 ${t.backupUse} 공급 (비상 예비 전력 +${t.backupCap})` : (t.backupCap ? ` · ⚡ 비상 예비 전력 +${t.backupCap} 대기 중` : ''));
+    + (t.backupUse ? ` · ⚡ 비상 발전기 자동 가동 — 부족분 ${t.deficit} 중 ${t.backupUse} 공급 (비상 예비 전력 +${t.backupCap})` : (t.backupCap ? ` · ⚡ 비상 예비 전력 +${t.backupCap} 대기 중` : ''))
+    + (t.glacierCap ? (t.glacierUse ? ` · 🧊 빙하 에너지 저장고 ${t.glacierUse} 공급 중 (충전 ${Math.round(glacierCharge())}% · 저장 전력 +${glacierReservePower()}/${t.glacierCap})` : ` · 🧊 빙하 저장고 ${glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)`) : '');
   const n = S.events.length, c = $('todoCnt');
   c.hidden = !n; c.textContent = n;
   document.querySelectorAll('[data-cost]').forEach(el => { el.classList.toggle('off', S.coins < +el.dataset.cost); });
@@ -7085,8 +7183,9 @@ function renderPanel() {
         : S.mode === 'normal' && s.prod ? `<em class="pd" title="발전소 정보 창에서 오버클럭 스위치를 켜면 1.5배로 생산해요">⚡ 오버클럭 ON 시 ${Math.round(s.prod * 1.5)}</em>` : '';
       const goldPd = k === 'goldhall' ? (goldUnlocked() ? `<em class="pd" style="background:#fff4c9;color:#8a5a00" title="비밀 이스터에그 건물 — 완공·정상 가동 중이면 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0">✨ 황금 시청 — 수입 +15% · 행복 +15 · 전투력 +150</em>` : `<em class="pd" style="background:#f3ecfb;color:#6a3d99">🔒 비밀 조건 달성 시 해금</em>`) : '';
       const tradePd = tradeBuildPct() ? `<em class="pd" style="background:#fff4d8;color:#7a4b12" title="🤝 점령지 무역 — 점령지 1곳당 건설비 -${TRADE_BUILD_PER}% (최대 -${TRADE_BUILD_CAP}%) · 지금 -${tradeBuildPct()}%">🤝 건설비 -${tradeBuildPct()}%</em>` : '';
-      const badges = `${pd}${tradePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}${goldPd}`;
-      const ccCost = Math.round(s.cost * tradeBuildMul());
+      const minePd = mineCostCut() > 0 ? `<em class="pd" style="background:#eaf3f6;color:#1f5a6e" title="💎 지하 광산 & 제련소 — 가동 1곳당 모든 건설비 -${Math.round(MINE_BUILD_CUT * 100)}% (최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}%) · 지금 -${Math.round(mineCostCut() * 100)}%">💎 건설비 -${Math.round(mineCostCut() * 100)}%</em>` : '';
+      const badges = `${pd}${tradePd}${minePd}${zonePd}${facPd}${sciPd}${sciOnPd}${hallPd}${polPd}${firePd}${hospPd}${meltPd}${hpd}${goldPd}`;
+      const ccCost = Math.round(s.cost * tradeBuildMul() * mineCostMul());
       if (lock) h += `<div class="card lock"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🔒 ${lock}</div></div>`;
       else h += `<button class="card${hot}" data-act="pick" data-k="${k}" data-cost="${ccCost}"><div class="ce">${icon(k)}</div><div class="ct"><b>${s.n}</b><small>${s.desc}</small>${badges}</div><div class="cc">🪙${fmt(ccCost)}~<small>⏱ ${mmss(buildSec(k))}</small></div></button>`;
     }
@@ -7239,6 +7338,11 @@ function renderPanel() {
     · 🎵 <b>계절·전쟁 BGM</b>(⚙️ 설정 · 📊 리포트): 기본 <b>OFF</b> — 켜면 순수 Web Audio API로 외부 파일 없이 🌸 봄 · ☀️ 여름 · 🍂 가을 · ❄️ 겨울 · 🌙 야경 · ⚔️ 전쟁·레이드 창에 따라 잔잔한 화음 무드가 바뀌어요. 볼륨 슬라이더로 크기를 조절하고, 창을 끄거나 탭을 숨기면 조용히 멈춰요. 지금: ${audioState().on ? `ON · 볼륨 ${Math.round((audioState().vol || 0) * 100)}%` : 'OFF'}<br>
     · ✨ <b>황금 시청</b>(비밀 이스터에그 건물 · 🪙${fmt(ST.goldhall.cost)} · 일자리 3 · 에너지 3 · 1곳): <b>🔒 비밀 조건 달성 시 해금</b> — 완공 건물 5개 이상 + 😊 행복도 80% 이상 + 🏭 오염도 10 이하, 또는 ⚔️ 전쟁 3승, 또는 🎖️ 마을 승급 ${RANKS[2].e} ${RANKS[2].n} 이상 중 하나를 달성하면 저절로 열려요. 완공·정상 가동 중이면 <b>모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0</b>과 지도 위 금빛 반짝임이 켜져요. 지금: ${goldhallOn() ? `✅ ${goldhallN()}곳 가동` : goldUnlocked() ? '해금 — 건설 가능' : '🔒 비밀 조건 달성 시 해금'}<br>
     · 🔄 <b>환생 (프레스티지)</b>(👑 명예의 전당 · 📊 리포트 → 🔄 환생): 🎖️ ${RANKS[PRESTIGE_RANK].e} ${RANKS[PRESTIGE_RANK].n} 이상 또는 🪙${fmt(PRESTIGE_COINS)} 이상(또는 🧪 샌드박스)이면 환생할 수 있어요. 현재 마을이 초기화되는 대신 <b>🔄 환생 횟수</b>가 쌓이고 회차마다 <b>모든 수입 +${PRESTIGE_INCOME}% · ⚔️ 전투력 +${PRESTIGE_POWER}% · 🔬 연구 속도 +${PRESTIGE_RESEARCH}%</b>가 영구 적용돼요 (🪐 시작 행성 · 🎨 테마 · 👑 명예의 전당 · 📸 사진관 · 🔊 설정은 유지). ⚠️ 두 번 눌러 확인해요. 지금: ${prestigeCount()}회차</div>`;
+  h += `<div class="rule" style="border-color:#bcd3ee;background:#f4f9ff"><b style="border-color:#9fc0e8">🕳️ 시즌2 1차 — 지하 & 심해 4종 (2026-12-26a)</b><br>
+    · 🕳️ <b>지하철 노선망</b>(🪙${fmt(ST.subway.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음): 완공·정상 가동 중인 역이 있는 <b>구역</b>을 이어요 (한 구역에 여러 곳은 한 구역). 2구역 연결: 🪙 수입 <b>+6%</b> · 😊 행복도 <b>+5</b> / 3구역 완전 연결: 수입 <b>+15%</b> · 행복도 <b>+12</b>. 완공 후 정보 창에서 연결된 구역으로 <b>빠른 이동</b>. 🚄 고속철도·하이퍼루프와 <b>별개의 버프로 따로 합산</b>돼요. 지금: ${subwayLink().label} · 지하철역 ${subwayCount()}곳<br>
+    · 🌊 <b>심해 연구 기지</b>(🪙${fmt(ST.deepsea.cost)} · 일자리 3 · 에너지 3 · 🏖️ 3구역 · 바닷가 전용 · 🪨 방파제 1곳 필요 · 최대 ${DEEPSEA_CAP}곳): 완공·정상 가동 중이면 <b>${DEEPSEA_EVERY}초 ÷ 가동 수</b>마다 희귀 심해 자원을 캐내 <b>🪙${DEEPSEA_COINS}/곳</b> + ${Math.round(DEEPSEA_BOOST_MS / 1000)}초 동안 <b>연구 시간 -${Math.round(DEEPSEA_TIME_CUT * 100)}%/곳</b> (최대 -${Math.round(DEEPSEA_TIME_CUT_MAX * 100)}%). 지금: ${deepseaN() ? `✅ ${deepseaN()}/${DEEPSEA_CAP}곳 가동 · 누적 🪙${fmt(deepseaState().earned || 0)} · 연구 촉진 ${deepseaBoostActive() ? `-${Math.round(deepseaTimeCut() * 100)}%` : '대기'}` : '없음'}<br>
+    · 💎 <b>지하 광산 & 제련소</b>(🪙${fmt(ST.mine.cost)} · 일자리 3 · 에너지 3 · ⛰️ 2구역 · 산 너머 전용 · 🚇 터널 1곳 필요 · 최대 ${MINE_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>제련 수입 +${MINE_INCOME_PCT}%</b> (최대 +15%) · <b>모든 건설비 -${Math.round(MINE_BUILD_CUT * 100)}%</b> (최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}%). 지금: ${mineN() ? `✅ ${mineN()}/${MINE_CAP}곳 가동 · 수입 +${mineIncomePct()}% · 건설비 -${Math.round(mineCostCut() * 100)}%` : '없음'}<br>
+    · 🧊 <b>빙하 에너지 저장고</b>(🪙${fmt(ST.glacier.cost)} · 일자리 2 · 에너지 2 · 구역 제한 없음 · 최대 ${GLACIER_CAP}곳): 완공·정상 가동 중인 곳 1곳당 <b>예비 저장 전력 +${GLACIER_EACH}</b> (최대 +${GLACIER_CAP * GLACIER_EACH}). 남는 전력이 있으면 ${GLACIER_CHARGE_SEC}초 만에 100% 충전되고, 부족하면 충전된 저장 전력만큼 부족분을 메우며 ${GLACIER_DRAIN_SEC}초에 걸쳐 방전돼요. ☀️ 폭염 · 🥶 한파·동파 · ⚡ 정전 지속 시간 <b>-${Math.round(GLACIER_DIS_CUT * 100)}%/곳</b> (최대 -${Math.round(GLACIER_DIS_CUT_MAX * 100)}%). 지금: ${glacierN() ? `✅ ${glacierN()}/${GLACIER_CAP}곳 · 저장 전력 ${glacierReservePower()}/${glacierCap()} · 충전 ${Math.round(glacierCharge())}%` : '없음'}</div>`;
   h += `<div class="rule" style="border-color:#f3c7b9;background:#fff7f2"><b style="border-color:#e2a48f">☢️ 원자로 규칙</b><br>
     · ☢️ 원자로는 고출력 발전소예요 — 기본 <b>에너지 +28</b>, 오버클럭 시 <b>1.5배(+42)</b>로 생산해요.<br>
     ${S.mode === 'hard'
@@ -7592,7 +7696,7 @@ const VIEWS = {
         ${sw('guard', '🛡️', '예방 방재 모드', `45초마다 전력과 재난 위험을 점검해요 — 재난 간격 +15% (위험 -15%) · 정전 지속 시간 -15%.`)}
       </div>
       <div class="aifeed"><b>📜 AI 활동 피드</b>${logs}</div>
-      <div class="worknote">💡 AI 운영 센터가 부서지거나 고장 나면 위 세 기능이 <b>자동으로 멈춰요</b>. 지금 마을: 행복도 ${happiness().h}% · 전력 여유 ${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use} · 세율 ${[0, 1, 2].map(z => S.zones && S.zones[z] ? TAX[taxOf(z)].e : '–').join(' ')}</div>
+      <div class="worknote">💡 AI 운영 센터가 부서지거나 고장 나면 위 세 기능이 <b>자동으로 멈춰요</b>. 지금 마을: 행복도 ${happiness().h}% · 전력 여유 ${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use} · 세율 ${[0, 1, 2].map(z => S.zones && S.zones[z] ? TAX[taxOf(z)].e : '–').join(' ')}</div>
       <div class="foot"><div class="grow" style="color:var(--muted);font-size:15px">🪙 보유 ${fmt(S.coins)} · 활동 기록 ${(a.log || []).length}건</div><button class="gbtn ghost" data-act="openReport">📊 리포트</button><button class="gbtn" data-act="close">닫기</button></div>`;
   },
   /* ---- 🎰 행운의 룰렛 & 일일 출석 보상 (2026-12-24e) ---- */
@@ -8435,7 +8539,7 @@ const VIEWS = {
         if (!polN) tips.push({ k: 'bad', s: '🚓 경찰서 없음' });
         if (!fireN) tips.push({ k: 'bad', s: '🔥 소방서 없음' });
         if (t.deficitAfter > 0) tips.push({ k: 'bad', s: `⚡ 전력 여유 부족 (-${t.deficitAfter})` });
-        else if (t.deficit > 0) tips.push({ k: 'ok', s: `⚡ 비상 발전기 ${t.backupUse} 공급 중 (부족 ${t.deficit} 해결)` });
+        else if (t.deficit > 0) tips.push({ k: 'ok', s: `⚡ ${t.backupUse ? `비상 발전기 ${t.backupUse}` : ''}${t.backupUse && t.glacierUse ? ' + ' : ''}${t.glacierUse ? `🧊 빙하 저장고 ${t.glacierUse}` : ''} 공급 중 (부족 ${t.deficit} 해결)` });
         if (z === 1 && researchDone('air1') && !airN) tips.push({ k: '', s: '🛩️ 공군기지 건설 가능 (산 너머 전용)' });
         if (z === 2 && researchDone('navy1') && !shipN) tips.push({ k: '', s: '🌊 바닷가 조선소 가능' });
         if (shipN) tips.push({ k: 'ok', s: '⚓ 조선소 운용 중' });
@@ -8463,10 +8567,10 @@ const VIEWS = {
       ${lawStripHtml(true)}
       <div class="rptiles">
         ${terraOn() ? (() => { const stg = terraStage(), td = TERRA_STAGES[stg], tw = terraState().work, np = terraNextProj(); return `<div class="rptile tfrtile"><small>🌱 테라포밍</small><b>${td.e} ${stg}단계 · ${td.pct}%</b><span>${td.n} · 🪙 수입 +${td.income}% · 😊 +${td.happy} · ⚡ +${td.energy}% · 주민 +${td.pop}% · ${tw ? `진행 중 ⏳${mmss(terraWorkLeft())}` : np ? `다음 ${np.e} ${np.n}` : '🌍 완전 테라포밍 완성!'} · ⚡ 가속 +${terraAccelPct()}%<br><button class="gbtn" data-act="openTerra" style="min-height:36px;height:36px;margin-top:6px;padding:0 12px;font-size:14px">🌱 테라포밍 창 열기</button></span></div>`; })() : ''}
-        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
+        ${T('🪙 총 코인', fmt(S.coins), `분당 +${fmt(t.net)} · 수입 ${fmt(t.income)}${t.terraPct ? ` (🌱 +${t.terraPct}%)` : ''}${t.ktxPct ? ` (🚄 +${t.ktxPct}%)` : ''}${t.subwayPct ? ` (🕳️ +${t.subwayPct}%)` : ''}${t.minePct ? ` (💎 +${t.minePct}%)` : ''}${t.lawPct ? ` (📜 ${t.lawPct}%)` : ''}${t.towerPct ? ` (🗼 +${t.towerPct}%)` : ''}${t.museumPct ? ` (🦖 +${t.museumPct}%)` : ''}${t.onsenPct ? ` (♨️ +${t.onsenPct}%)` : ''}${t.airportPct ? ` (✈️ +${t.airportPct}%)` : ''}${t.smartfarmPct ? ` (🧬 +${t.smartfarmPct}%)` : ''}${t.aquaPct ? ` (🐠 +${t.aquaPct}%)` : ''}${t.natparkPct ? ` (🌲 +${t.natparkPct}%)` : ''}${t.cinemaPct ? ` (🎬 +${t.cinemaPct}%)` : ''}${t.nightmarketPct ? ` (🍢 +${t.nightmarketPct}%)` : ''}${t.campPct ? ` (📺 +${t.campPct}%)` : ''}${t.planetPct ? ` (🪐 ${t.planetPct > 0 ? '+' : ''}${t.planetPct}%)` : ''} · 전기 구입 ${fmt(t.buy)}`)}
         ${T('👥 총 주민', `${t.res}명`, `일자리 ${t.jobs} · 일하는 주민 ${t.workers}${t.left ? ` · 🧳 떠남 ${t.left}` : ''}`)}
         ${T('😊 행복도', `${hap.h}%`, `${hap.h <= HAPPY_THIEF_LOW ? '40% 이하 — 도둑이 더 자주 와요' : hap.h >= HAPPY_THIEF_HIGH ? '75% 이상 — 도둑이 덜 와요' : '보통 (40~75%)'}`)}
-        ${T('⚡ 전력', `${t.prod + t.backupUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.deficit ? (t.backupUse ? ` · 부족 ${t.deficit} → 비상 ${t.backupUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
+        ${T('⚡ 전력', `${t.prod + t.backupUse + t.glacierUse - t.use >= 0 ? '+' : ''}${t.prod + t.backupUse + t.glacierUse - t.use}`, `만듦 ${t.prod} · 씀 ${t.use}${t.backupUse ? ` · ⚡비상 +${t.backupUse}` : ''}${t.glacierUse ? ` · 🧊빙하 +${t.glacierUse}` : ''}${t.deficit ? (t.backupUse || t.glacierUse ? ` · 부족 ${t.deficit} → 예비 ${t.backupUse + t.glacierUse} 공급${t.deficitAfter ? ` · 남은 부족 ${t.deficitAfter}` : ' · 해결 ✅'}` : ` · 모자람 ${t.deficit}`) : ' · 자립 ✅'}${t.glacierCap ? ` · 🧊 빙하 저장고 ${t.glacierReserve || glacierReservePower()}/${t.glacierCap} (충전 ${Math.round(glacierCharge())}%)` : ''} · 🌊 해상 풍력 ${offshoreN() ? `+${offshorePower()}${offshoreWindOn() ? ' (+25% 강풍)' : ''} (오염 0)` : 'OFF'}`)}
         ${sciTile}
         ${T('🛰️ 기상 예보', weatherOn() ? (wxf.nextAt ? `재난까지 ${mmss(wxf.left)}` : '예정 없음') : '없음', weatherOn()
           ? (terraOn() ? `🌱 테라포밍 ${terraStage()}단계 ${terraPct()}% · ${terraStage() >= 4 ? '환경 재해 완전 종료' : `환경 재해 위험 ×${terraHazardMul().toFixed(2)}`} · 예상 재난: ${wxNames}` : `${wxf.season.e} ${wxf.season.n} · ${mmss(wxf.seasonLeft)} 남음 · 다음 계절 ${wxf.nextSeason.e} ${wxf.nextSeason.n} · 예상 재난: ${wxNames}`)
@@ -8479,6 +8583,10 @@ const VIEWS = {
         ${T('🛰️ 첩보 · 💰 용병 · 🕊️ 평화 협정', `${reconIntelN()} / ${RIVALS.length}곳 정찰 완료`, `<span data-merccd>${mercActive() ? `💰 용병 +${MERC_POWER} 전투력 · ${mmss(mercLeft() / 1000)} 남음` : `💰 용병 대기 중 (+${MERC_POWER} · 120초 / 다음 전투 소모)`}</span> · <span data-trucecd>${truceActive() ? `🕊️ 평화 협정 — 역습 정지 ${mmss(truceLeft() / 1000)}` : '🕊️ 평화 협정 대기 중'}</span> · 🛰️ 정찰한 마을은 약점 파악(+${RECON_ODDS_BOOST}% · 전투력 ×1.12) · 💰 용병비 🪙${fmt(mercCost())} · 🕊️ 협정비 🪙${fmt(truceCost())}`)}
         ${T('🏴‍☠️ 해적선 격퇴', `${pirateState().wins || 0}승 ${pirateState().losses || 0}패`, `🏆 해적 트로피 ${pirateState().trophies || 0} · 누적 🪙${fmt(pirateState().earned || 0)} · ${pirateUnlocked() ? (pirateState().ship ? `${esc(pirateState().ship.name)} 출현! (적 ${pirateState().ship.power} vs 우리 해군 ${pirateDefense().total})` : `방어 전투력 ${pirateDefense().total} (마을 ${pw.total} + 해군 보너스 +${pirateDefense().naval}) · ${S.mode === 'sandbox' ? '🧪 ⚔️ 전쟁 창의 체험 버튼으로 출현' : (pirateState().nextAt ? `다음 출현 ${mmss(Math.max(0, (pirateState().nextAt - Date.now()) / 1000))}` : '출현 대기')}`) : `🔒 ${ZONES[2].e} ${ZONES[2].n} 땅을 사면 해적선이 출현해요`}${pirateSlowLeft() > 0 ? ` · 🐌 무역 둔화 ${mmss(pirateSlowLeft() / 1000)}` : ''}`)}
         ${T('🚄 고속철도', kl.label, `고속철도역 ${kl.stations}곳${kl.hyper ? ` · 🚄 하이퍼루프역 ${kl.hyperStations}곳 가동 — 고속철도 보너스 대신 하이퍼루프 보너스 적용 (이중 계산 없음)` : ''} · 🪙 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 🚒🚓 구역 지원 +${Math.round(kl.support * 100)}%${kl.hyper ? (kl.n < 2 ? ' · 2개 구역 이상 연결하면 하이퍼루프 보너스가 켜져요' : kl.n === 2 ? ' · 3개 구역 완전 개통까지 한 구역!' : ' · 🎉 전구간 완전 개통!') : (kl.n < 2 ? ' · 2개 구역 이상 연결하면 효과가 켜져요' : kl.n === 2 ? ' · 3개 구역 완전 개통까지 한 구역!' : ' · 🎉 전구간 완전 개통!')}`)}
+        ${(() => { const sl = subwayLink(); return T('🕳️ 지하철 노선망', sl.n ? sl.label : '없음', `${sl.n}/3 구역 연결 · 지하철역 ${sl.stations}곳${sl.n >= 2 ? ` · 🪙 수입 +${sl.pct}% · 😊 행복도 +${sl.happy}` : ' · 2개 구역을 이으면 수입 +6% · 😊 +5'} · 3개 구역 완전 연결 시 수입 +15% · 😊 +12 · 정보 창에서 연결된 구역으로 빠른 이동 (🚄 고속철도와 별개로 합산)`); })()}
+        ${(() => { const ds = deepseaState(), n = deepseaN(), on = deepseaBoostActive(); const wait = Math.max(0, deepseaEvery() - ((typeof ds.t === 'number' && isFinite(ds.t)) ? ds.t : 0)); return T('🌊 심해 연구 기지', n ? `${n}/${DEEPSEA_CAP}곳 가동` : (countAll('deepsea') ? '공사·중지' : '없음'), n ? `⏱ 다음 산출 ${mmss(wait)} · 🪙${DEEPSEA_COINS}/곳 · 🧪 연구 촉진 ${on ? `ON ${mmss(deepseaBoostLeft())} (-${Math.round(deepseaTimeCut() * 100)}%)` : '대기'} · 희귀 자원 ${ds.samples || 0}개 · 누적 🪙${fmt(ds.earned || 0)} · 🏖️ ${ZONES[2].n} 전용` : `🏖️ ${ZONES[2].e} ${ZONES[2].n} 전용 🌊 심해 연구 기지(🪙${fmt(ST.deepsea.cost)})를 완공·가동하면 ${DEEPSEA_EVERY}초마다 🪙${DEEPSEA_COINS}/곳 + 연구 촉진이 켜져요`); })()}
+        ${(() => { const n = mineN(); return T('💎 지하 광산 & 제련소', n ? `${n}/${MINE_CAP}곳 가동` : (countAll('mine') ? '공사·중지' : '없음'), n ? `제련 수입 +${mineIncomePct()}% · 모든 건설비 -${Math.round(mineCostCut() * 100)}% (곳당 +${MINE_INCOME_PCT}% / -${Math.round(MINE_BUILD_CUT * 100)}% · 최대 +15% / -15%) · ⛰️ ${ZONES[1].n} 전용` : `⛰️ ${ZONES[1].e} ${ZONES[1].n} 전용 💎 지하 광산 & 제련소(🪙${fmt(ST.mine.cost)})를 완공·가동하면 제련 수입 +5%/곳 · 모든 건설비 -5%/곳이 켜져요`); })()}
+        ${(() => { const n = glacierN(), ch = glacierCharge(), res = glacierReservePower(), cut = glacierDisasterCut(); return T('🧊 빙하 에너지 저장고', n ? `${n}/${GLACIER_CAP}곳 · 충전 ${Math.round(ch)}%` : (countAll('glacier') ? '공사·중지' : '없음'), n ? `예비 저장 전력 ${res}/${glacierCap()} (곳당 +${GLACIER_EACH}) · 🔋 충전 ${Math.round(ch)}%${t.glacierUse ? ` · 지금 ${t.glacierUse} 공급 중` : ''} · 폭염·한파·정전 지속 시간 -${Math.round(cut * 100)}% (곳당 -15% · 최대 -45%)` : `🏗️ 🧊 빙하 에너지 저장고(🪙${fmt(ST.glacier.cost)})를 완공·가동하면 예비 저장 전력 +25/곳 (최대 +75) · 폭염·한파·정전 지속 시간 -15%/곳이 켜져요`); })()}
         ${T('⚡ 핵융합 발전소', fusionOn() ? `${fusionN()}/${SCI_CAP}곳 · +${fusionPower()}` : (researchDone('sci_fusion') ? '연구 완료 · 건설 가능' : '연구 전'), fusionOn()
           ? `궁극의 대용량 에너지 +${FUSION_PROD}/곳 (최대 3곳 합산) · <b>오염 0</b> · <b>방사능·멜트다운 위험 0</b> · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2 적용 중' : ''} · 화력·정전 걱정 없이 마을을 돌려요`
           : `🔬 🧪 과학 연구 ⚡ 핵융합 발전 (🪙5,000 · 330초) → ⚡ 핵융합 발전소(🪙${fmt(ST.fusion.cost)})를 완공·가동하면 에너지 +${FUSION_PROD} · 오염 0 · 위험 0이 켜져요`)}
@@ -8738,7 +8846,7 @@ const VIEWS = {
     return `<h2>건축 허가 신청서 — ${icon(m.k)} ${s.n}</h2>
       <div class="sub">${sub}</div>
       ${bldColsHtml(m)}
-      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">(🏗️ 고속 건설소 -' + buildCutPct() + '%)</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">(🤝 무역 동맹 건설비 -${tradeBuildPct()}%)</span>` : ''}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
+      <div class="foot"><div class="grow">💰 공사비 <b style="color:var(--gold)">🪙${fmt(p)}</b> (가진 돈 🪙${fmt(S.coins)}) · ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">(🏗️ 고속 건설소 -' + buildCutPct() + '%)</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">(🤝 무역 동맹 건설비 -${tradeBuildPct()}%)</span>` : ''}${mineCostCut() > 0 ? ` <span style="color:#1f5a6e;font-weight:700">(💎 지하 광산 건설비 -${Math.round(mineCostCut() * 100)}%)</span>` : ''}<br><span style="color:var(--muted)">${energy}</span>${polLine}</div>
         <button class="gbtn ghost" data-act="close">취소</button>
         <button class="gbtn" data-act="submit"${S.coins < p ? ' disabled' : ''}>${S.coins < p ? `🪙${fmt(p - S.coins)} 모자라요` : '📨 허가 신청'}</button></div>`;
   },
@@ -8778,7 +8886,7 @@ const VIEWS = {
     return `<h2>허가 심사 결과 — ${icon(m.k)} ${s.n}</h2><div class="stamp ok">승인</div>
       <div class="sub">친환경 건축 기준을 통과했어요!</div>
       <div class="msg good">${[m.d.build, ...(m.d.use || []), m.d.end].filter(k => k && OPTM[k].eco).map(k => `${OPTM[k].e} ${OPTM[k].n}`).join(' · ') || '친환경 요소'}</div>
-      <div class="foot"><div class="grow">공사비 🪙${fmt(priceOf(m.k, m.d))} · 공사 기간 ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">🏗️ 고속 건설소 -' + buildCutPct() + '%</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">🤝 무역 동맹 건설비 -${tradeBuildPct()}%</span>` : ''}<br><span style="color:var(--muted)">공사는 태블릿을 꺼 둬도 계속돼요.</span></div><button class="gbtn" data-act="startBuild">🏗️ 공사 시작</button></div>`;
+      <div class="foot"><div class="grow">공사비 🪙${fmt(priceOf(m.k, m.d))} · 공사 기간 ⏱ ${mmss(buildSec(m.k))}${buildMul() < 1 ? ' <span style="color:#6a3d99;font-weight:700">🏗️ 고속 건설소 -' + buildCutPct() + '%</span>' : ''}${tradeBuildPct() > 0 ? ` <span style="color:#7a4b12;font-weight:700">🤝 무역 동맹 건설비 -${tradeBuildPct()}%</span>` : ''}${mineCostCut() > 0 ? ` <span style="color:#1f5a6e;font-weight:700">💎 지하 광산 건설비 -${Math.round(mineCostCut() * 100)}%</span>` : ''}<br><span style="color:var(--muted)">공사는 태블릿을 꺼 둬도 계속돼요.</span></div><button class="gbtn" data-act="startBuild">🏗️ 공사 시작</button></div>`;
   },
   /* ---- 구조물 정보 ---- */
   info(m) {
@@ -9098,6 +9206,40 @@ const VIEWS = {
       return `<div class="lawbox"><div class="lawhd"><b>📜 시행 중인 법안 ${L.length}/${LAW_MAX}</b><span>${L.length ? L.map(k => `<span class="lawtag">${LAWS[k].e} ${LAWS[k].n}</span>`).join('') : '<span class="lawtag off">시행 중인 법안 없음</span>'}</span></div>
         <div class="lawrow"><button class="gbtn rpbtn" data-act="openLaws">📜 법안 제정 · 폐지</button><small>최대 ${LAW_MAX}개 · 시행비 🪙${fmt(LAW_COST)} · ${LAW_CD}초 쿨다운 · 폐지 무료</small></div></div>`;
     })() : '';
+    /* 🕳️ 지하철 노선망 · 🌊 심해 연구 기지 · 💎 지하 광산 & 제련소 · 🧊 빙하 에너지 저장고 (2026-12-26a · 시즌2 1차) */
+    const subwayInfo = b.k === 'subway' ? (() => {
+      const sl = subwayLink(), ok = bldWorks(b);
+      return `<div class="msg ${ok ? 'good' : 'info'}">🕳️ <b>지하철 노선망</b> — 완공·정상 가동 중인 역이 있는 <b>구역</b>을 이어요 (한 구역에 여러 곳은 한 구역으로 세요). 완공·정상 가동 중이면 <b>구역 간 빠른 이동</b>을 쓸 수 있어요 — 역이 이어진 다른 구역으로 바로 이동해요.${ok ? ' <b>운행 중!</b>' : ' 완공·정상 가동 중이면 연결에 들어가요.'}<br>지금: <b>${sl.n}/3 구역 연결</b> · 🪙 수입 <b>+${sl.pct}%</b> · 😊 행복도 <b>+${sl.happy}</b> (2구역 +6% · +5 / 3구역 +15% · +12 — 🚄 고속철도와 별게로 따로 합산)${sl.n < 2 ? ' — 2개 구역을 연결하면 효과가 켜져요' : sl.n === 2 ? ' — 3개 구역을 이으면 완전 연결!' : ' — 🎉 전구간 완전 연결!'}</div>${subwayZoneRowsHtml()}`;
+    })() : '';
+    const deepseaInfo = b.k === 'deepsea' ? (() => {
+      const ok = bldWorks(b), n = deepseaN(), ds = deepseaState(), on = deepseaBoostActive(), left = deepseaBoostLeft();
+      const wait = Math.max(0, deepseaEvery() - ((typeof ds.t === 'number' && isFinite(ds.t)) ? ds.t : 0));
+      return `<div class="msg ${ok ? 'good' : 'info'}">🌊 <b>심해 연구 기지</b> — 🏖️ <b>${ZONES[2].e} ${ZONES[2].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🪨 방파제 1곳 필요 · 최대 ${DEEPSEA_CAP}곳). 완공·정상 가동 중이면 <b>${DEEPSEA_EVERY}초 ÷ 가동 수</b>마다 희귀 심해 자원을 캐내요 — 🪙${DEEPSEA_COINS}/곳 + ${Math.round(DEEPSEA_BOOST_MS / 1000)}초 동안 연구 시간 -${Math.round(DEEPSEA_TIME_CUT * 100)}%/곳 (최대 -${Math.round(DEEPSEA_TIME_CUT_MAX * 100)}%).${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>⏱ 다음 산출까지</small><b>${n > 0 ? mmss(wait) : '—'}</b><span>${n > 0 ? `${DEEPSEA_EVERY}초 ÷ ${n}곳 = ${deepseaEvery().toFixed(1)}초마다` : `🏗️ ${ZONES[2].e} 3구역에 완공하면 시작`}</span></div>
+          <div><small>🧪 연구 촉진</small><b>${on ? `ON · -${Math.round(deepseaTimeCut() * 100)}% (${mmss(left)})` : '대기 중'}</b><span>산출 때마다 ${Math.round(DEEPSEA_BOOST_MS / 1000)}초 지속 · 연구 시간</span></div>
+          <div><small>💎 희귀 자원</small><b>${ds.samples || 0}개</b><span>누적 수익 🪙${fmt(ds.earned || 0)} · 가동 ${n}/${DEEPSEA_CAP}곳</span></div>
+        </div></div>`;
+    })() : '';
+    const mineInfo = b.k === 'mine' ? (() => {
+      const ok = bldWorks(b), n = mineN(), tt = town();
+      return `<div class="msg ${ok ? 'good' : 'info'}">💎 <b>지하 광산 & 제련소</b> — ⛰️ <b>${ZONES[1].e} ${ZONES[1].n} 전용</b> (다른 구역에는 지을 수 없어요 · 🚇 터널 1곳 필요 · 최대 ${MINE_CAP}곳). 완공·정상 가동 중인 곳 1곳당 제련 수입 <b>+${MINE_INCOME_PCT}%</b> · 모든 건설비 <b>-${Math.round(MINE_BUILD_CUT * 100)}%</b> (최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}%).${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>💰 제련 수입</small><b>+${mineIncomePct()}%</b><span>곳당 +${MINE_INCOME_PCT}% · 가동 ${n}/${MINE_CAP}곳</span></div>
+          <div><small>🏗️ 건설비 할인</small><b>-${Math.round(mineCostCut() * 100)}%</b><span>곳당 -${Math.round(MINE_BUILD_CUT * 100)}% · 최대 -${Math.round(MINE_BUILD_CUT_MAX * 100)}% · 모든 건설 공사비</span></div>
+          <div><small>📜 지금 마을</small><b>🪙${fmt(tt.income)}/분</b><span>😊 행복도 ${tt.happy}%</span></div>
+        </div></div>`;
+    })() : '';
+    const glacierInfo = b.k === 'glacier' ? (() => {
+      const ok = bldWorks(b), n = glacierN(), cap = glacierCap(), ch = glacierCharge(), res = glacierReservePower(), cut = glacierDisasterCut(), tt = town();
+      const charging = tt.prod > tt.use, draining = tt.glacierUse > 0;
+      return `<div class="msg ${ok ? 'good' : 'info'}">🧊 <b>빙하 에너지 저장고</b> — 구역 제한 없음 · 최대 ${GLACIER_CAP}곳. 완공·정상 가동 중인 곳 1곳당 <b>예비 저장 전력 +${GLACIER_EACH}</b> (최대 ${GLACIER_CAP}곳 = +${GLACIER_CAP * GLACIER_EACH}). 남는 전력이 있으면 <b>${GLACIER_CHARGE_SEC}초 만에 충전</b>되고, 전력이 부족하면 충전된 저장 전력만큼 부족분을 메워요. 폭염·한파·정전 지속 시간 <b>-${Math.round(GLACIER_DIS_CUT * 100)}%/곳</b> (최대 -${Math.round(GLACIER_DIS_CUT_MAX * 100)}%).${ok ? ' <b>정상 가동 중!</b>' : ' 완공·정상 가동 중이면 효과가 켜져요.'}
+        <div class="mulbox">
+          <div><small>🔋 충전 상태</small><b>${Math.round(ch)}%</b><span>${draining ? `방전 중 — 부족분 ${tt.glacierUse} 공급` : charging ? `⚡ 남는 전력으로 충전 중 · ${mmss(Math.max(0, (100 - ch) / 100 * GLACIER_CHARGE_SEC))} 남음` : '대기 중 — 남는 전력이 있으면 충전돼요'}</span></div>
+          <div><small>⚡ 예비 저장 전력</small><b>${res} / ${cap}</b><span>가동 ${n}/${GLACIER_CAP}곳 · 충전율에 비례</span></div>
+          <div><small>🧊 폭염·한파·정전 방어</small><b>-${Math.round(cut * 100)}%</b><span>곳당 -${Math.round(GLACIER_DIS_CUT * 100)}% · 지속 시간 감소</span></div>
+        </div></div>`;
+    })() : '';
     const guardOn = guardOk(b), shipOn = shipyardOk(b) && zh === 2, airOn = airbaseOk(b) && zh === 1;
     const milInfo = b.k === 'guard'
       ? `<div class="msg ${guardOn ? 'good' : 'info'}">💂 <b>위병소</b> — ⚔️ 전투 연구의 🪖 <b>보병 1</b>을 완료하면 지을 수 있는 군사 시설이에요. 완공하면 일자리 2개가 생겨요. 💡 위병소는 「이용할 때」 단계가 없어요 — 무장 탑재는 ⚓ 조선소·🛩️ 공군기지에서 해요.${guardOn ? ' <b>정상 가동 중!</b>' : ''}</div>`
@@ -9157,6 +9299,10 @@ const VIEWS = {
       ${spaceInfo}
       ${ktxInfo}
       ${hyperInfo}
+      ${subwayInfo}
+      ${deepseaInfo}
+      ${mineInfo}
+      ${glacierInfo}
       ${defInfo}
       ${lmInfo}
       ${b.k === 'weatherctl' && b.done && !b.re && !(b.hurt && !b.hurt.soft) ? wxStatusHtml(true) : ''}
@@ -9641,6 +9787,10 @@ function complete(b, i) {
   }
   else if (b.k === 'ktx') { const kl = ktxLink(); m = `🚄 고속철도역 완공! 지금 ${kl.label} · 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 소방·경찰 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' — 2개 구역을 연결하면 보너스가 켜져요' : kl.n === 2 ? ' — 3개 구역을 다 이으면 완전 개통!' : ' — 🎉 전구간 완전 개통!'}`; }
   else if (b.k === 'hyperloop') { const kl = ktxLink(); m = `🚄 하이퍼루프역 완공! 자기부상 하이퍼루프가 가동돼 고속철도망을 상위 호환으로 업그레이드했어요 — 지금 ${kl.label} · 수입 +${kl.pct}% · 😊 행복도 +${kl.happy} · 소방·경찰 구역 지원 +${Math.round(kl.support * 100)}%${kl.n < 2 ? ' (2개 구역 이상 연결하면 보너스가 켜져요)' : ''}`; }
+  else if (b.k === 'subway') { const sl = subwayLink(); m = `🕳️ 지하철 노선망 완공! 지금 ${sl.label} · 수입 +${sl.pct}% · 😊 행복도 +${sl.happy} — 정보 창에서 연결된 구역으로 바로 이동할 수 있어요${sl.n < 2 ? ' (2개 구역을 이으면 효과가 켜져요)' : sl.n === 2 ? ' (3개 구역을 이으면 완전 연결!)' : ' 🎉 전구간 완전 연결!'}`; }
+  else if (b.k === 'deepsea') m = `🌊 심해 연구 기지 완공! ${DEEPSEA_EVERY}초 ÷ 가동 수마다 🪙${DEEPSEA_COINS}/곳 + 연구 촉진 (-${Math.round(deepseaTimeCut() * 100)}% · ${Math.round(DEEPSEA_BOOST_MS / 1000)}초) — 🏖️ 3구역 · 바닷가 전용 (최대 ${DEEPSEA_CAP}곳)`;
+  else if (b.k === 'mine') m = `💎 지하 광산 & 제련소 완공! 제련 수입 +${mineIncomePct()}% · 모든 건설비 -${Math.round(mineCostCut() * 100)}% (최대 3곳 -15%) — ⛰️ 2구역 · 산 너머 전용`;
+  else if (b.k === 'glacier') m = `🧊 빙하 에너지 저장고 완공! 예비 저장 전력 +${GLACIER_EACH} (지금 ${glacierReservePower()}/${glacierCap()}) · 폭염·한파·정전 지속 시간 -${Math.round(glacierDisasterCut() * 100)}% — 남는 전력으로 ${GLACIER_CHARGE_SEC}초 만에 충전돼요`;
   else if (b.k === 'fusion') m = `⚡ 핵융합 발전소 완공! 궁극의 대용량 에너지 +${effOf(b, i).prod} — 오염 0 · 방사능·멜트다운 위험 0 · 과부하 없음${planetId() === 'mars' ? ' · 🔴 화성 보너스 ×1.2' : ''}`;
   else if (b.k === 'climatetower') m = `🌡️ 기후 복원 타워 완공! 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해·지속 시간 -${Math.round(climateDisasterCut() * 100)}% (최대 2곳 -${Math.round(CLIMATE_DIS_MAX * 100)}%) · ${CLIMATE_POLL_EVERY}초마다 오염도 -${climateN() * CLIMATE_POLL_DROP}`;
   else if (b.k === 'goldhall') { goldDone = true; m = `✨ 황금 시청 완공! 마을이 금빛으로 반짝여요 — 모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0`; newsAdd('life', '✨', '황금 시청 완공 — 전설의 금빛 마을!', '모든 수입 +15% · 😊 행복도 +15 · ⚔️ 전투력 +150 · 오염 0 — 비밀 이스터에그 건물이 완공됐어요!', 'goldhall', 8000); }
@@ -10017,7 +10167,8 @@ function applyDis(good, rescue) {
     : [];
 
   const fd = fireDefense(), hd = hospitalDefense();
-  let fireSaved = 0, hospSaved = 0, onsenSaved = 0, smartSaved = 0, climateSaved = 0;
+  let fireSaved = 0, hospSaved = 0, onsenSaved = 0, smartSaved = 0, climateSaved = 0, glacierSaved = 0;
+  const glCut = glacierDisasterCut();                                         // 🧊 빙하 에너지 저장고 — 폭염·한파·정전 지속 시간 -15%/곳 (최대 -45%) (2026-12-26a)
   const smartSeasonCut = SEASONAL_DIS.includes(k) ? smartfarmDisasterCut() : 0;   // 🧬 스마트 팜 — 계절 특수 재해 피해 부담 -10%/곳 (최대 -30%)
   const desalCut = desalDisasterCut();                                         // 💧 담수화 플랜트 — 여름 가뭄·폭염 물 부족 피해 -35%/곳 (최대 -70%)
   const desalWater = (d.kind === 'heat' || k === 'drought') ? desalCut : 0;
@@ -10045,6 +10196,7 @@ function applyDis(good, rescue) {
       const b = S.map[i];
       if (d.safe && d.safe(b)) { if (rp.safed.length < 3) rp.safed.push(i); continue; }
       if (k === 'bigfreeze' && onsenN() > 0 && Math.random() < onsenFreezeCut()) { onsenSaved++; continue; }   // ♨️ 온천 리조트 — 겨울 동파 피해 감소
+      if ((k === 'bigfreeze' || k === 'cold') && glacierN() > 0 && Math.random() < glCut) { glacierSaved++; continue; }   // 🧊 빙하 에너지 저장고 — 한파·동파 피해 확률로 미리 방어
       if (radarOn && Math.random() < radarChance) { radarSaved++; continue; }     // 📡 경보 레이더 — 곳당 10% 확률로 미리 지켜냄
       if (guardRoll(b, i)) continue;
       b.hurt = { k, fix: d.fix || 'break', cost: Math.round(ST[b.k].cost * .25) };
@@ -10079,25 +10231,32 @@ function applyDis(good, rescue) {
     const t = town();
     const durBase = (good ? d.mins - 1 : d.mins) * dm * 60000 * aiGuardMul();   // 🧠 AI 예방 방재 모드 — 정전 시간 -15%
     const bkCap = backupCap(), bkNeed = Math.max(0, t.use - t.prod), bkCover = Math.min(bkCap, bkNeed);
+    const glRes = glacierReservePower(), glCover = Math.min(glRes, Math.max(0, bkNeed - bkCover));   // 🧊 빙하 에너지 저장고 — 충전된 예비 저장 전력
+    const totCover = bkCover + glCover;
     if (t.prod >= t.use) rp.notes.push('⚡ 우리가 만든 에너지가 쓰는 만큼 되어서 <b>마을이 그대로 돌아갔어요!</b> 스스로 전기를 만드는 마을은 정전에도 버텨요.');
     else if (bkCap > 0 && bkCover >= bkNeed) { rp.notes.push(`⚡ <b>비상 발전기 자동 가동!</b> 부족한 전력 ${bkNeed}을 비상 예비 전력 ${bkCap}에서 공급해 <b>정전을 막았어요!</b>`); toast('⚡ 비상 발전기 자동 가동! 정전을 막았어요', 4400); }
-    else if (gridOn && t.prod + bkCap >= t.use * 0.75) rp.notes.push('🧠 <b>스마트 제어실</b>이 부하를 나눠 <b>정전을 막았어요!</b> 발전이 사용량의 75% 이상이라 마을이 그대로 돌아갔어요.');
+    else if (glRes > 0 && totCover >= bkNeed) { rp.notes.push(`🧊 <b>빙하 에너지 저장고 가동!</b> 저장해 둔 예비 전력 ${glCover}이 ${bkCover ? `비상 발전기 ${bkCover}와 함께 ` : ''}부족한 전력 ${bkNeed}을 메워 <b>정전을 막았어요!</b> (${glacierN()}곳 · 충전 ${Math.round(glacierCharge())}%)`); toast('🧊 빙하 에너지 저장고가 정전을 막았어요!', 4400); }
+    else if (gridOn && t.prod + bkCap + glRes >= t.use * 0.75) rp.notes.push('🧠 <b>스마트 제어실</b>이 부하를 나눠 <b>정전을 막았어요!</b> 발전이 사용량의 75% 이상이라 마을이 그대로 돌아갔어요.');
     else {
       const bkShare = bkNeed > 0 ? Math.min(0.75, bkCover / bkNeed) : 0;
-      S.powerOff = now + Math.round(durBase * (gridOn ? 0.5 : 1) * radarDur * (1 - bkShare));
-      const pct = t.use ? Math.round((t.prod + bkCover) / t.use * 100) : 100;
-      rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지' + (bkCover ? ` + ⚡ 비상 발전기 ${bkCover}` : '') + `가 쓰는 양의 <b>${pct}%</b> 라, 그만큼만 돌아가요.`);
+      const glShare = bkNeed > 0 ? Math.min(0.75, glCover / bkNeed) : 0;
+      S.powerOff = now + Math.round(durBase * (gridOn ? 0.5 : 1) * radarDur * (1 - Math.min(0.9, bkShare + glShare)) * (1 - glCut));
+      const pct = t.use ? Math.round((t.prod + totCover) / t.use * 100) : 100;
+      rp.notes.push('전기를 사 오던 만큼이 끊겼어요. 우리가 만드는 에너지' + (bkCover ? ` + ⚡ 비상 발전기 ${bkCover}` : '') + (glCover ? ` + 🧊 빙하 저장고 ${glCover}` : '') + `가 쓰는 양의 <b>${pct}%</b> 라, 그만큼만 돌아가요.`);
       if (bkCover > 0) { rp.notes.push(`⚡ <b>비상 발전기 자동 가동!</b> 비상 예비 전력 ${bkCover}이 부족분의 <b>${Math.round(bkCover / bkNeed * 100)}%</b>를 메워 정전 시간을 크게 줄였어요.`); toast(`⚡ 비상 발전기 자동 가동! 정전 시간 -${Math.round(bkShare * 100)}%`, 4400); }
+      if (glCover > 0) rp.notes.push(`🧊 <b>빙하 에너지 저장고</b> — 예비 저장 전력 ${glCover}이 부족분의 <b>${Math.round(glShare * 100)}%</b>를 메웠어요 (${glacierN()}곳 · 충전 ${Math.round(glacierCharge())}%).`);
+      if (glCut > 0) rp.notes.push(`🧊 <b>빙하 에너지 저장고</b> — 얼음의 차가운 축열로 정전 지속 시간 <b>-${Math.round(glCut * 100)}%</b> (${glacierN()}곳 · 최대 -${Math.round(GLACIER_DIS_CUT_MAX * 100)}%)`);
       if (gridOn) rp.notes.push('🧠 <b>스마트 제어실</b> — 정전 시간이 절반으로 줄었어요.');
       if (radarOn) rp.notes.push('📡 <b>경보 레이더</b> — 정전 시간이 ' + Math.round((1 - radarDur) * 100) + '% 줄었어요.');
       rp.notes.push('☀️ 태양광·풍력·수력을 늘리면 다음 정전 때는 더 잘 버텨요.');
     }
   } else if (d.kind === 'heat') {
-    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp) * (1 - smartSeasonCut) * (1 - desalCut) * (1 - climateCut)));
+    S.heatOff = now + Math.max(30000, Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * (mini && rescue ? 0.5 : 1) * radarDur * (1 - bp) * (1 - smartSeasonCut) * (1 - desalCut) * (1 - climateCut) * (1 - glCut)));
     const safeN = S.map.filter(b => b && b.done && ST[b.k].use && d.safe(b)).length;
     rp.notes.push('더위를 식히느라 마을이 쓰는 에너지가 <b>확 늘었어요.</b>');
     if (safeN) rp.notes.push('🌿 그래도 ' + safeN + '곳은 ' + d.safeSay);
     else rp.notes.push('🌿 단열창·옥상 정원·친환경 목재로 지은 건물은 이럴 때 냉방을 훨씬 덜 써요.');
+    if (glCut > 0) rp.notes.push(`🧊 <b>빙하 에너지 저장고</b> — 저장해 둔 냉방 전력으로 폭염 지속 시간 <b>-${Math.round(glCut * 100)}%</b> (${glacierN()}곳 · 최대 -${Math.round(GLACIER_DIS_CUT_MAX * 100)}%)`);
   } else if (d.kind === 'smog') {
     S.smogOff = now + Math.round((good ? d.mins - 1 : d.mins) * dm * 60000 * radarDur);
     if (solarCareOn()) {
@@ -10119,6 +10278,11 @@ function applyDis(good, rescue) {
   if (onsenSaved > 0) {
     rp.onsenSaved = onsenSaved;
     rp.notes.push(`♨️ <b>온천 리조트</b> — 따뜻한 온천 열로 <b>${onsenSaved}곳</b>의 동파 피해를 막았어요 (겨울 동파 피해 -${Math.round(onsenFreezeCut() * 100)}%)`);
+  }
+  // 🧊 빙하 에너지 저장고 — 한파·동파 피해 확률 방어
+  if (glacierSaved > 0) {
+    rp.glacierSaved = glacierSaved;
+    rp.notes.push(`🧊 <b>빙하 에너지 저장고</b> — 얼음의 차가운 축열로 한파·동파 피해를 미리 막아 <b>${glacierSaved}곳</b>을 지켰어요 (${glacierN()}곳 가동 · 곳당 -${Math.round(GLACIER_DIS_CUT * 100)}%)`);
   }
   // 🧬 스마트 팜 — 계절 특수 재해(폭염·태풍·폭설·대형 동파) 피해 부담 감소
   if (smartSeasonCut > 0) {
@@ -10432,6 +10596,17 @@ function tick() {
       }
     } else if (bk.loanT) bk.loanT = 0;
   }
+  // 🧊 빙하 에너지 저장고 — 남는 전력(만듦 > 씀)이 있으면 충전(10초에 100%) · 부족분을 메우면 방전(40초에 100%) (2026-12-26a)
+  {
+    const gn = glacierN(), gs = glacierState();
+    if (gn > 0) {
+      const cur = Math.max(0, Math.min(100, Number(gs.charge) || 0));
+      let next = cur;
+      if (t.glacierUse > 0) next = cur - 100 / GLACIER_DRAIN_SEC * dt;
+      else if (t.prod > t.use) next = cur + 100 / GLACIER_CHARGE_SEC * dt;
+      gs.charge = Math.max(0, Math.min(100, next));
+    } else if (gs.charge) gs.charge = 0;
+  }
   // 🚢 무역 시장 — 24초마다 시세 갱신 · 해상 무역선 항해 완료
   {
     const tr = tradeState();
@@ -10566,6 +10741,25 @@ function tick() {
         if (M && (M.view === 'info' || M.view === 'report' || M.view === 'research')) drawModal();
       }
     } else if (n > 0 && u.grads >= UNI_GRAD_CAP && u.t) { u.t = 0; changed = true; }
+  }
+  // 🌊 심해 연구 기지 — 45초 ÷ 가동 수마다 희귀 심해 자원: 코인 +250/곳 + 90초 동안 연구 시간 -15%/곳 (최대 -30%) (2026-12-26a)
+  {
+    const dn = deepseaN(), ds = deepseaState();
+    if (dn > 0) {
+      const every = deepseaEvery();
+      ds.t = (typeof ds.t === 'number' && isFinite(ds.t) && ds.t >= 0 ? ds.t : 0) + dt;
+      let step = Math.floor(ds.t / every);
+      if (step > 0) {
+        ds.t -= step * every;
+        if (step > 60) step = 60;
+        const got = DEEPSEA_COINS * dn * step;
+        if (S.mode !== 'sandbox') S.coins = Math.min(999999, S.coins + got);
+        ds.earned = (ds.earned || 0) + got; ds.samples = (ds.samples || 0) + step; ds.boostUntil = now + DEEPSEA_BOOST_MS;
+        changed = true; SND.ding();
+        toast(`🌊 심해 연구 기지 — 희귀 심해 자원 산출! 🪙+${fmt(got)} · 연구 속도 촉진 ${mmss(DEEPSEA_BOOST_MS / 1000)} (-${Math.round(deepseaTimeCut() * 100)}%)`, 4200);
+        if (M && (M.view === 'info' || M.view === 'report' || M.view === 'research')) drawModal();
+      }
+    } else if (ds.t) ds.t = 0;
   }
   // 📺 방송국 — 홍보 캠페인 (45초 · 🌿 친환경 홍보는 5초마다 오염도 -2)
   {
@@ -11399,6 +11593,13 @@ function act(name, el) {
       break;
     }
     case 'zone': SND.click(); zone = +el.dataset.z; S.curZone = zone; renderMap(); break;
+    case 'subJump': {
+      const z = +el.dataset.z;
+      if (!S.zones[z] || !subwayLink().zones.has(z)) { SND.bad(); toast('🕳️ 지하철이 이어지지 않은 구역이에요', 2600); break; }
+      SND.ok(); zone = z; S.curZone = z; closeModal(); renderMap();
+      toast(`🕳️ 지하철로 ${ZONES[z].e} ${ZONES[z].n} 이동!`, 2400);
+      break;
+    }
     /* 📊 구역별 세율 — 시청 정보 창의 낮음/보통/높음 버튼 */
     case 'tax': {
       const z = +el.dataset.z, v = el.dataset.v;
@@ -11515,7 +11716,7 @@ function act(name, el) {
       const frq = FAC_RESEARCH[k], srq = FAC_SCI[k];
       if (frq && !researchDone(frq)) { SND.bad(); toast(`🔒 ${RESEARCH[frq].e} ${RESEARCH[frq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
       if (srq && !researchDone(srq)) { SND.bad(); toast(`🔒 ${RESEARCH[srq].e} ${RESEARCH[srq].n} 연구를 먼저 완료해 주세요 — 완료하면 ${ST[k].e} ${ST[k].n}${josa(ST[k].n, '을', '를')} 지을 수 있어요`, 3600); return; }
-      const baseCost = Math.round(ST[k].cost * tradeBuildMul());
+      const baseCost = Math.round(ST[k].cost * tradeBuildMul() * mineCostMul());
       if (S.coins < baseCost) { SND.bad(); toast(`🪙${fmt(baseCost - S.coins)} 더 모이면 지을 수 있어요`); return; }
       if (!S.map.some((_, i) => canBuildAt(k, i))) { SND.bad(); toast(k === 'cityhall' ? '🏛️ 시청을 지을 빈 땅이 없어요' : k === 'police' ? '🚓 경찰서를 지을 빈 땅이 없어요' : k === 'fire' ? '🚒 소방서를 지을 빈 땅이 없어요' : ST[k].on === 'river' ? '빈 강 칸이 없어요' : ST[k].zone != null ? `${ST[k].e} ${ST[k].n}${josa(ST[k].n, '은', '는')} ${ZONES[ST[k].zone].e} ${ZONES[ST[k].zone].n}에 지을 빈 땅이 없어요` : (bridgeDone() ? '빈 땅이 없어요' : '빈 땅이 없어요 — 다리를 놓으면 땅이 늘어나요')); return; }
       // 보고 있는 구역에 자리가 없으면 자리가 있는 구역으로 넘어간다
@@ -12777,7 +12978,7 @@ document.addEventListener('visibilitychange', () => { BGM.sync(); if (document.h
    2분마다 자기 파일을 캐시 없이 다시 받아 BUILD 를 견준다. 기록은 localStorage 라 안 날아간다.
    ⚠ 창(M)이 열려 있으면 기다린다 — 노동·퀴즈 중에 끊으면 하던 것이 사라진다.
    ⚠ 고칠 때마다 BUILD 를 올릴 것. 안 올리면 아무도 새로고침하지 않는다. */
-const BUILD = '2026-12-25c';
+const BUILD = '2026-12-26a';
 let newBuild = false;
 function checkBuild() {
   if (newBuild || wiping) return;
@@ -12816,7 +13017,7 @@ window.__gv = { get S() { return S; }, town, RIVALS, WAR_CD, WAR_DIP, WAR_DIP_MS
   ROULETTE_CD, ROULETTE_HAPPY, ROULETTE_HAPPY_MS, ROULETTE_SPEED_CUT, ROULETTE_DAYS, ROULETTE_REWARDS, freshRoulette, fixRoulette, rouletteState, rouletteToday, rouletteClaimedToday, rouletteNextIdx, rouletteClaim, rouletteSpin, rouletteCdLeft, rouletteHappy, LEAGUE_CD, LEAGUE_ROUNDS, LEAGUE_WIN_PRIZE, LEAGUE_HAPPY, LEAGUE_TEAMS, LEAGUE_RIVALS, freshLeague, fixLeague, leagueState, leagueStadiumN, leagueStadiumOk, leagueCdLeft, leagueHappy, leagueBasePower, leaguePower, leagueStandings, leaguePlay, SMARTFARM_CAP, SMARTFARM_INCOME_PCT, SMARTFARM_POLL_EVERY, SMARTFARM_DIS_CUT, SMARTFARM_DIS_MAX, smartfarmN, smartfarmIncomePct, smartfarmDisasterCut, freshHall, fixHall, hallState, HALL_TROPHIES, hallRecords, hallCount, hallTick,
   AQUA_CAP, AQUA_INCOME_PCT, AQUA_HAPPY, AQUA_SPECIES, aquariumN, aquariumIncomeEach, aquariumIncomePct, aquariumHappy, aquaState, aquaAvailable, freshAqua, fixAqua, NATPARK_CAP, NATPARK_POLL_EVERY, NATPARK_POLL_EACH, NATPARK_HAPPY, NATPARK_INCOME_PCT, NAT_WILDLIFE, natparkN, natparkHappy, natparkIncomePct, natparkPollDrop, natparkState, wildAvailable, freshNatpark, fixNatpark, speciesTick,
   FISH_VOYAGE_SEC, FISH_TICK, FISH_GRADES, FISHM, fishmarketN, fishOn, freshFishing, fixFishing, fishingState, fishVoyageSec, fishVoyageLeft, fishStockTotal, fishTick, fishingStart, fishingFinish, fishSell, DESAL_CAP, DESAL_DIS_CUT, DESAL_DIS_MAX, DESAL_HAPPY, desalN, desalDisasterCut, desalHappy, CINEMA_CAP, CINEMA_INCOME_PCT, CINEMA_HAPPY, CINEMA_MS, CINEMA_CD, CINEMA_TICK, CINEMA_TICK_COINS, CINEMA_PREM_HAPPY, CINEMA_FILMS, cinemaN, cinemaOn, cinemaIncomePct, cinemaHappy, cinemaState, cinemaActive, cinemaLeft, cinemaCdLeft, cinemaFilm, cinemaPremiereStart, cinemaTickCoins, freshCinema, fixCinema, NIGHTMARKET_CAP, NIGHTMARKET_INCOME_PCT, NIGHTMARKET_HAPPY, NIGHTMARKET_NIGHT_HAPPY, nightmarketN, nightmarketNight, nightmarketIncomeEach, nightmarketIncomePct, nightmarketHappyEach, nightmarketHappy, UNI_CAP, UNI_GRAD_CAP, UNI_EVERY, UNI_COST_PCT, UNI_COST_MAX, UNI_TIME_PCT, UNI_TIME_MAX, uniN, uniGrads, uniState, uniCostCutPct, uniTimeCutPct, uniCostMul, uniTimeMul, uniProgressPct, uniNextLeft, uniFull, uniHeadHtml, freshUni, fixUni, BROADCAST_MS, BROADCAST_CD, BROADCAST_POLL_EVERY, BROADCAST_ECO_POLL, BROADCAST_HAPPY, CAMPAIGNS, CAMPAIGN_KEYS, broadcastN, broadcastOn, broadcastState, campActive, campOn, campLeft, campCdLeft, campIncomePct, campTourMul, campHappy, campStart, freshBroadcast, fixBroadcast,
-  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
+  RECON_COST, RECON_CD, RECON_BONUS, RECON_ODDS_BOOST, MERC_COST, MERC_POWER, MERC_MS, TRUCE_COST, TRUCE_SEC, reconCost, mercCost, truceCost, reconCdLeft, reconIntel, reconIntelN, mercLeft, mercActive, truceLeft, truceActive, warFightPower, warFightOdds, scanRival, hireMercenary, signTruce, syncWarSupportCd, loadoutPw, PIRATE_FIRST, PIRATE_EVERY, PIRATE_SLOW_SEC, PIRATE_SLOW_CUT, PIRATE_BASE, PIRATE_STEP, PIRATE_TROPHIES, PIRATE_SHIP_PTS, PIRATE_TRADE_PTS, PIRATE_BUNKER_PTS, freshPirate, fixPirate, pirateState, pirateUnlocked, pirateFirstWait, pirateWait, pirateSlowOn, pirateSlowLeft, pirateDefense, piratePowerNow, pirateRewardOf, startPirate, resolvePirate, pirateFlee, PLANETS, PLANET_KEYS, planetId, planet, planetApply, planetIncomePct, planetResearchMul, TERRA_STAGES, TERRA_PROJECTS, terraState, terraOn, terraStage, terraPct, terraDef, terraStart, terraInstant, terraComplete, terraWorkLeft, terraAccelList, terraAccelPct, terraTimeMul, terraProjSec, terraProjCost, terraIncomePct, terraHappy, terraHazardMul, PLANET_ZONES, marsState, marsLv, marsCur, marsNext, marsPower, marsUnlocked, marsLaunch, marsMissionHtml, freshMars, fixMars, MARS_LEVELS, MARS_MAX, updateMarsBar, fusionN, fusionOn, fusionPower, FUSION_PROD, climateN, climateOn, climateDisasterCut, CLIMATE_CAP, CLIMATE_DIS_CUT, CLIMATE_DIS_MAX, CLIMATE_POLL_EVERY, CLIMATE_POLL_DROP, hyperOk, hyperCount, hyperReqOk, hyperReqTxt, subwayOk, subwayCount, subwayZoneSet, subwayLink, subwayZoneRowsHtml, SUBWAY_ZONES, DEEPSEA_CAP, DEEPSEA_EVERY, DEEPSEA_COINS, DEEPSEA_BOOST_MS, DEEPSEA_TIME_CUT, DEEPSEA_TIME_CUT_MAX, deepseaN, deepseaEvery, freshDeepsea, fixDeepsea, deepseaState, deepseaBoostActive, deepseaBoostLeft, deepseaTimeCut, deepseaResearchMul, MINE_CAP, MINE_INCOME_PCT, MINE_BUILD_CUT, MINE_BUILD_CUT_MAX, mineN, mineIncomePct, mineCostCut, mineCostMul, GLACIER_CAP, GLACIER_EACH, GLACIER_DIS_CUT, GLACIER_DIS_CUT_MAX, GLACIER_CHARGE_SEC, GLACIER_DRAIN_SEC, glacierN, glacierCap, freshGlacier, fixGlacier, glacierState, glacierCharge, glacierReservePower, glacierDisasterCut, GALLERY_MAX, freshGallery, fixGallery, galleryState, gallerySnapshot, captureGallery, deleteGallery, galleryThumbHtml, villageDay, freshAudio, fixAudio, audioState, BGM, PRESTIGE_INCOME, PRESTIGE_POWER, PRESTIGE_RESEARCH, PRESTIGE_COINS, PRESTIGE_RANK, freshPrestige, fixPrestige, prestigeState, prestigeCount, prestigeIncomeMul, prestigePowerMul, prestigeResearchMul, prestigeReqs, prestigeEligible, doPrestige, goldhallN, goldhallOn, goldhallBuilt, goldMilestones, goldUnlocked, bgmBoxHtml };
 window.__gv.BUILD = BUILD;
 window.__gvCloud = { get state() { return CLOUD; }, initFirebase, cloudEnsureReady, cloudFetchSlots, cloudUploadSlot, cloudFlushDirty, cloudSaveNow, cloudLoadNow, cloudLogout, cloudConflictLoad, cloudConflictOverwrite, cloudCheckAfterLogin, cloudBuildPayload, cloudSig, cloudSaveMeta, cloudFriendlyError };
 
@@ -12839,7 +13040,7 @@ document.getElementById("qr").addEventListener("click", e=>{
 /* 홈 화면에 추가(설치) 지원 — 실패해도 게임에는 영향 없음 */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=46', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('sw.js?v=47', { updateViaCache: 'none' }).then(reg => {
       try { reg.update(); } catch (e) { }
     }).catch(() => { });
   });
