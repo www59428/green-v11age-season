@@ -1744,6 +1744,10 @@ body.theme-retro .acfield input,body.theme-retro .acbtn.ghost,body.theme-retro .
 .crplat{display:inline-block; margin-top:8px; padding:6px 16px; border-radius:999px; border:2px solid #ffd447; background:linear-gradient(135deg,rgba(255,212,71,.25),rgba(160,210,255,.22)); color:#fff6c9; font-weight:900; font-size:clamp(14px,2.2vw,19px)}
 #crSkip{position:absolute; top:max(14px, env(safe-area-inset-top)); right:14px; z-index:3; background:rgba(255,255,255,.16); color:#fff; border:2px solid rgba(255,255,255,.55); border-radius:12px; padding:9px 16px; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer; backdrop-filter:blur(4px)}
 #crSkip:active{transform:translateY(2px)}
+/* 상단 바 여유 — 시즌2 10차 버프로 수입이 5자리가 돼도 #top(1280px) 안에 들어오도록 간격을 조금 줄인다 */
+#top:not(.hard){gap:4px; padding:0 8px}
+#top:not(.hard) .stat{padding:5px 7px}
+#top.hard .stat{padding:4px 6px}
 @media (max-width:640px){.zat b{font-size:15px} .zooan .rpbtn{width:100%}}
 
 </style>
